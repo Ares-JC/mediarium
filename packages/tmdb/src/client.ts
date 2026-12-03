@@ -365,13 +365,49 @@ export type TmdbCollectionDetails = {
   }[];
 };
 
-/** A movie collection (e.g. a film series) with all of its movies. */
-export async function getCollectionDetails(collectionId: number) {
+async function fetchCollection(collectionId: number, language?: string) {
   const { data, error } = await client.GET("/3/collection/{collection_id}", {
-    params: { path: { collection_id: collectionId } },
+    params: {
+      path: { collection_id: collectionId },
+      ...(language ? { query: { language } } : {}),
+    },
   });
   if (error) throw new Error(`TMDB API error: collection/${collectionId}`);
   return data as unknown as TmdbCollectionDetails;
+}
+
+/**
+ * Text TMDB couldn't translate comes back in the original script (e.g. Japanese). Readers of a
+ * Latin-script language get it from the closest translation instead (Spanish → other Spanish →
+ * English); only text with no Latin letters at all is replaced.
+ */
+const NO_LATIN_LETTERS = /^[^A-Za-zÀ-ÿ]*$/;
+const needsLatinTitle = (text?: string | null) => !!text?.trim() && NO_LATIN_LETTERS.test(text);
+
+/** A movie collection (e.g. a film series) with all of its movies. */
+export async function getCollectionDetails(collectionId: number) {
+  const data = await fetchCollection(collectionId);
+  const missing = () =>
+    needsLatinTitle(data.name) || (data.parts ?? []).some((p) => needsLatinTitle(p.title));
+  for (const language of LANGUAGE_FALLBACKS[metadataLanguage]) {
+    if (!missing()) break;
+    let fallback: TmdbCollectionDetails;
+    try {
+      fallback = await fetchCollection(collectionId, language);
+    } catch {
+      continue;
+    }
+    if (needsLatinTitle(data.name) && !needsLatinTitle(fallback.name)) data.name = fallback.name;
+    const byId = new Map((fallback.parts ?? []).map((p) => [p.id, p] as const));
+    for (const part of data.parts ?? []) {
+      const other = byId.get(part.id);
+      if (needsLatinTitle(part.title) && other?.title && !needsLatinTitle(other.title)) {
+        part.title = other.title;
+      }
+      if (!part.overview?.trim() && other?.overview?.trim()) part.overview = other.overview;
+    }
+  }
+  return data;
 }
 
 export async function getTvExternalIds(tmdbId: number) {
