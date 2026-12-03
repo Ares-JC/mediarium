@@ -12,10 +12,17 @@ describe("splitTitle", () => {
     ).toEqual({ franchise: "Demon Slayer: Kimetsu no Yaiba", subtitle: "Castillo infinito" });
   });
 
-  test("doesn't cut a title mid-sentence", () => {
+  test("drops the 'y' that joins a saga and its part", () => {
     expect(
-      splitTitle("Harry Potter y la piedra filosofal", "Harry Potter and the Philosopher's Stone"),
-    ).toBeNull();
+      splitTitle("Harry Potter y el cáliz de fuego", "Harry Potter and the Goblet of Fire"),
+    ).toEqual({ franchise: "Harry Potter", subtitle: "El cáliz de fuego" });
+  });
+
+  test("doesn't cut a title mid-sentence", () => {
+    expect(splitTitle("Deadpool y Wolverine", "Deadpool & Wolverine")).toBeNull();
+    expect(splitTitle("Tom y Jerry: la película", "Tom and Jerry")).not.toEqual(
+      expect.objectContaining({ franchise: "Tom" }),
+    );
   });
 
   test("leaves short titles alone", () => {

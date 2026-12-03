@@ -1,6 +1,8 @@
 /** Characters that separate a franchise from its subtitle: "Saga: Part" or "Saga – Part". */
 const SEPARATOR = /^[:\-–—·|]+$/;
 const ENDS_WITH_COLON = /[:：]$/;
+/** "Harry Potter y …", "Indiana Jones e …", "… and …": the saga is joined with a plain "and". */
+const CONNECTOR = /^(y|e|and|&)$/i;
 
 const clean = (text: string) =>
   text
@@ -59,6 +61,13 @@ export function splitTitle(title: string, englishTitle?: string | null): SplitTi
       // "… Kimetsu no Yaiba Castillo infinito": the translated part starts a new name
       (shared >= 3 && /^\p{Lu}/u.test(rest[0]));
     if (cleanBreak) return result(words.slice(0, shared).join(" "), rest.join(" "));
+
+    // "Harry Potter y el cáliz de fuego" → HARRY POTTER / El cáliz de fuego
+    if (shared >= 2 && rest.length >= 3 && CONNECTOR.test(rest[0])) {
+      const [first, ...others] = rest.slice(1);
+      const capitalized = first.charAt(0).toLocaleUpperCase() + first.slice(1);
+      return result(words.slice(0, shared).join(" "), [capitalized, ...others].join(" "));
+    }
 
     // Otherwise back off to the last colon inside the shared part ("Saga: Shared words …")
     for (let i = shared - 1; i >= 1; i--) {
