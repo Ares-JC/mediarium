@@ -241,7 +241,7 @@ export function TitleSeasons({
                 >
                   <SeasonRing number={number} progress={progressPercent} complete={complete} />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-base leading-snug font-medium sm:text-lg">
+                    <span className="block text-base leading-snug font-medium text-[color-mix(in_oklch,var(--color-primary)_40%,var(--color-foreground))] sm:text-lg">
                       {season.name ?? t`Season ${season.seasonNumber}`}
                     </span>
                     {totalCount > 0 && (
@@ -297,10 +297,13 @@ export function TitleSeasons({
                       const { stillPath } = ep;
                       const epNum = ep.episodeNumber;
                       return (
-                        <div key={ep.id} className="border-border/30 border-b last:border-b-0">
+                        <div
+                          key={ep.id}
+                          className="border-border/60 sm:border-border/30 border-b last:border-b-0"
+                        >
                           {/* Mobile: still banner above episode info */}
                           {stillPath && (
-                            <div className="bg-muted relative aspect-video w-full overflow-hidden sm:hidden">
+                            <div className="bg-muted relative mx-3 mt-3 aspect-video overflow-hidden rounded-xl sm:hidden">
                               <img
                                 src={stillPath}
                                 alt={ep.name ?? ""}
