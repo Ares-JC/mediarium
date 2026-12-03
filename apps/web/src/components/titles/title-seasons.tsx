@@ -62,6 +62,11 @@ export function SeasonsSkeleton() {
   );
 }
 
+/** Extra season holding episodes an alternative ordering skipped (named by the server). */
+const OTHER_EPISODES = "Other episodes";
+const isNumberedSeason = (season: Season) =>
+  season.seasonNumber !== 0 && season.name !== OTHER_EPISODES;
+
 type SeasonConfirm = { season: Season; action: "watch" | "unwatch" } | null;
 
 export function TitleSeasons({
@@ -94,7 +99,7 @@ export function TitleSeasons({
       return arc ? t`Season ${n} · ${arc}` : t`Season ${n}`;
     }
     if (/^(?:specials?|extras?|ovas?)$/i.test(name)) return t`Specials`;
-    if (name === "Other episodes") return t`Other episodes`;
+    if (name === OTHER_EPISODES) return t`Extras (outside the seasons)`;
     return name;
   }
   const { episodeWatches, userStatus } = useTitleUserInfo();
@@ -244,7 +249,14 @@ export function TitleSeasons({
           const progressPercent = totalCount > 0 ? (watchedCount / totalCount) * 100 : 0;
           const complete = totalCount > 0 && watchedCount === totalCount;
           // Specials are season 0; others are numbered in the order shown
-          const number = season.seasonNumber === 0 ? "SP" : String(index + 1).padStart(2, "0");
+          // Specials and extras aren't numbered seasons, so they get a label instead of a number
+          const isExtra = season.name === OTHER_EPISODES;
+          const number =
+            season.seasonNumber === 0
+              ? "SP"
+              : isExtra
+                ? "EX"
+                : String(seasons.slice(0, index + 1).filter(isNumberedSeason).length).padStart(2, "0");
 
           return (
             <div

@@ -4511,3 +4511,7 @@ msgstr "Popular on TMDB right now, new and old."
 #: apps/web/src/components/explore/explore-list-page.tsx
 msgid "The highest rated of all time."
 msgstr "The highest rated of all time."
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Extras (outside the seasons)"
+msgstr "Extras (outside the seasons)"
