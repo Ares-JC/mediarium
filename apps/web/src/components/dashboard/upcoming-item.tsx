@@ -2,8 +2,18 @@ import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { IconCheck, IconMovie } from "@tabler/icons-react";
 import { Link } from "@tanstack/react-router";
+import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { thumbHashToUrl } from "@/lib/thumbhash";
 import type { UpcomingItem } from "@sofa/api/schemas";
@@ -43,6 +53,8 @@ function hasAired(date: string): boolean {
 export function UpcomingRow({ item }: { item: UpcomingItem }) {
   const { t } = useLingui();
   const { watchEpisode, pendingId } = useQuickWatchEpisode();
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const showName = item.titleName;
 
   const quickWatchEpisodeId =
     item.titleType === "tv" && item.episodeId && hasAired(item.date) ? item.episodeId : null;
@@ -174,25 +186,40 @@ export function UpcomingRow({ item }: { item: UpcomingItem }) {
         </div>
       </Link>
       {quickWatchEpisodeId && (
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={quickWatchLabel}
-                disabled={pendingId === quickWatchEpisodeId}
-                className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full"
-                onClick={() =>
-                  watchEpisode(quickWatchEpisodeId, `S${quickWatchSeason} E${quickWatchEpisode}`)
-                }
-              />
-            }
+        <>
+          {/* Only episodes that already aired can be marked; a confirmation avoids accidental taps */}
+          <button
+            type="button"
+            aria-label={quickWatchLabel}
+            title={quickWatchLabel}
+            disabled={pendingId === quickWatchEpisodeId}
+            onClick={() => setConfirmOpen(true)}
+            className="border-primary/40 bg-background/70 text-primary hover:bg-primary hover:text-primary-foreground absolute end-3 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border backdrop-blur-sm transition-colors disabled:opacity-50"
           >
-            <IconCheck aria-hidden={true} />
-          </TooltipTrigger>
-          <TooltipContent side="top">{quickWatchLabel}</TooltipContent>
-        </Tooltip>
+            <IconCheck aria-hidden={true} className="size-4.5" stroke={2.5} />
+          </button>
+          <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>{t`Mark as watched?`}</AlertDialogTitle>
+                <AlertDialogDescription>
+                  {t`${showName} · S${quickWatchSeason} E${quickWatchEpisode}. It will leave this list.`}
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>{t`Cancel`}</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={() => {
+                    setConfirmOpen(false);
+                    watchEpisode(quickWatchEpisodeId, `S${quickWatchSeason} E${quickWatchEpisode}`);
+                  }}
+                >
+                  {t`Mark watched`}
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </>
       )}
     </div>
   );

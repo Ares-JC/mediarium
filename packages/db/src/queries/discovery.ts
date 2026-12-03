@@ -301,6 +301,15 @@ export function getUpcomingEpisodes(
     gte(episodes.airDate, fromDate),
     lte(episodes.airDate, toDate),
     ne(seasons.seasonNumber, 0),
+    // An episode already watched (e.g. today's, marked from the list) isn't "coming up" anymore
+    notExists(
+      db
+        .select({ x: sql`1` })
+        .from(userEpisodeWatches)
+        .where(
+          and(eq(userEpisodeWatches.episodeId, episodes.id), eq(userEpisodeWatches.userId, userId)),
+        ),
+    ),
   ];
   if (statusFilter && statusFilter.length > 0) {
     conditions.push(

@@ -4643,3 +4643,11 @@ msgstr "Dónde ver: país"
 #: apps/web/src
 msgid "Which streaming services show up for each title, with a direct link to it on each service. Applies to every user."
 msgstr "Qué servicios aparecen en cada título, con un enlace directo a él en cada servicio. Se aplica a todos los usuarios."
+
+#: apps/web/src
+msgid "Mark as watched?"
+msgstr "¿Marcar como visto?"
+
+#: apps/web/src
+msgid "{showName} · S{quickWatchSeason} E{quickWatchEpisode}. It will leave this list."
+msgstr "{showName} · T{quickWatchSeason} E{quickWatchEpisode}. Saldrá de esta lista."

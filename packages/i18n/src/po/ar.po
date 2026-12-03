@@ -4643,3 +4643,11 @@ msgstr ""
 #: apps/web/src
 msgid "Which streaming services show up for each title, with a direct link to it on each service. Applies to every user."
 msgstr ""
+
+#: apps/web/src
+msgid "Mark as watched?"
+msgstr ""
+
+#: apps/web/src
+msgid "{showName} · S{quickWatchSeason} E{quickWatchEpisode}. It will leave this list."
+msgstr ""
