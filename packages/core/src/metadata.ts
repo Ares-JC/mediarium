@@ -1372,6 +1372,6 @@ interface BrowseTitleInput {
  */
 export function ensureBrowseTitlesExist(
   items: BrowseTitleInput[],
-): Map<string, { id: string; posterThumbHash: string | null }> {
+): Map<string, { id: string; posterThumbHash: string | null; title?: string }> {
   return ensureBrowseTitlesTransaction(items);
 }

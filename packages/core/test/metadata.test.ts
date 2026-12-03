@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test } from "vitest";
 
 import { titles } from "@sofa/db/schema";
-import { clearAllTables, insertTitle, testDb } from "@sofa/test/db";
+import { clearAllTables, eq, insertTitle, testDb } from "@sofa/test/db";
 import type { TmdbMovieDetails, TmdbTvDetails, TmdbVideo } from "@sofa/tmdb/client";
 
 import {
@@ -271,6 +271,20 @@ describe("ensureBrowseTitlesExist", () => {
 
     const allTitles = testDb.select().from(titles).all();
     expect(allTitles).toHaveLength(2);
+  });
+
+  test("gives the stored name of fully fetched titles, so lists match their pages", () => {
+    insertTitle({ id: "fetched-1", tmdbId: 100, type: "movie", title: "Atrapada en las vacaciones" });
+    testDb.update(titles).set({ lastFetchedAt: new Date() }).where(eq(titles.id, "fetched-1")).run();
+    insertTitle({ id: "shell-1", tmdbId: 200, type: "movie", title: "Shell" });
+
+    const result = ensureBrowseTitlesExist([
+      { tmdbId: 100, type: "movie", title: "In a Holidaze", posterPath: null },
+      { tmdbId: 200, type: "movie", title: "Shell", posterPath: null },
+    ]);
+
+    expect(result.get("100-movie")?.title).toBe("Atrapada en las vacaciones");
+    expect(result.get("200-movie")?.title).toBeUndefined();
   });
 
   test("returns empty map for empty input", () => {

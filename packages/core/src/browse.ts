@@ -151,6 +151,7 @@ function withTitleIds(items: BrowseItem[], extra: BrowseItem[] = []) {
     const entry = titleMap.get(`${item.tmdbId}-${item.type}`);
     return {
       ...item,
+      ...(entry?.title ? { title: entry.title } : {}),
       id: entry?.id ?? "",
       posterPath: browsePosterUrl(item.posterPath),
       posterThumbHash: entry?.posterThumbHash ?? null,

@@ -529,7 +529,7 @@ interface BrowseTitleInput {
  */
 export function ensureBrowseTitlesTransaction(
   items: BrowseTitleInput[],
-): Map<string, { id: string; posterThumbHash: string | null }> {
+): Map<string, { id: string; posterThumbHash: string | null; title?: string }> {
   if (items.length === 0) return new Map();
 
   // Deduplicate by (tmdbId, type)
@@ -548,16 +548,24 @@ export function ensureBrowseTitlesTransaction(
       tmdbId: titles.tmdbId,
       type: titles.type,
       posterThumbHash: titles.posterThumbHash,
+      title: titles.title,
+      lastFetchedAt: titles.lastFetchedAt,
     })
     .from(titles)
     .where(inArray(titles.tmdbId, tmdbIds))
     .all();
 
-  const result = new Map<string, { id: string; posterThumbHash: string | null }>();
+  const result = new Map<
+    string,
+    { id: string; posterThumbHash: string | null; title?: string }
+  >();
   for (const row of existing) {
     result.set(`${row.tmdbId}-${row.type}`, {
       id: row.id,
       posterThumbHash: row.posterThumbHash,
+      // A fully fetched title has the best name in the chosen language (with fallbacks applied):
+      // lists use it too, so a card and its page show the same name
+      ...(row.lastFetchedAt && row.title ? { title: row.title } : {}),
     });
   }
 
