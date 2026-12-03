@@ -15,7 +15,7 @@ import {
   resolveMovieTmdbId,
   resolveShowTmdbId,
 } from "./imports/resolve";
-import { getOrFetchTitleByTmdbId, refreshTvChildren } from "./metadata";
+import { getOrFetchTitleByTmdbId, refreshTvChildren, tvdbToTmdbNumbering } from "./metadata";
 import { logEpisodeWatch, logMovieWatch } from "./tracking";
 
 const log = createLogger("webhooks");
@@ -591,6 +591,17 @@ async function resolveTarget(
 
   const title = await getOrFetchTitleByTmdbId(resolved.showTmdbId, "tv");
   if (!title) return targetFailure("error", "Failed to import TV show");
+
+  // Numbers from the media server (not the episode's own ID) follow TVDB for many anime. When
+  // the show is arranged from Sonarr, translate them with that table (S0E39 → TMDB's 590).
+  if (resolved.via !== "episode ID") {
+    const translated = tvdbToTmdbNumbering(title.id, resolved.seasonNumber, resolved.episodeNumber);
+    if (translated) {
+      resolved.seasonNumber = translated.seasonNumber;
+      resolved.episodeNumber = translated.episodeNumber;
+      resolved.via = `${resolved.via} + Sonarr (TVDB numbering)`;
+    }
+  }
 
   log.info(
     `Matched ${provider} "${event.showTitle ?? event.title}" S${event.seasonNumber}E${event.episodeNumber} ` +

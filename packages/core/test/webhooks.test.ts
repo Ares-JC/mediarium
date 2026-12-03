@@ -57,6 +57,8 @@ const { mockGetOrFetchTitleByTmdbId, mockRefreshTvChildren } = vi.hoisted(() => 
 vi.mock("../src/metadata", () => ({
   getOrFetchTitleByTmdbId: mockGetOrFetchTitleByTmdbId,
   refreshTvChildren: mockRefreshTvChildren,
+  // No show here is arranged from Sonarr
+  tvdbToTmdbNumbering: () => null,
 }));
 
 const { mockGetTvDetails } = vi.hoisted(() => ({

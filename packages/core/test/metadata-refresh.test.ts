@@ -64,6 +64,7 @@ import {
 
 beforeEach(() => {
   clearAllTables();
+  mockGetTvSeasonDetails.mockClear();
   mockGetTvSeasonDetails.mockImplementation(async () => ({
     ...defaultSeasonDetails,
     episodes: [...defaultSeasonDetails.episodes],
@@ -93,8 +94,19 @@ describe("seasonsToRefresh", () => {
 });
 
 describe("refreshTvChildren", () => {
-  test("onlySeasons limits which seasons are fetched", async () => {
+  test("onlySeasons limits which seasons are fetched (plus specials, once)", async () => {
     insertTitle({ id: "tv-1", tmdbId: 10, type: "tv", title: "Show" });
+
+    await refreshTvChildren("tv-1", 10, 3, { onlySeasons: [3] });
+
+    // No specials stored yet, so season 0 is fetched along with season 3
+    expect(mockGetTvSeasonDetails).toHaveBeenCalledTimes(2);
+    expect(mockGetTvSeasonDetails.mock.calls.map((c) => c[1])).toEqual([0, 3]);
+  });
+
+  test("onlySeasons doesn't refetch specials already stored", async () => {
+    insertTitle({ id: "tv-1", tmdbId: 10, type: "tv", title: "Show" });
+    testDb.insert(seasons).values({ id: "season-0", titleId: "tv-1", seasonNumber: 0 }).run();
 
     await refreshTvChildren("tv-1", 10, 3, { onlySeasons: [3] });
 

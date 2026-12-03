@@ -266,6 +266,8 @@ export function getContinueWatchingFeed(userId: string): ContinueWatchingItem[] 
     let resumeEpisode: ContinueWatchingItem["nextEpisode"] = null;
 
     for (const s of titleSeasonsArr) {
+      // Specials (season 0) aren't part of a show's progress or its next episode
+      if (s.seasonNumber === 0) continue;
       const eps = episodesBySeason.get(s.id) ?? [];
 
       for (const ep of eps) {

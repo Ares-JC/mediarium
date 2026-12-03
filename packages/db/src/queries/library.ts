@@ -1,4 +1,4 @@
-import { and, asc, countDistinct, desc, eq, gte, isNotNull, lte, sql } from "drizzle-orm";
+import { and, asc, countDistinct, desc, eq, gte, isNotNull, lte, ne, sql } from "drizzle-orm";
 
 import { localDateString } from "@sofa/config";
 
@@ -29,7 +29,12 @@ function airedEpisodeCount(titleId: typeof titles.id, today: string) {
     .from(episodes)
     .innerJoin(seasons, eq(episodes.seasonId, seasons.id))
     .where(
-      and(eq(seasons.titleId, titleId), isNotNull(episodes.airDate), lte(episodes.airDate, today)),
+      and(
+        eq(seasons.titleId, titleId),
+        ne(seasons.seasonNumber, 0),
+        isNotNull(episodes.airDate),
+        lte(episodes.airDate, today),
+      ),
     );
 }
 
@@ -46,6 +51,7 @@ function watchedEpisodeCount(
     .where(
       and(
         eq(seasons.titleId, titleId),
+        ne(seasons.seasonNumber, 0),
         eq(userEpisodeWatches.userId, userId),
         isNotNull(episodes.airDate),
         lte(episodes.airDate, today),

@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gte, inArray, lte, notExists, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, lte, ne, notExists, sql } from "drizzle-orm";
 
 import { localDateString } from "@sofa/config";
 
@@ -97,17 +97,17 @@ export function getUserStatusCounts(userId: string) {
         sql`(
           SELECT count(distinct e.id) FROM episodes e
           INNER JOIN seasons s ON e.seasonId = s.id
-          WHERE s.titleId = ${titles.id} AND e.airDate IS NOT NULL AND e.airDate <= ${today}
+          WHERE s.titleId = ${titles.id} AND s.seasonNumber != 0 AND e.airDate IS NOT NULL AND e.airDate <= ${today}
         ) > 0`,
         sql`(
           SELECT count(distinct e.id) FROM episodes e
           INNER JOIN seasons s ON e.seasonId = s.id
-          WHERE s.titleId = ${titles.id} AND e.airDate IS NOT NULL AND e.airDate <= ${today}
+          WHERE s.titleId = ${titles.id} AND s.seasonNumber != 0 AND e.airDate IS NOT NULL AND e.airDate <= ${today}
         ) = (
           SELECT count(distinct ew.episodeId) FROM userEpisodeWatches ew
           INNER JOIN episodes e2 ON ew.episodeId = e2.id
           INNER JOIN seasons s2 ON e2.seasonId = s2.id
-          WHERE s2.titleId = ${titles.id} AND ew.userId = ${userTitleStatus.userId}
+          WHERE s2.titleId = ${titles.id} AND s2.seasonNumber != 0 AND ew.userId = ${userTitleStatus.userId}
             AND e2.airDate IS NOT NULL AND e2.airDate <= ${today}
         )`,
       ),
@@ -296,7 +296,12 @@ export function getUpcomingEpisodes(
   toDate: string,
   statusFilter?: string[],
 ) {
-  const conditions = [gte(episodes.airDate, fromDate), lte(episodes.airDate, toDate)];
+  // Specials (season 0) aren't part of what's coming up
+  const conditions = [
+    gte(episodes.airDate, fromDate),
+    lte(episodes.airDate, toDate),
+    ne(seasons.seasonNumber, 0),
+  ];
   if (statusFilter && statusFilter.length > 0) {
     conditions.push(
       sql`${userTitleStatus.status} IN (${sql.join(
@@ -361,6 +366,7 @@ export function getRecentUnwatchedEpisodes(userId: string, fromDate: string, toD
       and(
         gte(episodes.airDate, fromDate),
         lte(episodes.airDate, toDate),
+        ne(seasons.seasonNumber, 0),
         inArray(userTitleStatus.status, ["in_progress", "completed"]),
         notExists(
           db

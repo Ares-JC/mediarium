@@ -401,10 +401,15 @@ export async function refreshTvChildren(
   numberOfSeasons: number,
   options?: { onlySeasons?: number[] },
 ) {
-  // Fetch seasons with limited concurrency to stay within TMDB's 40 req/s limit
-  const allSeasons = Array.from({ length: numberOfSeasons }, (_, i) => i + 1);
+  // Fetch seasons with limited concurrency to stay within TMDB's 40 req/s limit. Specials
+  // (season 0) are fetched too: they're shown, but don't count toward a show's progress.
+  const allSeasons = [0, ...Array.from({ length: numberOfSeasons }, (_, i) => i + 1)];
   const only = options?.onlySeasons;
-  const seasonNumbers = only ? allSeasons.filter((sn) => only.includes(sn)) : allSeasons;
+  // Partial refreshes also pick up specials once, for shows fetched before they were stored
+  const needsSpecials = only != null && !getExistingSeasonInfo(titleId, 0);
+  const seasonNumbers = only
+    ? allSeasons.filter((sn) => only.includes(sn) || (sn === 0 && needsSpecials))
+    : allSeasons;
   const fetched = await mapWithConcurrency(
     seasonNumbers,
     (sn) => getTvSeasonDetails(tmdbId, sn),
@@ -417,11 +422,14 @@ export async function refreshTvChildren(
     const result = fetched[i];
     const sn = seasonNumbers[i];
     if (result.status === "rejected") {
-      log.error(`Failed to fetch season ${sn} for TMDB ${tmdbId}:`, result.reason);
+      // Many shows have no specials: that's not an error
+      if (sn !== 0) log.error(`Failed to fetch season ${sn} for TMDB ${tmdbId}:`, result.reason);
       continue;
     }
 
     const seasonData = result.value;
+    // Only store specials when TMDB really returned season 0
+    if (sn === 0 && seasonData.season_number !== 0) continue;
 
     const existingSeason = getExistingSeasonInfo(titleId, sn);
 
@@ -630,54 +638,63 @@ export function applyEpisodeGroup(
   if (grouped.length === 0) return tmdbSeasons;
 
   // Keep anything the group doesn't cover visible:
-  // - whole seasons it leaves out (e.g. specials) stay as they are;
-  // - regular episodes newer than everything in it (a show still airing) join its last season;
-  // - any other episode it skipped goes to an "Other episodes" season at the end, never in the
-  //   middle of a season where it doesn't belong.
-  const lastGrouped = grouped.filter((g) => g.seasonNumber > 0).at(-1);
-  const latestGroupedDate = grouped
-    .flatMap((s) => s.episodes.map((ep) => ep.airDate))
-    .reduce<string | null>((max, d) => (d && (!max || d > max) ? d : max), null);
-  const others: Episode[] = [];
+  // - whole seasons it leaves out stay as they are (specials join its specials season, if any);
+  // - any other regular episode joins the season it aired in (by date), or the last one when
+  //   it's newer than everything (a show still airing after the group was made).
+  const regularGrouped = grouped.filter((g) => g.seasonNumber > 0);
+  const lastGrouped = regularGrouped.at(-1);
+  const groupSpecials = grouped.find((g) => g.seasonNumber === 0);
+  const touched = new Set<Season>();
   const wholeSeasons: Season[] = [];
+
+  /** The grouped season an episode aired in: the last one that started on or before it. */
+  const seasonForDate = (airDate: string | null) => {
+    if (!airDate) return lastGrouped;
+    let found: Season | undefined;
+    for (const g of regularGrouped) {
+      const first = g.episodes.find((e) => e.airDate)?.airDate;
+      if (first && first <= airDate) found = g;
+    }
+    return found ?? regularGrouped[0];
+  };
+
   for (const season of tmdbSeasons) {
     const leftover = season.episodes.filter(
       (ep) => !used.has(`${season.seasonNumber}:${ep.episodeNumber}`),
     );
     if (leftover.length === 0) continue;
-    // Specials the group left out join its specials season, if it has one
-    const groupSpecials = grouped.find((g) => g.seasonNumber === 0);
     if (season.seasonNumber === 0 && groupSpecials) {
-      for (const ep of leftover) {
-        groupSpecials.episodes.push({ ...ep, episodeNumber: groupSpecials.episodes.length + 1 });
-      }
+      groupSpecials.episodes.push(...leftover);
+      touched.add(groupSpecials);
       continue;
     }
     if (leftover.length === season.episodes.length) {
       wholeSeasons.push(season);
       continue;
     }
+    if (season.seasonNumber === 0 || regularGrouped.length === 0) {
+      wholeSeasons.push({ ...season, episodes: leftover });
+      continue;
+    }
     for (const ep of leftover) {
-      const isNewer =
-        season.seasonNumber > 0 &&
-        (!ep.airDate || !latestGroupedDate || ep.airDate > latestGroupedDate);
-      if (isNewer && lastGrouped) {
-        lastGrouped.episodes.push({ ...ep, episodeNumber: lastGrouped.episodes.length + 1 });
-      } else {
-        others.push({ ...ep, episodeNumber: others.length + 1 });
-      }
+      const target = seasonForDate(ep.airDate);
+      if (!target) continue;
+      target.episodes.push(ep);
+      touched.add(target);
     }
   }
-  grouped.push(...wholeSeasons);
-  if (others.length > 0) {
-    const order = Math.max(...grouped.map((s) => s.seasonNumber)) + 1;
-    grouped.push({
-      id: `${GROUP_SEASON_ID_PREFIX}${titleId}:${order}`,
-      seasonNumber: order,
-      name: OTHER_EPISODES_NAME,
-      episodes: others,
+  // Put added episodes in air-date order among the others, then renumber
+  for (const g of touched) {
+    const indexed = g.episodes.map((ep, i) => ({ ep, i }));
+    indexed.sort((a, b) => {
+      const da = a.ep.airDate;
+      const db = b.ep.airDate;
+      if (da && db && da !== db) return da < db ? -1 : 1;
+      return a.i - b.i;
     });
+    g.episodes = indexed.map(({ ep }, i) => ({ ...ep, episodeNumber: i + 1 }));
   }
+  grouped.push(...wholeSeasons);
   return grouped;
 }
 
@@ -710,6 +727,14 @@ type TitleRow = NonNullable<ReturnType<typeof getTitleById>>;
 async function sonarrSeasons(title: TitleRow) {
   const series = await findSonarrSeries({ tvdbId: title.tvdbId, tmdbId: title.tmdbId });
   if (!series) return null;
+  // Shows fetched before specials were stored: get TMDB's specials now, to pair TVDB's with them
+  if (!getExistingSeasonInfo(title.id, 0)) {
+    try {
+      await refreshTvChildren(title.id, title.tmdbId, 0, { onlySeasons: [0] });
+    } catch (err) {
+      logSonarrError(`Couldn't fetch specials for "${title.title}"`, err);
+    }
+  }
   const sonarrEpisodes = await getSonarrEpisodes(series.id);
   const tmdbEpisodes = fetchTmdbSeasonsFromDb(title.id).flatMap((season) =>
     season.episodes.map((ep) => ({
@@ -751,8 +776,26 @@ async function buildSonarrMapping(title: TitleRow): Promise<EpisodeGroupMapping>
       name: s.seasonNumber === 0 ? "Specials" : `Season ${s.seasonNumber}`,
       order: s.seasonNumber,
       episodes: s.episodes,
+      tvdbEpisodes: s.tvdbEpisodes,
     })),
   };
+}
+
+/**
+ * For shows arranged from Sonarr: turn TVDB's numbering (what Plex/Jellyfin send for anime) into
+ * TMDB's. Returns null when the show isn't arranged that way or the episode isn't in the table.
+ */
+export function tvdbToTmdbNumbering(
+  titleId: string,
+  seasonNumber: number,
+  episodeNumber: number,
+): { seasonNumber: number; episodeNumber: number } | null {
+  const group = getTitleById(titleId)?.episodeGroup;
+  if (group?.id !== SONARR_GROUP_ID) return null;
+  const season = group.seasons.find((s) => s.order === seasonNumber);
+  const index = season?.tvdbEpisodes?.indexOf(episodeNumber) ?? -1;
+  const pair = index >= 0 ? season?.episodes[index] : undefined;
+  return pair ? { seasonNumber: pair[0], episodeNumber: pair[1] } : null;
 }
 
 /** The alternative season orderings TMDB has for a show, and which one is in use. */

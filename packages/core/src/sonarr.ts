@@ -129,22 +129,38 @@ export interface TmdbEpisodeRef {
 const DAY = 86_400_000;
 const dateDiff = (a: string, b: string) => Math.abs(Date.parse(a) - Date.parse(b)) / DAY;
 
-type MatchedSeasons = { seasonNumber: number; episodes: [number, number][] }[];
+type MatchedSeasons = {
+  seasonNumber: number;
+  /** TMDB [season, episode] of each episode, in TVDB's order. */
+  episodes: [number, number][];
+  /** TVDB's episode number of each of them (same order), to translate TVDB numbering. */
+  tvdbEpisodes: number[];
+}[];
+
+type Pair = { tvdbSeason: number; tvdbEpisode: number; tmdb: TmdbEpisodeRef };
 
 const byOrder = <T extends { seasonNumber: number; episodeNumber: number }>(a: T, b: T) =>
   a.seasonNumber - b.seasonNumber || a.episodeNumber - b.episodeNumber;
 
-function toSeasons(pairs: { tvdbSeason: number; tmdb: TmdbEpisodeRef }[]): MatchedSeasons {
-  const seasons = new Map<number, [number, number][]>();
-  for (const { tvdbSeason, tmdb } of pairs) {
-    const list = seasons.get(tvdbSeason) ?? [];
-    list.push([tmdb.seasonNumber, tmdb.episodeNumber]);
-    seasons.set(tvdbSeason, list);
+function toSeasons(pairs: Pair[]): MatchedSeasons {
+  const seasons = new Map<number, Pair[]>();
+  for (const pair of pairs) {
+    const list = seasons.get(pair.tvdbSeason) ?? [];
+    list.push(pair);
+    seasons.set(pair.tvdbSeason, list);
   }
   return [...seasons.entries()]
     // Specials (0) after the regular seasons
     .sort(([a], [b]) => (a === 0 ? 1 : 0) - (b === 0 ? 1 : 0) || a - b)
-    .map(([seasonNumber, episodes]) => ({ seasonNumber, episodes }));
+    .map(([seasonNumber, list]) => {
+      // Keep TVDB's order within the season
+      const ordered = [...list].sort((x, y) => x.tvdbEpisode - y.tvdbEpisode);
+      return {
+        seasonNumber,
+        episodes: ordered.map((p) => [p.tmdb.seasonNumber, p.tmdb.episodeNumber] as [number, number]),
+        tvdbEpisodes: ordered.map((p) => p.tvdbEpisode),
+      };
+    });
 }
 
 /**
@@ -158,7 +174,7 @@ function matchByAbsolute(tvdb: SonarrEpisode[], tmdb: TmdbEpisodeRef[]) {
   const withAbsolute = tvdb.filter((e) => e.absoluteEpisodeNumber != null);
   if (regular.length === 0 || withAbsolute.length < regular.length * 0.8) return null;
   const used = new Set<number>();
-  const pairs: { tvdbSeason: number; tmdb: TmdbEpisodeRef }[] = [];
+  const pairs: Pair[] = [];
   let dated = 0;
   let offDate = 0;
   // How far TMDB's numbering has drifted from TVDB's so far (episodes only one site counts)
@@ -190,7 +206,7 @@ function matchByAbsolute(tvdb: SonarrEpisode[], tmdb: TmdbEpisodeRef[]) {
     }
     used.add(best);
     offset += best - index;
-    pairs.push({ tvdbSeason: ep.seasonNumber, tmdb: match });
+    pairs.push({ tvdbSeason: ep.seasonNumber, tvdbEpisode: ep.episodeNumber, tmdb: match });
   }
   if (pairs.length === 0 || (dated > 0 && offDate / dated > 0.1)) return null;
   return pairs;
@@ -234,13 +250,17 @@ function lineUpByPosition(running: SonarrEpisode[], tmdb: TmdbEpisodeRef[]) {
     }
   });
   if (dated > 0 && offDate / dated > 0.05) return null;
-  return running.map((ep, i) => ({ tvdbSeason: ep.seasonNumber, tmdb: tmdb[i] as TmdbEpisodeRef }));
+  return running.map((ep, i): Pair => ({
+    tvdbSeason: ep.seasonNumber,
+    tvdbEpisode: ep.episodeNumber,
+    tmdb: tmdb[i] as TmdbEpisodeRef,
+  }));
 }
 
 /** TVDB specials without a running number: paired with TMDB's specials by air date. */
 function matchSpecials(tvdbSpecials: SonarrEpisode[], tmdbSpecials: TmdbEpisodeRef[]) {
   const used = new Set<TmdbEpisodeRef>();
-  const pairs: { tvdbSeason: number; tmdb: TmdbEpisodeRef }[] = [];
+  const pairs: Pair[] = [];
   for (const ep of tvdbSpecials) {
     if (!ep.airDate) continue;
     const airDate = ep.airDate;
@@ -251,14 +271,14 @@ function matchSpecials(tvdbSpecials: SonarrEpisode[], tmdbSpecials: TmdbEpisodeR
       )[0];
     if (!match) continue;
     used.add(match);
-    pairs.push({ tvdbSeason: 0, tmdb: match });
+    pairs.push({ tvdbSeason: 0, tvdbEpisode: ep.episodeNumber, tmdb: match });
   }
   return pairs;
 }
 
 /** Pair in order, using air dates so an episode only one side has doesn't shift the rest. */
 function matchByOrder(tvdb: SonarrEpisode[], tmdb: TmdbEpisodeRef[]) {
-  const pairs: { tvdbSeason: number; tmdb: TmdbEpisodeRef }[] = [];
+  const pairs: Pair[] = [];
   let j = 0;
   for (const ep of tvdb) {
     if (j >= tmdb.length) break;
@@ -279,7 +299,7 @@ function matchByOrder(tvdb: SonarrEpisode[], tmdb: TmdbEpisodeRef[]) {
     const match = tmdb[target];
     if (!match) continue;
     j = target + 1;
-    pairs.push({ tvdbSeason: ep.seasonNumber, tmdb: match });
+    pairs.push({ tvdbSeason: ep.seasonNumber, tvdbEpisode: ep.episodeNumber, tmdb: match });
   }
   return pairs;
 }

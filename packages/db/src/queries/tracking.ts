@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, lt, or, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, lt, ne, or, sql } from "drizzle-orm";
 
 import { localDateString } from "@sofa/config";
 
@@ -152,12 +152,13 @@ export function batchInsertEpisodeWatchesTransaction(
   return { titleId: resultTitleId };
 }
 
+/** A show's regular episodes (specials, season 0, don't count toward finishing a show). */
 export function getAllEpisodeIdsForTitle(titleId: string): string[] {
   return db
     .select({ id: episodes.id })
     .from(episodes)
     .innerJoin(seasons, eq(episodes.seasonId, seasons.id))
-    .where(eq(seasons.titleId, titleId))
+    .where(and(eq(seasons.titleId, titleId), ne(seasons.seasonNumber, 0)))
     .all()
     .map((ep) => ep.id);
 }
@@ -264,7 +265,8 @@ export function getEpisodeProgressByTitleIds(userId: string, titleIds: string[])
       userEpisodeWatches,
       and(eq(userEpisodeWatches.episodeId, episodes.id), eq(userEpisodeWatches.userId, userId)),
     )
-    .where(and(inArray(titles.id, titleIds), eq(titles.type, "tv")))
+    // Specials (season 0) don't count toward progress
+    .where(and(inArray(titles.id, titleIds), eq(titles.type, "tv"), ne(seasons.seasonNumber, 0)))
     .groupBy(titles.id)
     .all();
 }

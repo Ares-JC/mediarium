@@ -129,7 +129,13 @@ export const titles = sqliteTable(
     episodeGroup: text("episodeGroup", { mode: "json" }).$type<{
       id: string;
       name: string;
-      seasons: { name: string; order: number; episodes: [number, number][] }[];
+      seasons: {
+        name: string;
+        order: number;
+        episodes: [number, number][];
+        /** TVDB episode numbers of `episodes` (Sonarr orderings), to translate TVDB numbering. */
+        tvdbEpisodes?: number[];
+      }[];
     }>(),
   },
   (table) => [
