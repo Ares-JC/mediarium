@@ -626,9 +626,17 @@ export const EpisodeOrdersOutput = z
             .describe("1 air date, 2 absolute, 3 DVD, 4 digital, 5 story arc, 6 production, 7 TV"),
           seasonCount: z.number().describe("Number of seasons in the group"),
           episodeCount: z.number().describe("Number of episodes in the group"),
+          description: z.string().optional().describe("Description written by its author on TMDB"),
         }),
       )
       .describe("Alternative season orderings available on TMDB"),
+    tmdb: z
+      .object({
+        seasonCount: z.number().describe("TMDB's own seasons (specials not counted)"),
+        episodeCount: z.number().describe("Episodes in TMDB's own seasons"),
+      })
+      .optional()
+      .describe("TMDB's default seasons, for comparison"),
   })
   .meta({ description: "Season orderings available for a TV show" });
 

@@ -4343,3 +4343,39 @@ msgstr "Temporada {n}"
 #: apps/web/src/components/titles/title-seasons.tsx
 msgid "Specials"
 msgstr "Especiales"
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "By original air date"
+msgstr "Por fecha de emisión original"
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "Absolute numbering"
+msgstr "Numeración continua (absoluta)"
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "DVD release"
+msgstr "Edición en DVD"
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "Digital / streaming release"
+msgstr "Edición digital / streaming"
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "By story arc"
+msgstr "Por arcos de la historia"
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "Production order"
+msgstr "Orden de producción"
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "TV broadcast"
+msgstr "Emisión en TV"
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "Cours (broadcast blocks)"
+msgstr "Cours (bloques de emisión)"
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "Based on {0}"
+msgstr "Basado en {0}"

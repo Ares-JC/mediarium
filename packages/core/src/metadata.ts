@@ -650,6 +650,7 @@ export async function listEpisodeGroups(titleId: string) {
   const title = getTitleById(titleId);
   if (!title || title.type !== "tv") return { current: null, groups: [] };
   const groups = await getTvEpisodeGroups(title.tmdbId);
+  const tmdbSeasons = fetchTmdbSeasonsFromDb(titleId).filter((s) => s.seasonNumber > 0);
   return {
     current: title.episodeGroup
       ? { id: title.episodeGroup.id, name: title.episodeGroup.name }
@@ -660,7 +661,12 @@ export async function listEpisodeGroups(titleId: string) {
       type: g.type,
       seasonCount: g.group_count,
       episodeCount: g.episode_count,
+      ...(g.description?.trim() ? { description: g.description.trim() } : {}),
     })),
+    tmdb: {
+      seasonCount: tmdbSeasons.length,
+      episodeCount: tmdbSeasons.reduce((sum, s) => sum + s.episodes.length, 0),
+    },
   };
 }
 

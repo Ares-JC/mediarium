@@ -67,31 +67,48 @@ export function SeasonOrderDialog({
 
   const current = data?.current?.id ?? TMDB_ORDER;
   const typeLabels: Record<number, string> = {
-    1: t`Original air date`,
-    2: t`Absolute`,
-    3: t`DVD`,
-    4: t`Digital`,
-    5: t`Story arc`,
-    6: t`Production`,
-    7: t`TV`,
+    1: t`By original air date`,
+    2: t`Absolute numbering`,
+    3: t`DVD release`,
+    4: t`Digital / streaming release`,
+    5: t`By story arc`,
+    6: t`Production order`,
+    7: t`TV broadcast`,
+  };
+  const counts = (seasons: number, episodes: number) =>
+    t`${seasons} seasons · ${episodes} episodes`;
+
+  /** Generic names written in English by TMDB contributors, shown in the app's language. */
+  const groupName = (name: string) => {
+    const key = name.trim().toLowerCase();
+    if (key === "seasons") return t`Seasons`;
+    if (key === "cours") return t`Cours (broadcast blocks)`;
+    return name;
   };
 
-  const options = [
+  const options: {
+    id: string;
+    name: string;
+    kind: string;
+    stats: string | null;
+    basedOn: string | null;
+    description?: string;
+  }[] = [
     {
       id: TMDB_ORDER,
       name: t`TMDB seasons (default)`,
-      detail: t`The usual seasons, as listed on TMDB.`,
+      kind: t`The usual seasons, as listed on TMDB.`,
+      stats: data?.tmdb ? counts(data.tmdb.seasonCount, data.tmdb.episodeCount) : null,
+      basedOn: null,
     },
-    ...(data?.groups ?? []).map((group) => {
-      const seasons = group.seasonCount;
-      const episodes = group.episodeCount;
-      const kind = typeLabels[group.type];
-      return {
-        id: group.id,
-        name: group.name,
-        detail: `${kind ? `${kind} · ` : ""}${t`${seasons} seasons · ${episodes} episodes`}`,
-      };
-    }),
+    ...(data?.groups ?? []).map((group) => ({
+      id: group.id,
+      name: groupName(group.name),
+      kind: typeLabels[group.type] ?? "",
+      stats: counts(group.seasonCount, group.episodeCount),
+      basedOn: basedOnSource(group.name),
+      description: group.description,
+    })),
   ];
 
   return (
@@ -142,9 +159,27 @@ export function SeasonOrderDialog({
                       : "border-border hover:border-primary/40 hover:bg-primary/5"
                   }`}
                 >
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium">{option.name}</span>
-                    <span className="text-muted-foreground block text-sm">{option.detail}</span>
+                  <span className="min-w-0 flex-1 space-y-1.5">
+                    <span className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-medium">{option.name}</span>
+                      <SourceChip label="TMDB" />
+                      {option.basedOn && (
+                        <SourceChip label={t`Based on ${option.basedOn}`} subtle={true} />
+                      )}
+                    </span>
+                    {option.kind && (
+                      <span className="text-muted-foreground block text-sm">{option.kind}</span>
+                    )}
+                    {option.stats && (
+                      <span className="text-foreground/85 block font-mono text-xs tracking-tight tabular-nums">
+                        {option.stats}
+                      </span>
+                    )}
+                    {option.description && (
+                      <span className="text-muted-foreground/80 line-clamp-2 block text-xs italic">
+                        {option.description}
+                      </span>
+                    )}
                   </span>
                   {busy ? (
                     <IconLoader aria-hidden={true} className="text-primary size-5 animate-spin" />
@@ -164,4 +199,37 @@ export function SeasonOrderDialog({
       </DialogContent>
     </Dialog>
   );
+}
+
+/** Where an ordering comes from: always TMDB, sometimes copied from another site. */
+function SourceChip({ label, subtle = false }: { label: string; subtle?: boolean }) {
+  return (
+    <span
+      className={`rounded-md border px-1.5 py-px text-[0.6875rem] font-semibold tracking-wide ${
+        subtle
+          ? "border-border text-muted-foreground"
+          : "border-sky-400/40 bg-sky-400/10 text-sky-300"
+      }`}
+    >
+      {label}
+    </span>
+  );
+}
+
+const KNOWN_SOURCES: [RegExp, string][] = [
+  [/\btvdb\b/i, "TVDB"],
+  [/crunchyroll/i, "Crunchyroll"],
+  [/netflix/i, "Netflix"],
+  [/funimation/i, "Funimation"],
+  [/wikipedia/i, "Wikipedia"],
+  [/\bhulu\b/i, "Hulu"],
+  [/prime video|amazon/i, "Prime Video"],
+  [/disney/i, "Disney+"],
+  [/\bhbo\b|\bmax\b/i, "HBO Max"],
+  [/\banidb\b/i, "AniDB"],
+];
+
+/** "TVDB Order" → "TVDB": the site an ordering was copied from, when its name says so. */
+function basedOnSource(name: string) {
+  return KNOWN_SOURCES.find(([pattern]) => pattern.test(name))?.[1] ?? null;
 }
