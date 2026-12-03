@@ -42,7 +42,7 @@ export const Route = createFileRoute("/_app/titles/$id")({
 
 function TitleDetailPage() {
   const data = Route.useLoaderData();
-  return <TitleDetailContent data={data} showBackButton={true} />;
+  return <TitleDetailContent data={data} />;
 }
 
 function TitleDetailLoading() {

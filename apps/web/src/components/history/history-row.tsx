@@ -18,7 +18,14 @@ import { useDeleteWatch } from "./use-delete-watch";
 
 type WatchHistoryItem = z.infer<typeof WatchHistoryItemSchema>;
 
-export function HistoryRow({ item }: { item: WatchHistoryItem }) {
+export function HistoryRow({
+  item,
+  showTime = true,
+}: {
+  item: WatchHistoryItem;
+  /** The timeline shows the time beside the card instead. */
+  showTime?: boolean;
+}) {
   const { t } = useLingui();
   const { deleteWatch, pendingId } = useDeleteWatch();
 
@@ -75,13 +82,18 @@ export function HistoryRow({ item }: { item: WatchHistoryItem }) {
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="truncate text-base font-medium">{item.title.title}</div>
+          <div className="flex items-center gap-2">
+            <span className="truncate text-base font-medium">{item.title.title}</span>
+            <span className="border-primary/25 bg-primary/10 text-primary shrink-0 rounded-md border px-1.5 py-px text-[0.6875rem] font-medium tracking-wide uppercase">
+              {item.kind === "movie" ? t`Movie` : t`Episode`}
+            </span>
+          </div>
           {subtitle && (
             <div className="text-muted-foreground mt-1 truncate text-sm">{subtitle}</div>
           )}
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
-          <span className="text-muted-foreground text-sm tabular-nums">{time}</span>
+          {showTime && <span className="text-muted-foreground text-sm tabular-nums">{time}</span>}
           <span className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 text-[0.6875rem] font-medium tracking-wider uppercase">
             {sourceLabels[item.source]}
           </span>

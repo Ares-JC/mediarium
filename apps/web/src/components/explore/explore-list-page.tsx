@@ -10,7 +10,6 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 
-import { StickyBackButton } from "@/components/back-button";
 import { TitleGrid } from "@/components/dashboard/title-grid";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -189,7 +188,6 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
   return (
     <div className="space-y-6">
       <div className="space-y-4">
-        <StickyBackButton label={t`Explore`} to="/explore" className="-ms-2" reserveSpace={true} />
         <div className="flex items-center gap-3">
           {icon}
           <div>

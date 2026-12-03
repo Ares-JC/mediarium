@@ -29,6 +29,13 @@ function formatShortDate(dateStr: string): string {
   }).format(d);
 }
 
+function formatWeekday(dateStr: string): string {
+  const d = new Date(`${dateStr}T00:00:00Z`);
+  return new Intl.DateTimeFormat(undefined, { weekday: "short", timeZone: "UTC" })
+    .format(d)
+    .replace(".", "");
+}
+
 function hasAired(date: string): boolean {
   return date <= formatLocalDate(new Date());
 }
@@ -136,8 +143,16 @@ export function UpcomingRow({ item }: { item: UpcomingItem }) {
         </div>
 
         {/* Right column: date + provider logo */}
-        <div className="relative z-10 flex shrink-0 flex-col items-end gap-1">
-          <span className="text-muted-foreground text-sm">{formatShortDate(item.date)}</span>
+        <div className="relative z-10 flex shrink-0 flex-col items-end gap-1.5">
+          {/* Date as a small calendar stamp: weekday above, day and month below */}
+          <span className="flex flex-col items-end leading-none">
+            <span className="text-primary text-[0.6875rem] font-semibold tracking-wider uppercase">
+              {formatWeekday(item.date)}
+            </span>
+            <span className="text-foreground mt-1 text-base font-semibold tabular-nums">
+              {formatShortDate(item.date)}
+            </span>
+          </span>
           {item.streamingProvider && (
             <Tooltip>
               <TooltipTrigger className="shrink-0">

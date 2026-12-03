@@ -14,6 +14,7 @@ import { useSetAtom } from "jotai";
 import { motion } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 
+import { BackButton } from "@/components/back-button";
 import { SofaLogo } from "@/components/sofa-logo";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -118,7 +119,13 @@ export function NavBar({
   const { t } = useLingui();
   const navigate = useNavigate();
   const resetUserState = useResetUserState();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const backTarget =
+    pathname.startsWith("/titles/") || pathname.startsWith("/people/")
+      ? "back"
+      : pathname === "/explore" && (search as { list?: string }).list
+        ? "explore"
+        : null;
   const setCommandPaletteOpen = useSetAtom(commandPaletteOpenAtom);
 
   const navLinks = [
@@ -145,6 +152,14 @@ export function NavBar({
     <header className="border-border/50 bg-background/80 sticky top-0 z-50 border-b pt-[env(safe-area-inset-top)] backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-5 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] sm:gap-0 sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))]">
         <div className="flex items-center gap-3 sm:gap-6">
+          {/* Detail pages: "Back" lives in the top bar, so it's always in view */}
+          {backTarget && (
+            <BackButton
+              compact={true}
+              className="-ms-1 h-9 px-2.5 sm:ps-3 sm:pe-4"
+              {...(backTarget === "explore" ? { label: t`Explore`, to: "/explore" as const } : {})}
+            />
+          )}
           <Link
             to="/dashboard"
             className="text-foreground hover:text-primary shrink-0 transition-colors"

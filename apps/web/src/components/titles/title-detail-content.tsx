@@ -1,4 +1,3 @@
-import { StickyBackButton } from "@/components/back-button";
 import { getThemeCssProperties } from "@/lib/theme";
 import type { AvailabilityOffer, CastMember, ResolvedTitle, Season } from "@sofa/api/schemas";
 
@@ -22,11 +21,9 @@ export interface TitleDetailData {
 /** A title's page body; used by the /titles/$id route and by the phone sheet. */
 export function TitleDetailContent({
   data,
-  showBackButton = false,
   shortcuts = true,
 }: {
   data: TitleDetailData;
-  showBackButton?: boolean;
   /** Keyboard shortcuts (Escape goes back etc.); off inside the sheet, which handles its own. */
   shortcuts?: boolean;
 }) {
@@ -36,7 +33,6 @@ export function TitleDetailContent({
   return (
     <div className="relative space-y-6" style={themeStyle}>
       <TitleTheme style={themeStyle as Record<string, string>} />
-      {showBackButton && <StickyBackButton />}
       <TitleProvider
         key={title.id}
         titleId={title.id}

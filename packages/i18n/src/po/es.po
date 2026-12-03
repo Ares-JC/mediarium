@@ -4563,3 +4563,7 @@ msgstr "Entrevistas"
 #: apps/web/src/lib/genres.ts
 msgid "War & Politics"
 msgstr "Bélica y política"
+
+#: apps/web/src/components/history/history-row.tsx
+msgid "Episode"
+msgstr "Episodio"

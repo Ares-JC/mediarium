@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { IconHistory } from "@tabler/icons-react";
+import { IconArrowDown, IconHistory } from "@tabler/icons-react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { zodValidator } from "@tanstack/zod-adapter";
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/_app/history")({
 
 function HistorySkeleton() {
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
+    <div className="mx-auto max-w-4xl space-y-8">
       <div>
         <Skeleton className="h-8 w-48" />
         <Skeleton className="mt-2 h-4 w-64" />
@@ -119,7 +119,11 @@ function HistoryPage() {
   const header = (
     <div>
       <h1 className="font-display text-3xl tracking-tight sm:text-4xl">{t`History`}</h1>
-      <p className="text-muted-foreground mt-2 text-base">
+      <p className="text-muted-foreground mt-2 inline-flex items-center gap-2 text-base">
+        {/* The arrow tells which way the timeline runs */}
+        <span className="bg-primary/10 text-primary border-primary/25 inline-flex size-6 items-center justify-center rounded-full border">
+          <IconArrowDown aria-hidden={true} className="size-3.5" />
+        </span>
         <Trans>Everything you've watched, newest first.</Trans>
       </p>
     </div>
@@ -159,7 +163,7 @@ function HistoryPage() {
 
   if (allItems.length === 0) {
     return (
-      <div className="mx-auto max-w-6xl space-y-8">
+      <div className="mx-auto max-w-4xl space-y-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           {header}
           {filterToggles}
@@ -192,7 +196,7 @@ function HistoryPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
+    <div className="mx-auto max-w-4xl space-y-8">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           {header}
@@ -211,12 +215,33 @@ function HistoryPage() {
             </span>
             <span aria-hidden={true} className="bg-border/60 h-px flex-1" />
           </div>
-          {/* Two columns on wide screens, so the page uses the space */}
-          <div className="grid gap-3 lg:grid-cols-2">
-            {day.items.map((item) => (
-              <HistoryRow key={item.watchId} item={item} />
+          {/* Timeline: time on the left, a dot on the line, newest at the top */}
+          <ol className="relative">
+            {day.items.map((item, i) => (
+              <li key={item.watchId} className="relative flex gap-3 sm:gap-4">
+                <div className="text-muted-foreground w-12 shrink-0 pt-[1.6rem] text-end text-sm tabular-nums sm:w-16">
+                  {formatDate(item.watchedAt, {
+                    year: undefined,
+                    month: undefined,
+                    day: undefined,
+                    hour: "numeric",
+                    minute: "2-digit",
+                  })}
+                </div>
+                <div aria-hidden={true} className="relative flex w-3 shrink-0 justify-center">
+                  <span
+                    className={`bg-border/70 absolute w-px ${i === 0 ? "top-8" : "top-0"} ${i === day.items.length - 1 ? "h-8" : "bottom-0"}`}
+                  />
+                  <span
+                    className={`ring-background relative mt-[1.85rem] size-2.5 rounded-full ring-4 ${i === 0 ? "bg-primary" : "bg-muted-foreground/60"}`}
+                  />
+                </div>
+                <div className="min-w-0 flex-1 pb-3">
+                  <HistoryRow item={item} showTime={false} />
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
       ))}
       <div ref={sentinelRef} />

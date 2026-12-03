@@ -1,7 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
-import { StickyBackButton } from "@/components/back-button";
 import { PersonDetailClient, PersonDetailSkeleton } from "@/components/people/person-detail-client";
 import { RouteError } from "@/components/route-error";
 import { getAppErrorCode } from "@/lib/error-messages";
@@ -45,7 +44,6 @@ function PersonPage() {
   const { id } = Route.useParams();
   return (
     <div className="space-y-4">
-      <StickyBackButton className="-ms-2" reserveSpace={true} />
       <PersonDetailClient id={id} />
     </div>
   );
