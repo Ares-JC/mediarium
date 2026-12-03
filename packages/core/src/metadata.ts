@@ -783,19 +783,22 @@ async function buildSonarrMapping(title: TitleRow): Promise<EpisodeGroupMapping>
 
 /**
  * For shows arranged from Sonarr: turn TVDB's numbering (what Plex/Jellyfin send for anime) into
- * TMDB's. Returns null when the show isn't arranged that way or the episode isn't in the table.
+ * TMDB's. Returns null when the show isn't arranged that way (numbers are used as they come), or
+ * "missing" when TVDB has the episode but TMDB doesn't (nothing to log it on).
  */
 export function tvdbToTmdbNumbering(
   titleId: string,
   seasonNumber: number,
   episodeNumber: number,
-): { seasonNumber: number; episodeNumber: number } | null {
+): { seasonNumber: number; episodeNumber: number } | "missing" | null {
   const group = getTitleById(titleId)?.episodeGroup;
   if (group?.id !== SONARR_GROUP_ID) return null;
+  // Tables saved before TVDB numbers were kept can't translate: use the numbers as they come
+  if (!group.seasons.some((s) => s.tvdbEpisodes)) return null;
   const season = group.seasons.find((s) => s.order === seasonNumber);
   const index = season?.tvdbEpisodes?.indexOf(episodeNumber) ?? -1;
   const pair = index >= 0 ? season?.episodes[index] : undefined;
-  return pair ? { seasonNumber: pair[0], episodeNumber: pair[1] } : null;
+  return pair ? { seasonNumber: pair[0], episodeNumber: pair[1] } : "missing";
 }
 
 /** The alternative season orderings TMDB has for a show, and which one is in use. */

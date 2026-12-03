@@ -596,6 +596,15 @@ async function resolveTarget(
   // the show is arranged from Sonarr, translate them with that table (S0E39 → TMDB's 590).
   if (resolved.via !== "episode ID") {
     const translated = tvdbToTmdbNumbering(title.id, resolved.seasonNumber, resolved.episodeNumber);
+    if (translated === "missing") {
+      // TVDB has this episode (e.g. a short special) but TMDB doesn't: log nothing rather than
+      // marking a different episode that happens to share its number.
+      return targetFailure(
+        "ignored",
+        "Not on TMDB",
+        `S${resolved.seasonNumber}E${resolved.episodeNumber} (TVDB) has no TMDB episode`,
+      );
+    }
     if (translated) {
       resolved.seasonNumber = translated.seasonNumber;
       resolved.episodeNumber = translated.episodeNumber;
