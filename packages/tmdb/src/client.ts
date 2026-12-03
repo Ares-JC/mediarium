@@ -243,10 +243,8 @@ export function applyDetailFallback<T extends { overview?: string | null; transl
   data: T,
   titleField: "title" | "name",
 ): T {
-  if (metadataLanguage === "en-US") {
-    const own = (data as Record<string, unknown>)[titleField];
-    return { ...data, english_title: typeof own === "string" ? own : null };
-  }
+  // In English the title already is the English one: nothing to split it with
+  if (metadataLanguage === "en-US") return data;
   const translations = data.translations as TmdbTranslations | undefined;
   const result: Record<string, unknown> = { ...data };
   // The official English title, kept apart (long titles are split with it: franchise + subtitle)
