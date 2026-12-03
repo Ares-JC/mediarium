@@ -47,7 +47,7 @@ export const Route = createFileRoute("/_app/history")({
 
 function HistorySkeleton() {
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="mx-auto max-w-6xl space-y-8">
       <div>
         <Skeleton className="h-8 w-48" />
         <Skeleton className="mt-2 h-4 w-64" />
@@ -159,9 +159,11 @@ function HistoryPage() {
 
   if (allItems.length === 0) {
     return (
-      <div className="mx-auto max-w-2xl space-y-6">
-        {header}
-        {filterToggles}
+      <div className="mx-auto max-w-6xl space-y-8">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          {header}
+          {filterToggles}
+        </div>
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <IconHistory className="text-muted-foreground/40 size-12" />
           <p className="text-muted-foreground mt-4 text-sm">
@@ -190,15 +192,27 @@ function HistoryPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      {header}
-      {filterToggles}
+    <div className="mx-auto max-w-6xl space-y-8">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          {header}
+          {filterToggles}
+        </div>
+      </div>
       {days.map((day) => (
         <section key={day.key}>
-          <h2 className="font-display text-muted-foreground mb-2 text-sm font-medium tracking-wider uppercase">
-            {day.label}
-          </h2>
-          <div className="space-y-2">
+          {/* Day heading with a count and a line, like a timeline */}
+          <div className="mb-3 flex items-center gap-3">
+            <h2 className="font-display text-primary/90 shrink-0 text-sm font-medium tracking-wider uppercase">
+              {day.label}
+            </h2>
+            <span className="bg-muted text-muted-foreground shrink-0 rounded-full px-2 py-0.5 font-mono text-xs tabular-nums">
+              {day.items.length}
+            </span>
+            <span aria-hidden={true} className="bg-border/60 h-px flex-1" />
+          </div>
+          {/* Two columns on wide screens, so the page uses the space */}
+          <div className="grid gap-3 lg:grid-cols-2">
             {day.items.map((item) => (
               <HistoryRow key={item.watchId} item={item} />
             ))}

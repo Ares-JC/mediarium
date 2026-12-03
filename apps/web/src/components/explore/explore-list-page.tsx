@@ -1,6 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
 import {
-  IconArrowLeft,
   IconDeviceTv,
   IconFlame,
   IconLoader,
@@ -11,6 +10,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 
+import { StickyBackButton } from "@/components/back-button";
 import { TitleGrid } from "@/components/dashboard/title-grid";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -184,14 +184,7 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
   return (
     <div className="space-y-6">
       <div className="space-y-4">
-        <Link
-          to="/explore"
-          search={{}}
-          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
-        >
-          <IconArrowLeft aria-hidden={true} className="size-4" />
-          {t`Explore`}
-        </Link>
+        <StickyBackButton label={t`Explore`} to="/explore" className="-ms-2" reserveSpace={true} />
         <div className="flex items-center gap-3">
           {icon}
           <div>

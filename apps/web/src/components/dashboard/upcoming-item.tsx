@@ -70,10 +70,23 @@ export function UpcomingRow({ item }: { item: UpcomingItem }) {
       <Link
         to="/titles/$id"
         params={{ id: item.titleId }}
-        className={`group bg-card/40 hover:bg-card/60 hover:shadow-primary/5 hover:ring-primary/25 flex items-center gap-5 rounded-2xl py-3.5 ps-3.5 ring-1 ring-white/[0.06] transition-[background,box-shadow,ring-color] duration-200 hover:shadow-lg ${quickWatchEpisodeId ? "pe-14" : "pe-4"}`}
+        className={`group bg-card/40 hover:bg-card/60 hover:shadow-primary/5 hover:ring-primary/25 relative flex items-center gap-5 overflow-hidden rounded-2xl py-3.5 ps-3.5 ring-1 ring-white/[0.06] transition-[background,box-shadow,ring-color] duration-200 hover:shadow-lg ${quickWatchEpisodeId ? "pe-14" : "pe-4"}`}
       >
+        {/* The show's backdrop, faded in behind the card */}
+        {item.backdropPath && (
+          <>
+            <img
+              src={item.backdropPath}
+              alt=""
+              aria-hidden={true}
+              loading="lazy"
+              className="pointer-events-none absolute inset-y-0 end-0 h-full w-2/3 object-cover opacity-25 transition-opacity duration-300 group-hover:opacity-40"
+            />
+            <div className="from-card via-card/90 pointer-events-none absolute inset-0 bg-gradient-to-r to-transparent rtl:bg-gradient-to-l" />
+          </>
+        )}
         {/* Poster */}
-        <div className="relative aspect-[2/3] w-14 shrink-0 overflow-hidden rounded-lg shadow-md ring-1 ring-white/[0.08]">
+        <div className="relative z-10 aspect-[2/3] w-14 shrink-0 overflow-hidden rounded-lg shadow-md ring-1 ring-white/[0.08]">
           {item.posterPath ? (
             <img
               src={item.posterPath}
@@ -96,7 +109,7 @@ export function UpcomingRow({ item }: { item: UpcomingItem }) {
         </div>
 
         {/* Content */}
-        <div className="min-w-0 flex-1">
+        <div className="relative z-10 min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <Tooltip>
               <TooltipTrigger className="relative flex size-2 shrink-0">
@@ -123,7 +136,7 @@ export function UpcomingRow({ item }: { item: UpcomingItem }) {
         </div>
 
         {/* Right column: date + provider logo */}
-        <div className="flex shrink-0 flex-col items-end gap-1">
+        <div className="relative z-10 flex shrink-0 flex-col items-end gap-1">
           <span className="text-muted-foreground text-sm">{formatShortDate(item.date)}</span>
           {item.streamingProvider && (
             <Tooltip>

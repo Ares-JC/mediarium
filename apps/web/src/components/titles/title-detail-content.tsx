@@ -1,4 +1,4 @@
-import { BackButton } from "@/components/back-button";
+import { StickyBackButton } from "@/components/back-button";
 import { getThemeCssProperties } from "@/lib/theme";
 import type { AvailabilityOffer, CastMember, ResolvedTitle, Season } from "@sofa/api/schemas";
 
@@ -36,7 +36,7 @@ export function TitleDetailContent({
   return (
     <div className="relative space-y-6" style={themeStyle}>
       <TitleTheme style={themeStyle as Record<string, string>} />
-      {showBackButton && <BackButton className="absolute start-0 top-0 z-20" />}
+      {showBackButton && <StickyBackButton />}
       <TitleProvider
         key={title.id}
         titleId={title.id}

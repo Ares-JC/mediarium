@@ -162,6 +162,15 @@ export function TitleSeasons({
     }
     return map;
   }, [seasons]);
+  /** Running numbers (#1180) only help in long shows such as anime. */
+  const showAbsolute = useMemo(
+    () =>
+      seasons.reduce(
+        (sum, season) => sum + (season.seasonNumber === 0 ? 0 : season.episodes.length),
+        0,
+      ) >= 50,
+    [seasons],
+  );
   const orderedSeasons = useMemo(() => {
     const rank = (season: Season) =>
       season.seasonNumber === 0 ? -2 : season.name === OTHER_EPISODES ? -1 : 0;
@@ -475,6 +484,15 @@ export function TitleSeasons({
                                 </span>
                               </p>
                               <p className="text-muted-foreground mt-0.5 text-sm">
+                                {/* Long shows (anime…): the running number, e.g. #1180 */}
+                                {showAbsolute && ep.absoluteNumber != null && (
+                                  <>
+                                    <span className="text-primary/75 font-mono font-medium tabular-nums">
+                                      #{ep.absoluteNumber}
+                                    </span>
+                                    {ep.airDate || ep.runtimeMinutes ? " · " : ""}
+                                  </>
+                                )}
                                 {ep.airDate ? formatShortDate(ep.airDate) : ""}
                                 {ep.airDate && ep.runtimeMinutes ? " · " : ""}
                                 {ep.runtimeMinutes ? `${ep.runtimeMinutes}m` : ""}

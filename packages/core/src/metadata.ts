@@ -883,6 +883,14 @@ function fetchTmdbSeasonsFromDb(titleId: string): Season[] {
     epsBySeason.set(ep.seasonId, arr);
   }
 
+  // Running (absolute) number across the regular seasons, as anime fans count episodes
+  let absolute = 0;
+  for (const s of seasonRows) {
+    if (s.seasonNumber === 0) continue;
+    const eps = (epsBySeason.get(s.id) ?? []).sort((a, b) => a.episodeNumber - b.episodeNumber);
+    for (const ep of eps) ep.absoluteNumber = ++absolute;
+  }
+
   return seasonRows.map((s) => ({
     id: s.id,
     seasonNumber: s.seasonNumber,

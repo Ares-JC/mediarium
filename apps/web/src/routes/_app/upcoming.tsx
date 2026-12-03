@@ -180,9 +180,11 @@ function UpcomingPage() {
 
   if (allItems.length === 0) {
     return (
-      <div className="mx-auto max-w-2xl space-y-6">
-        <UpcomingHeader view={view} />
-        {filterToggles}
+      <div className="mx-auto max-w-6xl space-y-8">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <UpcomingHeader view={view} />
+          {filterToggles}
+        </div>
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <IconCalendarEvent className="text-muted-foreground/40 size-12" />
           <p className="text-muted-foreground mt-4 text-sm">
@@ -200,15 +202,27 @@ function UpcomingPage() {
   const buckets = groupByDateBucket(allItems, { past: isRecent });
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      <UpcomingHeader view={view} />
-      {filterToggles}
+    <div className="mx-auto max-w-6xl space-y-8">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <UpcomingHeader view={view} />
+          {filterToggles}
+        </div>
+      </div>
       {buckets.map((bucket) => (
         <section key={bucket.key}>
-          <h2 className="font-display text-muted-foreground mb-2 text-sm font-medium tracking-wider uppercase">
-            {bucket.label}
-          </h2>
-          <div className="space-y-2">
+          {/* Day heading with a count and a line, like a timeline */}
+          <div className="mb-3 flex items-center gap-3">
+            <h2 className="font-display text-primary/90 shrink-0 text-sm font-medium tracking-wider uppercase">
+              {bucket.label}
+            </h2>
+            <span className="bg-muted text-muted-foreground shrink-0 rounded-full px-2 py-0.5 font-mono text-xs tabular-nums">
+              {bucket.items.length}
+            </span>
+            <span aria-hidden={true} className="bg-border/60 h-px flex-1" />
+          </div>
+          {/* Two columns on wide screens, so the page uses the space */}
+          <div className="grid gap-3 lg:grid-cols-2">
             {bucket.items.map((item, i) => (
               <UpcomingRow key={`${item.titleId}-${item.date}-${i}`} item={item} />
             ))}

@@ -399,6 +399,10 @@ export const EpisodeSchema = z
       .describe("ThumbHash blur placeholder for the still image"),
     airDate: z.string().nullable().describe("Original air date (ISO 8601)"),
     runtimeMinutes: z.number().nullable().describe("Episode runtime in minutes"),
+    absoluteNumber: z
+      .number()
+      .optional()
+      .describe("Running number across all regular seasons (specials have none), e.g. 1180"),
   })
   .meta({ id: "Episode", description: "A single TV episode" });
 
