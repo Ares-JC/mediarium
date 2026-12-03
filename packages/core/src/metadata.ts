@@ -58,7 +58,7 @@ import {
   imageCacheEnabled,
   loadImageBuffer,
 } from "./image-cache";
-import { getMetadataLanguageChangedAt } from "./metadata-language";
+import { getMetadataLanguage, getMetadataLanguageChangedAt } from "./metadata-language";
 import { generateProviderUrl } from "./providers";
 import {
   findSonarrSeries,
@@ -1127,23 +1127,38 @@ function refreshInNewLanguage(titleId: string): Promise<void> {
 }
 
 const englishTitleBackfills = new Set<string>();
+const titleLanguageChecks = new Set<string>();
 
 /**
- * Titles saved before Sofa kept the official English title: fetch it once in the background
- * (one small request). "" is stored when TMDB has none, so it's never asked again.
+ * Two small fixes made in the background when a title is opened (one request; ready on the
+ * next visit): titles saved before Sofa kept the official English title get it ("" when TMDB
+ * has none), and titles saved in English although a real translation exists get it
+ * (e.g. "Ant-Man y la Avispa: Quantumanía"; checked once per server start).
  */
 export function backfillEnglishTitle(id: string) {
   if (englishTitleBackfills.has(id)) return;
   const title = getTitleById(id);
-  if (!title?.lastFetchedAt || title.titleEn != null) return;
+  if (!title?.lastFetchedAt) return;
+  const missingEnglish = title.titleEn == null;
+  const savedInEnglish =
+    !!title.titleEn &&
+    title.title.trim().toLowerCase() === title.titleEn.trim().toLowerCase() &&
+    !getMetadataLanguage().startsWith("en") &&
+    !titleLanguageChecks.has(id);
+  if (!missingEnglish && !savedInEnglish) return;
   englishTitleBackfills.add(id);
+  titleLanguageChecks.add(id);
   void (async () => {
     try {
       const details =
         title.type === "movie"
           ? await getMovieDetails(title.tmdbId)
           : await getTvDetails(title.tmdbId);
-      updateTitleFields(id, { titleEn: details.english_title ?? "" });
+      const localized = "title" in details ? details.title : details.name;
+      updateTitleFields(id, {
+        titleEn: details.english_title ?? "",
+        ...(localized?.trim() ? { title: localized } : {}),
+      });
     } catch (err) {
       log.debug(`Failed to fetch the English title of ${id}:`, err);
     } finally {

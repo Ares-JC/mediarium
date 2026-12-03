@@ -21,8 +21,9 @@ export const get = os.titles.get.use(authed).handler(async ({ input, context }) 
       message: "Title not found",
       data: { code: AppErrorCode.TITLE_NOT_FOUND },
     });
-  // Older titles lack the English title used to split long names; it's ready on the next visit
-  if (result.title.titleEn == null) backfillEnglishTitle(input.id);
+  // Older titles lack the English title used to split long names, or were saved in English
+  // although a translation exists; fixed in the background, ready on the next visit
+  backfillEnglishTitle(input.id);
   return result;
 });
 

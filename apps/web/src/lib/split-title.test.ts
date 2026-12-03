@@ -23,8 +23,12 @@ describe("splitTitle", () => {
     expect(splitTitle("One Piece", "One Piece")).toBeNull();
   });
 
-  test("splits long titles at a colon when there's no English title", () => {
-    expect(splitTitle("El señor de los anillos: La comunidad del anillo", null)).toEqual({
+  test("waits for the English title before splitting", () => {
+    expect(splitTitle("El señor de los anillos: La comunidad del anillo", null)).toBeNull();
+  });
+
+  test("splits long titles at a colon when TMDB has no English title", () => {
+    expect(splitTitle("El señor de los anillos: La comunidad del anillo", "")).toEqual({
       franchise: "El señor de los anillos",
       subtitle: "La comunidad del anillo",
     });

@@ -33,8 +33,8 @@ function result(franchise: string, subtitle: string): SplitTitle | null {
 /**
  * Long titles like "Demon Slayer: Kimetsu no Yaiba – Castillo infinito" read better split in two:
  * the franchise small on top and "Castillo infinito" big. The franchise is the part the localized
- * title shares with the official English title; without one, a long title is split at its
- * first ":" or "–". Returns null to show the title as it is.
+ * title shares with the official English title; when TMDB has none ("" saved), a long title is
+ * split at its first ":" or "–". Returns null to show the title as it is.
  */
 export function splitTitle(title: string, englishTitle?: string | null): SplitTitle | null {
   const words = title.trim().split(/\s+/);
@@ -68,7 +68,9 @@ export function splitTitle(title: string, englishTitle?: string | null): SplitTi
     }
   }
 
-  // No English title to compare with: only long titles are split, at their first separator
+  // English title not fetched yet: wait for it rather than guess (it arrives on the next visit)
+  if (englishTitle == null) return null;
+  // No English title exists: only long titles are split, at their first separator
   if (title.length < 28) return null;
   const match = /\s[–—-]\s|:\s/.exec(title);
   if (!match) return null;

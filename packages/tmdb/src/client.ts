@@ -236,6 +236,37 @@ function pickTranslation(
 }
 
 /**
+ * The title in the chosen language, or the closest one. Some Latin American titles on TMDB are
+ * just the English one (e.g. "Ant-Man and the Wasp: Quantumania", officially "Ant-Man y la
+ * Avispa: Quantumanía"): then a real translation further down the list (Spain's) wins.
+ */
+function pickTitle(
+  translations: TmdbTranslations | undefined,
+  field: "title" | "name",
+): string | undefined {
+  const list = translations?.translations ?? [];
+  const english = list
+    .find((t) => t.iso_639_1 === "en" && t.iso_3166_1 === "US")
+    ?.data?.[field]
+    ?.trim()
+    .toLowerCase();
+  const candidates: string[] = [];
+  for (const tag of [metadataLanguage, ...LANGUAGE_FALLBACKS[metadataLanguage]]) {
+    const [lang, region] = tag.split("-");
+    const value = list
+      .find((t) => t.iso_639_1 === lang && t.iso_3166_1 === region)
+      ?.data?.[field]
+      ?.trim();
+    if (value) candidates.push(value);
+  }
+  return (
+    (english && !metadataLanguage.startsWith("en")
+      ? candidates.find((value) => value.toLowerCase() !== english)
+      : undefined) ?? candidates[0]
+  );
+}
+
+/**
  * TMDB leaves fields empty (overview) or in the original language (title) when the requested
  * translation is missing; fill them from the closest available translation instead.
  */
@@ -252,7 +283,7 @@ export function applyDetailFallback<T extends { overview?: string | null; transl
     translations?.translations
       ?.find((t) => t.iso_639_1 === "en" && t.iso_3166_1 === "US")
       ?.data?.[titleField]?.trim() || null;
-  const title = pickTranslation(translations, titleField);
+  const title = pickTitle(translations, titleField);
   if (title) result[titleField] = title;
   if (!data.overview?.trim()) {
     const overview = pickTranslation(translations, "overview");
