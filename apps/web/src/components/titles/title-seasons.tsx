@@ -84,10 +84,14 @@ export function TitleSeasons({
   function seasonName(season: Season) {
     const name = season.name?.trim();
     if (!name) return t`Season ${season.seasonNumber}`;
-    const numbered = /^(?:season|series|part|temporada)\s*(\d+)$/i.exec(name);
+    // "Season 1", "Season 1 - Romance Dawn", "Season 7: Alabasta"…
+    const numbered = /^(?:season|series|part|temporada)\s*(\d+)\s*(?:[-–—:|·]\s*(.+))?$/i.exec(
+      name,
+    );
     if (numbered) {
       const n = Number(numbered[1]);
-      return t`Season ${n}`;
+      const arc = numbered[2]?.trim();
+      return arc ? t`Season ${n} · ${arc}` : t`Season ${n}`;
     }
     if (/^(?:specials?|extras?|ovas?)$/i.test(name)) return t`Specials`;
     return name;

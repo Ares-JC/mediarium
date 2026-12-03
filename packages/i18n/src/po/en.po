@@ -4379,3 +4379,7 @@ msgstr "Cours (broadcast blocks)"
 #: apps/web/src/components/titles/season-order-menu.tsx
 msgid "Based on {0}"
 msgstr "Based on {0}"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Season {n} · {arc}"
+msgstr "Season {n} · {arc}"
