@@ -279,10 +279,16 @@ export function applyDetailFallback<T extends { overview?: string | null; transl
   const translations = data.translations as TmdbTranslations | undefined;
   const result: Record<string, unknown> = { ...data };
   // The official English title, kept apart (long titles are split with it: franchise + subtitle)
+  // TMDB leaves it empty for films made in English: then it's the original title
+  const original = (data as { original_language?: string; original_title?: string; original_name?: string });
   result.english_title =
     translations?.translations
       ?.find((t) => t.iso_639_1 === "en" && t.iso_3166_1 === "US")
-      ?.data?.[titleField]?.trim() || null;
+      ?.data?.[titleField]?.trim() ||
+    (original.original_language === "en"
+      ? (original.original_title ?? original.original_name)?.trim()
+      : undefined) ||
+    null;
   const title = pickTitle(translations, titleField);
   if (title) result[titleField] = title;
   if (!data.overview?.trim()) {

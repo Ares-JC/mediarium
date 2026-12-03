@@ -1140,7 +1140,9 @@ export function backfillEnglishTitle(id: string) {
   if (englishTitleBackfills.has(id)) return;
   const title = getTitleById(id);
   if (!title?.lastFetchedAt) return;
-  const missingEnglish = title.titleEn == null;
+  // "" was saved by an older version that missed English originals' title: checked once again
+  const missingEnglish =
+    title.titleEn == null || (title.titleEn === "" && !titleLanguageChecks.has(id));
   const savedInEnglish =
     !!title.titleEn &&
     title.title.trim().toLowerCase() === title.titleEn.trim().toLowerCase() &&

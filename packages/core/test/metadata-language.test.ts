@@ -90,6 +90,28 @@ describe("applyDetailFallback", () => {
     expect(result.title).toBe("Ant-Man y la Avispa: Quantumanía");
   });
 
+  test("takes the English title from the original when the film is in English", () => {
+    setTmdbLanguage("es-MX");
+    const result = applyDetailFallback(
+      {
+        title: "Harry Potter y el cáliz de fuego",
+        original_title: "Harry Potter and the Goblet of Fire",
+        original_language: "en",
+        overview: "x",
+        translations: {
+          translations: [
+            { iso_639_1: "es", iso_3166_1: "MX", data: { title: "Harry Potter y el cáliz de fuego" } },
+            { iso_639_1: "en", iso_3166_1: "US", data: { title: "" } },
+          ],
+        },
+      },
+      "title",
+    );
+    expect((result as { english_title?: string | null }).english_title).toBe(
+      "Harry Potter and the Goblet of Fire",
+    );
+  });
+
   test("keeps an overview TMDB already returned", () => {
     setTmdbLanguage("es-ES");
     const result = applyDetailFallback({ name: "x", overview: "Ya traducido", translations }, "name");
