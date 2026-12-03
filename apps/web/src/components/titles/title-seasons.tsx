@@ -76,6 +76,22 @@ export function TitleSeasons({
   function episodeLabel(season: number, episode: number, name: string | null) {
     return name ? t`S${season} E${episode} · ${name}` : t`S${season} E${episode}`;
   }
+  /**
+   * Season name in the app's language. Alternative orderings come from TMDB contributors and
+   * often use generic English names ("Season 3", "Specials"); those are translated, while real
+   * names (story arcs like "East Blue") are kept as they are.
+   */
+  function seasonName(season: Season) {
+    const name = season.name?.trim();
+    if (!name) return t`Season ${season.seasonNumber}`;
+    const numbered = /^(?:season|series|part|temporada)\s*(\d+)$/i.exec(name);
+    if (numbered) {
+      const n = Number(numbered[1]);
+      return t`Season ${n}`;
+    }
+    if (/^(?:specials?|extras?|ovas?)$/i.test(name)) return t`Specials`;
+    return name;
+  }
   const { episodeWatches, userStatus } = useTitleUserInfo();
 
   // When seasons are streamed via Suspense, sync them into context
@@ -108,7 +124,7 @@ export function TitleSeasons({
   const showMenu = canChangeOrder || userStatus !== "completed";
 
   const confirmName = confirm
-    ? (confirm.season.name ?? t`Season ${confirm.season.seasonNumber}`)
+    ? seasonName(confirm.season)
     : "";
   const confirmCount = confirm?.season.episodes.length ?? 0;
 
@@ -248,7 +264,7 @@ export function TitleSeasons({
                   <SeasonRing number={number} progress={progressPercent} complete={complete} />
                   <span className="min-w-0 flex-1">
                     <span className="block text-base leading-snug font-medium sm:text-lg">
-                      {season.name ?? t`Season ${season.seasonNumber}`}
+                      {seasonName(season)}
                     </span>
                     {totalCount > 0 && (
                       <span

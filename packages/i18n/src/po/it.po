@@ -4335,3 +4335,11 @@ msgstr ""
 #: apps/web/src/components/titles/title-seasons.tsx
 msgid "{watchedCount} of {totalCount} episodes"
 msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Season {n}"
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Specials"
+msgstr ""
