@@ -37,6 +37,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useDebounce } from "@/hooks/use-debounce";
 import {
   commandPaletteOpenAtom,
+  commandPaletteQueryAtom,
   helpOpenAtom,
   MAX_RECENT,
   recentSearchesAtom,
@@ -108,16 +109,21 @@ export function CommandPalette() {
   const results: SearchResult[] = searchData?.results?.slice(0, 8) ?? [];
   const enabled = !commandPaletteOpen;
 
-  // Start every search fresh, however the palette was opened (shortcut, nav button, …)
+  // Start every search fresh, however the palette was opened (shortcut, nav button, …), unless
+  // it was opened to look something up (then start with that text)
+  const [initialQuery, setInitialQuery] = useAtom(commandPaletteQueryAtom);
   useEffect(() => {
-    if (commandPaletteOpen) setQuery("");
+    if (!commandPaletteOpen) return;
+    setQuery(initialQuery);
+    if (initialQuery) setInitialQuery("");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the palette opens
   }, [commandPaletteOpen]);
 
   const handleOpenChange = useCallback(
     (open: boolean | ((prev: boolean) => boolean)) => {
       setCommandPaletteOpen((prev) => {
         const next = typeof open === "function" ? open(prev) : open;
-        if (next) setQuery("");
+        if (next && !prev) setQuery("");
         return next;
       });
     },

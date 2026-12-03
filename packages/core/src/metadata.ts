@@ -626,12 +626,13 @@ export function applyEpisodeGroup(
       used.add(key);
       episodes.push({ ...ep, episodeNumber: episodes.length + 1 });
     }
-    if (episodes.length === 0) continue;
+    if (episodes.length === 0 && !groupSeason.tvdbOnly?.length) continue;
     grouped.push({
       id: `${GROUP_SEASON_ID_PREFIX}${titleId}:${groupSeason.order}`,
       seasonNumber: groupSeason.order,
       name: groupSeason.name,
       episodes,
+      ...(groupSeason.tvdbOnly?.length ? { tvdbOnly: groupSeason.tvdbOnly } : {}),
     });
   }
 
@@ -743,14 +744,25 @@ async function sonarrSeasons(title: TitleRow) {
       airDate: ep.airDate,
     })),
   );
-  return matchSonarrToTmdb(sonarrEpisodes, tmdbEpisodes);
+  const seasons = matchSonarrToTmdb(sonarrEpisodes, tmdbEpisodes);
+  // TVDB specials that found no TMDB episode: kept to show them (they can't be marked)
+  const pairedSpecials = new Set(seasons.find((s) => s.seasonNumber === 0)?.tvdbEpisodes ?? []);
+  const tvdbOnly = sonarrEpisodes
+    .filter((e) => e.seasonNumber === 0 && !pairedSpecials.has(e.episodeNumber))
+    .sort((a, b) => a.episodeNumber - b.episodeNumber)
+    .map((e) => ({
+      episodeNumber: e.episodeNumber,
+      name: e.title ?? null,
+      airDate: e.airDate ?? null,
+    }));
+  return { seasons, tvdbOnly };
 }
 
 /** The Sonarr option for the orderings list, or null (not connected, not in Sonarr, error). */
 async function sonarrOrderSummary(title: TitleRow) {
   if (!getSonarrConfig()) return null;
   try {
-    const seasons = await sonarrSeasons(title);
+    const seasons = (await sonarrSeasons(title))?.seasons;
     if (!seasons || seasons.length === 0) return null;
     return {
       id: SONARR_GROUP_ID,
@@ -767,18 +779,26 @@ async function sonarrOrderSummary(title: TitleRow) {
 }
 
 async function buildSonarrMapping(title: TitleRow): Promise<EpisodeGroupMapping> {
-  const seasons = await sonarrSeasons(title);
-  if (!seasons || seasons.length === 0) throw new Error("This show isn't in Sonarr");
-  return {
-    id: SONARR_GROUP_ID,
-    name: SONARR_GROUP_NAME,
-    seasons: seasons.map((s) => ({
-      name: s.seasonNumber === 0 ? "Specials" : `Season ${s.seasonNumber}`,
-      order: s.seasonNumber,
-      episodes: s.episodes,
-      tvdbEpisodes: s.tvdbEpisodes,
-    })),
-  };
+  const result = await sonarrSeasons(title);
+  if (!result || result.seasons.length === 0) throw new Error("This show isn't in Sonarr");
+  const seasons = result.seasons.map((s) => ({
+    name: s.seasonNumber === 0 ? "Specials" : `Season ${s.seasonNumber}`,
+    order: s.seasonNumber,
+    episodes: s.episodes,
+    tvdbEpisodes: s.tvdbEpisodes,
+    ...(s.seasonNumber === 0 && result.tvdbOnly.length > 0 ? { tvdbOnly: result.tvdbOnly } : {}),
+  }));
+  // Every special is unpaired: still list them in a specials season
+  if (result.tvdbOnly.length > 0 && !seasons.some((s) => s.order === 0)) {
+    seasons.push({
+      name: "Specials",
+      order: 0,
+      episodes: [],
+      tvdbEpisodes: [],
+      tvdbOnly: result.tvdbOnly,
+    });
+  }
+  return { id: SONARR_GROUP_ID, name: SONARR_GROUP_NAME, seasons };
 }
 
 /**

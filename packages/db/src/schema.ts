@@ -135,6 +135,8 @@ export const titles = sqliteTable(
         episodes: [number, number][];
         /** TVDB episode numbers of `episodes` (Sonarr orderings), to translate TVDB numbering. */
         tvdbEpisodes?: number[];
+        /** Specials only TVDB has (Sonarr orderings): shown, not trackable. */
+        tvdbOnly?: { episodeNumber: number; name: string | null; airDate: string | null }[];
       }[];
     }>(),
   },

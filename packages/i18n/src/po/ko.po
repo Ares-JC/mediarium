@@ -4567,3 +4567,15 @@ msgstr ""
 #: apps/web/src/components/history/history-row.tsx
 msgid "Episode"
 msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Only on TVDB"
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Find movie"
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "{0} only on TVDB"
+msgstr ""

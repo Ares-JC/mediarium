@@ -95,6 +95,7 @@ export interface SonarrEpisode {
   /** Running number across all seasons (anime), e.g. One Piece S23E25 = 1180. */
   absoluteEpisodeNumber?: number;
   airDate?: string;
+  title?: string;
 }
 
 let seriesCache: { at: number; list: SonarrSeries[] } | null = null;

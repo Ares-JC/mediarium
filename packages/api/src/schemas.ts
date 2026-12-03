@@ -416,6 +416,16 @@ export const SeasonSchema = z
     seasonNumber: z.number().describe("Season number (0 for specials)"),
     name: z.string().nullable().describe("Season name"),
     episodes: z.array(EpisodeSchema).describe("Episodes in this season"),
+    tvdbOnly: z
+      .array(
+        z.object({
+          episodeNumber: z.number().describe("TVDB episode number"),
+          name: z.string().nullable().describe("Episode title (from Sonarr)"),
+          airDate: z.string().nullable().describe("Air date"),
+        }),
+      )
+      .optional()
+      .describe("Specials TVDB lists that TMDB doesn't have: shown, but can't be marked"),
   })
   .meta({ id: "Season", description: "A TV season with its episodes" });
 

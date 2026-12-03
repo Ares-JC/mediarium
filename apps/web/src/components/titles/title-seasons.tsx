@@ -8,7 +8,9 @@ import {
   IconDots,
   IconListNumbers,
   IconRotate,
+  IconSearch,
 } from "@tabler/icons-react";
+import { useSetAtom } from "jotai";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 
@@ -30,6 +32,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
+import { commandPaletteOpenAtom, commandPaletteQueryAtom } from "@/lib/atoms/command-palette";
 import type { Season } from "@sofa/api/schemas";
 import { formatShortDate } from "@sofa/i18n/format";
 
@@ -127,6 +130,8 @@ export function TitleSeasons({
   }, [seasons, watchedSet]);
 
   const canChangeOrder = useCanChangeSeasonOrder();
+  const setPaletteOpen = useSetAtom(commandPaletteOpenAtom);
+  const setPaletteQuery = useSetAtom(commandPaletteQueryAtom);
   const [openSeason, setOpenSeason] = useState<string | null>(null);
   const [markAllOpen, setMarkAllOpen] = useState(false);
   const [orderOpen, setOrderOpen] = useState(false);
@@ -336,13 +341,19 @@ export function TitleSeasons({
                     <span className="block text-base leading-snug font-medium sm:text-lg">
                       {seasonName(season)}
                     </span>
-                    {totalCount > 0 && (
+                    {(totalCount > 0 || !!season.tvdbOnly?.length) && (
                       <span
                         className={`mt-0.5 block text-sm ${complete ? "text-primary" : "text-muted-foreground"}`}
                       >
                         {complete
                           ? t`Completed · ${totalCount} episodes`
                           : t`${watchedCount} of ${totalCount} episodes`}
+                        {season.tvdbOnly?.length ? (
+                          <span className="text-muted-foreground">
+                            {" · "}
+                            {t`${season.tvdbOnly.length} only on TVDB`}
+                          </span>
+                        ) : null}
                       </span>
                     )}
                   </span>
@@ -516,6 +527,41 @@ export function TitleSeasons({
                         </div>
                       );
                     })}
+                    {/* Specials only TVDB has: listed so you see them all, but TMDB has nothing
+                        to log them on. Movies can be found and marked as movies. */}
+                    {(season.tvdbOnly ?? []).map((extra) => (
+                      <div
+                        key={`tvdb-${extra.episodeNumber}`}
+                        className="border-border/30 flex items-center gap-3.5 border-b px-4 py-3 opacity-60 last:border-b-0"
+                      >
+                        <span className="border-border text-muted-foreground flex size-7 shrink-0 items-center justify-center rounded-lg border-2 border-dashed" />
+                        <div className="min-w-0 flex-1">
+                          <p className="flex flex-wrap items-center gap-2">
+                            <span className="font-medium">{extra.name ?? t`Untitled`}</span>
+                            <span className="rounded-md border border-violet-400/40 bg-violet-400/10 px-1.5 py-px text-[0.6875rem] font-semibold tracking-wide text-violet-300">
+                              {t`Only on TVDB`}
+                            </span>
+                          </p>
+                          <p className="text-muted-foreground mt-0.5 text-sm">
+                            {extra.airDate ? formatShortDate(extra.airDate) : ""}
+                          </p>
+                        </div>
+                        {extra.name && /\b(movie|film|película|pelicula)\b/i.test(extra.name) && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="shrink-0"
+                            onClick={() => {
+                              setPaletteQuery(movieSearchText(extra.name ?? ""));
+                              setPaletteOpen(true);
+                            }}
+                          >
+                            <IconSearch aria-hidden={true} />
+                            {t`Find movie`}
+                          </Button>
+                        )}
+                      </div>
+                    ))}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -600,4 +646,12 @@ function SeasonRing({
       )}
     </span>
   );
+}
+
+/** "Naruto Shippūden the Movie: Bonds" → "Naruto Shippūden Bonds", easier to find in search. */
+function movieSearchText(name: string) {
+  return name
+    .replace(/\b(the movie|movie|film|película|pelicula)\b:?/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
