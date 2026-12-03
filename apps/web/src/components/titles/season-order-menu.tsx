@@ -210,13 +210,21 @@ export function SeasonOrderDialog({
 }
 
 /** Where an ordering comes from: always TMDB, sometimes copied from another site. */
+/** Colour per source, so each one is recognisable at a glance. */
+const SOURCE_STYLES: Record<string, string> = {
+  TMDB: "border-sky-400/40 bg-sky-400/10 text-sky-300",
+  Sonarr: "border-emerald-400/40 bg-emerald-400/10 text-emerald-300",
+  TVDB: "border-violet-400/40 bg-violet-400/10 text-violet-300",
+};
+
+/** Where an ordering comes from (TMDB, Sonarr…), or, subtle, what it was copied from. */
 function SourceChip({ label, subtle = false }: { label: string; subtle?: boolean }) {
   return (
     <span
       className={`rounded-md border px-1.5 py-px text-[0.6875rem] font-semibold tracking-wide ${
         subtle
           ? "border-border text-muted-foreground"
-          : "border-sky-400/40 bg-sky-400/10 text-sky-300"
+          : (SOURCE_STYLES[label] ?? "border-border bg-muted text-foreground")
       }`}
     >
       {label}

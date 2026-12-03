@@ -328,6 +328,17 @@ describe("applyEpisodeGroup", () => {
     ]);
   });
 
+  test("older episodes the group skipped go to a separate season, not its last one", () => {
+    const dated = [1, 2, 3, 4].map((n) => ({ ...ep(n), airDate: `2020-01-0${n}` }));
+    const result = applyEpisodeGroup("t1", [{ id: "s1", seasonNumber: 1, name: null, episodes: dated }], {
+      id: "g1",
+      name: "Seasons",
+      seasons: [{ name: "Part 1", order: 1, episodes: [[1, 1], [1, 3], [1, 4]] }],
+    });
+    expect(result.map((s) => s.name)).toEqual(["Part 1", "Other episodes"]);
+    expect(result[1].episodes.map((e) => e.id)).toEqual(["e2"]);
+  });
+
   test("falls back to TMDB seasons when the group matches nothing", () => {
     const result = applyEpisodeGroup("t1", tmdbSeasons, {
       id: "g1",

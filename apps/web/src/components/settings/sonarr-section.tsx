@@ -27,13 +27,22 @@ export function SonarrSection() {
     if (data) setUrl(data.url ?? "");
   }, [data]);
 
+  /** The server's reasons are in English; show the known ones in the app's language. */
+  const errorMessage = (error?: string) => {
+    if (error === "Sonarr didn't answer in time")
+      return t`Sonarr didn't answer in time. Check the address (from Sofa's container, use Sonarr's container name, e.g. http://sonarr:8989).`;
+    if (error === "Sonarr rejected the API key") return t`Sonarr rejected the API key`;
+    if (error === "Missing URL or API key") return t`Enter the address and the API key`;
+    return error ?? t`Couldn't connect`;
+  };
+
   const test = useMutation(
     orpc.admin.sonarr.test.mutationOptions({
       onSuccess: (res) =>
         setResult(
           res.ok
             ? { ok: true, message: t`Connected to Sonarr ${res.version ?? ""}` }
-            : { ok: false, message: res.error ?? t`Couldn't connect` },
+            : { ok: false, message: errorMessage(res.error) },
         ),
       onError: () => setResult({ ok: false, message: t`Couldn't connect` }),
     }),

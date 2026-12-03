@@ -4467,3 +4467,19 @@ msgstr ""
 #: apps/web/src/components/explore/explore-list-page.tsx
 msgid "That's the whole list."
 msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Other episodes"
+msgstr ""
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Sonarr didn't answer in time. Check the address (from Sofa's container, use Sonarr's container name, e.g. http://sonarr:8989)."
+msgstr ""
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Sonarr rejected the API key"
+msgstr ""
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Enter the address and the API key"
+msgstr ""

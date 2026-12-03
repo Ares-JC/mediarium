@@ -94,6 +94,7 @@ export function TitleSeasons({
       return arc ? t`Season ${n} · ${arc}` : t`Season ${n}`;
     }
     if (/^(?:specials?|extras?|ovas?)$/i.test(name)) return t`Specials`;
+    if (name === "Other episodes") return t`Other episodes`;
     return name;
   }
   const { episodeWatches, userStatus } = useTitleUserInfo();

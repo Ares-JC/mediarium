@@ -4467,3 +4467,19 @@ msgstr "No se encontraron títulos."
 #: apps/web/src/components/explore/explore-list-page.tsx
 msgid "That's the whole list."
 msgstr "Esa es toda la lista."
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Other episodes"
+msgstr "Otros episodios"
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Sonarr didn't answer in time. Check the address (from Sofa's container, use Sonarr's container name, e.g. http://sonarr:8989)."
+msgstr "Sonarr no respondió a tiempo. Revisa la dirección (desde el contenedor de Sofa, usa el nombre del contenedor de Sonarr, p. ej. http://sonarr:8989)."
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Sonarr rejected the API key"
+msgstr "Sonarr rechazó la clave de API"
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Enter the address and the API key"
+msgstr "Escribe la dirección y la clave de API"

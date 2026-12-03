@@ -7,11 +7,12 @@ const tmdbEp = (seasonNumber: number, episodeNumber: number, airDate: string | n
   episodeNumber,
   airDate,
 });
-const tvdbEp = (seasonNumber: number, episodeNumber: number, airDate?: string) => ({
-  seasonNumber,
-  episodeNumber,
-  airDate,
-});
+const tvdbEp = (
+  seasonNumber: number,
+  episodeNumber: number,
+  airDate?: string,
+  absoluteEpisodeNumber?: number,
+) => ({ seasonNumber, episodeNumber, airDate, absoluteEpisodeNumber });
 
 describe("matchSonarrToTmdb", () => {
   test("splits TMDB's single season into TVDB's seasons, in order", () => {
@@ -50,6 +51,23 @@ describe("matchSonarrToTmdb", () => {
     ];
     expect(matchSonarrToTmdb(tvdb, tmdb)).toEqual([
       { seasonNumber: 1, episodes: [[1, 1], [1, 2]] },
+    ]);
+  });
+
+  test("anime: pairs by absolute number, so specials and gaps don't shift episodes", () => {
+    // TMDB: one long season of 5; TVDB: two seasons, numbered 1-3 and 1-2 (absolute 1-5)
+    const tmdb = [1, 2, 3, 4, 5].map((n) => tmdbEp(1, n, `2020-01-0${n}`));
+    const tvdb = [
+      tvdbEp(1, 1, "2020-01-01", 1),
+      tvdbEp(1, 2, "2020-01-02", 2),
+      tvdbEp(1, 3, "2020-01-03", 3),
+      tvdbEp(0, 1, "2020-01-03"),
+      tvdbEp(2, 1, "2020-01-04", 4),
+      tvdbEp(2, 2, "2020-01-05", 5),
+    ];
+    expect(matchSonarrToTmdb(tvdb, tmdb)).toEqual([
+      { seasonNumber: 1, episodes: [[1, 1], [1, 2], [1, 3]] },
+      { seasonNumber: 2, episodes: [[1, 4], [1, 5]] },
     ]);
   });
 });

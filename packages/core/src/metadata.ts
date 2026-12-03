@@ -582,6 +582,9 @@ export async function refreshRecommendations(titleId: string) {
 
 export type EpisodeGroupMapping = NonNullable<(typeof titles.$inferSelect)["episodeGroup"]>;
 
+/** Name of the extra season holding episodes an ordering skipped (translated by the apps). */
+export const OTHER_EPISODES_NAME = "Other episodes";
+
 /** Prefix for the IDs of display-only seasons built from an episode group. */
 export const GROUP_SEASON_ID_PREFIX = "group:";
 
@@ -623,20 +626,46 @@ export function applyEpisodeGroup(
 
   if (grouped.length === 0) return tmdbSeasons;
 
-  // Keep anything the group doesn't cover visible: whole seasons it leaves out stay as they are,
-  // and newer regular episodes (a show still airing after the group was made) join its last season.
+  // Keep anything the group doesn't cover visible:
+  // - whole seasons it leaves out (e.g. specials) stay as they are;
+  // - regular episodes newer than everything in it (a show still airing) join its last season;
+  // - any other episode it skipped goes to an "Other episodes" season at the end, never in the
+  //   middle of a season where it doesn't belong.
   const lastGrouped = grouped[grouped.length - 1];
+  const latestGroupedDate = grouped
+    .flatMap((s) => s.episodes.map((ep) => ep.airDate))
+    .reduce<string | null>((max, d) => (d && (!max || d > max) ? d : max), null);
+  const others: Episode[] = [];
+  const wholeSeasons: Season[] = [];
   for (const season of tmdbSeasons) {
     const leftover = season.episodes.filter(
       (ep) => !used.has(`${season.seasonNumber}:${ep.episodeNumber}`),
     );
     if (leftover.length === 0) continue;
-    if (leftover.length === season.episodes.length) grouped.push(season);
-    else if (season.seasonNumber > 0 && lastGrouped) {
-      for (const ep of leftover) {
+    if (leftover.length === season.episodes.length) {
+      wholeSeasons.push(season);
+      continue;
+    }
+    for (const ep of leftover) {
+      const isNewer =
+        season.seasonNumber > 0 &&
+        (!ep.airDate || !latestGroupedDate || ep.airDate > latestGroupedDate);
+      if (isNewer && lastGrouped) {
         lastGrouped.episodes.push({ ...ep, episodeNumber: lastGrouped.episodes.length + 1 });
+      } else {
+        others.push({ ...ep, episodeNumber: others.length + 1 });
       }
     }
+  }
+  grouped.push(...wholeSeasons);
+  if (others.length > 0) {
+    const order = Math.max(...grouped.map((s) => s.seasonNumber)) + 1;
+    grouped.push({
+      id: `${GROUP_SEASON_ID_PREFIX}${titleId}:${order}`,
+      seasonNumber: order,
+      name: OTHER_EPISODES_NAME,
+      episodes: others,
+    });
   }
   return grouped;
 }
