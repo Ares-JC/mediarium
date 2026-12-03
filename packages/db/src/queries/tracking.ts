@@ -5,6 +5,7 @@ import { localDateString } from "@sofa/config";
 import { db } from "../client";
 import {
   episodes,
+  removedWatches,
   seasons,
   titles,
   userEpisodeWatches,
@@ -318,25 +319,134 @@ export function getSeasonById(seasonId: string) {
   return db.select().from(seasons).where(eq(seasons.id, seasonId)).get();
 }
 
+/**
+ * Unmarking keeps what was removed (date and source, e.g. watched on Plex on Nov 10) so marking
+ * it again brings that record back. See restoreRemovedEpisodeWatches.
+ */
 export function deleteEpisodeWatches(userId: string, episodeIds: string[]): void {
   if (episodeIds.length === 0) return;
-  db.delete(userEpisodeWatches)
-    .where(
-      and(eq(userEpisodeWatches.userId, userId), inArray(userEpisodeWatches.episodeId, episodeIds)),
-    )
-    .run();
+  const where = and(
+    eq(userEpisodeWatches.userId, userId),
+    inArray(userEpisodeWatches.episodeId, episodeIds),
+  );
+  db.transaction((tx) => {
+    const rows = tx
+      .select({
+        episodeId: userEpisodeWatches.episodeId,
+        watchedAt: userEpisodeWatches.watchedAt,
+        source: userEpisodeWatches.source,
+      })
+      .from(userEpisodeWatches)
+      .where(where)
+      .all();
+    const removedAt = new Date();
+    for (let i = 0; i < rows.length; i += 500) {
+      tx.insert(removedWatches)
+        .values(
+          rows.slice(i, i + 500).map((row) => ({
+            userId,
+            kind: "episode" as const,
+            targetId: row.episodeId,
+            watchedAt: row.watchedAt,
+            source: row.source,
+            removedAt,
+          })),
+        )
+        .run();
+    }
+    tx.delete(userEpisodeWatches).where(where).run();
+  });
 }
 
 export function deleteEpisodeWatch(userId: string, episodeId: string): void {
-  db.delete(userEpisodeWatches)
-    .where(and(eq(userEpisodeWatches.userId, userId), eq(userEpisodeWatches.episodeId, episodeId)))
-    .run();
+  deleteEpisodeWatches(userId, [episodeId]);
 }
 
 export function deleteMovieWatches(userId: string, titleId: string): void {
-  db.delete(userMovieWatches)
-    .where(and(eq(userMovieWatches.userId, userId), eq(userMovieWatches.titleId, titleId)))
-    .run();
+  const where = and(eq(userMovieWatches.userId, userId), eq(userMovieWatches.titleId, titleId));
+  db.transaction((tx) => {
+    const rows = tx
+      .select({ watchedAt: userMovieWatches.watchedAt, source: userMovieWatches.source })
+      .from(userMovieWatches)
+      .where(where)
+      .all();
+    if (rows.length > 0) {
+      const removedAt = new Date();
+      tx.insert(removedWatches)
+        .values(
+          rows.map((row) => ({
+            userId,
+            kind: "movie" as const,
+            targetId: titleId,
+            watchedAt: row.watchedAt,
+            source: row.source,
+            removedAt,
+          })),
+        )
+        .run();
+    }
+    tx.delete(userMovieWatches).where(where).run();
+  });
+}
+
+/**
+ * Put back the watches removed by unmarking (their original date and source). Returns the
+ * episode ids that had something to restore.
+ */
+export function restoreRemovedEpisodeWatches(userId: string, episodeIds: string[]): Set<string> {
+  const restored = new Set<string>();
+  if (episodeIds.length === 0) return restored;
+  db.transaction((tx) => {
+    for (let i = 0; i < episodeIds.length; i += 500) {
+      const where = and(
+        eq(removedWatches.userId, userId),
+        eq(removedWatches.kind, "episode"),
+        inArray(removedWatches.targetId, episodeIds.slice(i, i + 500)),
+      );
+      const rows = tx.select().from(removedWatches).where(where).all();
+      if (rows.length === 0) continue;
+      tx.insert(userEpisodeWatches)
+        .values(
+          rows.map((row) => ({
+            userId,
+            episodeId: row.targetId,
+            watchedAt: row.watchedAt,
+            source: row.source,
+          })),
+        )
+        .run();
+      tx.delete(removedWatches).where(where).run();
+      for (const row of rows) restored.add(row.targetId);
+    }
+  });
+  return restored;
+}
+
+/** Same as restoreRemovedEpisodeWatches, for a movie. Returns whether anything came back. */
+export function restoreRemovedMovieWatches(userId: string, titleId: string): boolean {
+  const where = and(
+    eq(removedWatches.userId, userId),
+    eq(removedWatches.kind, "movie"),
+    eq(removedWatches.targetId, titleId),
+  );
+  let restored = false;
+  db.transaction((tx) => {
+    const rows = tx.select().from(removedWatches).where(where).all();
+    if (rows.length === 0) return;
+    tx.insert(userMovieWatches)
+      .values(
+        rows.map((row) => ({
+          userId,
+          titleId,
+          watchedAt: row.watchedAt,
+          source: row.source,
+        })),
+      )
+      .run();
+    tx.delete(removedWatches).where(where).run();
+    restored = true;
+  });
+  return restored;
 }
 
 export function deleteMovieWatchById(userId: string, watchId: string): { titleId: string } | null {

@@ -27,6 +27,8 @@ import {
   getUserTitleInfo as getUserTitleInfoQuery,
   insertEpisodeWatch,
   insertMovieWatch,
+  restoreRemovedEpisodeWatches,
+  restoreRemovedMovieWatches,
   upsertRating,
   upsertTitleStatus,
 } from "@sofa/db/queries/tracking";
@@ -55,7 +57,9 @@ export function logMovieWatch(
   watchedAt?: Date,
 ) {
   const now = watchedAt ?? new Date();
-  insertMovieWatch(userId, titleId, now, source);
+  // Marked again after unmarking: the original watch (e.g. from Plex, with its date) comes back
+  const restored = source === "manual" && !watchedAt && restoreRemovedMovieWatches(userId, titleId);
+  if (!restored) insertMovieWatch(userId, titleId, now, source);
 
   // Auto-set status to completed
   const existing = getTitleStatus(userId, titleId);
@@ -74,7 +78,10 @@ export function logEpisodeWatch(
   watchedAt?: Date,
 ) {
   const now = watchedAt ?? new Date();
-  insertEpisodeWatch(userId, episodeId, now, source);
+  // Marked again after unmarking: the original watch (e.g. from Plex, with its date) comes back
+  const restored =
+    source === "manual" && !watchedAt && restoreRemovedEpisodeWatches(userId, [episodeId]).size > 0;
+  if (!restored) insertEpisodeWatch(userId, episodeId, now, source);
 
   // Find the title for this episode
   const titleId = getEpisodeTitleId(episodeId);
@@ -96,7 +103,17 @@ export function logEpisodeWatchBatch(
 ) {
   if (episodeIds.length === 0) return;
 
-  batchInsertEpisodeWatchesTransaction(userId, episodeIds, source, watchedAt);
+  // Episodes unmarked before get their original watches back; the rest are marked now
+  const restored =
+    source === "manual" && !watchedAt
+      ? restoreRemovedEpisodeWatches(userId, episodeIds)
+      : new Set<string>();
+  batchInsertEpisodeWatchesTransaction(
+    userId,
+    episodeIds.filter((id) => !restored.has(id)),
+    source,
+    watchedAt,
+  );
 
   // Auto-set title status to in_progress for affected titles
   const episodeTitleMap = getEpisodeTitleIds(episodeIds);
@@ -119,6 +136,7 @@ export function markAllEpisodesWatched(
 
   const now = new Date();
   const epIds = getAllEpisodeIdsForTitle(titleId);
+  if (source === "manual") restoreRemovedEpisodeWatches(userId, epIds);
   const existingWatches = getExistingEpisodeWatchIds(userId, epIds);
 
   batchInsertMissingEpisodeWatches(userId, epIds, existingWatches, source, now);

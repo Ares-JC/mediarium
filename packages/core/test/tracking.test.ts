@@ -474,6 +474,66 @@ describe("unwatchEpisode", () => {
   });
 });
 
+// ── marking again after unmarking ───────────────────────────────────
+
+describe("marking again after unmarking", () => {
+  test("brings back the original Plex watch and its date", () => {
+    insertUser();
+    const { episodeIds } = insertTvShow();
+    const plexDate = new Date("2026-11-10T21:30:00Z");
+    logEpisodeWatch("user-1", episodeIds[0], "plex", plexDate);
+
+    unwatchEpisode("user-1", episodeIds[0]);
+    logEpisodeWatch("user-1", episodeIds[0]);
+
+    const watches = testDb
+      .select()
+      .from(userEpisodeWatches)
+      .where(eq(userEpisodeWatches.userId, "user-1"))
+      .all();
+    expect(watches).toHaveLength(1);
+    expect(watches[0].source).toBe("plex");
+    expect(watches[0].watchedAt.getTime()).toBe(plexDate.getTime());
+  });
+
+  test("restores a season's episodes and marks the rest now", () => {
+    insertUser();
+    const { episodeIds } = insertTvShow("tv-1", 99999, 1, 3);
+    const plexDate = new Date("2026-11-10T21:30:00Z");
+    logEpisodeWatch("user-1", episodeIds[0], "jellyfin", plexDate);
+
+    unwatchSeason("user-1", "tv-1-s1");
+    logEpisodeWatchBatch("user-1", episodeIds);
+
+    const watches = testDb
+      .select()
+      .from(userEpisodeWatches)
+      .where(eq(userEpisodeWatches.userId, "user-1"))
+      .all();
+    expect(watches).toHaveLength(3);
+    expect(watches.find((w) => w.episodeId === episodeIds[0])?.source).toBe("jellyfin");
+    expect(watches.filter((w) => w.source === "manual")).toHaveLength(2);
+  });
+
+  test("brings back a movie's original watch", () => {
+    insertUser();
+    insertTitle();
+    const plexDate = new Date("2026-11-10T21:30:00Z");
+    logMovieWatch("user-1", "title-1", "plex", plexDate);
+
+    unwatchMovie("user-1", "title-1");
+    logMovieWatch("user-1", "title-1");
+
+    const watches = testDb
+      .select()
+      .from(userMovieWatches)
+      .where(eq(userMovieWatches.userId, "user-1"))
+      .all();
+    expect(watches).toHaveLength(1);
+    expect(watches[0].source).toBe("plex");
+  });
+});
+
 // ── unwatchSeason ───────────────────────────────────────────────────
 
 describe("unwatchSeason", () => {

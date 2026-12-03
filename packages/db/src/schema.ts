@@ -259,6 +259,29 @@ export const userEpisodeWatches = sqliteTable(
   ],
 );
 
+/**
+ * Watches the user unmarked (Plex/Jellyfin/Emby/import/manual, with their real date). Marking the
+ * episode or movie again brings the original record back instead of creating a new manual one.
+ */
+export const removedWatches = sqliteTable(
+  "removedWatches",
+  {
+    id: uuidPk(),
+    userId: text("userId")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    kind: text("kind", { enum: ["movie", "episode"] }).notNull(),
+    /** Episode id, or the movie's title id. */
+    targetId: text("targetId").notNull(),
+    watchedAt: int("watchedAt", { mode: "timestamp" }).notNull(),
+    source: text("source", {
+      enum: ["manual", "import", "plex", "jellyfin", "emby"],
+    }).notNull(),
+    removedAt: int("removedAt", { mode: "timestamp" }).notNull(),
+  },
+  (table) => [index("removedWatches_userId_targetId").on(table.userId, table.targetId)],
+);
+
 export const userRatings = sqliteTable(
   "userRatings",
   {
