@@ -357,6 +357,17 @@ export async function refreshTitle(titleId: string) {
           getSeasonsForTitle(titleId).map((s) => s.seasonNumber),
         );
     await refreshTvChildren(titleId, title.tmdbId, show.number_of_seasons, { onlySeasons });
+
+    // Shows arranged from Sonarr: rebuild the TVDB table too, so new episodes and seasons (and
+    // anything renumbered on TVDB) land in the right place without choosing the order again.
+    if (title.episodeGroup?.id === SONARR_GROUP_ID) {
+      try {
+        const fresh = getTitleById(titleId);
+        if (fresh) updateTitleFields(titleId, { episodeGroup: await buildSonarrMapping(fresh) });
+      } catch (err) {
+        logSonarrError(`Couldn't refresh the TVDB order of "${title.title}"`, err);
+      }
+    }
   }
 
   const updated = getTitleById(titleId);
