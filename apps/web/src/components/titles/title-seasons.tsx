@@ -258,9 +258,11 @@ export function TitleSeasons({
                                 className="h-full w-full object-cover"
                               />
                               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                              <span className="absolute start-3 bottom-2 font-mono text-[0.6875rem] text-white/70">
-                                E{String(ep.episodeNumber).padStart(2, "0")}
-                              </span>
+                              <EpisodeBadge
+                                number={ep.episodeNumber}
+                                watched={isWatched}
+                                className="absolute start-3 bottom-3 text-sm"
+                              />
                             </div>
                           )}
                           <div className="flex gap-3 px-4 py-3">
@@ -317,12 +319,11 @@ export function TitleSeasons({
                             <div className="min-w-0 flex-1">
                               <p className="text-sm">
                                 {/* Episode number shown inline on desktop, or mobile without still */}
-                                <span
-                                  className={`text-muted-foreground font-mono text-xs ${stillPath ? "hidden sm:inline" : ""}`}
-                                >
-                                  E{String(ep.episodeNumber).padStart(2, "0")}
-                                </span>
-                                <span className="hidden sm:inline"> </span>
+                                <EpisodeBadge
+                                  number={ep.episodeNumber}
+                                  watched={isWatched}
+                                  className={`me-2 align-middle text-xs ${stillPath ? "hidden sm:inline-flex" : ""}`}
+                                />
                                 <span className="font-medium">
                                   {ep.name ?? <Trans>Untitled</Trans>}
                                 </span>
@@ -359,5 +360,32 @@ export function TitleSeasons({
         })}
       </div>
     </div>
+  );
+}
+
+/**
+ * Episode number as a small pill, easy to spot: outlined in the title's colour, and filled in
+ * green with a check once the episode is watched.
+ */
+function EpisodeBadge({
+  number,
+  watched,
+  className = "",
+}: {
+  number: number;
+  watched: boolean;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono font-semibold tracking-wide tabular-nums shadow-sm backdrop-blur-md ${
+        watched
+          ? "border-status-completed bg-status-completed/90 text-black"
+          : "border-primary/60 text-foreground bg-black/55"
+      } ${className}`}
+    >
+      {watched && <IconCheck aria-hidden={true} className="size-3.5" stroke={3} />}
+      E{String(number).padStart(2, "0")}
+    </span>
   );
 }
