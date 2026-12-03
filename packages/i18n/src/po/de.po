@@ -4515,3 +4515,19 @@ msgstr ""
 #: apps/web/src/components/titles/title-seasons.tsx
 msgid "Extras (outside the seasons)"
 msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Newest season first"
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "First season first"
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Newest first"
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Oldest first"
+msgstr ""

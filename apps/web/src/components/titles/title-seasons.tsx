@@ -7,6 +7,8 @@ import {
   IconDots,
   IconListNumbers,
   IconRotate,
+  IconSortAscendingNumbers,
+  IconSortDescendingNumbers,
 } from "@tabler/icons-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
@@ -64,8 +66,7 @@ export function SeasonsSkeleton() {
 
 /** Extra season holding episodes an alternative ordering skipped (named by the server). */
 const OTHER_EPISODES = "Other episodes";
-const isNumberedSeason = (season: Season) =>
-  season.seasonNumber !== 0 && season.name !== OTHER_EPISODES;
+const ORDER_KEY = "sofa:season-order";
 
 type SeasonConfirm = { season: Season; action: "watch" | "unwatch" } | null;
 
@@ -133,6 +134,45 @@ export function TitleSeasons({
   const [confirm, setConfirm] = useState<SeasonConfirm>(null);
   const showMenu = canChangeOrder || userStatus !== "completed";
 
+  // Display order (per browser): first season at the top (specials and extras before season 1),
+  // or the newest season at the top. Episodes follow the same direction.
+  const [newestFirst, setNewestFirst] = useState(() => {
+    try {
+      return localStorage.getItem(ORDER_KEY) === "desc";
+    } catch {
+      return false;
+    }
+  });
+  const toggleOrder = () => {
+    setNewestFirst((prev) => {
+      try {
+        localStorage.setItem(ORDER_KEY, prev ? "asc" : "desc");
+      } catch {
+        // Not saved; still applies now
+      }
+      return !prev;
+    });
+  };
+  const seasonNumbers = useMemo(() => {
+    const map = new Map<string, string>();
+    let n = 0;
+    for (const season of seasons) {
+      if (season.seasonNumber === 0) map.set(season.id, "SP");
+      else if (season.name === OTHER_EPISODES) map.set(season.id, "EX");
+      else map.set(season.id, String(++n).padStart(2, "0"));
+    }
+    return map;
+  }, [seasons]);
+  const orderedSeasons = useMemo(() => {
+    const rank = (season: Season) =>
+      season.seasonNumber === 0 ? -2 : season.name === OTHER_EPISODES ? -1 : 0;
+    const ascending = seasons
+      .map((season, i) => ({ season, i }))
+      .sort((a, b) => rank(a.season) - rank(b.season) || a.i - b.i)
+      .map(({ season }) => season);
+    return newestFirst ? ascending.reverse() : ascending;
+  }, [seasons, newestFirst]);
+
   const confirmName = confirm
     ? seasonName(confirm.season)
     : "";
@@ -150,6 +190,23 @@ export function TitleSeasons({
             {seasons.length}
           </span>
         </div>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={toggleOrder}
+            title={newestFirst ? t`Newest season first` : t`First season first`}
+            className="gap-1.5"
+          >
+            {newestFirst ? (
+              <IconSortDescendingNumbers aria-hidden={true} />
+            ) : (
+              <IconSortAscendingNumbers aria-hidden={true} />
+            )}
+            <span className="hidden sm:inline">
+              {newestFirst ? t`Newest first` : t`Oldest first`}
+            </span>
+          </Button>
         {showMenu && (
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger
@@ -175,6 +232,7 @@ export function TitleSeasons({
             </DropdownMenuContent>
           </DropdownMenu>
         )}
+        </div>
       </div>
 
       {canChangeOrder && <SeasonOrderDialog open={orderOpen} onOpenChange={setOrderOpen} />}
@@ -242,21 +300,14 @@ export function TitleSeasons({
       </AlertDialog>
 
       <div className="space-y-2.5">
-        {seasons.map((season, index) => {
+        {orderedSeasons.map((season) => {
           const isOpen = openSeason === season.id;
           const watchedCount = seasonProgress.get(season.id) ?? 0;
           const totalCount = season.episodes.length;
           const progressPercent = totalCount > 0 ? (watchedCount / totalCount) * 100 : 0;
           const complete = totalCount > 0 && watchedCount === totalCount;
-          // Specials are season 0; others are numbered in the order shown
-          // Specials and extras aren't numbered seasons, so they get a label instead of a number
-          const isExtra = season.name === OTHER_EPISODES;
-          const number =
-            season.seasonNumber === 0
-              ? "SP"
-              : isExtra
-                ? "EX"
-                : String(seasons.slice(0, index + 1).filter(isNumberedSeason).length).padStart(2, "0");
+          // Specials (SP) and extras (EX) get a label instead of a season number
+          const number = seasonNumbers.get(season.id) ?? "";
 
           return (
             <div
@@ -331,7 +382,7 @@ export function TitleSeasons({
                     }}
                     className="border-border/50 overflow-hidden border-t"
                   >
-                    {season.episodes.map((ep) => {
+                    {(newestFirst ? [...season.episodes].reverse() : season.episodes).map((ep) => {
                       const isWatched = watchedSet.has(ep.id);
                       const { stillPath } = ep;
                       const epNum = ep.episodeNumber;

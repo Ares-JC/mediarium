@@ -161,8 +161,13 @@ function matchByAbsolute(tvdb: SonarrEpisode[], tmdb: TmdbEpisodeRef[]) {
   const pairs: { tvdbSeason: number; tmdb: TmdbEpisodeRef }[] = [];
   let dated = 0;
   let offDate = 0;
-  for (const ep of withAbsolute) {
-    const index = (ep.absoluteEpisodeNumber ?? 0) - 1;
+  // How far TMDB's numbering has drifted from TVDB's so far (episodes only one site counts)
+  let offset = 0;
+  const ordered = [...withAbsolute].sort(
+    (x, y) => (x.absoluteEpisodeNumber ?? 0) - (y.absoluteEpisodeNumber ?? 0),
+  );
+  for (const ep of ordered) {
+    const index = (ep.absoluteEpisodeNumber ?? 0) - 1 + offset;
     let best = -1;
     let bestDiff = Number.POSITIVE_INFINITY;
     for (let k = Math.max(0, index - 3); k <= Math.min(tmdb.length - 1, index + 3); k++) {
@@ -184,10 +189,52 @@ function matchByAbsolute(tvdb: SonarrEpisode[], tmdb: TmdbEpisodeRef[]) {
       if (dateDiff(ep.airDate, match.airDate) > 14) offDate++;
     }
     used.add(best);
+    offset += best - index;
     pairs.push({ tvdbSeason: ep.seasonNumber, tmdb: match });
   }
   if (pairs.length === 0 || (dated > 0 && offDate / dated > 0.1)) return null;
   return pairs;
+}
+
+/**
+ * TVDB's episodes in running order: regular episodes by season and number, plus the specials that
+ * carry a running number (episodes TMDB counts as regular, like One Piece 590) at that number.
+ */
+function tvdbRunningOrder(sorted: SonarrEpisode[]) {
+  const keyed: { ep: SonarrEpisode; key: number }[] = [];
+  let last = 0;
+  for (const ep of sorted) {
+    if (ep.seasonNumber === 0) continue;
+    const key = ep.absoluteEpisodeNumber ?? last + 0.001;
+    last = key;
+    keyed.push({ ep, key });
+  }
+  for (const ep of sorted) {
+    if (ep.seasonNumber === 0 && ep.absoluteEpisodeNumber != null) {
+      keyed.push({ ep, key: ep.absoluteEpisodeNumber - 0.0001 });
+    }
+  }
+  return keyed.sort((a, b) => a.key - b.key).map((k) => k.ep);
+}
+
+/**
+ * Pair by position when both lists have the same episodes in the same order (TMDB may list a few
+ * newer ones at the end): checked with air dates. Returns null when they don't line up.
+ */
+function lineUpByPosition(running: SonarrEpisode[], tmdb: TmdbEpisodeRef[]) {
+  if (running.length === 0 || tmdb.length < running.length) return null;
+  if (tmdb.length - running.length > Math.max(3, running.length * 0.02)) return null;
+  let dated = 0;
+  let offDate = 0;
+  running.forEach((ep, i) => {
+    const other = tmdb[i]?.airDate;
+    if (ep.airDate && other) {
+      dated++;
+      if (dateDiff(ep.airDate, other) > 3) offDate++;
+    }
+  });
+  if (dated > 0 && offDate / dated > 0.05) return null;
+  return running.map((ep, i) => ({ tvdbSeason: ep.seasonNumber, tmdb: tmdb[i] as TmdbEpisodeRef }));
 }
 
 /** TVDB specials without a running number: paired with TMDB's specials by air date. */
@@ -252,18 +299,17 @@ export function matchSonarrToTmdb(
   const tmdb = tmdbEpisodes.filter((e) => e.seasonNumber > 0).sort(byOrder);
   const tmdbSpecials = tmdbEpisodes.filter((e) => e.seasonNumber === 0).sort(byOrder);
 
-  const byAbsolute = matchByAbsolute(sorted, tmdb);
+  // Best case: TVDB's episodes in running order line up one to one with TMDB's (TMDB may have a
+  // few newer ones at the end). Then pairing by position is exact, whatever each site calls a
+  // special or a season.
+  const running = tvdbRunningOrder(sorted);
   const pairs =
-    byAbsolute ??
-    matchByOrder(
-      sorted.filter((e) => e.seasonNumber > 0),
-      tmdb,
-    );
-  // Specials not paired by running number: match them to TMDB's specials by air date
-  const pairedSpecials = new Set(
-    byAbsolute ? sorted.filter((e) => e.seasonNumber === 0 && e.absoluteEpisodeNumber != null) : [],
+    lineUpByPosition(running, tmdb) ??
+    matchByAbsolute(sorted, tmdb) ??
+    matchByOrder(running, tmdb);
+  const remainingSpecials = sorted.filter(
+    (e) => e.seasonNumber === 0 && e.absoluteEpisodeNumber == null,
   );
-  const remainingSpecials = sorted.filter((e) => e.seasonNumber === 0 && !pairedSpecials.has(e));
   return toSeasons([...pairs, ...matchSpecials(remainingSpecials, tmdbSpecials)]);
 }
 

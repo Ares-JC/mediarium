@@ -92,4 +92,39 @@ describe("matchSonarrToTmdb", () => {
       { seasonNumber: 0, episodes: [[1, 2], [0, 1]] },
     ]);
   });
+
+  test("lines up by position when both sites have the same episodes in order", () => {
+    // TVDB: S1 = 1-2, special with running number 3, S2 = 4-5. TMDB: one season of 5.
+    const tmdb = [1, 2, 3, 4, 5].map((n) => tmdbEp(1, n, `2020-01-0${n}`));
+    const tvdb = [
+      tvdbEp(1, 1, "2020-01-01", 1),
+      tvdbEp(1, 2, "2020-01-02", 2),
+      tvdbEp(0, 7, "2020-01-03", 3),
+      tvdbEp(2, 1, "2020-01-04", 4),
+      tvdbEp(2, 2, "2020-01-05", 5),
+    ];
+    expect(matchSonarrToTmdb(tvdb, tmdb)).toEqual([
+      { seasonNumber: 1, episodes: [[1, 1], [1, 2]] },
+      { seasonNumber: 2, episodes: [[1, 4], [1, 5]] },
+      { seasonNumber: 0, episodes: [[1, 3]] },
+    ]);
+  });
+
+  test("an extra TMDB episode early on doesn't push later seasons out of place", () => {
+    // TMDB has an extra episode (week 3) that TVDB doesn't count; dates are weekly
+    const dates = ["2020-01-01", "2020-01-08", "2020-01-15", "2020-01-22", "2020-01-29", "2020-02-05", "2020-02-12"];
+    const tmdb = dates.map((d, i) => tmdbEp(1, i + 1, d));
+    const tvdb = [
+      tvdbEp(1, 1, dates[0], 1),
+      tvdbEp(1, 2, dates[1], 2),
+      tvdbEp(1, 3, dates[3], 3),
+      tvdbEp(2, 1, dates[4], 4),
+      tvdbEp(2, 2, dates[5], 5),
+      tvdbEp(2, 3, dates[6], 6),
+    ];
+    expect(matchSonarrToTmdb(tvdb, tmdb)).toEqual([
+      { seasonNumber: 1, episodes: [[1, 1], [1, 2], [1, 4]] },
+      { seasonNumber: 2, episodes: [[1, 5], [1, 6], [1, 7]] },
+    ]);
+  });
 });

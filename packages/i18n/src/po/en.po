@@ -4515,3 +4515,19 @@ msgstr "The highest rated of all time."
 #: apps/web/src/components/titles/title-seasons.tsx
 msgid "Extras (outside the seasons)"
 msgstr "Extras (outside the seasons)"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Newest season first"
+msgstr "Newest season first"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "First season first"
+msgstr "First season first"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Newest first"
+msgstr "Newest first"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Oldest first"
+msgstr "Oldest first"
