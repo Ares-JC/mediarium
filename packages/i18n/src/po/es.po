@@ -4271,3 +4271,59 @@ msgstr "Muy grande"
 #: apps/web/src/components/settings/text-size-section.tsx
 msgid "Makes everything bigger or smaller in this browser only."
 msgstr "Agranda o achica todo, solo en este navegador."
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "More options"
+msgstr "Más opciones"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Mark the whole show as watched"
+msgstr "Marcar toda la serie como vista"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Group seasons by…"
+msgstr "Agrupar temporadas por…"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Unmark all of {confirmName}?"
+msgstr "¿Desmarcar todo {confirmName}?"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Mark all of {confirmName} as watched?"
+msgstr "¿Marcar todo {confirmName} como visto?"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Its {confirmCount} episodes will show as not watched."
+msgstr "Sus {confirmCount} episodios quedarán como no vistos."
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Its {confirmCount} episodes will be marked as watched."
+msgstr "Sus {confirmCount} episodios quedarán marcados como vistos."
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Unmark season"
+msgstr "Desmarcar temporada"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Mark season watched"
+msgstr "Marcar temporada como vista"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Season {0}"
+msgstr "Temporada {0}"
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "Group seasons by"
+msgstr "Agrupar temporadas por"
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "Some shows can be split differently, e.g. by story arc. Only changes how the list looks: what you've watched is kept. Applies to every user."
+msgstr "Algunas series se pueden dividir de otra forma, por ejemplo por arcos de la historia. Solo cambia cómo se ve la lista: lo que ya viste se mantiene. Se aplica a todos los usuarios."
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "Couldn't load the options from TMDB."
+msgstr "No se pudieron cargar las opciones de TMDB."
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "The usual seasons, as listed on TMDB."
+msgstr "Las temporadas normales, como aparecen en TMDB."

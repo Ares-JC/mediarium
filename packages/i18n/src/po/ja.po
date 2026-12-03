@@ -4271,3 +4271,59 @@ msgstr ""
 #: apps/web/src/components/settings/text-size-section.tsx
 msgid "Makes everything bigger or smaller in this browser only."
 msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "More options"
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Mark the whole show as watched"
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Group seasons by…"
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Unmark all of {confirmName}?"
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Mark all of {confirmName} as watched?"
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Its {confirmCount} episodes will show as not watched."
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Its {confirmCount} episodes will be marked as watched."
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Unmark season"
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Mark season watched"
+msgstr ""
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Season {0}"
+msgstr ""
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "Group seasons by"
+msgstr ""
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "Some shows can be split differently, e.g. by story arc. Only changes how the list looks: what you've watched is kept. Applies to every user."
+msgstr ""
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "Couldn't load the options from TMDB."
+msgstr ""
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "The usual seasons, as listed on TMDB."
+msgstr ""
