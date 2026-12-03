@@ -4,6 +4,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "background_color": "#090706",
+  "theme_color": "#090706",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
