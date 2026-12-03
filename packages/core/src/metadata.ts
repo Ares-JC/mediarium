@@ -59,7 +59,7 @@ import {
   loadImageBuffer,
 } from "./image-cache";
 import { getMetadataLanguage, getMetadataLanguageChangedAt } from "./metadata-language";
-import { generateProviderUrl } from "./providers";
+import { generateProviderUrl, providerSearchName } from "./providers";
 import {
   findSonarrSeries,
   getSonarrConfig,
@@ -1238,7 +1238,7 @@ export async function getOrFetchTitle(
 
   // Read enrichment data, then backfill anything missing
   const userPlatformIdSet = userId ? new Set(getUserPlatformIds(userId)) : undefined;
-  let availability = readAvailability(title.id, title.title, userPlatformIdSet);
+  let availability = readAvailability(title.id, providerSearchName(title), userPlatformIdSet);
   let cast = getCastForTitle(id);
 
   if (title.lastFetchedAt) {
@@ -1250,7 +1250,7 @@ export async function getOrFetchTitle(
       // Re-read only what was missing
       if (cast.length === 0) cast = getCastForTitle(id);
       if (availability.length === 0)
-        availability = readAvailability(title.id, title.title, userPlatformIdSet);
+        availability = readAvailability(title.id, providerSearchName(title), userPlatformIdSet);
       title = getTitleById(id) ?? title;
     }
   }
