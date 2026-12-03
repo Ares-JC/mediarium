@@ -239,35 +239,18 @@ export function TitleSeasons({
                   aria-expanded={isOpen}
                   className="group/season flex min-w-0 flex-1 cursor-pointer items-center gap-3.5 text-start sm:gap-4"
                 >
-                  {/* Season number tile: gold with a check once every episode is watched */}
-                  <span
-                    className={`font-display flex size-11 shrink-0 items-center justify-center rounded-xl border text-lg tabular-nums transition-colors sm:size-12 sm:text-xl ${
-                      complete
-                        ? "border-primary bg-primary text-primary-foreground shadow-primary/30 shadow-[0_0_18px_-4px]"
-                        : "border-primary/30 bg-primary/10 text-primary group-hover/season:border-primary/60"
-                    }`}
-                  >
-                    {complete ? (
-                      <IconCheck aria-hidden={true} className="size-6" stroke={3} />
-                    ) : (
-                      number
-                    )}
-                  </span>
-                  <span className="min-w-0 flex-1 space-y-2">
+                  <SeasonRing number={number} progress={progressPercent} complete={complete} />
+                  <span className="min-w-0 flex-1">
                     <span className="block text-base leading-snug font-medium sm:text-lg">
                       {season.name ?? t`Season ${season.seasonNumber}`}
                     </span>
                     {totalCount > 0 && (
-                      <span className="flex items-center gap-3">
-                        <span className="bg-muted h-1.5 max-w-60 flex-1 overflow-hidden rounded-full">
-                          <span
-                            className="bg-primary block h-full rounded-full transition-[width] duration-500"
-                            style={{ width: `${progressPercent}%` }}
-                          />
-                        </span>
-                        <span className="text-muted-foreground shrink-0 font-mono text-sm tabular-nums">
-                          {watchedCount}/{totalCount}
-                        </span>
+                      <span
+                        className={`mt-0.5 block text-sm ${complete ? "text-primary" : "text-muted-foreground"}`}
+                      >
+                        {complete
+                          ? t`Completed · ${totalCount} episodes`
+                          : t`${watchedCount} of ${totalCount} episodes`}
                       </span>
                     )}
                   </span>
@@ -463,6 +446,54 @@ function EpisodeBadge({
     >
       {watched && <IconCheck aria-hidden={true} className="size-3.5" stroke={3} />}
       E{String(number).padStart(2, "0")}
+    </span>
+  );
+}
+
+/**
+ * Season number inside a thin progress ring that fills as you watch. The number always stays;
+ * once the season is complete the ring closes in gold, the number glows and a small check sits on
+ * the ring.
+ */
+function SeasonRing({
+  number,
+  progress,
+  complete,
+}: {
+  number: string;
+  progress: number;
+  complete: boolean;
+}) {
+  const radius = 20;
+  const circumference = 2 * Math.PI * radius;
+  return (
+    <span className="relative flex size-12 shrink-0 items-center justify-center">
+      <svg viewBox="0 0 48 48" aria-hidden={true} className="absolute inset-0 size-full -rotate-90">
+        <circle cx="24" cy="24" r={radius} fill="none" strokeWidth="2.5" className="stroke-muted" />
+        <circle
+          cx="24"
+          cy="24"
+          r={radius}
+          fill="none"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference * (1 - Math.min(100, progress) / 100)}
+          className={`stroke-primary transition-[stroke-dashoffset] duration-700 ease-out ${complete ? "drop-shadow-[0_0_4px_var(--color-primary)]" : ""}`}
+        />
+      </svg>
+      <span
+        className={`font-display relative text-base tabular-nums transition-colors ${
+          complete ? "text-primary" : "text-foreground/80"
+        }`}
+      >
+        {number}
+      </span>
+      {complete && (
+        <span className="bg-primary text-primary-foreground ring-card absolute -end-0.5 -bottom-0.5 flex size-4.5 items-center justify-center rounded-full ring-2">
+          <IconCheck aria-hidden={true} className="size-3" stroke={3.5} />
+        </span>
+      )}
     </span>
   );
 }

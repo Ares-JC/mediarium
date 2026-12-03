@@ -4327,3 +4327,11 @@ msgstr "Couldn't load the options from TMDB."
 #: apps/web/src/components/titles/season-order-menu.tsx
 msgid "The usual seasons, as listed on TMDB."
 msgstr "The usual seasons, as listed on TMDB."
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Completed · {totalCount} episodes"
+msgstr "Completed · {totalCount} episodes"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "{watchedCount} of {totalCount} episodes"
+msgstr "{watchedCount} of {totalCount} episodes"
