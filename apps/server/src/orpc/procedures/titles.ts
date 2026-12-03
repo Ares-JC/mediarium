@@ -3,7 +3,12 @@ import { ORPCError } from "@orpc/server";
 import { AppErrorCode } from "@sofa/api/errors";
 import { getTitleCollection } from "@sofa/core/browse";
 import { getRecommendationsForTitle } from "@sofa/core/discovery";
-import { getOrFetchTitle, listEpisodeGroups, setEpisodeGroup } from "@sofa/core/metadata";
+import {
+  backfillEnglishTitle,
+  getOrFetchTitle,
+  listEpisodeGroups,
+  setEpisodeGroup,
+} from "@sofa/core/metadata";
 import { getDisplayStatusesByTitleIds } from "@sofa/core/tracking";
 
 import { os } from "../context";
@@ -16,6 +21,8 @@ export const get = os.titles.get.use(authed).handler(async ({ input, context }) 
       message: "Title not found",
       data: { code: AppErrorCode.TITLE_NOT_FOUND },
     });
+  // Older titles lack the English title used to split long names; it's ready on the next visit
+  if (result.title.titleEn == null) backfillEnglishTitle(input.id);
   return result;
 });
 

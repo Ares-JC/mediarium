@@ -27,12 +27,16 @@ export type TmdbMovieDetails = OpResponse<"movie-details"> & {
   release_dates?: {
     results: NonNullable<OpResponse<"movie-release-dates">["results"]>;
   };
+  /** Official English (en-US) title, filled by applyDetailFallback. */
+  english_title?: string | null;
 };
 
 // TV details — augmented with append_to_response data
 export type TmdbTvDetails = OpResponse<"tv-series-details"> & {
   content_ratings?: OpResponse<"tv-series-content-ratings">;
   external_ids?: OpResponse<"tv-series-external-ids">;
+  /** Official English (en-US) name, filled by applyDetailFallback. */
+  english_title?: string | null;
 };
 
 // Watch providers — manually defined because the schema types `results` as an
@@ -239,9 +243,17 @@ export function applyDetailFallback<T extends { overview?: string | null; transl
   data: T,
   titleField: "title" | "name",
 ): T {
-  if (metadataLanguage === "en-US") return data;
+  if (metadataLanguage === "en-US") {
+    const own = (data as Record<string, unknown>)[titleField];
+    return { ...data, english_title: typeof own === "string" ? own : null };
+  }
   const translations = data.translations as TmdbTranslations | undefined;
   const result: Record<string, unknown> = { ...data };
+  // The official English title, kept apart (long titles are split with it: franchise + subtitle)
+  result.english_title =
+    translations?.translations
+      ?.find((t) => t.iso_639_1 === "en" && t.iso_3166_1 === "US")
+      ?.data?.[titleField]?.trim() || null;
   const title = pickTranslation(translations, titleField);
   if (title) result[titleField] = title;
   if (!data.overview?.trim()) {

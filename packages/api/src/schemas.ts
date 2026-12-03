@@ -492,6 +492,11 @@ export const ResolvedTitleSchema = z
     type: mediaType,
     title: z.string().describe("Display title (localized)"),
     originalTitle: z.string().nullable().describe("Original language title"),
+    titleEn: z
+      .string()
+      .nullable()
+      .optional()
+      .describe("Official English title, when known (used to split long titles)"),
     overview: z.string().nullable().describe("Plot synopsis"),
     releaseDate: z.string().nullable().describe("Theatrical release date (movies, ISO 8601)"),
     firstAirDate: z.string().nullable().describe("First air date (TV shows, ISO 8601)"),

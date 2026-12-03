@@ -142,6 +142,7 @@ function tvTitleFields(show: TmdbTvDetails) {
   return {
     title: show.name,
     originalTitle: show.original_name,
+    titleEn: show.english_title ?? "",
     overview: show.overview,
     firstAirDate: show.first_air_date || null,
     posterPath: show.poster_path,
@@ -207,6 +208,7 @@ async function fetchTitleByTmdbId(tmdbId: number, type: "movie" | "tv") {
         updateTitleWithArtInvalidation(existing, {
           title: movie.title ?? existing.title,
           originalTitle: movie.original_title,
+          titleEn: movie.english_title ?? "",
           overview: movie.overview,
           releaseDate: movie.release_date || null,
           posterPath: movie.poster_path,
@@ -261,6 +263,7 @@ async function fetchTitleByTmdbId(tmdbId: number, type: "movie" | "tv") {
       type: "movie",
       title: movie.title ?? "",
       originalTitle: movie.original_title,
+      titleEn: movie.english_title ?? "",
       overview: movie.overview,
       releaseDate: movie.release_date || null,
       posterPath: movie.poster_path,
@@ -289,6 +292,7 @@ async function fetchTitleByTmdbId(tmdbId: number, type: "movie" | "tv") {
     type: "tv",
     title: show.name ?? "",
     originalTitle: show.original_name,
+    titleEn: show.english_title ?? "",
     overview: show.overview,
     firstAirDate: show.first_air_date || null,
     posterPath: show.poster_path,
@@ -322,6 +326,7 @@ export async function refreshTitle(titleId: string) {
     updateTitleWithArtInvalidation(title, {
       title: movie.title,
       originalTitle: movie.original_title,
+      titleEn: movie.english_title ?? "",
       overview: movie.overview,
       releaseDate: movie.release_date || null,
       posterPath: movie.poster_path,
@@ -1121,6 +1126,32 @@ function refreshInNewLanguage(titleId: string): Promise<void> {
   return promise;
 }
 
+const englishTitleBackfills = new Set<string>();
+
+/**
+ * Titles saved before Sofa kept the official English title: fetch it once in the background
+ * (one small request). "" is stored when TMDB has none, so it's never asked again.
+ */
+export function backfillEnglishTitle(id: string) {
+  if (englishTitleBackfills.has(id)) return;
+  const title = getTitleById(id);
+  if (!title?.lastFetchedAt || title.titleEn != null) return;
+  englishTitleBackfills.add(id);
+  void (async () => {
+    try {
+      const details =
+        title.type === "movie"
+          ? await getMovieDetails(title.tmdbId)
+          : await getTvDetails(title.tmdbId);
+      updateTitleFields(id, { titleEn: details.english_title ?? "" });
+    } catch (err) {
+      log.debug(`Failed to fetch the English title of ${id}:`, err);
+    } finally {
+      englishTitleBackfills.delete(id);
+    }
+  })();
+}
+
 export async function getOrFetchTitle(
   id: string,
   userId?: string,
@@ -1141,6 +1172,7 @@ export async function getOrFetchTitle(
       updateTitleWithArtInvalidation(title, {
         title: movie.title,
         originalTitle: movie.original_title,
+        titleEn: movie.english_title ?? "",
         overview: movie.overview,
         releaseDate: movie.release_date || null,
         posterPath: movie.poster_path,
@@ -1212,6 +1244,7 @@ export async function getOrFetchTitle(
     type: title.type as "movie" | "tv",
     title: title.title,
     originalTitle: title.originalTitle,
+    titleEn: title.titleEn ?? null,
     overview: title.overview,
     releaseDate: title.releaseDate,
     firstAirDate: title.firstAirDate,

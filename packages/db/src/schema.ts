@@ -98,6 +98,8 @@ export const titles = sqliteTable(
     type: text("type", { enum: ["movie", "tv"] }).notNull(),
     title: text("title").notNull(),
     originalTitle: text("originalTitle"),
+    /** Official English title, used to split long localized titles into franchise + subtitle. "" = none. */
+    titleEn: text("titleEn"),
     overview: text("overview"),
     releaseDate: text("releaseDate"),
     firstAirDate: text("firstAirDate"),

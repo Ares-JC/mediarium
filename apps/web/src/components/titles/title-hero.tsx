@@ -13,6 +13,7 @@ import type { ReactNode } from "react";
 
 import { ExpandableText } from "@/components/expandable-text";
 import { TmdbLogo } from "@/components/tmdb-logo";
+import { splitTitle } from "@/lib/split-title";
 import { thumbHashToUrl } from "@/lib/thumbhash";
 import type { ColorPalette, ResolvedTitle } from "@sofa/api/schemas";
 
@@ -131,9 +132,7 @@ export function TitleHero({
           )}
           <div className="min-w-0 flex-1 pb-1 md:hidden">
             <div className="space-y-1.5">
-              <h1 className="font-display text-[1.625rem] leading-tight tracking-tight text-balance md:text-6xl md:leading-none">
-                {title.title}
-              </h1>
+              <TitleHeading title={title.title} englishTitle={title.titleEn} />
               {/* Desktop: single row with dot separators */}
               <div className="text-muted-foreground flex flex-wrap items-center gap-x-3.5 gap-y-2 text-sm md:gap-x-5 md:text-base">
                 <div className="bg-primary text-primary-foreground md:bg-primary/10 md:text-primary inline-flex cursor-default items-center justify-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium md:rounded md:px-1.5">
@@ -191,9 +190,7 @@ export function TitleHero({
         <div className="flex flex-1 flex-col gap-5">
           <div className="hidden md:block">
             <div className="space-y-1.5">
-              <h1 className="font-display text-[1.625rem] leading-tight tracking-tight text-balance md:text-6xl md:leading-none">
-                {title.title}
-              </h1>
+              <TitleHeading title={title.title} englishTitle={title.titleEn} />
               {/* Desktop: single row with dot separators */}
               <div className="text-muted-foreground flex flex-wrap items-center gap-x-3.5 gap-y-2 text-sm md:gap-x-5 md:text-base">
                 <div className="bg-primary text-primary-foreground md:bg-primary/10 md:text-primary inline-flex cursor-default items-center justify-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium md:rounded md:px-1.5">
@@ -316,5 +313,27 @@ function AmbientGlow({ palette }: { palette: ColorPalette | null }) {
         )}
       </div>
     </>
+  );
+}
+
+/**
+ * The title, or for long ones the saga small in gold on top and the part's own name big:
+ * "DEMON SLAYER: KIMETSU NO YAIBA" / "Castillo infinito".
+ */
+function TitleHeading({ title, englishTitle }: { title: string; englishTitle?: string | null }) {
+  const split = splitTitle(title, englishTitle);
+  return (
+    <h1 className="font-display text-[1.625rem] leading-tight tracking-tight text-balance md:text-6xl md:leading-none">
+      {split ? (
+        <>
+          <span className="text-primary mb-1 block font-sans text-xs font-semibold tracking-[0.16em] uppercase md:mb-2 md:text-sm">
+            {split.franchise}
+          </span>
+          <span className="block">{split.subtitle}</span>
+        </>
+      ) : (
+        title
+      )}
+    </h1>
   );
 }
