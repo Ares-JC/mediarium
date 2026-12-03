@@ -9,12 +9,11 @@ import {
 } from "@tabler/icons-react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import { TitleGrid } from "@/components/dashboard/title-grid";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
 import { ANIME_GENRE_ID, EXPLORE_LISTS, type ExploreList } from "@/lib/explore-lists";
 import {
@@ -25,8 +24,6 @@ import {
   withoutLibraryTitles,
 } from "@/lib/explore-prefs";
 import { orpc } from "@/lib/orpc/client";
-
-type TrendingType = "all" | "movie" | "tv";
 
 interface Page {
   items: {
@@ -52,7 +49,6 @@ const nextPage = (last: { page: number; totalPages: number }) =>
 /** One list from Explore on its own page, with every result (endless scroll), like Seerr. */
 export function ExploreListPage({ list }: { list: ExploreList }) {
   const { t } = useLingui();
-  const [trendingType, setTrendingType] = useState<TrendingType>("all");
 
   const meta: Record<ExploreList, { title: string; description: string; icon: React.ReactNode }> =
     {
@@ -87,7 +83,7 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
   // One query per kind of list; only the one on screen runs
   const trendingQuery = useInfiniteQuery(
     orpc.discover.trending.infiniteOptions({
-      input: (page: number) => ({ type: trendingType, page }),
+      input: (page: number) => ({ type: "all" as const, page }),
       initialPageParam: 1,
       getNextPageParam: nextPage,
       enabled: list === "trending",
@@ -183,26 +179,7 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
           ))}
         </nav>
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          {list === "trending" ? (
-            <ToggleGroup
-              value={[trendingType]}
-              onValueChange={(values) =>
-                setTrendingType(
-                  (values.find((v) => v !== trendingType) as TrendingType | undefined) ??
-                    trendingType,
-                )
-              }
-              variant="outline"
-              size="sm"
-            >
-              <ToggleGroupItem value="all">{t`All`}</ToggleGroupItem>
-              <ToggleGroupItem value="movie">{t`Movies`}</ToggleGroupItem>
-              <ToggleGroupItem value="tv">{t`TV Shows`}</ToggleGroupItem>
-            </ToggleGroup>
-          ) : (
-            <span />
-          )}
+        <div className="flex flex-wrap items-center justify-end gap-3">
           <label className="flex w-fit cursor-pointer items-center gap-2">
             <Switch
               size="sm"
