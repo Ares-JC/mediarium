@@ -11,6 +11,30 @@ import { routeTree } from "./routeTree.gen";
 // Text size from Settings, applied before the first paint
 applyTextSize();
 
+// After Sofa is updated, a tab left open still asks for the old version's files, which no
+// longer exist ("Something went wrong"). Reload once to pick up the new version.
+const RELOAD_KEY = "sofa:reloaded-for-update";
+window.addEventListener("vite:preloadError", (event) => {
+  try {
+    if (sessionStorage.getItem(RELOAD_KEY)) return;
+    sessionStorage.setItem(RELOAD_KEY, "1");
+  } catch {
+    return;
+  }
+  event.preventDefault();
+  window.location.reload();
+});
+window.addEventListener("load", () => {
+  // A healthy load clears the flag, so the next update can reload again
+  setTimeout(() => {
+    try {
+      sessionStorage.removeItem(RELOAD_KEY);
+    } catch {
+      // Storage unavailable (private mode): nothing to clear
+    }
+  }, 10_000);
+});
+
 const router = createRouter({
   routeTree,
   defaultPreload: "intent",
