@@ -606,7 +606,10 @@ export function applyEpisodeGroup(
 
   const used = new Set<string>();
   const grouped: Season[] = [];
-  for (const groupSeason of [...group.seasons].sort((a, b) => a.order - b.order)) {
+  // Specials (order 0) go after the regular seasons
+  const specialsLast = (a: { order: number }, b: { order: number }) =>
+    (a.order === 0 ? 1 : 0) - (b.order === 0 ? 1 : 0) || a.order - b.order;
+  for (const groupSeason of [...group.seasons].sort(specialsLast)) {
     const episodes: Episode[] = [];
     for (const [seasonNumber, episodeNumber] of groupSeason.episodes) {
       const key = `${seasonNumber}:${episodeNumber}`;
@@ -631,7 +634,7 @@ export function applyEpisodeGroup(
   // - regular episodes newer than everything in it (a show still airing) join its last season;
   // - any other episode it skipped goes to an "Other episodes" season at the end, never in the
   //   middle of a season where it doesn't belong.
-  const lastGrouped = grouped[grouped.length - 1];
+  const lastGrouped = grouped.filter((g) => g.seasonNumber > 0).at(-1);
   const latestGroupedDate = grouped
     .flatMap((s) => s.episodes.map((ep) => ep.airDate))
     .reduce<string | null>((max, d) => (d && (!max || d > max) ? d : max), null);
@@ -642,6 +645,14 @@ export function applyEpisodeGroup(
       (ep) => !used.has(`${season.seasonNumber}:${ep.episodeNumber}`),
     );
     if (leftover.length === 0) continue;
+    // Specials the group left out join its specials season, if it has one
+    const groupSpecials = grouped.find((g) => g.seasonNumber === 0);
+    if (season.seasonNumber === 0 && groupSpecials) {
+      for (const ep of leftover) {
+        groupSpecials.episodes.push({ ...ep, episodeNumber: groupSpecials.episodes.length + 1 });
+      }
+      continue;
+    }
     if (leftover.length === season.episodes.length) {
       wholeSeasons.push(season);
       continue;
@@ -737,7 +748,7 @@ async function buildSonarrMapping(title: TitleRow): Promise<EpisodeGroupMapping>
     id: SONARR_GROUP_ID,
     name: SONARR_GROUP_NAME,
     seasons: seasons.map((s) => ({
-      name: `Season ${s.seasonNumber}`,
+      name: s.seasonNumber === 0 ? "Specials" : `Season ${s.seasonNumber}`,
       order: s.seasonNumber,
       episodes: s.episodes,
     })),

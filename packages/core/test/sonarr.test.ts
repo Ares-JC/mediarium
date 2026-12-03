@@ -70,4 +70,26 @@ describe("matchSonarrToTmdb", () => {
       { seasonNumber: 2, episodes: [[1, 4], [1, 5]] },
     ]);
   });
+
+  test("TVDB specials: by running number (an episode TMDB counts as regular) or by air date", () => {
+    const tmdb = [
+      tmdbEp(1, 1, "2020-01-01"),
+      tmdbEp(1, 2, "2020-01-08"),
+      tmdbEp(1, 3, "2020-01-15"),
+      tmdbEp(0, 1, "2020-02-01"),
+    ];
+    const tvdb = [
+      tvdbEp(1, 1, "2020-01-01", 1),
+      tvdbEp(1, 2, "2020-01-15", 3),
+      // TVDB lists absolute episode 2 as a special
+      tvdbEp(0, 1, "2020-01-08", 2),
+      tvdbEp(0, 2, "2020-02-01"),
+      // A special TMDB doesn't have
+      tvdbEp(0, 3, "2021-05-05"),
+    ];
+    expect(matchSonarrToTmdb(tvdb, tmdb)).toEqual([
+      { seasonNumber: 1, episodes: [[1, 1], [1, 3]] },
+      { seasonNumber: 0, episodes: [[1, 2], [0, 1]] },
+    ]);
+  });
 });

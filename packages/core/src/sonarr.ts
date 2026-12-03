@@ -142,30 +142,70 @@ function toSeasons(pairs: { tvdbSeason: number; tmdb: TmdbEpisodeRef }[]): Match
     seasons.set(tvdbSeason, list);
   }
   return [...seasons.entries()]
-    .sort(([a], [b]) => a - b)
+    // Specials (0) after the regular seasons
+    .sort(([a], [b]) => (a === 0 ? 1 : 0) - (b === 0 ? 1 : 0) || a - b)
     .map(([seasonNumber, episodes]) => ({ seasonNumber, episodes }));
 }
 
 /**
- * Anime: pair by running number. Sonarr's absolute number N is TMDB's Nth regular episode.
- * Returns null when that doesn't fit (few absolute numbers, or air dates that disagree).
+ * Anime: pair by running number. Sonarr's absolute number N is about TMDB's Nth regular episode;
+ * the few around it are compared by air date, so an episode one site counts and the other doesn't
+ * (a recap, a special) doesn't shift everything after it. Returns null when absolute numbers are
+ * missing or the air dates don't line up.
  */
 function matchByAbsolute(tvdb: SonarrEpisode[], tmdb: TmdbEpisodeRef[]) {
+  const regular = tvdb.filter((e) => e.seasonNumber > 0);
   const withAbsolute = tvdb.filter((e) => e.absoluteEpisodeNumber != null);
-  if (withAbsolute.length < tvdb.length * 0.8) return null;
+  if (regular.length === 0 || withAbsolute.length < regular.length * 0.8) return null;
+  const used = new Set<number>();
   const pairs: { tvdbSeason: number; tmdb: TmdbEpisodeRef }[] = [];
   let dated = 0;
   let offDate = 0;
   for (const ep of withAbsolute) {
-    const match = tmdb[(ep.absoluteEpisodeNumber ?? 0) - 1];
-    if (!match) continue;
+    const index = (ep.absoluteEpisodeNumber ?? 0) - 1;
+    let best = -1;
+    let bestDiff = Number.POSITIVE_INFINITY;
+    for (let k = Math.max(0, index - 3); k <= Math.min(tmdb.length - 1, index + 3); k++) {
+      if (used.has(k)) continue;
+      const candidate = tmdb[k];
+      const diff =
+        ep.airDate && candidate?.airDate ? dateDiff(ep.airDate, candidate.airDate) : Math.abs(k - index);
+      // Prefer the same air date; otherwise the expected position
+      const score = diff + Math.abs(k - index) * 0.01;
+      if (score < bestDiff) {
+        bestDiff = score;
+        best = k;
+      }
+    }
+    const match = tmdb[best];
+    if (best < 0 || !match) continue;
     if (ep.airDate && match.airDate) {
       dated++;
       if (dateDiff(ep.airDate, match.airDate) > 14) offDate++;
     }
+    used.add(best);
     pairs.push({ tvdbSeason: ep.seasonNumber, tmdb: match });
   }
   if (pairs.length === 0 || (dated > 0 && offDate / dated > 0.1)) return null;
+  return pairs;
+}
+
+/** TVDB specials without a running number: paired with TMDB's specials by air date. */
+function matchSpecials(tvdbSpecials: SonarrEpisode[], tmdbSpecials: TmdbEpisodeRef[]) {
+  const used = new Set<TmdbEpisodeRef>();
+  const pairs: { tvdbSeason: number; tmdb: TmdbEpisodeRef }[] = [];
+  for (const ep of tvdbSpecials) {
+    if (!ep.airDate) continue;
+    const airDate = ep.airDate;
+    const match = tmdbSpecials
+      .filter((s) => !used.has(s) && s.airDate && dateDiff(airDate, s.airDate) <= 2)
+      .sort(
+        (x, y) => dateDiff(airDate, x.airDate ?? "") - dateDiff(airDate, y.airDate ?? ""),
+      )[0];
+    if (!match) continue;
+    used.add(match);
+    pairs.push({ tvdbSeason: 0, tmdb: match });
+  }
   return pairs;
 }
 
@@ -199,17 +239,32 @@ function matchByOrder(tvdb: SonarrEpisode[], tmdb: TmdbEpisodeRef[]) {
 
 /**
  * Pair TVDB-numbered episodes (from Sonarr) with TMDB's episodes: by running (absolute) number
- * when Sonarr has it, as for anime, otherwise in order checking air dates. Returns the seasons as
- * TVDB numbers them, each listing TMDB [season, episode] pairs. Specials (season 0) are left out
- * on both sides; TMDB's own specials stay a separate season.
+ * when Sonarr has it, as for anime, otherwise in order checking air dates. TVDB's specials are
+ * kept as a specials season (0): those with a running number (an episode TMDB counts as regular,
+ * like One Piece 590) by that number, the rest matched to TMDB's specials by air date. Returns
+ * the seasons as TVDB numbers them, each listing TMDB [season, episode] pairs.
  */
 export function matchSonarrToTmdb(
   sonarrEpisodes: SonarrEpisode[],
   tmdbEpisodes: TmdbEpisodeRef[],
 ): MatchedSeasons {
-  const tvdb = sonarrEpisodes.filter((e) => e.seasonNumber > 0).sort(byOrder);
+  const sorted = [...sonarrEpisodes].sort(byOrder);
   const tmdb = tmdbEpisodes.filter((e) => e.seasonNumber > 0).sort(byOrder);
-  return toSeasons(matchByAbsolute(tvdb, tmdb) ?? matchByOrder(tvdb, tmdb));
+  const tmdbSpecials = tmdbEpisodes.filter((e) => e.seasonNumber === 0).sort(byOrder);
+
+  const byAbsolute = matchByAbsolute(sorted, tmdb);
+  const pairs =
+    byAbsolute ??
+    matchByOrder(
+      sorted.filter((e) => e.seasonNumber > 0),
+      tmdb,
+    );
+  // Specials not paired by running number: match them to TMDB's specials by air date
+  const pairedSpecials = new Set(
+    byAbsolute ? sorted.filter((e) => e.seasonNumber === 0 && e.absoluteEpisodeNumber != null) : [],
+  );
+  const remainingSpecials = sorted.filter((e) => e.seasonNumber === 0 && !pairedSpecials.has(e));
+  return toSeasons([...pairs, ...matchSpecials(remainingSpecials, tmdbSpecials)]);
 }
 
 export function logSonarrError(context: string, err: unknown) {
