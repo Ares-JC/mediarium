@@ -106,7 +106,7 @@ export function SeasonOrderDialog({
       name: groupName(group.name),
       kind: typeLabels[group.type] ?? "",
       stats: counts(group.seasonCount, group.episodeCount),
-      basedOn: basedOnSource(group.name),
+      basedOn: basedOnSource(`${group.name} ${group.description ?? ""}`),
       description: group.description,
     })),
   ];
