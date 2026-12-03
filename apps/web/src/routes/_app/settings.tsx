@@ -24,6 +24,7 @@ import { RegistrationSection } from "@/components/settings/registration-section"
 import { SettingsShell } from "@/components/settings/settings-shell";
 import { StreamingServicesSection } from "@/components/settings/streaming-services-section";
 import { SystemHealthCards } from "@/components/settings/system-health-section";
+import { SonarrSection } from "@/components/settings/sonarr-section";
 import { TextSizeSection } from "@/components/settings/text-size-section";
 import { UpdateCheckSection } from "@/components/settings/update-check-section";
 import { TmdbLogo } from "@/components/tmdb-logo";
@@ -158,6 +159,9 @@ function SettingsPage() {
           <div className="space-y-2.5">
             <Card className="border-s-primary/30 border-s-2">
               <MetadataLanguageSection />
+            </Card>
+            <Card className="border-s-primary/30 border-s-2">
+              <SonarrSection />
             </Card>
             <Card className="border-s-primary/30 border-s-2">
               <RegistrationSection />

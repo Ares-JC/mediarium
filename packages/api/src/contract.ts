@@ -46,6 +46,10 @@ import {
   SearchInput,
   SearchOutput,
   SetEpisodeOrderInput,
+  SonarrSettingsOutput,
+  SonarrSettingsUpdateInput,
+  SonarrTestInput,
+  SonarrTestOutput,
   SystemHealthOutput,
   SystemStatusOutput,
   TitleCollectionOutput,
@@ -858,6 +862,44 @@ export const contract = {
         }),
       )
       .output(SystemHealthOutput),
+    sonarr: {
+      get: oc
+        .meta(
+          openapi({
+            method: "GET",
+            path: "/admin/sonarr",
+            tags: ["Admin"],
+            summary: "Get Sonarr connection",
+            description:
+              "The Sonarr address and whether an API key is saved. Sonarr provides TheTVDB season numbering for shows it has.",
+          }),
+        )
+        .output(SonarrSettingsOutput),
+      update: oc
+        .meta(
+          openapi({
+            method: "PUT",
+            path: "/admin/sonarr",
+            tags: ["Admin"],
+            summary: "Save Sonarr connection",
+            description: "Save the Sonarr address and API key. An empty address disconnects it.",
+          }),
+        )
+        .input(SonarrSettingsUpdateInput)
+        .output(SonarrSettingsOutput),
+      test: oc
+        .meta(
+          openapi({
+            method: "POST",
+            path: "/admin/sonarr/test",
+            tags: ["Admin"],
+            summary: "Test Sonarr connection",
+            description: "Check that Sonarr answers with the given (or saved) address and key.",
+          }),
+        )
+        .input(SonarrTestInput)
+        .output(SonarrTestOutput),
+    },
   },
 
   // ─── Imports ────────────────────────────────────────────────

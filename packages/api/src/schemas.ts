@@ -640,6 +640,39 @@ export const EpisodeOrdersOutput = z
   })
   .meta({ description: "Season orderings available for a TV show" });
 
+export const SonarrSettingsOutput = z
+  .object({
+    url: z.string().nullable().describe("Sonarr address, or null if not connected"),
+    hasApiKey: z.boolean().describe("Whether an API key is saved (the key itself is never sent)"),
+  })
+  .meta({ description: "Sonarr connection (used for TVDB season numbering)" });
+
+export const SonarrSettingsUpdateInput = z
+  .object({
+    url: z.string().max(500).describe("Sonarr address; empty to disconnect"),
+    apiKey: z
+      .string()
+      .max(200)
+      .optional()
+      .describe("Sonarr API key; omit to keep the saved one"),
+  })
+  .meta({ description: "Save the Sonarr connection" });
+
+export const SonarrTestInput = z
+  .object({
+    url: z.string().max(500).optional().describe("Address to test (default: the saved one)"),
+    apiKey: z.string().max(200).optional().describe("Key to test (default: the saved one)"),
+  })
+  .meta({ description: "Check a Sonarr connection" });
+
+export const SonarrTestOutput = z
+  .object({
+    ok: z.boolean().describe("Whether Sonarr answered with the key"),
+    version: z.string().optional().describe("Sonarr version"),
+    error: z.string().optional().describe("Why it failed"),
+  })
+  .meta({ description: "Result of a Sonarr connection check" });
+
 export const SetEpisodeOrderInput = z
   .object({
     id: z.string().describe("Title ID"),

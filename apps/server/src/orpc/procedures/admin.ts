@@ -17,6 +17,7 @@ import {
 } from "@sofa/core/cache";
 import { changeMetadataLanguage, getMetadataLanguage } from "@sofa/core/metadata-language";
 import { getSetting, setSetting } from "@sofa/core/settings";
+import { getSonarrSettings, saveSonarrSettings, testSonarr } from "@sofa/core/sonarr";
 import { getSystemHealth } from "@sofa/core/system-health";
 import { isTelemetryEnabled } from "@sofa/core/telemetry";
 import { getCachedUpdateCheck, isUpdateCheckEnabled } from "@sofa/core/update-check";
@@ -177,3 +178,16 @@ export const purgeImageCache = os.admin.purgeImageCache
 export const systemHealth = os.admin.systemHealth.use(admin).handler(async () => {
   return await getSystemHealth();
 });
+
+// ─── Sonarr (TVDB season numbering) ──────────────────────────
+
+export const sonarrGet = os.admin.sonarr.get.use(admin).handler(() => getSonarrSettings());
+
+export const sonarrUpdate = os.admin.sonarr.update.use(admin).handler(({ input }) => {
+  saveSonarrSettings(input.url, input.apiKey);
+  return getSonarrSettings();
+});
+
+export const sonarrTest = os.admin.sonarr.test
+  .use(admin)
+  .handler(({ input }) => testSonarr(input.url, input.apiKey));

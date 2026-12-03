@@ -4383,3 +4383,51 @@ msgstr "Based on {0}"
 #: apps/web/src/components/titles/title-seasons.tsx
 msgid "Season {n} · {arc}"
 msgstr "Season {n} · {arc}"
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Connected to Sonarr {0}"
+msgstr "Connected to Sonarr {0}"
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Couldn't connect"
+msgstr "Couldn't connect"
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Sonarr connection saved"
+msgstr "Sonarr connection saved"
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Sonarr disconnected"
+msgstr "Sonarr disconnected"
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Failed to save the Sonarr connection"
+msgstr "Failed to save the Sonarr connection"
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Optional. Lets shows that are in your Sonarr be arranged with TheTVDB's seasons (often the best order for anime), from \"Group seasons by…\" on the show's page."
+msgstr "Optional. Lets shows that are in your Sonarr be arranged with TheTVDB's seasons (often the best order for anime), from \"Group seasons by…\" on the show's page."
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Address"
+msgstr "Address"
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "API key"
+msgstr "API key"
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Saved (type to replace it)"
+msgstr "Saved (type to replace it)"
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Sonarr → Settings → General"
+msgstr "Sonarr → Settings → General"
+
+#: apps/web/src/components/settings/sonarr-section.tsx
+msgid "Test"
+msgstr "Test"
+
+#: apps/web/src/components/titles/season-order-menu.tsx
+msgid "Seasons numbered as on TheTVDB, read from your Sonarr."
+msgstr "Seasons numbered as on TheTVDB, read from your Sonarr."

@@ -81,6 +81,11 @@ export const implementedRouter = {
     purgeMetadataCache: admin.purgeMetadataCache,
     purgeImageCache: admin.purgeImageCache,
     systemHealth: admin.systemHealth,
+    sonarr: {
+      get: admin.sonarrGet,
+      update: admin.sonarrUpdate,
+      test: admin.sonarrTest,
+    },
   },
   imports: {
     parseFile: imports.parseFile,

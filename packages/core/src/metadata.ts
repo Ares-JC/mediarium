@@ -61,6 +61,13 @@ import {
 import { getMetadataLanguageChangedAt } from "./metadata-language";
 import { generateProviderUrl } from "./providers";
 import {
+  findSonarrSeries,
+  getSonarrConfig,
+  getSonarrEpisodes,
+  logSonarrError,
+  matchSonarrToTmdb,
+} from "./sonarr";
+import {
   generateEpisodeThumbHash,
   generateSeasonThumbHash,
   generateTitleBackdropThumbHash,
@@ -616,12 +623,20 @@ export function applyEpisodeGroup(
 
   if (grouped.length === 0) return tmdbSeasons;
 
-  // Keep anything the group doesn't cover (e.g. episodes newer than the group) visible.
+  // Keep anything the group doesn't cover visible: whole seasons it leaves out stay as they are,
+  // and newer regular episodes (a show still airing after the group was made) join its last season.
+  const lastGrouped = grouped[grouped.length - 1];
   for (const season of tmdbSeasons) {
     const leftover = season.episodes.filter(
       (ep) => !used.has(`${season.seasonNumber}:${ep.episodeNumber}`),
     );
-    if (leftover.length > 0 && leftover.length === season.episodes.length) grouped.push(season);
+    if (leftover.length === 0) continue;
+    if (leftover.length === season.episodes.length) grouped.push(season);
+    else if (season.seasonNumber > 0 && lastGrouped) {
+      for (const ep of leftover) {
+        lastGrouped.episodes.push({ ...ep, episodeNumber: lastGrouped.episodes.length + 1 });
+      }
+    }
   }
   return grouped;
 }
@@ -645,24 +660,85 @@ function fetchSeasonsFromDb(titleId: string): Season[] {
   return group ? applyEpisodeGroup(titleId, tmdbSeasons, group) : tmdbSeasons;
 }
 
+/** ID of the ordering built from Sonarr (TVDB numbering), next to TMDB's episode groups. */
+export const SONARR_GROUP_ID = "sonarr";
+const SONARR_GROUP_NAME = "TVDB (Sonarr)";
+
+type TitleRow = NonNullable<ReturnType<typeof getTitleById>>;
+
+/** The show's TVDB seasons as Sonarr has them, paired with TMDB's episodes. */
+async function sonarrSeasons(title: TitleRow) {
+  const series = await findSonarrSeries({ tvdbId: title.tvdbId, tmdbId: title.tmdbId });
+  if (!series) return null;
+  const sonarrEpisodes = await getSonarrEpisodes(series.id);
+  const tmdbEpisodes = fetchTmdbSeasonsFromDb(title.id).flatMap((season) =>
+    season.episodes.map((ep) => ({
+      seasonNumber: season.seasonNumber,
+      episodeNumber: ep.episodeNumber,
+      airDate: ep.airDate,
+    })),
+  );
+  return matchSonarrToTmdb(sonarrEpisodes, tmdbEpisodes);
+}
+
+/** The Sonarr option for the orderings list, or null (not connected, not in Sonarr, error). */
+async function sonarrOrderSummary(title: TitleRow) {
+  if (!getSonarrConfig()) return null;
+  try {
+    const seasons = await sonarrSeasons(title);
+    if (!seasons || seasons.length === 0) return null;
+    return {
+      id: SONARR_GROUP_ID,
+      name: SONARR_GROUP_NAME,
+      type: 1,
+      seasonCount: seasons.length,
+      episodeCount: seasons.reduce((sum, s) => sum + s.episodes.length, 0),
+      description: "Seasons numbered as on TheTVDB, read from your Sonarr.",
+    };
+  } catch (err) {
+    logSonarrError(`Couldn't read "${title.title}" from Sonarr`, err);
+    return null;
+  }
+}
+
+async function buildSonarrMapping(title: TitleRow): Promise<EpisodeGroupMapping> {
+  const seasons = await sonarrSeasons(title);
+  if (!seasons || seasons.length === 0) throw new Error("This show isn't in Sonarr");
+  return {
+    id: SONARR_GROUP_ID,
+    name: SONARR_GROUP_NAME,
+    seasons: seasons.map((s) => ({
+      name: `Season ${s.seasonNumber}`,
+      order: s.seasonNumber,
+      episodes: s.episodes,
+    })),
+  };
+}
+
 /** The alternative season orderings TMDB has for a show, and which one is in use. */
 export async function listEpisodeGroups(titleId: string) {
   const title = getTitleById(titleId);
   if (!title || title.type !== "tv") return { current: null, groups: [] };
-  const groups = await getTvEpisodeGroups(title.tmdbId);
+  const [groups, sonarr] = await Promise.all([
+    getTvEpisodeGroups(title.tmdbId),
+    sonarrOrderSummary(title),
+  ]);
   const tmdbSeasons = fetchTmdbSeasonsFromDb(titleId).filter((s) => s.seasonNumber > 0);
   return {
     current: title.episodeGroup
       ? { id: title.episodeGroup.id, name: title.episodeGroup.name }
       : null,
-    groups: groups.map((g) => ({
-      id: g.id,
-      name: g.name,
-      type: g.type,
-      seasonCount: g.group_count,
-      episodeCount: g.episode_count,
-      ...(g.description?.trim() ? { description: g.description.trim() } : {}),
-    })),
+    groups: [
+      ...(sonarr ? [sonarr] : []),
+      ...groups.map((g) => ({
+        id: g.id,
+        name: g.name,
+        type: g.type,
+        seasonCount: g.group_count,
+        episodeCount: g.episode_count,
+        ...(g.description?.trim() ? { description: g.description.trim() } : {}),
+      })),
+    ],
     tmdb: {
       seasonCount: tmdbSeasons.length,
       episodeCount: tmdbSeasons.reduce((sum, s) => sum + s.episodes.length, 0),
@@ -677,6 +753,11 @@ export async function setEpisodeGroup(titleId: string, groupId: string | null) {
   if (!groupId) {
     updateTitleFields(titleId, { episodeGroup: null });
     return { current: null };
+  }
+  if (groupId === SONARR_GROUP_ID) {
+    const mapping = await buildSonarrMapping(title);
+    updateTitleFields(titleId, { episodeGroup: mapping });
+    return { current: { id: mapping.id, name: mapping.name } };
   }
   const details = await getEpisodeGroupDetails(groupId);
   const mapping: EpisodeGroupMapping = {

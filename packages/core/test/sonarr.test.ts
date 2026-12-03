@@ -1,0 +1,55 @@
+import { describe, expect, test } from "vitest";
+
+import { matchSonarrToTmdb } from "../src/sonarr";
+
+const tmdbEp = (seasonNumber: number, episodeNumber: number, airDate: string | null = null) => ({
+  seasonNumber,
+  episodeNumber,
+  airDate,
+});
+const tvdbEp = (seasonNumber: number, episodeNumber: number, airDate?: string) => ({
+  seasonNumber,
+  episodeNumber,
+  airDate,
+});
+
+describe("matchSonarrToTmdb", () => {
+  test("splits TMDB's single season into TVDB's seasons, in order", () => {
+    const tmdb = [1, 2, 3, 4].map((n) => tmdbEp(1, n));
+    const tvdb = [tvdbEp(1, 1), tvdbEp(1, 2), tvdbEp(2, 1), tvdbEp(2, 2)];
+    expect(matchSonarrToTmdb(tvdb, tmdb)).toEqual([
+      { seasonNumber: 1, episodes: [[1, 1], [1, 2]] },
+      { seasonNumber: 2, episodes: [[1, 3], [1, 4]] },
+    ]);
+  });
+
+  test("leaves specials out on both sides", () => {
+    const tmdb = [tmdbEp(0, 1), tmdbEp(1, 1)];
+    const tvdb = [tvdbEp(0, 1), tvdbEp(1, 1)];
+    expect(matchSonarrToTmdb(tvdb, tmdb)).toEqual([{ seasonNumber: 1, episodes: [[1, 1]] }]);
+  });
+
+  test("an episode only TMDB has doesn't shift the rest (matched by air date)", () => {
+    const tmdb = [
+      tmdbEp(1, 1, "2020-01-01"),
+      tmdbEp(1, 2, "2020-01-08"),
+      tmdbEp(1, 3, "2020-01-15"),
+    ];
+    const tvdb = [tvdbEp(1, 1, "2020-01-01"), tvdbEp(1, 2, "2020-01-15")];
+    expect(matchSonarrToTmdb(tvdb, tmdb)).toEqual([
+      { seasonNumber: 1, episodes: [[1, 1], [1, 3]] },
+    ]);
+  });
+
+  test("an episode only TVDB has is skipped", () => {
+    const tmdb = [tmdbEp(1, 1, "2020-01-01"), tmdbEp(1, 2, "2020-01-15")];
+    const tvdb = [
+      tvdbEp(1, 1, "2020-01-01"),
+      tvdbEp(1, 2, "2020-01-08"),
+      tvdbEp(1, 3, "2020-01-15"),
+    ];
+    expect(matchSonarrToTmdb(tvdb, tmdb)).toEqual([
+      { seasonNumber: 1, episodes: [[1, 1], [1, 2]] },
+    ]);
+  });
+});

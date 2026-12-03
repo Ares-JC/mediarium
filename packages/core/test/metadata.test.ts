@@ -313,6 +313,21 @@ describe("applyEpisodeGroup", () => {
     ]);
   });
 
+  test("newer episodes the group doesn't list join its last season", () => {
+    const result = applyEpisodeGroup("t1", tmdbSeasons, {
+      id: "g1",
+      name: "Seasons",
+      seasons: [{ name: "Part 1", order: 1, episodes: [[1, 1], [1, 2]] }],
+    });
+    expect(result).toHaveLength(1);
+    expect(result[0].episodes.map((e) => [e.id, e.episodeNumber])).toEqual([
+      ["e1", 1],
+      ["e2", 2],
+      ["e3", 3],
+      ["e4", 4],
+    ]);
+  });
+
   test("falls back to TMDB seasons when the group matches nothing", () => {
     const result = applyEpisodeGroup("t1", tmdbSeasons, {
       id: "g1",

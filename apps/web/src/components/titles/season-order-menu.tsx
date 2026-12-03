@@ -16,6 +16,8 @@ import { orpc } from "@/lib/orpc/client";
 import { useTitleContext } from "./title-context";
 
 const TMDB_ORDER = "tmdb";
+/** Ordering built from Sonarr (TVDB numbering); see SONARR_GROUP_ID on the server. */
+const SONARR_ORDER = "sonarr";
 
 /** Admins can change how a show's seasons are grouped (titles are shared by every user). */
 export function useCanChangeSeasonOrder() {
@@ -91,6 +93,7 @@ export function SeasonOrderDialog({
     name: string;
     kind: string;
     stats: string | null;
+    source: string;
     basedOn: string | null;
     description?: string;
   }[] = [
@@ -98,6 +101,7 @@ export function SeasonOrderDialog({
       id: TMDB_ORDER,
       name: t`TMDB seasons (default)`,
       kind: t`The usual seasons, as listed on TMDB.`,
+      source: "TMDB",
       stats: data?.tmdb ? counts(data.tmdb.seasonCount, data.tmdb.episodeCount) : null,
       basedOn: null,
     },
@@ -106,8 +110,12 @@ export function SeasonOrderDialog({
       name: groupName(group.name),
       kind: typeLabels[group.type] ?? "",
       stats: counts(group.seasonCount, group.episodeCount),
+      source: group.id === SONARR_ORDER ? "Sonarr" : "TMDB",
       basedOn: basedOnSource(`${group.name} ${group.description ?? ""}`),
-      description: group.description,
+      description:
+        group.id === SONARR_ORDER
+          ? t`Seasons numbered as on TheTVDB, read from your Sonarr.`
+          : group.description,
     })),
   ];
 
@@ -162,7 +170,7 @@ export function SeasonOrderDialog({
                   <span className="min-w-0 flex-1 space-y-1.5">
                     <span className="flex flex-wrap items-center gap-1.5">
                       <span className="font-medium">{option.name}</span>
-                      <SourceChip label="TMDB" />
+                      <SourceChip label={option.source} />
                       {option.basedOn && (
                         <SourceChip label={t`Based on ${option.basedOn}`} subtle={true} />
                       )}
