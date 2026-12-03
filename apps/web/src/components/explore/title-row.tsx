@@ -1,8 +1,10 @@
 import { useRef } from "react";
 
+import { RowHeading } from "@/components/explore/row-heading";
 import { TitleCard } from "@/components/title-card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
+import type { ExploreList } from "@/lib/explore-lists";
 import { useHideInLibrary, withoutLibraryTitles } from "@/lib/explore-prefs";
 
 const noop = () => {};
@@ -22,6 +24,8 @@ interface TitleRowItem {
 interface TitleRowProps {
   heading: string;
   icon: React.ReactNode;
+  /** Full list the heading opens ("See all"). */
+  list?: ExploreList;
   items: TitleRowItem[];
   userStatuses?: Record<string, "in_watchlist" | "watching" | "caught_up" | "completed">;
   episodeProgress?: Record<string, { watched: number; total: number }>;
@@ -34,6 +38,7 @@ interface TitleRowProps {
 export function TitleRow({
   heading,
   icon,
+  list,
   items,
   userStatuses,
   episodeProgress,
@@ -63,10 +68,7 @@ export function TitleRow({
 
   return (
     <section className="space-y-4">
-      <div className="flex items-center gap-2">
-        {icon}
-        <h2 className="font-display text-2xl tracking-tight sm:text-[1.75rem] text-balance">{heading}</h2>
-      </div>
+      <RowHeading heading={heading} icon={icon} list={list} />
       <ScrollArea scrollFade hideScrollbar className="-mx-6 sm:-mx-2" scrollRef={scrollRef}>
         <div className="flex gap-4 px-6 py-2 sm:px-2">
           {visibleItems.map((item, i) => (

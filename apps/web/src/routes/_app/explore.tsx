@@ -1,10 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
-import { IconDeviceTv, IconFlame, IconMovie } from "@tabler/icons-react";
+import { IconDeviceTv, IconFlame, IconMovie, IconSparkles } from "@tabler/icons-react";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo } from "react";
 
 import { DiscoverSection } from "@/components/explore/discover-section";
+import { ExploreListPage } from "@/components/explore/explore-list-page";
 import { FilterableTitleRow } from "@/components/explore/filterable-title-row";
 import { HeroBanner } from "@/components/explore/hero-banner";
 import { TitleRow } from "@/components/explore/title-row";
@@ -12,9 +13,15 @@ import { RouteError } from "@/components/route-error";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { EXPLORE_STALE_MS, setHideInLibrary, uniqueTitles, useHideInLibrary } from "@/lib/explore-prefs";
+import { ANIME_GENRE_ID, type ExploreList, parseExploreList } from "@/lib/explore-lists";
 import { orpc } from "@/lib/orpc/client";
 
 export const Route = createFileRoute("/_app/explore")({
+  // ?list=trending|movies|tv|anime opens that list on its own page ("See all")
+  validateSearch: (search: Record<string, unknown>): { list?: ExploreList } => {
+    const list = parseExploreList(search.list);
+    return list ? { list } : {};
+  },
   staleTime: 60_000,
   loader: async ({ context }) => {
     await Promise.all([
@@ -75,6 +82,18 @@ function mergeMaps<T>(...maps: (Record<string, T> | undefined)[]): Record<string
 }
 
 function ExplorePage() {
+  const { list } = Route.useSearch();
+  return list ? <ExploreListPage list={list} /> : <ExploreHome />;
+}
+
+const ANIME_INPUT = {
+  type: "tv" as const,
+  genreId: ANIME_GENRE_ID,
+  language: "ja",
+  sortBy: "popularity.desc" as const,
+};
+
+function ExploreHome() {
   const { t } = useLingui();
   const {
     data: trendingData,
@@ -99,6 +118,10 @@ function ExplorePage() {
   const { data: popularTvData, isPending: tvPending } = useQuery(
     orpc.discover.popular.queryOptions({ input: { type: "tv" } }),
   );
+  const { data: popularAnimeData } = useQuery({
+    ...orpc.discover.browse.queryOptions({ input: ANIME_INPUT }),
+    staleTime: EXPLORE_STALE_MS,
+  });
   const { data: movieGenreData } = useQuery(
     orpc.discover.genres.queryOptions({ input: { type: "movie" } }),
   );
@@ -123,11 +146,13 @@ function ExplorePage() {
     ...(trendingData?.pages.map((p) => p.userStatuses) ?? []),
     popularMoviesData?.userStatuses,
     popularTvData?.userStatuses,
+    popularAnimeData?.userStatuses,
   );
   const episodeProgress = mergeMaps(
     ...(trendingData?.pages.map((p) => p.episodeProgress) ?? []),
     popularMoviesData?.episodeProgress,
     popularTvData?.episodeProgress,
+    popularAnimeData?.episodeProgress,
   );
 
   return (
@@ -156,6 +181,7 @@ function ExplorePage() {
         <TitleRow
           heading={t`Trending Today`}
           icon={<IconFlame aria-hidden={true} className="text-primary size-5" />}
+          list="trending"
           items={trendingItems}
           userStatuses={userStatuses}
           episodeProgress={episodeProgress}
@@ -169,6 +195,7 @@ function ExplorePage() {
       <FilterableTitleRow
         heading={t`Popular Movies`}
         icon={<IconMovie aria-hidden={true} className="text-primary size-5" />}
+        list="movies"
         mediaType="movie"
         defaultItems={(popularMoviesData?.items ?? []).slice(0, 20)}
         genres={movieGenreData?.genres ?? []}
@@ -179,12 +206,24 @@ function ExplorePage() {
       <FilterableTitleRow
         heading={t`Popular TV Shows`}
         icon={<IconDeviceTv aria-hidden={true} className="text-primary size-5" />}
+        list="tv"
         mediaType="tv"
         defaultItems={(popularTvData?.items ?? []).slice(0, 20)}
         genres={tvGenreData?.genres ?? []}
         userStatuses={userStatuses}
         episodeProgress={episodeProgress}
       />
+
+      {(popularAnimeData?.items.length ?? 0) > 0 && (
+        <TitleRow
+          heading={t`Popular Anime`}
+          icon={<IconSparkles aria-hidden={true} className="text-primary size-5" />}
+          list="anime"
+          items={uniqueTitles(popularAnimeData?.items ?? []).slice(0, 20)}
+          userStatuses={userStatuses}
+          episodeProgress={episodeProgress}
+        />
+      )}
 
       <DiscoverSection />
     </div>

@@ -2,10 +2,12 @@ import { Trans } from "@lingui/react/macro";
 import { skipToken, useInfiniteQuery } from "@tanstack/react-query";
 import { useMemo, useRef, useState } from "react";
 
+import { RowHeading } from "@/components/explore/row-heading";
 import { TitleCard, TitleCardSkeleton } from "@/components/title-card";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
+import type { ExploreList } from "@/lib/explore-lists";
 import { EXPLORE_STALE_MS, uniqueTitles, useHideInLibrary, withoutLibraryTitles } from "@/lib/explore-prefs";
 import { orpc } from "@/lib/orpc/client";
 
@@ -33,6 +35,8 @@ const EMPTY_PROGRESS: Record<string, { watched: number; total: number }> = {};
 interface FilterableTitleRowProps {
   heading: string;
   icon: React.ReactNode;
+  /** Full list the heading opens ("See all"). */
+  list?: ExploreList;
   mediaType: "movie" | "tv";
   defaultItems: TitleRowItem[];
   genres: Genre[];
@@ -43,6 +47,7 @@ interface FilterableTitleRowProps {
 export function FilterableTitleRow({
   heading,
   icon,
+  list,
   mediaType,
   defaultItems,
   genres,
@@ -122,10 +127,7 @@ export function FilterableTitleRow({
 
   return (
     <section className="space-y-4">
-      <div className="flex items-center gap-2">
-        {icon}
-        <h2 className="font-display text-2xl tracking-tight sm:text-[1.75rem] text-balance">{heading}</h2>
-      </div>
+      <RowHeading heading={heading} icon={icon} list={list} />
 
       {/* Genre chips */}
       <ScrollArea scrollFade hideScrollbar>

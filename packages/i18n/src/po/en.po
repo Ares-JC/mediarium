@@ -4431,3 +4431,39 @@ msgstr "Test"
 #: apps/web/src/components/titles/season-order-menu.tsx
 msgid "Seasons numbered as on TheTVDB, read from your Sonarr."
 msgstr "Seasons numbered as on TheTVDB, read from your Sonarr."
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "What everyone is watching right now."
+msgstr "What everyone is watching right now."
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "The most popular movies on TMDB."
+msgstr "The most popular movies on TMDB."
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "The most popular shows on TMDB."
+msgstr "The most popular shows on TMDB."
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "Popular Anime"
+msgstr "Popular Anime"
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "The most popular Japanese animated shows."
+msgstr "The most popular Japanese animated shows."
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "Trending"
+msgstr "Trending"
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "Lists"
+msgstr "Lists"
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "No titles found."
+msgstr "No titles found."
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "That's the whole list."
+msgstr "That's the whole list."
