@@ -101,7 +101,7 @@ describe("refreshTvChildren", () => {
 
     // No specials stored yet, so season 0 is fetched along with season 3
     expect(mockGetTvSeasonDetails).toHaveBeenCalledTimes(2);
-    expect(mockGetTvSeasonDetails.mock.calls.map((c) => c[1])).toEqual([0, 3]);
+    expect(mockGetTvSeasonDetails.mock.calls.map((c) => (c as unknown[])[1])).toEqual([0, 3]);
   });
 
   test("onlySeasons doesn't refetch specials already stored", async () => {
