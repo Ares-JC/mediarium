@@ -4483,3 +4483,31 @@ msgstr "Sonarr rechazó la clave de API"
 #: apps/web/src/components/settings/sonarr-section.tsx
 msgid "Enter the address and the API key"
 msgstr "Escribe la dirección y la clave de API"
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "Trending now"
+msgstr "En tendencia"
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "Popular"
+msgstr "Populares"
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "Best rated"
+msgstr "Mejor valoradas"
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "The anime everyone is watching: popular shows that started this year or last."
+msgstr "El anime del momento: los más populares que empezaron este año o el anterior."
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "What's being watched and talked about the most today."
+msgstr "Lo más visto y comentado hoy."
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "Popular on TMDB right now, new and old."
+msgstr "Lo más popular en TMDB ahora, nuevo y antiguo."
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "The highest rated of all time."
+msgstr "Las mejor valoradas de todos los tiempos."

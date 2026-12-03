@@ -4483,3 +4483,31 @@ msgstr "Sonarr rejected the API key"
 #: apps/web/src/components/settings/sonarr-section.tsx
 msgid "Enter the address and the API key"
 msgstr "Enter the address and the API key"
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "Trending now"
+msgstr "Trending now"
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "Popular"
+msgstr "Popular"
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "Best rated"
+msgstr "Best rated"
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "The anime everyone is watching: popular shows that started this year or last."
+msgstr "The anime everyone is watching: popular shows that started this year or last."
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "What's being watched and talked about the most today."
+msgstr "What's being watched and talked about the most today."
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "Popular on TMDB right now, new and old."
+msgstr "Popular on TMDB right now, new and old."
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "The highest rated of all time."
+msgstr "The highest rated of all time."

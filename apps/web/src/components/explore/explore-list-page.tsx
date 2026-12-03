@@ -9,11 +9,12 @@ import {
 } from "@tabler/icons-react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 import { TitleGrid } from "@/components/dashboard/title-grid";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
 import { ANIME_GENRE_ID, EXPLORE_LISTS, type ExploreList } from "@/lib/explore-lists";
 import {
@@ -43,6 +44,8 @@ interface Page {
   totalPages: number;
 }
 
+type ListMode = "trending" | "popular" | "top";
+
 const nextPage = (last: { page: number; totalPages: number }) =>
   last.page < last.totalPages ? last.page + 1 : undefined;
 
@@ -58,18 +61,18 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
         icon: <IconFlame aria-hidden={true} className="text-primary size-7" />,
       },
       movies: {
-        title: t`Popular Movies`,
-        description: t`The most popular movies on TMDB.`,
+        title: t`Movies`,
+        description: "",
         icon: <IconMovie aria-hidden={true} className="text-primary size-7" />,
       },
       tv: {
-        title: t`Popular TV Shows`,
-        description: t`The most popular shows on TMDB.`,
+        title: t`TV Shows`,
+        description: "",
         icon: <IconDeviceTv aria-hidden={true} className="text-primary size-7" />,
       },
       anime: {
-        title: t`Popular Anime`,
-        description: t`The most popular Japanese animated shows.`,
+        title: t`Anime`,
+        description: "",
         icon: <IconSparkles aria-hidden={true} className="text-primary size-7" />,
       },
     };
@@ -80,44 +83,78 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
     anime: t`Anime`,
   };
 
-  // One query per kind of list; only the one on screen runs
+  // Movies, shows and anime can be seen three ways: what's hot right now, popular, or best rated
+  const [mode, setMode] = useState<ListMode>("trending");
+  const mediaType = list === "movies" ? ("movie" as const) : ("tv" as const);
+  const thisYear = new Date().getFullYear();
+
+  // One query per source; only the one on screen runs
   const trendingQuery = useInfiniteQuery(
     orpc.discover.trending.infiniteOptions({
-      input: (page: number) => ({ type: "all" as const, page }),
+      input: (page: number) => ({
+        type: list === "trending" ? ("all" as const) : mediaType,
+        page,
+      }),
       initialPageParam: 1,
       getNextPageParam: nextPage,
-      enabled: list === "trending",
+      enabled: list === "trending" || ((list === "movies" || list === "tv") && mode === "trending"),
       staleTime: EXPLORE_STALE_MS,
     }),
   );
   const popularQuery = useInfiniteQuery(
     orpc.discover.popular.infiniteOptions({
-      input: (page: number) => ({ type: list === "movies" ? ("movie" as const) : ("tv" as const), page }),
+      input: (page: number) => ({ type: mediaType, page }),
       initialPageParam: 1,
       getNextPageParam: nextPage,
-      enabled: list === "movies" || list === "tv",
+      enabled: (list === "movies" || list === "tv") && mode === "popular",
       staleTime: EXPLORE_STALE_MS,
     }),
   );
-  const animeQuery = useInfiniteQuery(
+  // Anime (any mode) and "best rated" use TMDB's discover filters
+  const browseQuery = useInfiniteQuery(
     orpc.discover.browse.infiniteOptions({
-      input: (page: number) => ({
-        type: "tv" as const,
-        genreId: ANIME_GENRE_ID,
-        language: "ja",
-        sortBy: "popularity.desc" as const,
-        page,
-      }),
+      input: (page: number) =>
+        list === "anime"
+          ? {
+              type: "tv" as const,
+              genreId: ANIME_GENRE_ID,
+              language: "ja",
+              sortBy: mode === "top" ? ("vote_average.desc" as const) : ("popularity.desc" as const),
+              // "Trending" anime: the popular ones that started this year or last
+              ...(mode === "trending" ? { yearMin: thisYear - 1 } : {}),
+              page,
+            }
+          : { type: mediaType, sortBy: "vote_average.desc" as const, page },
       initialPageParam: 1,
       getNextPageParam: nextPage,
-      enabled: list === "anime",
+      enabled: list === "anime" || mode === "top",
       staleTime: EXPLORE_STALE_MS,
     }),
   );
   const query =
-    list === "trending" ? trendingQuery : list === "anime" ? animeQuery : popularQuery;
+    list === "trending"
+      ? trendingQuery
+      : list === "anime" || mode === "top"
+        ? browseQuery
+        : mode === "popular"
+          ? popularQuery
+          : trendingQuery;
   const pages: Page[] = (query.data?.pages ?? []) as Page[];
   const { fetchNextPage, hasNextPage, isFetchingNextPage, isFetchNextPageError, isPending } = query;
+
+  const modeLabels: Record<ListMode, string> = {
+    trending: t`Trending now`,
+    popular: t`Popular`,
+    top: t`Best rated`,
+  };
+  const modeHints: Record<ListMode, string> = {
+    trending:
+      list === "anime"
+        ? t`The anime everyone is watching: popular shows that started this year or last.`
+        : t`What's being watched and talked about the most today.`,
+    popular: t`Popular on TMDB right now, new and old.`,
+    top: t`The highest rated of all time.`,
+  };
 
   const sentinelRef = useInfiniteScroll({
     fetchNextPage: () => void fetchNextPage(),
@@ -140,7 +177,9 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
   }, [pages]);
   const visibleItems = withoutLibraryTitles(items, hideInLibrary, (item) => item.userStatus);
 
-  const { title, description, icon } = meta[list];
+  const { title, icon } = meta[list];
+  // Movies, shows and anime: the description explains the selected view
+  const description = list === "trending" ? meta.trending.description : modeHints[mode];
 
   return (
     <div className="space-y-6">
@@ -178,6 +217,24 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
             </Link>
           ))}
         </nav>
+
+        {list !== "trending" && (
+          <div>
+            <ToggleGroup
+              value={[mode]}
+              onValueChange={(values) =>
+                setMode((values.find((v) => v !== mode) as ListMode | undefined) ?? mode)
+              }
+              variant="outline"
+            >
+              {(["trending", "popular", "top"] as const).map((m) => (
+                <ToggleGroupItem key={m} value={m}>
+                  {modeLabels[m]}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center justify-end gap-3">
           <label className="flex w-fit cursor-pointer items-center gap-2">
