@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import {
+  IconArrowsSort,
   IconCheck,
   IconChecks,
   IconChevronDown,
@@ -7,8 +8,6 @@ import {
   IconDots,
   IconListNumbers,
   IconRotate,
-  IconSortAscendingNumbers,
-  IconSortDescendingNumbers,
 } from "@tabler/icons-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
@@ -193,19 +192,13 @@ export function TitleSeasons({
         <div className="flex items-center gap-2">
           <Button
             variant="outline"
-            size="sm"
+            size="icon"
             onClick={toggleOrder}
+            aria-label={newestFirst ? t`Newest season first` : t`First season first`}
             title={newestFirst ? t`Newest season first` : t`First season first`}
-            className="gap-1.5"
+            className={newestFirst ? "text-primary border-primary/40" : ""}
           >
-            {newestFirst ? (
-              <IconSortDescendingNumbers aria-hidden={true} />
-            ) : (
-              <IconSortAscendingNumbers aria-hidden={true} />
-            )}
-            <span className="hidden sm:inline">
-              {newestFirst ? t`Newest first` : t`Oldest first`}
-            </span>
+            <IconArrowsSort aria-hidden={true} />
           </Button>
         {showMenu && (
           <DropdownMenu modal={false}>
