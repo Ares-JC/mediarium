@@ -285,7 +285,7 @@ export function getEpisodesNeedingStillHash(seasonIds: string[]) {
 
 // ─── Availability ────────────────────────────────────────────────────
 
-export function getAvailabilityOffersForTitle(titleId: string) {
+export function getAvailabilityOffersForTitle(titleId: string, region?: string) {
   return db
     .select({
       platformId: platforms.id,
@@ -293,11 +293,21 @@ export function getAvailabilityOffersForTitle(titleId: string) {
       logoPath: platforms.logoPath,
       urlTemplate: platforms.urlTemplate,
       offerType: titleAvailability.offerType,
+      watchUrl: titleAvailability.watchUrl,
     })
     .from(titleAvailability)
     .innerJoin(platforms, eq(titleAvailability.platformId, platforms.id))
-    .where(eq(titleAvailability.titleId, titleId))
+    .where(
+      region
+        ? and(eq(titleAvailability.titleId, titleId), eq(titleAvailability.region, region))
+        : eq(titleAvailability.titleId, titleId),
+    )
     .all();
+}
+
+/** Forget when "Where to watch" was last checked, so every title is fetched again. */
+export function resetAvailabilityChecks() {
+  db.update(titles).set({ availabilityCheckedAt: null }).run();
 }
 
 // ─── Recommendations ─────────────────────────────────────────────────

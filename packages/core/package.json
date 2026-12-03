@@ -15,10 +15,11 @@
     "./display-status": "./src/display-status.ts",
     "./export": "./src/export.ts",
     "./image-cache": "./src/image-cache.ts",
-    "./library": "./src/library.ts",
     "./imports": "./src/imports/index.ts",
     "./imports/parsers": "./src/imports/parsers.ts",
     "./integrations": "./src/integrations.ts",
+    "./justwatch": "./src/justwatch.ts",
+    "./library": "./src/library.ts",
     "./lists": "./src/lists.ts",
     "./metadata": "./src/metadata.ts",
     "./metadata-language": "./src/metadata-language.ts",
@@ -32,6 +33,7 @@
     "./thumbhash": "./src/thumbhash.ts",
     "./tracking": "./src/tracking.ts",
     "./update-check": "./src/update-check.ts",
+    "./watch-region": "./src/watch-region.ts",
     "./webhooks": "./src/webhooks.ts"
   },
   "scripts": {

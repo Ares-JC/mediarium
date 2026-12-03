@@ -4595,3 +4595,51 @@ msgstr "You've seen all of these. Nice!"
 #: apps/web/src/components/titles/title-recommendations.tsx
 msgid "Show {hiddenCount} more"
 msgstr "Show {hiddenCount} more"
+
+#: apps/web/src
+msgid "Country saved"
+msgstr "Country saved"
+
+#: apps/web/src
+msgid "Where to watch is updating in the background; other titles update when opened."
+msgstr "Where to watch is updating in the background; other titles update when opened."
+
+#: apps/web/src
+msgid "Failed to save the country"
+msgstr "Failed to save the country"
+
+#: apps/web/src
+msgid "Peru"
+msgstr "Peru"
+
+#: apps/web/src
+msgid "Mexico"
+msgstr "Mexico"
+
+#: apps/web/src
+msgid "Argentina"
+msgstr "Argentina"
+
+#: apps/web/src
+msgid "Chile"
+msgstr "Chile"
+
+#: apps/web/src
+msgid "Colombia"
+msgstr "Colombia"
+
+#: apps/web/src
+msgid "Spain"
+msgstr "Spain"
+
+#: apps/web/src
+msgid "United States"
+msgstr "United States"
+
+#: apps/web/src
+msgid "Where to watch: country"
+msgstr "Where to watch: country"
+
+#: apps/web/src
+msgid "Which streaming services show up for each title, with a direct link to it on each service. Applies to every user."
+msgstr "Which streaming services show up for each title, with a direct link to it on each service. Applies to every user."

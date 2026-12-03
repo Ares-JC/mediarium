@@ -3,7 +3,6 @@ import type { z } from "zod";
 
 import { AppErrorCode } from "@sofa/api/errors";
 import type { DiscoverInput } from "@sofa/api/schemas";
-import { WATCH_REGION } from "@sofa/config";
 import { getTitleById } from "@sofa/db/queries/title";
 import {
   discover,
@@ -26,6 +25,7 @@ import { ensureBrowseTitlesExist } from "./metadata";
 import { ensureBrowsePersonsExist } from "./person";
 import { getPlatformTmdbIds } from "./platforms";
 import { getDisplayStatusesByTitleIds, getEpisodeProgressByTitleIds } from "./tracking";
+import { getWatchRegion } from "./watch-region";
 
 // ─── Paging helpers ───────────────────────────────────────────
 
@@ -437,7 +437,7 @@ export function buildDiscoverParams(
 
 export async function browseCatalog(userId: string, input: DiscoverFilters) {
   const platformTmdbIds = input.platformId ? getPlatformTmdbIds(input.platformId) : [];
-  const params = buildDiscoverParams(input, platformTmdbIds, WATCH_REGION);
+  const params = buildDiscoverParams(input, platformTmdbIds, getWatchRegion());
 
   const data = await discover(input.type, params, input.page);
   const baseItems = listResults(data)

@@ -1,0 +1,1 @@
+ALTER TABLE `titleAvailability` ADD `watchUrl` text;

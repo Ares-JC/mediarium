@@ -247,6 +247,11 @@ export const CreateIntegrationInput = z
 
 // ─── Admin inputs ──────────────────────────────────────────────
 
+export const WatchRegionSchema = z
+  .string()
+  .regex(/^[A-Za-z]{2}$/)
+  .describe("Country (ISO 3166-1 code, e.g. PE) for where to watch: services and direct links");
+
 export const MetadataLanguageSchema = z
   .enum(["en-US", "es-ES", "es-MX"])
   .describe(
@@ -275,6 +280,7 @@ export const AdminSettingsOutput = z
     }),
     metadata: z.object({
       language: MetadataLanguageSchema,
+      region: WatchRegionSchema,
     }),
   })
   .meta({ description: "Combined admin settings for registration, update checks, and telemetry" });
@@ -290,7 +296,12 @@ export const AdminSettingsUpdateInput = z
     telemetry: z
       .object({ enabled: z.boolean().describe("Whether anonymous telemetry is enabled") })
       .optional(),
-    metadata: z.object({ language: MetadataLanguageSchema }).optional(),
+    metadata: z
+      .object({
+        language: MetadataLanguageSchema.optional(),
+        region: WatchRegionSchema.optional(),
+      })
+      .optional(),
   })
   .meta({ description: "Partial update to admin settings" });
 

@@ -60,6 +60,7 @@ import {
 } from "./image-cache";
 import { getMetadataLanguage, getMetadataLanguageChangedAt } from "./metadata-language";
 import { generateProviderUrl, providerSearchName } from "./providers";
+import { getWatchRegion } from "./watch-region";
 import {
   findSonarrSeries,
   getSonarrConfig,
@@ -1054,7 +1055,7 @@ function readAvailability(
   titleName: string,
   userPlatformIds?: Set<string>,
 ): AvailabilityOffer[] {
-  const raw = getAvailabilityOffersForTitle(titleId);
+  const raw = getAvailabilityOffersForTitle(titleId, getWatchRegion());
 
   // Group by platformId to deduplicate
   const byPlatform = new Map<string, (typeof raw)[number][]>();
@@ -1083,7 +1084,7 @@ function readAvailability(
         providerName: best.providerName,
         logoPath: tmdbImageUrl(best.logoPath, "logos"),
         offerType: "stream",
-        watchUrl: generateProviderUrl(best.urlTemplate, titleName),
+        watchUrl: best.watchUrl ?? generateProviderUrl(best.urlTemplate, titleName),
         isUserSubscribed: userPlatformIds ? userPlatformIds.has(platformId) : false,
       });
     }
@@ -1098,7 +1099,7 @@ function readAvailability(
         providerName: best.providerName,
         logoPath: tmdbImageUrl(best.logoPath, "logos"),
         offerType: "purchase",
-        watchUrl: generateProviderUrl(best.urlTemplate, titleName),
+        watchUrl: best.watchUrl ?? generateProviderUrl(best.urlTemplate, titleName),
         isUserSubscribed: userPlatformIds ? userPlatformIds.has(platformId) : false,
       });
     }

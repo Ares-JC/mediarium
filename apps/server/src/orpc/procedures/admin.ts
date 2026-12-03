@@ -16,6 +16,7 @@ import {
   purgeMetadataCache as purgeMetadataFn,
 } from "@sofa/core/cache";
 import { changeMetadataLanguage, getMetadataLanguage } from "@sofa/core/metadata-language";
+import { changeWatchRegion, getWatchRegion } from "@sofa/core/watch-region";
 import { getSetting, setSetting } from "@sofa/core/settings";
 import { getSonarrSettings, saveSonarrSettings, testSonarr } from "@sofa/core/sonarr";
 import { getSystemHealth } from "@sofa/core/system-health";
@@ -56,6 +57,7 @@ export const settingsGet = os.admin.settings.get.use(admin).handler(() => {
     },
     metadata: {
       language: getMetadataLanguage(),
+      region: getWatchRegion(),
     },
   };
 });
@@ -70,9 +72,13 @@ export const settingsUpdate = os.admin.settings.update.use(admin).handler(({ inp
   if (input.telemetry) {
     setSetting("telemetryEnabled", String(input.telemetry.enabled));
   }
-  if (input.metadata && changeMetadataLanguage(input.metadata.language)) {
+  if (input.metadata?.language && changeMetadataLanguage(input.metadata.language)) {
     // Re-download library titles in the new language now rather than waiting for tonight.
     triggerCronJob("nightlyRefreshLibrary");
+  }
+  if (input.metadata?.region && changeWatchRegion(input.metadata.region)) {
+    // Fetch the new country's services for the library now
+    triggerCronJob("refreshAvailability");
   }
 });
 

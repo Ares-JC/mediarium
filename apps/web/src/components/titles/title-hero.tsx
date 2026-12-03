@@ -323,11 +323,7 @@ function AmbientGlow({ palette }: { palette: ColorPalette | null }) {
 function TitleHeading({ title, englishTitle }: { title: string; englishTitle?: string | null }) {
   const split = splitTitle(title, englishTitle);
   return (
-    <h1
-      className={`font-display text-[1.625rem] leading-tight tracking-tight text-balance md:text-6xl md:leading-none ${
-        split ? "pb-2 md:pb-4" : ""
-      }`}
-    >
+    <h1 className="font-display pb-2 text-[1.625rem] leading-tight tracking-tight text-balance md:pb-4 md:text-6xl md:leading-none">
       {split ? (
         <>
           <span className="text-primary mb-1.5 block font-sans text-sm leading-snug font-semibold tracking-[0.12em] uppercase md:mb-3 md:text-xl">

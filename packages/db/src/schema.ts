@@ -311,6 +311,8 @@ export const titleAvailability = sqliteTable(
       enum: ["flatrate", "rent", "buy", "free", "ads"],
     }).notNull(),
     region: text("region").notNull().default("US"),
+    /** Direct link to the title on this service (from JustWatch); null = use its search page. */
+    watchUrl: text("watchUrl"),
     lastFetchedAt: int("lastFetchedAt", { mode: "timestamp" }),
   },
   (table) => [
