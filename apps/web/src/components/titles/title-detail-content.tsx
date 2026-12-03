@@ -44,7 +44,7 @@ export function TitleDetailContent({
           <TitleAvailability availability={availability} />
         </TitleHero>
 
-        {title.type === "tv" && seasons.length > 0 && <TitleSeasons />}
+        {title.type === "tv" && seasons.length > 0 && <TitleSeasons anime={isAnimeTitle(title)} />}
 
         <TitleCast cast={cast} titleType={title.type} />
 
@@ -53,5 +53,16 @@ export function TitleDetailContent({
 
       <TitleRecommendations titleId={title.id} />
     </div>
+  );
+}
+
+/** Genre names are saved in the metadata language: "Animation", "Animación"… */
+const ANIMATION_GENRES = new Set(["animation", "animación", "animação", "animazione", "anime"]);
+
+/** Japanese animation: Animation genre plus Japanese original language. */
+function isAnimeTitle(title: ResolvedTitle) {
+  return (
+    title.originalLanguage === "ja" &&
+    title.genres.some((genre) => ANIMATION_GENRES.has(genre.trim().toLowerCase()))
   );
 }

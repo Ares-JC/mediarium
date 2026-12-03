@@ -74,8 +74,11 @@ type SeasonConfirm = { season: Season; action: "watch" | "unwatch" } | null;
 
 export function TitleSeasons({
   seasons: streamedSeasons,
+  anime = false,
 }: {
   seasons?: Season[];
+  /** Anime are known by their running number (#20), however short. */
+  anime?: boolean;
 } = {}) {
   const { t } = useLingui();
   const { seasons, setSeasons, watchingEp } = useTitleContext();
@@ -167,15 +170,12 @@ export function TitleSeasons({
     }
     return map;
   }, [seasons]);
-  /** Running numbers (#1180) only help in long shows such as anime. */
-  const showAbsolute = useMemo(
-    () =>
-      seasons.reduce(
-        (sum, season) => sum + (season.seasonNumber === 0 ? 0 : season.episodes.length),
-        0,
-      ) >= 50,
-    [seasons],
-  );
+  /** Running numbers (#1180): always for anime with more than one season, else long shows. */
+  const showAbsolute = useMemo(() => {
+    const regular = seasons.filter((season) => season.seasonNumber !== 0);
+    const total = regular.reduce((sum, season) => sum + season.episodes.length, 0);
+    return total >= 50 || (anime && (regular.length > 1 || total > 13));
+  }, [seasons, anime]);
   const orderedSeasons = useMemo(() => {
     const rank = (season: Season) =>
       season.seasonNumber === 0 ? -2 : season.name === OTHER_EPISODES ? -1 : 0;
