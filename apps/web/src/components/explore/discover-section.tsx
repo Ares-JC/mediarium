@@ -16,6 +16,7 @@ import {
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
 import { EXPLORE_STALE_MS, uniqueTitles, useHideInLibrary, withoutLibraryTitles } from "@/lib/explore-prefs";
+import { useGenreName } from "@/lib/genres";
 import { orpc } from "@/lib/orpc/client";
 
 const DECADE_PRESETS = [
@@ -56,6 +57,7 @@ const LANGUAGE_OPTIONS = [
 
 export function DiscoverSection() {
   const { t } = useLingui();
+  const genreName = useGenreName();
 
   const [type, setType] = useState<"movie" | "tv">("movie");
   const [genreId, setGenreId] = useState<number | undefined>(undefined);
@@ -238,7 +240,7 @@ export function DiscoverSection() {
             <SelectItem value="">{t`All genres`}</SelectItem>
             {genres.map((genre) => (
               <SelectItem key={genre.id} value={String(genre.id)}>
-                {genre.name}
+                {genreName(genre)}
               </SelectItem>
             ))}
           </SelectContent>

@@ -418,11 +418,15 @@ export function buildDiscoverParams(
     "vote_count.gte": "50",
   };
   const dateKey = input.type === "movie" ? "primary_release_date" : "first_air_date";
-  if (input.genreId) params.with_genres = String(input.genreId);
+  if (input.anime) {
+    // Anime = animation (16) made in Japanese, plus the chosen genre if any (both must match)
+    params.with_genres = input.genreId && input.genreId !== 16 ? `16,${input.genreId}` : "16";
+    params.with_original_language = input.language ?? "ja";
+  } else if (input.genreId) params.with_genres = String(input.genreId);
   if (input.yearMin) params[`${dateKey}.gte`] = `${input.yearMin}-01-01`;
   if (input.yearMax) params[`${dateKey}.lte`] = `${input.yearMax}-12-31`;
   if (input.ratingMin != null) params["vote_average.gte"] = String(input.ratingMin);
-  if (input.language) params.with_original_language = input.language;
+  if (input.language && !input.anime) params.with_original_language = input.language;
   if (platformTmdbIds.length > 0) {
     params.with_watch_providers = platformTmdbIds.join("|");
     params.watch_region = watchRegion;

@@ -7,8 +7,9 @@ import { TitleCard, TitleCardSkeleton } from "@/components/title-card";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
-import type { ExploreList } from "@/lib/explore-lists";
+import { ANIME_GENRE_ID as ANIMATION_GENRE_ID, type ExploreList } from "@/lib/explore-lists";
 import { EXPLORE_STALE_MS, uniqueTitles, useHideInLibrary, withoutLibraryTitles } from "@/lib/explore-prefs";
+import { useGenreName } from "@/lib/genres";
 import { orpc } from "@/lib/orpc/client";
 
 interface Genre {
@@ -38,6 +39,10 @@ interface FilterableTitleRowProps {
   /** Full list the heading opens ("See all"). */
   list?: ExploreList;
   mediaType: "movie" | "tv";
+  /** Anime only: genres narrow down Japanese animation. */
+  anime?: boolean;
+  /** Leave anime out (it has its own row). */
+  excludeAnime?: boolean;
   defaultItems: TitleRowItem[];
   genres: Genre[];
   userStatuses?: Record<string, TitleStatus>;
@@ -49,12 +54,15 @@ export function FilterableTitleRow({
   icon,
   list,
   mediaType,
+  anime = false,
+  excludeAnime = false,
   defaultItems,
   genres,
   userStatuses: initialStatuses = EMPTY_STATUSES,
   episodeProgress: initialProgress = EMPTY_PROGRESS,
 }: FilterableTitleRowProps) {
   const [selectedGenre, setSelectedGenre] = useState<number | null>(null);
+  const genreName = useGenreName();
   const scrollRef = useRef<HTMLDivElement>(null);
   const {
     data: discoverData,
@@ -70,6 +78,7 @@ export function FilterableTitleRow({
           ? (pageParam: number) => ({
               type: mediaType,
               genreId: selectedGenre,
+              ...(anime ? { anime: true } : {}),
               page: pageParam,
             })
           : skipToken,
@@ -115,7 +124,7 @@ export function FilterableTitleRow({
   const userStatuses = selectedGenre === null ? initialStatuses : discoverStatuses;
   const hideInLibrary = useHideInLibrary();
   const visibleItems = withoutLibraryTitles(
-    items,
+    excludeAnime ? items.filter((item) => !item.isAnime) : items,
     hideInLibrary,
     (item: TitleRowItem) => userStatuses[item.id],
   );
@@ -132,7 +141,7 @@ export function FilterableTitleRow({
       {/* Genre chips */}
       <ScrollArea scrollFade hideScrollbar>
         <div className="flex gap-2">
-          {genres.map((genre) => (
+          {(anime ? genres.filter((genre) => genre.id !== ANIMATION_GENRE_ID) : genres).map((genre) => (
             <Button
               key={genre.id}
               variant={selectedGenre === genre.id ? "default" : "outline"}
@@ -144,7 +153,7 @@ export function FilterableTitleRow({
                   : "border-border/50 bg-card/50 text-muted-foreground hover:border-primary/20 hover:text-foreground"
               }`}
             >
-              {genre.name}
+              {genreName(genre)}
             </Button>
           ))}
         </div>

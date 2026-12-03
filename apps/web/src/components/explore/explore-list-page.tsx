@@ -175,7 +175,12 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
       }),
     );
   }, [pages]);
-  const visibleItems = withoutLibraryTitles(items, hideInLibrary, (item) => item.userStatus);
+  const visibleItems = withoutLibraryTitles(
+    // Anime has its own list, so it's left out of TV shows
+    list === "tv" ? items.filter((item) => !item.isAnime) : items,
+    hideInLibrary,
+    (item) => item.userStatus,
+  );
 
   const { title, icon } = meta[list];
   // Movies, shows and anime: the description explains the selected view

@@ -119,6 +119,10 @@ export const DiscoverInput = z
       .optional()
       .describe("ISO 639-1 original language code"),
     platformId: z.string().optional().describe("Platform ID to filter by"),
+    anime: z
+      .boolean()
+      .optional()
+      .describe("Only anime: Japanese animation (combined with genreId when given)"),
   })
   .merge(PageParam)
   .meta({ description: "Genre-based discovery filters" });

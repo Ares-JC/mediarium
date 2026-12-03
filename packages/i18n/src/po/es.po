@@ -4531,3 +4531,35 @@ msgstr "Más nuevo primero"
 #: apps/web/src/components/titles/title-seasons.tsx
 msgid "Oldest first"
 msgstr "Desde el inicio"
+
+#: apps/web/src/lib/genres.ts
+msgid "Action & Adventure"
+msgstr "Acción y aventura"
+
+#: apps/web/src/lib/genres.ts
+msgid "Kids"
+msgstr "Infantil"
+
+#: apps/web/src/lib/genres.ts
+msgid "News"
+msgstr "Noticias"
+
+#: apps/web/src/lib/genres.ts
+msgid "Reality"
+msgstr "Reality"
+
+#: apps/web/src/lib/genres.ts
+msgid "Sci-Fi & Fantasy"
+msgstr "Ciencia ficción y fantasía"
+
+#: apps/web/src/lib/genres.ts
+msgid "Soap"
+msgstr "Telenovela"
+
+#: apps/web/src/lib/genres.ts
+msgid "Talk"
+msgstr "Entrevistas"
+
+#: apps/web/src/lib/genres.ts
+msgid "War & Politics"
+msgstr "Bélica y política"

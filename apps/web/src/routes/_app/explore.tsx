@@ -207,6 +207,7 @@ function ExploreHome() {
         heading={t`Popular TV Shows`}
         icon={<IconDeviceTv aria-hidden={true} className="text-primary size-5" />}
         list="tv"
+        excludeAnime={true}
         mediaType="tv"
         defaultItems={(popularTvData?.items ?? []).slice(0, 20)}
         genres={tvGenreData?.genres ?? []}
@@ -215,11 +216,14 @@ function ExploreHome() {
       />
 
       {(popularAnimeData?.items.length ?? 0) > 0 && (
-        <TitleRow
+        <FilterableTitleRow
           heading={t`Popular Anime`}
           icon={<IconSparkles aria-hidden={true} className="text-primary size-5" />}
           list="anime"
-          items={uniqueTitles(popularAnimeData?.items ?? []).slice(0, 20)}
+          mediaType="tv"
+          anime={true}
+          defaultItems={uniqueTitles(popularAnimeData?.items ?? []).slice(0, 20)}
+          genres={tvGenreData?.genres ?? []}
           userStatuses={userStatuses}
           episodeProgress={episodeProgress}
         />
