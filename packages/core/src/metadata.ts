@@ -1150,13 +1150,19 @@ export function backfillEnglishTitle(id: string) {
   titleLanguageChecks.add(id);
   void (async () => {
     try {
-      const details =
-        title.type === "movie"
-          ? await getMovieDetails(title.tmdbId)
-          : await getTvDetails(title.tmdbId);
-      const localized = "title" in details ? details.title : details.name;
+      let englishTitle: string | null | undefined;
+      let localized: string | null | undefined;
+      if (title.type === "movie") {
+        const movie = await getMovieDetails(title.tmdbId);
+        englishTitle = movie.english_title;
+        localized = movie.title;
+      } else {
+        const show = await getTvDetails(title.tmdbId);
+        englishTitle = show.english_title;
+        localized = show.name;
+      }
       updateTitleFields(id, {
-        titleEn: details.english_title ?? "",
+        titleEn: englishTitle ?? "",
         ...(localized?.trim() ? { title: localized } : {}),
       });
     } catch (err) {
