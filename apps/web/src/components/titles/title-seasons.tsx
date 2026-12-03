@@ -232,7 +232,13 @@ export function TitleSeasons({
                 isOpen ? "border-primary/40" : "border-border/50"
               }`}
             >
-              <div className="flex items-center gap-3 p-3.5 sm:gap-4 sm:p-4">
+              {/* Header band: a soft tint of the show's colour, a bit stronger while open, so the
+                  season title stands apart from its episodes below */}
+              <div
+                className={`flex items-center gap-3 p-3.5 transition-colors sm:gap-4 sm:p-4 ${
+                  isOpen ? "bg-primary/[0.09]" : "bg-primary/[0.04] hover:bg-primary/[0.07]"
+                }`}
+              >
                 <button
                   type="button"
                   onClick={() => setOpenSeason(isOpen ? null : season.id)}
@@ -241,7 +247,7 @@ export function TitleSeasons({
                 >
                   <SeasonRing number={number} progress={progressPercent} complete={complete} />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-base leading-snug font-medium text-[color-mix(in_oklch,var(--color-primary)_40%,var(--color-foreground))] sm:text-lg">
+                    <span className="block text-base leading-snug font-medium sm:text-lg">
                       {season.name ?? t`Season ${season.seasonNumber}`}
                     </span>
                     {totalCount > 0 && (
