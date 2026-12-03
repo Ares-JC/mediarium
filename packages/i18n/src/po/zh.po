@@ -4579,3 +4579,19 @@ msgstr ""
 #: apps/web/src/components/titles/title-seasons.tsx
 msgid "{0} only on TVDB"
 msgstr ""
+
+#: apps/web/src/components/titles/title-recommendations.tsx
+msgid "Most relevant"
+msgstr ""
+
+#: apps/web/src/components/titles/title-recommendations.tsx
+msgid "Hide watched"
+msgstr ""
+
+#: apps/web/src/components/titles/title-recommendations.tsx
+msgid "You've seen all of these. Nice!"
+msgstr ""
+
+#: apps/web/src/components/titles/title-recommendations.tsx
+msgid "Show {hiddenCount} more"
+msgstr ""

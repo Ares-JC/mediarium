@@ -4579,3 +4579,19 @@ msgstr "Buscar película"
 #: apps/web/src/components/titles/title-seasons.tsx
 msgid "{0} only on TVDB"
 msgstr "{0} solo en TVDB"
+
+#: apps/web/src/components/titles/title-recommendations.tsx
+msgid "Most relevant"
+msgstr "Más relevantes"
+
+#: apps/web/src/components/titles/title-recommendations.tsx
+msgid "Hide watched"
+msgstr "Ocultar vistas"
+
+#: apps/web/src/components/titles/title-recommendations.tsx
+msgid "You've seen all of these. Nice!"
+msgstr "Ya viste todas estas. ¡Bien!"
+
+#: apps/web/src/components/titles/title-recommendations.tsx
+msgid "Show {hiddenCount} more"
+msgstr "Ver {hiddenCount} más"
