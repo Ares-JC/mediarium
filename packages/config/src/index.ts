@@ -24,6 +24,14 @@ export const TMDB_IMAGE_BASE_URL = process.env.TMDB_IMAGE_BASE_URL || "https://i
 
 export const WATCH_REGION = process.env.WATCH_REGION || "US";
 
+// ─── YouTube ─────────────────────────────────────────────────
+
+/**
+ * Optional YouTube Data API key. With it, trailers missing a Latin American dub on TMDB are
+ * looked up once on YouTube, in the official Latin American channels.
+ */
+export const YOUTUBE_API_KEY = process.env.YOUTUBE_API_KEY || "";
+
 // ─── Dates ───────────────────────────────────────────────────
 
 /**

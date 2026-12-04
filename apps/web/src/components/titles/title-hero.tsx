@@ -72,6 +72,8 @@ export function TitleHero({
   const dim = cinema ? "opacity-25" : "opacity-100";
   // English trailer (no dub in the app's language): YouTube subtitles in the app's language
   const subtitles = trailerSubtitles(title.trailerLanguage, i18n.locale);
+  // CC button: starts with the automatic choice, then whatever the user picks
+  const [captions, setCaptions] = useState<string | null>(subtitles);
 
   // Computers: the poster grows to the height of the details, so its top lines up with the
   // title and its bottom with the tab buttons (only re-measured when the details change size)
@@ -132,6 +134,7 @@ export function TitleHero({
               subtitles={subtitles}
               paused={paused}
               start={startTrailer}
+              captions={captions}
               onStateChange={setTrailer}
             />
           )}
@@ -187,6 +190,8 @@ export function TitleHero({
               visible={controlsShown || !cinema}
               cinema={cinema}
               subtitles={subtitles}
+              captions={captions}
+              onCaptionsChange={setCaptions}
             />
           )}
         </div>

@@ -2,6 +2,28 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.9 — 2026-12-04
+
+Tráileres latinos desde YouTube y botón de subtítulos.
+
+### Qué cambia
+
+- **Tráiler latino desde YouTube:** cuando TMDB no tiene el tráiler doblado al latino, Mediarium lo busca **una sola vez por título** en YouTube, en los **canales oficiales latinoamericanos** (Sony Pictures México, Warner Bros. Latinoamérica, Universal Pictures México, Paramount, Disney Studios LA, Netflix Latinoamérica, Prime Video, Max, Crunchyroll en Español…).
+  - Prefiere los videos que dicen "doblado" o "latino" y descarta los subtitulados de España, reacciones, reseñas y videos de fans.
+  - Además revisa que el video sea de esa película o serie (por su nombre en español o el original).
+  - Si no encuentra uno bueno, se queda con el de TMDB (idioma original con subtítulos).
+  - **Necesita una clave de YouTube** (gratis), que pones tú en el archivo `.env` como `YOUTUBE_API_KEY`. Sin clave todo funciona como antes.
+  - Los títulos que todavía no tienen tráiler latino lo vuelven a buscar al abrirlos, como mucho una vez por semana (así, si un estudio sube el doblaje después, aparece solo).
+- **Botón de subtítulos (CC)** junto a ⏸, sonido y pantalla completa, con un menú: **Español**, **Inglés** o **Sin subtítulos**. Si el video no trae subtítulos en español, YouTube los traduce desde los que tenga. Empieza en español cuando el tráiler está en otro idioma.
+
+### Detalles técnicos
+
+- `packages/core/src/youtube-trailer.ts`: `findLatamTrailer` (YouTube Data API v3 `search`, `relevanceLanguage=es`, `regionCode=MX`, 15 resultados, 8 s de espera máxima) y `scoreLatamTrailer` (canal oficial +5, doblado/latino +3, tráiler +1, subtitulado/España −4, reacciones/reseñas −6; mínimo 4; el nombre del título es obligatorio). Pruebas en `youtube-trailer.test.ts`.
+- `refreshTrailer` lo usa solo con la app en español, fuera de España, si la película no es española y TMDB no dio un tráiler en español.
+- `YOUTUBE_API_KEY` en `@mediarium/config`, `.env.example`, `docker-compose.yml` y los README.
+- Web: `applyCaptions` usa la API del reproductor de YouTube (`loadModule`, `tracklist`, `translationLanguage`); `TrailerControls` con el botón CC.
+- Versión 1.7.9.
+
 ## 1.7.8 — 2026-12-04
 
 El español de España solo para películas de España.

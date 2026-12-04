@@ -61,6 +61,7 @@ import {
 import { getMetadataLanguage, getMetadataLanguageChangedAt } from "./metadata-language";
 import { generateProviderUrl, providerSearchName } from "./providers";
 import { getWatchRegion } from "./watch-region";
+import { findLatamTrailer, latamSearchEnabled } from "./youtube-trailer";
 import {
   findSonarrSeries,
   getSonarrConfig,
@@ -1032,9 +1033,16 @@ async function ensureEnriched(
     );
   }
 
-  // No trailer yet, or one chosen before trailers were picked by language (re-picked once)
+  // No trailer yet, or one chosen before trailers were picked by language (re-picked once), or
+  // (with a YouTube key) not the Latin dub yet: looked for again at most once a week
+  const latamMissing =
+    latamSearchEnabled() &&
+    getMetadataLanguage().startsWith("es") &&
+    getWatchRegion() !== "ES" &&
+    title.originalLanguage !== "es" &&
+    title.trailerLanguage !== "es";
   if (
-    (!title.trailerVideoKey && !checkedRecently(title.trailerCheckedAt)) ||
+    ((!title.trailerVideoKey || latamMissing) && !checkedRecently(title.trailerCheckedAt)) ||
     (title.trailerVideoKey && title.trailerLanguage == null)
   ) {
     tasks.push(
@@ -1388,8 +1396,29 @@ export async function refreshTrailer(titleId: string) {
       region: getWatchRegion(),
       originalLanguage: title.originalLanguage,
     });
-    const key = picked?.key ?? null;
-    updateTrailerKey(titleId, key, picked?.language ?? null);
+    let key = picked?.key ?? null;
+    let language = picked?.language ?? null;
+    // TMDB has no Latin American dub: look for it on YouTube, in the official Latin channels
+    // (only with a YouTube key; one search per title, kept like the rest)
+    const appLanguage = getMetadataLanguage().split("-")[0];
+    if (
+      appLanguage === "es" &&
+      getWatchRegion() !== "ES" &&
+      title.originalLanguage !== "es" &&
+      language !== "es"
+    ) {
+      const latam = await findLatamTrailer({
+        title: title.title,
+        originalTitle: title.originalTitle,
+        year: (title.releaseDate ?? title.firstAirDate)?.slice(0, 4) ?? null,
+        type: title.type as "movie" | "tv",
+      });
+      if (latam) {
+        key = latam;
+        language = "es";
+      }
+    }
+    updateTrailerKey(titleId, key, language);
     markEnrichmentChecked(titleId, "trailer");
     log.debug(`Trailer for "${title.title}": ${key ? `YouTube ${key}` : "none found"}`);
   } catch (err) {

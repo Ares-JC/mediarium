@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-8f6cff" /></a>
-  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-1.7.8-8f6cff" /></a>
+  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-1.7.9-8f6cff" /></a>
 </p>
 
 **Mediarium** is a self-hosted tracker for everything you watch: series, movies and anime, and later manga, books and video games. It runs on your own server (a NAS, for example), connects to Plex, Jellyfin, Sonarr and Radarr, and your data never leaves your home.
@@ -98,6 +98,7 @@ Mediarium uses the same database as Sofa. With the Mediarium container stopped, 
 | `TMDB_API_READ_ACCESS_TOKEN` | Yes      | TMDB data (posters, cast, recommendations). Use the *API Read Access Token*      |
 | `BETTER_AUTH_SECRET`         | Yes      | A long random key for sessions (`openssl rand -base64 32`)                       |
 | `BETTER_AUTH_URL`            | Yes      | The address you open Mediarium with (e.g. `http://192.168.1.10:7341`)            |
+| `YOUTUBE_API_KEY`            | No       | Finds Latin American dubbed trailers on YouTube when TMDB has none               |
 | `TRUSTED_ORIGINS`            | No       | Other addresses you sign in from (e.g. Tailscale), comma-separated               |
 | `DATA_DIR`                   | No       | Data folder. In Docker it's `/data`                                              |
 | `IMAGE_CACHE_ENABLED`        | No       | `false` to use TMDB images without storing them                                  |

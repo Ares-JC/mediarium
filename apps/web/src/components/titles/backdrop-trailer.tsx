@@ -1,5 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import {
+  IconBadgeCc,
+  IconCheck,
   IconDots,
   IconExternalLink,
   IconHeart,
@@ -61,6 +63,41 @@ type VideoElement = HTMLElement & {
   muted?: boolean;
 };
 
+type YoutubePlayer = {
+  loadModule?: (name: string) => void;
+  unloadModule?: (name: string) => void;
+  getOption?: (module: string, option: string) => unknown;
+  setOption?: (module: string, option: string, value: unknown) => void;
+};
+
+/**
+ * Subtitles through YouTube's player: the track in that language if the video has one, else
+ * another track translated by YouTube; null turns them off. Tried again shortly after, since the
+ * list of tracks only exists once the captions module has loaded.
+ */
+function applyCaptions(video: HTMLElement | null, language: string | null) {
+  const run = () => {
+    const api = (video as (HTMLElement & { api?: YoutubePlayer }) | null)?.api;
+    if (!api?.setOption) return;
+    if (!language) {
+      api.unloadModule?.("captions");
+      return;
+    }
+    api.loadModule?.("captions");
+    const tracks = (api.getOption?.("captions", "tracklist") ?? []) as { languageCode?: string }[];
+    const own = tracks.find((t) => t.languageCode?.toLowerCase().startsWith(language));
+    if (own?.languageCode) api.setOption("captions", "track", { languageCode: own.languageCode });
+    else if (tracks[0]?.languageCode) {
+      api.setOption("captions", "track", {
+        languageCode: tracks[0].languageCode,
+        translationLanguage: { languageCode: language },
+      });
+    } else api.setOption("captions", "track", { languageCode: language });
+  };
+  run();
+  window.setTimeout(run, 1200);
+}
+
 export interface TrailerState {
   /** The video has appeared (it played at least once). */
   shown: boolean;
@@ -80,6 +117,7 @@ export function BackdropTrailer({
   paused = false,
   start = false,
   subtitles,
+  captions = null,
   onStateChange,
 }: {
   videoKey: string;
@@ -91,6 +129,8 @@ export function BackdropTrailer({
   start?: boolean;
   /** Language for YouTube's subtitles when the trailer isn't in the app's language. */
   subtitles?: string | null;
+  /** Subtitles chosen with the CC button ("es", "en"), or null for none. */
+  captions?: string | null;
   onStateChange?: (state: TrailerState) => void;
 }) {
   const enabled = useAtomValue(backdropTrailerAtom);
@@ -105,6 +145,10 @@ export function BackdropTrailer({
   useEffect(() => {
     if (videoRef.current) videoRef.current.muted = muted;
   }, [muted, playing]);
+
+  useEffect(() => {
+    if (shown) applyCaptions(videoRef.current, captions);
+  }, [captions, shown]);
 
   useEffect(() => {
     pausedRef.current = paused;
@@ -227,6 +271,8 @@ export function TrailerControls({
   visible,
   cinema = false,
   subtitles,
+  captions = null,
+  onCaptionsChange,
 }: {
   title: ResolvedTitle;
   videoKey: string;
@@ -241,6 +287,9 @@ export function TrailerControls({
   /** Cinema mode: nothing covers the video, so the buttons sit at its bottom edge. */
   cinema?: boolean;
   subtitles?: string | null;
+  /** Subtitles of the background trailer, from the CC button. */
+  captions?: string | null;
+  onCaptionsChange?: (language: string | null) => void;
 }) {
   const { t } = useLingui();
   const { isFavorite } = useTitleUserInfo();
@@ -362,6 +411,41 @@ export function TrailerControls({
               <IconVolume aria-hidden={true} className="size-5" />
             )}
           </button>
+        )}
+        {shown && onCaptionsChange && (
+          <DropdownMenu modal={false}>
+            <DropdownMenuTrigger
+              render={
+                <button
+                  type="button"
+                  aria-label={t`Subtitles`}
+                  title={t`Subtitles`}
+                  className={`${outlined} ${captions ? "bg-white/20" : ""}`}
+                />
+              }
+            >
+              <IconBadgeCc aria-hidden={true} className="size-5" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" side="top" sideOffset={8} className="w-52 p-1.5">
+              {[
+                { value: "es", label: t`Spanish` },
+                { value: "en", label: t`English` },
+                { value: null, label: t`No subtitles` },
+              ].map((option) => (
+                <DropdownMenuItem
+                  key={option.value ?? "off"}
+                  onClick={() => onCaptionsChange(option.value)}
+                  className="flex h-10 items-center gap-3 px-3"
+                >
+                  <IconCheck
+                    aria-hidden={true}
+                    className={`size-4 ${captions === option.value ? "text-primary" : "opacity-0"}`}
+                  />
+                  {option.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
         <button
           type="button"

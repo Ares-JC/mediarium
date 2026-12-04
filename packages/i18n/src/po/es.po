@@ -5355,3 +5355,11 @@ msgstr "Pausar tráiler"
 #: apps/web/src/components/titles/backdrop-trailer.tsx
 msgid "Full screen"
 msgstr "Pantalla completa"
+
+#: apps/web/src/components/titles/backdrop-trailer.tsx
+msgid "Subtitles"
+msgstr "Subtítulos"
+
+#: apps/web/src/components/titles/backdrop-trailer.tsx
+msgid "No subtitles"
+msgstr "Sin subtítulos"

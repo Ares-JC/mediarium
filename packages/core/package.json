@@ -1,6 +1,6 @@
 {
   "name": "@mediarium/core",
-  "version": "1.7.8",
+  "version": "1.7.9",
   "private": true,
   "type": "module",
   "exports": {
@@ -35,6 +35,7 @@
     "./telemetry": "./src/telemetry.ts",
     "./thumbhash": "./src/thumbhash.ts",
     "./title-extras": "./src/title-extras.ts",
+    "./youtube-trailer": "./src/youtube-trailer.ts",
     "./tracking": "./src/tracking.ts",
     "./update-check": "./src/update-check.ts",
     "./watch-region": "./src/watch-region.ts",
