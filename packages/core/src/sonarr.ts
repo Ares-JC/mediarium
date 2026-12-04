@@ -7,7 +7,7 @@ const log = createLogger("sonarr");
 /**
  * Optional Sonarr connection. Sonarr numbers seasons the way TheTVDB does, which is often the
  * best ordering for anime; with it, a show can be arranged "as on TVDB" without a paid TVDB
- * key. Sofa only reads from Sonarr.
+ * key. Mediarium only reads from Sonarr.
  */
 
 const URL_KEY = "sonarrUrl";

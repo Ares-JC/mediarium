@@ -1,4 +1,4 @@
-# Nixpacks configuration for Sofa
+# Nixpacks configuration for Mediarium
 # Bun runtime auto-detected via packageManager field in package.json
 
 [variables]

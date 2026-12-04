@@ -620,7 +620,7 @@ async function resolveTarget(
   // Find the episode in our DB
   let season = findSeasonByTitleAndNumber(title.id, resolved.seasonNumber);
 
-  // Sofa doesn't store specials (season 0). Don't refetch the whole show for them.
+  // Mediarium doesn't store specials (season 0). Don't refetch the whole show for them.
   if (!season && resolved.seasonNumber === 0) {
     return targetFailure(
       "ignored",

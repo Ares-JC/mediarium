@@ -2,7 +2,7 @@
   "pages": [
     "---Documentation---",
     "index",
-    "using-sofa",
+    "using-mediarium",
     "configuration",
     "integrations",
     "admin",

@@ -18,7 +18,7 @@ app.get("/user-data", async (c) => {
 
   const safeName = session.user.name.replaceAll(/[^a-zA-Z0-9-_]/g, "-").toLowerCase();
   const date = new Date().toISOString().slice(0, 10);
-  const filename = `sofa-export-${safeName}-${date}.json`;
+  const filename = `mediarium-export-${safeName}-${date}.json`;
   const json = JSON.stringify(data, null, 2);
 
   return new Response(json, {

@@ -8,11 +8,13 @@ import { isTelemetryEnabled, performTelemetryReport } from "../src/telemetry";
 const TEST_NOW = new Date("2026-03-01T12:00:00Z");
 
 beforeAll(() => {
+  process.env.PUBLIC_API_URL = "https://telemetry.example.com";
   vi.useFakeTimers();
   vi.setSystemTime(TEST_NOW);
 });
 
 afterAll(() => {
+  delete process.env.PUBLIC_API_URL;
   vi.useRealTimers();
 });
 
@@ -42,6 +44,16 @@ describe("performTelemetryReport", () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     await performTelemetryReport();
     expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  test("skips when no PUBLIC_API_URL is set", async () => {
+    setSetting("telemetryEnabled", "true");
+    const saved = process.env.PUBLIC_API_URL;
+    delete process.env.PUBLIC_API_URL;
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    await performTelemetryReport();
+    expect(fetchSpy).not.toHaveBeenCalled();
+    process.env.PUBLIC_API_URL = saved;
   });
 
   test("sends report when telemetry is enabled", async () => {

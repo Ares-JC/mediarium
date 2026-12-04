@@ -1,11 +1,11 @@
-export function SofaLogo({ className }: { className?: string }) {
+export function MediariumLogo({ className }: { className?: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       className={className ?? "size-6"}
       role="img"
-      aria-label="Sofa"
+      aria-label="Mediarium"
     >
       <path
         fill="currentColor"

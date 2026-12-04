@@ -3,7 +3,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const dataDir = mkdtempSync(path.join(os.tmpdir(), "sofa-smoke-"));
+const dataDir = mkdtempSync(path.join(os.tmpdir(), "mediarium-smoke-"));
 process.env.DATA_DIR = dataDir;
 process.env.LOG_LEVEL ??= "error";
 
@@ -15,7 +15,7 @@ try {
 
   runMigrations();
   setSetting("smokeMarker", "before");
-  const backup = await createBackup("sofa-manual");
+  const backup = await createBackup("mediarium-manual");
   setSetting("smokeMarker", "after");
 
   await restoreFromBackup(readFileSync(path.join(BACKUP_DIR, backup.filename)));
@@ -26,11 +26,11 @@ try {
     throw new Error("no pre-restore safety backup was created");
   }
 
-  // A backup from a newer Sofa (a migration this build doesn't know) must be rejected and the live
+  // A backup from a newer Mediarium (a migration this build doesn't know) must be rejected and the live
   // database left untouched. validateBackupDatabase compares __drizzle_migrations.created_at with
   // the local migrations' folderMillis (packages/db/src/client.ts).
   setSetting("smokeMarker", "live");
-  const newer = await createBackup("sofa-manual");
+  const newer = await createBackup("mediarium-manual");
   const newerPath = path.join(BACKUP_DIR, newer.filename);
   const { Database } = await import("bun:sqlite");
   const file = new Database(newerPath);
@@ -44,7 +44,7 @@ try {
   } catch {
     rejected = true;
   }
-  if (!rejected) throw new Error("a backup from a newer Sofa version was restored");
+  if (!rejected) throw new Error("a backup from a newer Mediarium version was restored");
   const liveMarker = getSetting("smokeMarker");
   if (liveMarker !== "live") {
     throw new Error(`live DB changed by a rejected restore: "${liveMarker}"`);

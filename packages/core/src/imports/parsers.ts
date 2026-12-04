@@ -94,7 +94,7 @@ export interface ImportRating {
   title: string;
   year?: number;
   type: "movie" | "tv";
-  rating: number; // 1-5 (Sofa scale)
+  rating: number; // 1-5 (Mediarium scale)
   ratedAt?: string;
   ratedOn?: string;
 }
@@ -212,13 +212,13 @@ export function finalizeParseResult(
 
 // ─── Rating Conversion ──────────────────────────────────────────────
 
-/** Convert a 1-10 rating to Sofa's 1-5 integer scale. */
+/** Convert a 1-10 rating to Mediarium's 1-5 integer scale. */
 function convertRating10to5(rating: number): number | null {
   if (rating < 1 || rating > 10) return null;
   return Math.max(1, Math.min(5, Math.round(rating / 2)));
 }
 
-/** Convert Letterboxd's 0.5-5 half-star rating to Sofa's 1-5 integer scale. */
+/** Convert Letterboxd's 0.5-5 half-star rating to Mediarium's 1-5 integer scale. */
 function convertLetterboxdRating(rating: number): number | null {
   if (rating < 0.5 || rating > 5) return null;
   return Math.max(1, Math.min(5, Math.round(rating)));
@@ -365,7 +365,7 @@ export function parseTraktPayload(data: {
   }
 
   // Watchlist
-  // Sofa has no season/episode watchlist: those items mean "the user wants this show".
+  // Mediarium has no season/episode watchlist: those items mean "the user wants this show".
   for (const item of data.watchlist ?? []) {
     if (
       item.type !== "movie" &&
@@ -387,7 +387,7 @@ export function parseTraktPayload(data: {
     });
   }
 
-  // Ratings (Sofa only rates movies and shows; season/episode ratings are unsupported)
+  // Ratings (Mediarium only rates movies and shows; season/episode ratings are unsupported)
   let unsupported = 0;
   for (const item of data.ratings ?? []) {
     if (item.type === "season" || item.type === "episode") {
@@ -416,7 +416,7 @@ export function parseTraktPayload(data: {
 
   if (unsupported > 0) {
     warnings.push(
-      `Skipped ${unsupported} Trakt season/episode ratings (Sofa only rates movies and shows)`,
+      `Skipped ${unsupported} Trakt season/episode ratings (Mediarium only rates movies and shows)`,
     );
   }
 
@@ -577,7 +577,7 @@ function mapSimklStatus(status?: string): "watchlist" | "in_progress" | "complet
 
 /**
  * Simkl's API and its SimklBackup.json nest title metadata under `movie`/`show`;
- * Sofa's public-api flattens it first. Accept both shapes. When episodes carry
+ * Mediarium's public-api flattens it first. Accept both shapes. When episodes carry
  * `watched_at`, only those are watched (the API lists unwatched ones too);
  * when none do, every listed episode counts as watched.
  */

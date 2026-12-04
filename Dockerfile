@@ -36,6 +36,11 @@ RUN bunx turbo run build --filter=@mediarium/web --filter=@mediarium/server
 FROM base AS runner
 WORKDIR /app
 
+LABEL org.opencontainers.image.title="Mediarium" \
+      org.opencontainers.image.description="Rastreador autoalojado de series, películas, anime, manga, libros y juegos" \
+      org.opencontainers.image.source="https://github.com/Ares-JC/mediarium" \
+      org.opencontainers.image.licenses="AGPL-3.0-only AND MIT"
+
 ARG APP_VERSION
 ARG GIT_COMMIT_SHA
 ENV NODE_ENV=production
@@ -52,6 +57,9 @@ COPY --from=builder --chown=bun:bun /app/node_modules/ ./node_modules/
 
 # Built SPA
 COPY --from=builder --chown=bun:bun /app/apps/web/dist/ ./apps/web/dist/
+
+# Licenses (Mediarium AGPL-3.0, Sofa's MIT notice)
+COPY --chown=bun:bun LICENSE NOTICE LICENSE-SOFA-MIT ./
 
 # DB migrations
 COPY --from=builder --chown=bun:bun /app/packages/db/drizzle/ ./packages/db/drizzle/

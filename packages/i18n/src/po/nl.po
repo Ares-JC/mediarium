@@ -6,13 +6,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: nl\n"
-"Project-Id-Version: sofa\n"
+"Project-Id-Version: mediarium\n"
 "Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-07-12 21:31\n"
 "Last-Translator: \n"
 "Language-Team: Dutch\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Crowdin-Project: sofa\n"
+"X-Crowdin-Project: mediarium\n"
 "X-Crowdin-Project-ID: 881052\n"
 "X-Crowdin-Language: nl\n"
 "X-Crowdin-File: /packages/i18n/src/po/en.po\n"
@@ -486,12 +486,12 @@ msgid "Authorization was denied. Please try again."
 msgstr "Autorisatie geweigerd. Probeer het opnieuw."
 
 #: apps/web/src/components/settings/imports-section.tsx
-#~ msgid "Authorize Sofa to read your {0} library. No password shared."
+#~ msgid "Authorize Mediarium to read your {0} library. No password shared."
 #~ msgstr ""
 
 #: apps/web/src/components/settings/imports-section.tsx
-msgid "Authorize Sofa to read your {sourceLabel} library. No password shared."
-msgstr "Geef Sofa toestemming om je {sourceLabel}-bibliotheek te lezen. Er wordt geen wachtwoord gedeeld."
+msgid "Authorize Mediarium to read your {sourceLabel} library. No password shared."
+msgstr "Geef Mediarium toestemming om je {sourceLabel}-bibliotheek te lezen. Er wordt geen wachtwoord gedeeld."
 
 #: apps/web/src/components/settings/update-check-section.tsx
 msgid "Automatic update checks"
@@ -1164,20 +1164,20 @@ msgid "Enter a valid email address"
 msgstr "Voer een geldig e-mailadres in"
 
 #: apps/web/src/components/settings/imports-section.tsx
-msgid "Enter the code below on {source}'s website to authorize Sofa."
-msgstr "Voer de onderstaande code in op de website van {source} om Sofa te autoriseren."
+msgid "Enter the code below on {source}'s website to authorize Mediarium."
+msgstr "Voer de onderstaande code in op de website van {source} om Mediarium te autoriseren."
 
 #: apps/native/src/app/(auth)/server-url.tsx
-msgid "Enter the full URL for your Sofa server"
-msgstr "Voer de volledige URL in van je Sofa-server"
+msgid "Enter the full URL for your Mediarium server"
+msgstr "Voer de volledige URL in van je Mediarium-server"
 
 #: apps/web/src/components/settings/account-section.tsx
 msgid "Enter your current password and choose a new one."
 msgstr "Voer je huidige wachtwoord in en kies een nieuw wachtwoord."
 
 #: apps/native/src/app/(auth)/server-url.tsx
-msgid "Enter your Sofa server URL to get started"
-msgstr "Voer je Sofa server-URL in om te beginnen"
+msgid "Enter your Mediarium server URL to get started"
+msgstr "Voer je Mediarium server-URL in om te beginnen"
 
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "Environment"
@@ -1508,8 +1508,8 @@ msgid "Finished importing from {source}."
 msgstr "Importeren vanuit {source} voltooid."
 
 #: apps/web/src/components/settings/account-section.tsx
-#~ msgid "Finished importing your Sofa export."
-#~ msgstr "Importeren van je Sofa-export voltooid."
+#~ msgid "Finished importing your Mediarium export."
+#~ msgstr "Importeren van je Mediarium-export voltooid."
 
 #: apps/web/src/components/titles/title-availability.tsx
 #~ msgid "Free"
@@ -1703,8 +1703,8 @@ msgid "Import payload is too large"
 msgstr ""
 
 #: apps/web/src/components/settings/account-section.tsx
-msgid "Import Sofa data"
-msgstr "Sofa-gegevens importeren"
+msgid "Import Mediarium data"
+msgstr "Mediarium-gegevens importeren"
 
 #: apps/web/src/components/settings/import-dialog-parts.tsx
 msgid "Imported"
@@ -1719,8 +1719,8 @@ msgid "Imported {importedCount} items from {sourceLabel}"
 msgstr "{importedCount} items geïmporteerd vanuit {sourceLabel}"
 
 #: apps/web/src/components/settings/account-section.tsx
-msgid "Imported {importedCount} items from Sofa export"
-msgstr "{importedCount} items geïmporteerd vanuit Sofa-export"
+msgid "Imported {importedCount} items from Mediarium export"
+msgstr "{importedCount} items geïmporteerd vanuit Mediarium-export"
 
 #: apps/web/src/components/settings/account-section.tsx
 #~ msgid "Importing data"
@@ -2389,7 +2389,7 @@ msgid "Open registration"
 msgstr "Vrije registratie"
 
 #: apps/native/src/lib/widgets.ts
-msgid "Open Sofa to see what's next"
+msgid "Open Mediarium to see what's next"
 msgstr ""
 
 #: apps/web/src/components/settings/integration-configs.tsx
@@ -2481,8 +2481,8 @@ msgid "Paste the Sonarr URL above into the List URL field"
 msgstr "Plak de Sonarr-URL hierboven in het veld Lijst-URL"
 
 #: apps/web/src/components/settings/update-check-section.tsx
-msgid "Periodically check GitHub for new Sofa releases"
-msgstr "Periodiek GitHub controleren op nieuwe Sofa-releases"
+msgid "Periodically check GitHub for new Mediarium releases"
+msgstr "Periodiek GitHub controleren op nieuwe Mediarium-releases"
 
 #: apps/web/src/components/command-palette.tsx
 msgid "person"
@@ -2543,7 +2543,7 @@ msgid "Portuguese"
 msgstr "Portugees"
 
 #: apps/web/src/components/landing-page.tsx
-msgid "Powered by <0><1/><2>Sofa</2></0>"
+msgid "Powered by <0><1/><2>Mediarium</2></0>"
 msgstr ""
 
 #: apps/web/src/components/explore/discover-section.tsx
@@ -2915,8 +2915,8 @@ msgid "Restore failed"
 msgstr "Herstel mislukt"
 
 #: apps/web/src/components/settings/account-section.tsx
-msgid "Restore from a Sofa export file"
-msgstr "Herstellen vanuit een Sofa-exportbestand"
+msgid "Restore from a Mediarium export file"
+msgstr "Herstellen vanuit een Mediarium-exportbestand"
 
 #: apps/web/src/components/settings/backup-restore-section.tsx
 msgid "Restoring…"
@@ -3140,8 +3140,8 @@ msgid "Set password"
 msgstr "Wachtwoord instellen"
 
 #: apps/web/src/routes/setup.tsx
-msgid "Set the TMDB_API_READ_ACCESS_TOKEN environment variable and restart Sofa."
-msgstr "Stel de omgevingsvariabele TMDB_API_READ_ACCESS_TOKEN in en herstart Sofa."
+msgid "Set the TMDB_API_READ_ACCESS_TOKEN environment variable and restart Mediarium."
+msgstr "Stel de omgevingsvariabele TMDB_API_READ_ACCESS_TOKEN in en herstart Mediarium."
 
 #: apps/native/src/components/settings/integration-configs.ts
 #: apps/web/src/components/settings/integration-configs.tsx
@@ -3242,29 +3242,29 @@ msgid "Skipped"
 msgstr "Overgeslagen"
 
 #: apps/native/src/components/root-error-fallback.tsx
-msgid "Sofa hit an unexpected error."
+msgid "Mediarium hit an unexpected error."
 msgstr ""
 
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
-#~ msgid "Sofa needs to restart to apply the new layout direction."
-#~ msgstr "Sofa moet herstarten om de nieuwe lay-outrichting toe te passen."
+#~ msgid "Mediarium needs to restart to apply the new layout direction."
+#~ msgstr "Mediarium moet herstarten om de nieuwe lay-outrichting toe te passen."
 
 #: apps/web/src/routes/setup.tsx
-msgid "Sofa uses <0>The Movie Database{linkIcon}</0> for movie & TV metadata, posters, and streaming availability. You'll need a free API key to get started."
-msgstr "Sofa gebruikt <0>The Movie Database{linkIcon}</0> voor film- en tv-metadata, posters en streamingbeschikbaarheid. Je hebt een gratis API-sleutel nodig om te beginnen."
+msgid "Mediarium uses <0>The Movie Database{linkIcon}</0> for movie & TV metadata, posters, and streaming availability. You'll need a free API key to get started."
+msgstr "Mediarium gebruikt <0>The Movie Database{linkIcon}</0> voor film- en tv-metadata, posters en streamingbeschikbaarheid. Je hebt een gratis API-sleutel nodig om te beginnen."
 
 #: apps/web/src/components/update-toast.tsx
-#~ msgid "Sofa v{0} is available"
+#~ msgid "Mediarium v{0} is available"
 #~ msgstr ""
 
 #: apps/web/src/components/update-toast.tsx
-msgid "Sofa v{latestVersion} is available"
-msgstr "Sofa v{latestVersion} is beschikbaar"
+msgid "Mediarium v{latestVersion} is available"
+msgstr "Mediarium v{latestVersion} is beschikbaar"
 
 #: apps/native/src/components/settings/integration-configs.ts
 #: apps/web/src/components/settings/integration-configs.tsx
-msgid "Sofa will automatically log movies and episodes when you finish watching them"
-msgstr "Sofa registreert automatisch films en afleveringen wanneer je klaar bent met kijken"
+msgid "Mediarium will automatically log movies and episodes when you finish watching them"
+msgstr "Mediarium registreert automatisch films en afleveringen wanneer je klaar bent met kijken"
 
 #: apps/native/src/app/(tabs)/(home)/index.tsx
 #: apps/native/src/app/(tabs)/(home)/upcoming.tsx
@@ -3411,7 +3411,7 @@ msgid "then"
 msgstr "dan"
 
 #: apps/native/src/app/(auth)/server-url.tsx
-msgid "This doesn't appear to be a Sofa server. Double-check the URL."
+msgid "This doesn't appear to be a Mediarium server. Double-check the URL."
 msgstr ""
 
 #: packages/i18n/src/errors.ts
@@ -3544,13 +3544,13 @@ msgstr "Titel Z-A"
 
 #: apps/native/src/components/settings/integration-configs.ts
 #: apps/web/src/components/settings/integration-configs.tsx
-msgid "Titles on your Sofa watchlist will be automatically added for download when Radarr polls this list (every 12 hours by default)"
-msgstr "Titels op je Sofa-watchlist worden automatisch toegevoegd voor download wanneer Radarr deze lijst opvraagt (standaard elke 12 uur)"
+msgid "Titles on your Mediarium watchlist will be automatically added for download when Radarr polls this list (every 12 hours by default)"
+msgstr "Titels op je Mediarium-watchlist worden automatisch toegevoegd voor download wanneer Radarr deze lijst opvraagt (standaard elke 12 uur)"
 
 #: apps/native/src/components/settings/integration-configs.ts
 #: apps/web/src/components/settings/integration-configs.tsx
-msgid "Titles on your Sofa watchlist will be automatically added for download when Sonarr polls this list (every 6 hours by default)"
-msgstr "Titels op je Sofa-watchlist worden automatisch toegevoegd voor download wanneer Sonarr deze lijst opvraagt (standaard elke 6 uur)"
+msgid "Titles on your Mediarium watchlist will be automatically added for download when Sonarr polls this list (every 6 hours by default)"
+msgstr "Titels op je Mediarium-watchlist worden automatisch toegevoegd voor download wanneer Sonarr deze lijst opvraagt (standaard elke 6 uur)"
 
 #: packages/i18n/src/errors.ts
 msgid "TMDB API key is not configured"
@@ -4473,7 +4473,7 @@ msgid "Other episodes"
 msgstr ""
 
 #: apps/web/src/components/settings/sonarr-section.tsx
-msgid "Sonarr didn't answer in time. Check the address (from Sofa's container, use Sonarr's container name, e.g. http://sonarr:8989)."
+msgid "Sonarr didn't answer in time. Check the address (from Mediarium's container, use Sonarr's container name, e.g. http://sonarr:8989)."
 msgstr ""
 
 #: apps/web/src/components/settings/sonarr-section.tsx

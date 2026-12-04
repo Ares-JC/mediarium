@@ -48,7 +48,7 @@ export const Route = createFileRoute("/_app/explore")({
       ),
     ]);
   },
-  head: () => ({ meta: [{ title: "Explore — Sofa" }] }),
+  head: () => ({ meta: [{ title: "Explore — Mediarium" }] }),
   pendingComponent: ExploreSkeletons,
   errorComponent: RouteError,
   component: ExplorePage,

@@ -11,9 +11,9 @@ import { routeTree } from "./routeTree.gen";
 // Text size from Settings, applied before the first paint
 applyTextSize();
 
-// After Sofa is updated, a tab left open still asks for the old version's files, which no
+// After Mediarium is updated, a tab left open still asks for the old version's files, which no
 // longer exist ("Something went wrong"). Reload once to pick up the new version.
-const RELOAD_KEY = "sofa:reloaded-for-update";
+const RELOAD_KEY = "mediarium:reloaded-for-update";
 window.addEventListener("vite:preloadError", (event) => {
   try {
     if (sessionStorage.getItem(RELOAD_KEY)) return;

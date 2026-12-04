@@ -7,7 +7,7 @@ import { useSyncExternalStore } from "react";
 export const EXPLORE_STALE_MS = 10 * 60_000;
 
 /** Per-browser preference: hide titles already in the library from Explore lists. */
-const STORAGE_KEY = "sofa:explore:hide-in-library";
+const STORAGE_KEY = "mediarium:explore:hide-in-library";
 const listeners = new Set<() => void>();
 /** Fallback when localStorage is unavailable (private mode). */
 let memoryValue: boolean | null = null;

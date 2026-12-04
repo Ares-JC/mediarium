@@ -1353,7 +1353,7 @@ export const ImportRatingSchema = z.object({
   title: z.string(),
   year: z.number().optional(),
   type: z.enum(["movie", "tv"]),
-  rating: z.number().int().min(1).max(5).describe("Sofa 1-5 star rating"),
+  rating: z.number().int().min(1).max(5).describe("Mediarium 1-5 star rating"),
   ratedAt: z.string().datetime({ offset: true }).optional(),
   ratedOn: z.string().date().optional(),
 });
@@ -1437,9 +1437,9 @@ export const ImportJobEvent = z.object({
   job: ImportJobSchema,
 });
 
-// ─── Sofa Export ─────────────────────────────────────────────
+// ─── Mediarium Export ─────────────────────────────────────────────
 
-const SofaLibraryItemSchema = z.object({
+const MediariumLibraryItemSchema = z.object({
   tmdbId: z.number(),
   title: z.string(),
   year: z.number().optional(),
@@ -1448,14 +1448,14 @@ const SofaLibraryItemSchema = z.object({
   addedAt: z.string().datetime({ offset: true }),
 });
 
-const SofaMovieWatchSchema = z.object({
+const MediariumMovieWatchSchema = z.object({
   tmdbId: z.number(),
   title: z.string(),
   year: z.number().optional(),
   watchedAt: z.string().datetime({ offset: true }),
 });
 
-const SofaEpisodeWatchSchema = z.object({
+const MediariumEpisodeWatchSchema = z.object({
   showTmdbId: z.number(),
   showTitle: z.string(),
   showYear: z.number().optional(),
@@ -1465,7 +1465,7 @@ const SofaEpisodeWatchSchema = z.object({
   watchedAt: z.string().datetime({ offset: true }),
 });
 
-const SofaRatingSchema = z.object({
+const MediariumRatingSchema = z.object({
   tmdbId: z.number(),
   title: z.string(),
   year: z.number().optional(),
@@ -1474,17 +1474,17 @@ const SofaRatingSchema = z.object({
   ratedAt: z.string().datetime({ offset: true }),
 });
 
-export const SofaExportSchema = z.object({
+export const MediariumExportSchema = z.object({
   version: z.literal(1),
   exportedAt: z.string().datetime({ offset: true }),
   user: z.object({ name: z.string(), email: z.string() }),
-  library: z.array(SofaLibraryItemSchema).max(50_000),
-  movieWatches: z.array(SofaMovieWatchSchema).max(50_000),
-  episodeWatches: z.array(SofaEpisodeWatchSchema).max(50_000),
-  ratings: z.array(SofaRatingSchema).max(50_000),
+  library: z.array(MediariumLibraryItemSchema).max(50_000),
+  movieWatches: z.array(MediariumMovieWatchSchema).max(50_000),
+  episodeWatches: z.array(MediariumEpisodeWatchSchema).max(50_000),
+  ratings: z.array(MediariumRatingSchema).max(50_000),
 });
 
-export type SofaExport = z.infer<typeof SofaExportSchema>;
+export type MediariumExport = z.infer<typeof MediariumExportSchema>;
 
 // ═══════════════════════════════════════════════════════════════
 // Inferred types — use these instead of hand-written interfaces

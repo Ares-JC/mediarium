@@ -168,7 +168,7 @@ export function validateBackupDatabase(filePath: string): void {
       migrationsFolder: path.join(import.meta.dir, "../drizzle"),
     }).map((m) => m.folderMillis);
     if (isFromNewerVersion(applied, local)) {
-      throw new Error("Backup is from a newer version of Sofa");
+      throw new Error("Backup is from a newer version of Mediarium");
     }
   } finally {
     validationDb.close();

@@ -66,7 +66,7 @@ async function search(country: string, text: string, withPackageId: boolean): Pr
 
 /**
  * Direct links to a title on each service in a country, found by searching JustWatch and
- * matching the exact TMDB id. Unofficial: on any problem it returns [] and Sofa keeps using the
+ * matching the exact TMDB id. Unofficial: on any problem it returns [] and Mediarium keeps using the
  * service's search page instead.
  */
 export async function getDirectLinks(

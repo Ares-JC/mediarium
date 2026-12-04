@@ -2,7 +2,7 @@ import packageJson from "../apps/server/package.json" with { type: "json" };
 import { generateOpenApiSpec, openApiTags } from "../apps/server/src/orpc/openapi-spec";
 
 const spec = await generateOpenApiSpec({
-  title: "Sofa API",
+  title: "Mediarium API",
   version: packageJson.version || "1.0.0",
   servers: [
     {

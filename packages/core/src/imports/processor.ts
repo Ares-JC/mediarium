@@ -193,7 +193,7 @@ async function processEpisode(
 
   let season = findSeasonByTitleAndNumber(title.id, ep.seasonNumber);
 
-  // Sofa doesn't store specials (season 0) — skip them without an error line.
+  // Mediarium doesn't store specials (season 0) — skip them without an error line.
   if (!season && ep.seasonNumber === 0) {
     result.skipped++;
     ctx.specialsSkipped++;
@@ -580,7 +580,7 @@ async function runImportJob(jobId: string): Promise<void> {
 
     if (episodeCtx.specialsSkipped > 0) {
       result.warnings.push(
-        `Skipped ${episodeCtx.specialsSkipped} special episode(s) (season 0) — Sofa doesn't track specials`,
+        `Skipped ${episodeCtx.specialsSkipped} special episode(s) (season 0) — Mediarium doesn't track specials`,
       );
     }
 

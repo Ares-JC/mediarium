@@ -119,7 +119,7 @@ describe("findMissingBackupTables", () => {
     expect(findMissingBackupTables(names)).toEqual([]);
   });
 
-  test("rejects a non-Sofa SQLite file", () => {
+  test("rejects a non-Mediarium SQLite file", () => {
     const missing = findMissingBackupTables(["foo"]);
     expect(missing).toContain("user");
     expect(missing).toContain("titles");

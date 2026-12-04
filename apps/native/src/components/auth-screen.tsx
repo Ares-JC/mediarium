@@ -5,7 +5,7 @@ import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import Animated, { FadeIn } from "react-native-reanimated";
 import type { AnimatedStyle } from "react-native-reanimated";
 
-import { SofaLogo } from "@/components/ui/sofa-logo";
+import { MediariumLogo } from "@/components/ui/mediarium-logo";
 import { Text } from "@/components/ui/text";
 
 interface AuthScreenProps {
@@ -34,10 +34,10 @@ export function AuthScreen({ title, subtitle, logoStyle, children }: AuthScreenP
         <Animated.View entering={FadeIn.duration(400)} className="mb-4 items-center">
           {logoStyle ? (
             <Animated.View style={logoStyle}>
-              <SofaLogo size={48} />
+              <MediariumLogo size={48} />
             </Animated.View>
           ) : (
-            <SofaLogo size={48} />
+            <MediariumLogo size={48} />
           )}
           <Text maxFontSizeMultiplier={1.3} className="font-display text-foreground mt-1 text-3xl">
             {title}

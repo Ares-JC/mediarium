@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { parseSofaExport } from "../src/imports/sofa-parser";
+import { parseMediariumExport } from "../src/imports/mediarium-parser";
 
-describe("parseSofaExport", () => {
+describe("parseMediariumExport", () => {
   const validExport = {
     version: 1,
     exportedAt: "2026-01-15T12:00:00.000Z",
@@ -56,8 +56,8 @@ describe("parseSofaExport", () => {
     ],
   };
 
-  test("parses a valid Sofa export", () => {
-    const result = parseSofaExport(validExport);
+  test("parses a valid Mediarium export", () => {
+    const result = parseMediariumExport(validExport);
 
     expect(result.data.source).toBe("sofa");
     expect(result.data.movies).toHaveLength(1);
@@ -68,7 +68,7 @@ describe("parseSofaExport", () => {
   });
 
   test("maps movie watches correctly", () => {
-    const result = parseSofaExport(validExport);
+    const result = parseMediariumExport(validExport);
     const movie = result.data.movies[0];
 
     expect(movie.tmdbId).toBe(550);
@@ -78,7 +78,7 @@ describe("parseSofaExport", () => {
   });
 
   test("maps episode watches correctly", () => {
-    const result = parseSofaExport(validExport);
+    const result = parseMediariumExport(validExport);
     const ep = result.data.episodes[0];
 
     expect(ep.showTmdbId).toBe(1396);
@@ -89,7 +89,7 @@ describe("parseSofaExport", () => {
   });
 
   test("preserves status and addedAt on library items", () => {
-    const result = parseSofaExport(validExport);
+    const result = parseMediariumExport(validExport);
 
     const movie = result.data.watchlist[0];
     expect(movie.status).toBe("completed");
@@ -101,7 +101,7 @@ describe("parseSofaExport", () => {
   });
 
   test("maps ratings correctly", () => {
-    const result = parseSofaExport(validExport);
+    const result = parseMediariumExport(validExport);
     const rating = result.data.ratings[0];
 
     expect(rating.tmdbId).toBe(550);
@@ -111,7 +111,7 @@ describe("parseSofaExport", () => {
   });
 
   test("handles empty export", () => {
-    const result = parseSofaExport({
+    const result = parseMediariumExport({
       version: 1,
       exportedAt: "2026-01-15T12:00:00.000Z",
       user: { name: "Test", email: "test@example.com" },
@@ -129,17 +129,17 @@ describe("parseSofaExport", () => {
   });
 
   test("rejects invalid data with warnings", () => {
-    const result = parseSofaExport({ version: 2, bad: true });
+    const result = parseMediariumExport({ version: 2, bad: true });
 
     expect(result.data.movies).toHaveLength(0);
     expect(result.warnings.length).toBeGreaterThan(0);
-    expect(result.warnings[0]).toContain("Invalid Sofa export file");
+    expect(result.warnings[0]).toContain("Invalid Mediarium export file");
   });
 
   test("rejects non-object input", () => {
-    const result = parseSofaExport("not json");
+    const result = parseMediariumExport("not json");
 
     expect(result.warnings.length).toBeGreaterThan(0);
-    expect(result.warnings[0]).toContain("Invalid Sofa export file");
+    expect(result.warnings[0]).toContain("Invalid Mediarium export file");
   });
 });

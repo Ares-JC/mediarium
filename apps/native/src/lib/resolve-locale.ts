@@ -6,7 +6,7 @@ const SUBTAG_SEPARATOR = /[-_]/;
 const LEGACY_LANGUAGE_CODES: Record<string, string> = { iw: "he" };
 
 /**
- * The first of the user's preferred languages (BCP-47 tags, in preference order) that Sofa has a
+ * The first of the user's preferred languages (BCP-47 tags, in preference order) that Mediarium has a
  * catalog for, else English. Matches on the primary language subtag: "pt-BR" → "pt",
  * "zh-Hant-TW" → "zh".
  */

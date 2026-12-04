@@ -652,7 +652,7 @@ export const contract = {
           tags: ["System"],
           summary: "Get public instance info",
           description:
-            "Fetch public information about this Sofa instance including authentication configuration. Does not require authentication.",
+            "Fetch public information about this Mediarium instance including authentication configuration. Does not require authentication.",
           successDescription: "Instance configuration, auth settings, and status",
           // The document requires a session by default; this endpoint is public.
           spec: (operation) => ({ ...operation, security: [] }),
@@ -912,7 +912,7 @@ export const contract = {
           tags: ["Imports"],
           summary: "Parse import file",
           description:
-            "Upload and parse an export file from Trakt, Simkl, Letterboxd, or Sofa. Returns a preview of items found without importing anything.",
+            "Upload and parse an export file from Trakt, Simkl, Letterboxd, or Mediarium. Returns a preview of items found without importing anything.",
           successDescription: "Preview of importable items with counts",
         }),
       )

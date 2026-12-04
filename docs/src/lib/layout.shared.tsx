@@ -1,6 +1,6 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 
-import { SofaLogo } from "@/components/sofa-logo";
+import { MediariumLogo } from "@/components/mediarium-logo";
 
 export const gitConfig = {
   user: "jakejarvis",
@@ -13,8 +13,8 @@ export function baseOptions(): BaseLayoutProps {
     nav: {
       title: (
         <>
-          <SofaLogo className="size-6" />
-          <span className="font-display text-[17px] leading-none">Sofa</span>
+          <MediariumLogo className="size-6" />
+          <span className="font-display text-[17px] leading-none">Mediarium</span>
         </>
       ),
     },
@@ -22,7 +22,7 @@ export function baseOptions(): BaseLayoutProps {
       { text: "Docs", url: "/docs" },
       { text: "API", url: "/docs/api" },
     ],
-    githubUrl: "https://github.com/jakejarvis/sofa",
+    githubUrl: "https://github.com/Ares-JC/mediarium",
     themeSwitch: { enabled: false },
   };
 }

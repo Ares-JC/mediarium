@@ -1,14 +1,14 @@
 import { HomeLayout } from "fumadocs-ui/layouts/home";
 import Link from "next/link";
 
-import { SofaLogo } from "@/components/sofa-logo";
+import { MediariumLogo } from "@/components/mediarium-logo";
 import { TmdbLogo } from "@/components/tmdb-logo";
 import { baseOptions } from "@/lib/layout.shared";
 
 const footerLinks = [
   { text: "Documentation", href: "/docs" },
   { text: "API reference", href: "/docs/api" },
-  { text: "GitHub", href: "https://github.com/jakejarvis/sofa", external: true },
+  { text: "GitHub", href: "https://github.com/Ares-JC/mediarium", external: true },
   { text: "Privacy", href: "/privacy" },
 ];
 
@@ -20,8 +20,8 @@ export default function Layout({ children }: LayoutProps<"/">) {
         <div className="text-fd-muted-foreground mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-10 text-sm md:flex-row md:items-start md:justify-between">
           <div>
             <p className="text-fd-foreground flex items-center gap-2">
-              <SofaLogo className="size-5" />
-              <span className="font-display text-lg leading-none">Sofa</span>
+              <MediariumLogo className="size-5" />
+              <span className="font-display text-lg leading-none">Mediarium</span>
             </p>
             <p className="mt-3">Free and open source under the MIT license.</p>
           </div>

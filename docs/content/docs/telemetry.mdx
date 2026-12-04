@@ -1,14 +1,14 @@
 ---
 title: Telemetry
-description: How Sofa collects anonymous usage statistics.
+description: How Mediarium collects anonymous usage statistics.
 icon: RadioTower
 ---
 
-Sofa includes optional, privacy-focused telemetry to help understand how the project is used. All systems can be disabled at any time.
+Mediarium includes optional, privacy-focused telemetry to help understand how the project is used. All systems can be disabled at any time.
 
 ## What We Collect
 
-Sofa has three separate telemetry systems depending on the platform:
+Mediarium has three separate telemetry systems depending on the platform:
 
 |             | Server           | Mobile Analytics | Mobile Crashes | Web App |
 | ----------- | ---------------- | ---------------- | -------------- | ------- |
@@ -50,7 +50,7 @@ A single JSON payload is sent to `https://public-api.sofa.watch/v1/telemetry`:
 | Field | Description |
 | --- | --- |
 | `instanceId` | A random UUID generated once per server instance. Not tied to any user or IP. |
-| `version` | The Sofa version running on your server. |
+| `version` | The Mediarium version running on your server. |
 | `arch` | OS and CPU architecture (e.g. `linux-x64`, `darwin-arm64`). |
 | `users` | User count in a bucketed range: `1`, `2-5`, `6-10`, `11-25`, or `26+`. |
 | `titles` | Tracked title count in a bucketed range: `0`, `1-50`, `51-200`, `201-500`, or `501+`. |
@@ -150,6 +150,6 @@ Toggle crash reporting off in **Settings → Crash Reporting**. The change takes
 
 All telemetry implementations are fully open source:
 
-- Server telemetry: [`packages/core/src/telemetry.ts`](https://github.com/jakejarvis/sofa/blob/main/packages/core/src/telemetry.ts)
-- Mobile analytics: [`apps/native/src/lib/posthog.ts`](https://github.com/jakejarvis/sofa/blob/main/apps/native/src/lib/posthog.ts)
-- Crash reporting: [`apps/native/src/lib/sentry.ts`](https://github.com/jakejarvis/sofa/blob/main/apps/native/src/lib/sentry.ts)
+- Server telemetry: [`packages/core/src/telemetry.ts`](https://github.com/Ares-JC/mediarium/blob/main/packages/core/src/telemetry.ts)
+- Mobile analytics: [`apps/native/src/lib/posthog.ts`](https://github.com/Ares-JC/mediarium/blob/main/apps/native/src/lib/posthog.ts)
+- Crash reporting: [`apps/native/src/lib/sentry.ts`](https://github.com/Ares-JC/mediarium/blob/main/apps/native/src/lib/sentry.ts)

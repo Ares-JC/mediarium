@@ -1,4 +1,4 @@
-import type { SofaExport } from "@mediarium/api/schemas";
+import type { MediariumExport } from "@mediarium/api/schemas";
 import {
   getUserEpisodeWatches,
   getUserLibrary,
@@ -19,7 +19,7 @@ function extractYear(
 export function generateUserExport(
   userId: string,
   user: { name: string; email: string },
-): SofaExport {
+): MediariumExport {
   const libraryRows = getUserLibrary(userId);
   const movieWatchRows = getUserMovieWatches(userId);
   const episodeWatchRows = getUserEpisodeWatches(userId);

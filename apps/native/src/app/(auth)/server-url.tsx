@@ -35,7 +35,7 @@ type ConnectionState =
 const SERVER_URL_ERRORS: Record<ValidationError, MessageDescriptor> = {
   network_unreachable: msg`Could not reach the server. Check your connection and the URL.`,
   timeout: msg`Connection timed out. The server might be down or unreachable.`,
-  not_sofa_server: msg`This doesn't appear to be a Sofa server. Double-check the URL.`,
+  not_sofa_server: msg`This doesn't appear to be a Mediarium server. Double-check the URL.`,
   server_unhealthy: msg`Server found but reporting an issue. Try again in a moment.`,
   invalid_url: msg`That URL doesn't look right. Include the full server address.`,
 };
@@ -127,8 +127,8 @@ export default function ServerUrlScreen() {
 
   return (
     <AuthScreen
-      title="Sofa"
-      subtitle={t`Enter your Sofa server URL to get started`}
+      title="Mediarium"
+      subtitle={t`Enter your Mediarium server URL to get started`}
       logoStyle={iconAnimatedStyle}
     >
       <Animated.View entering={FadeInDown.duration(300).delay(200)}>
@@ -136,9 +136,9 @@ export default function ServerUrlScreen() {
           ref={inputRef}
           value={url}
           accessibilityLabel={t`Server URL`}
-          accessibilityHint={t`Enter the full URL for your Sofa server`}
+          accessibilityHint={t`Enter the full URL for your Mediarium server`}
           onChangeText={handleChangeText}
-          placeholder="https://sofa.example.com"
+          placeholder="https://mediarium.example.com"
           placeholderTextColorClassName="accent-muted-foreground/50"
           keyboardType="url"
           autoCapitalize="none"
@@ -200,7 +200,7 @@ export default function ServerUrlScreen() {
         className="mt-4 flex items-center justify-center gap-1"
       >
         <Pressable
-          onPress={() => Linking.openURL("https://sofa.watch")}
+          onPress={() => Linking.openURL("https://github.com/Ares-JC/mediarium")}
           className="flex-row items-center gap-1.5"
         >
           <ScaledIcon icon={IconInfoCircle} size={16} color={mutedFgColor} />

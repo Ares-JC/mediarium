@@ -151,7 +151,7 @@ describe("trakt.fetchUserData", () => {
 });
 
 describe("slimTraktItem", () => {
-  test("slims items to the fields Sofa reads", () => {
+  test("slims items to the fields Mediarium reads", () => {
     expect(
       slimTraktItem({
         id: 1,

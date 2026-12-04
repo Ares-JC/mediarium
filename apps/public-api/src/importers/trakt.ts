@@ -61,7 +61,7 @@ function slimMedia(src: unknown): Obj | undefined {
 }
 
 /**
- * Keep only the fields every released Sofa `parseTraktPayload` reads, dropping
+ * Keep only the fields every released Mediarium `parseTraktPayload` reads, dropping
  * nulls and Trakt-internal data. Returns null for non-object input.
  */
 export function slimTraktItem(item: unknown): Obj | null {

@@ -46,7 +46,7 @@ export const Route = createFileRoute("/_app/library")({
       context.queryClient.ensureQueryData(orpc.library.genres.queryOptions()),
     ]);
   },
-  head: () => ({ meta: [{ title: "Library — Sofa" }] }),
+  head: () => ({ meta: [{ title: "Library — Mediarium" }] }),
   pendingComponent: LibrarySkeleton,
   errorComponent: RouteError,
   component: LibraryPage,

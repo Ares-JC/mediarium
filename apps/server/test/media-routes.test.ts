@@ -34,7 +34,7 @@ vi.mock("@mediarium/config", async (importOriginal) => {
   const { join } = await import("node:path");
   return {
     ...(await importOriginal<typeof import("@mediarium/config")>()),
-    AVATAR_DIR: mkdtempSync(join(tmpdir(), "sofa-avatars-")),
+    AVATAR_DIR: mkdtempSync(join(tmpdir(), "mediarium-avatars-")),
   };
 });
 

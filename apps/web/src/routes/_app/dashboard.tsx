@@ -34,7 +34,7 @@ export const Route = createFileRoute("/_app/dashboard")({
       ),
     ]);
   },
-  head: () => ({ meta: [{ title: "Dashboard — Sofa" }] }),
+  head: () => ({ meta: [{ title: "Dashboard — Mediarium" }] }),
   pendingComponent: DashboardSkeleton,
   errorComponent: RouteError,
   component: DashboardPage,

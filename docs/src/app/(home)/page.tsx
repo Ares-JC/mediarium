@@ -82,20 +82,20 @@ const credits = [
 const composeLines = [
   "services:",
   "  sofa:",
-  "    image: ghcr.io/jakejarvis/sofa:edge",
+  "    image: mediarium:latest",
   "    container_name: sofa",
   "    restart: unless-stopped",
   "    ports:",
   '      - "3000:3000"',
   "    volumes:",
-  "      - sofa-data:/data",
+  "      - mediarium-data:/data",
   "    environment:",
   "      - TMDB_API_READ_ACCESS_TOKEN=${TMDB_API_READ_ACCESS_TOKEN}",
   "      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}",
   "      - BETTER_AUTH_URL=${BETTER_AUTH_URL:-http://localhost:3000}",
   "",
   "volumes:",
-  "  sofa-data:",
+  "  mediarium-data:",
 ];
 
 // `line` is the zero-based compose line a note sits beside; `span` is how many lines it covers
@@ -163,7 +163,7 @@ export default function HomePage() {
           <br className="hidden sm:inline" /> to you.
         </h1>
         <p className="text-fd-muted-foreground mt-6 max-w-[36rem] text-lg leading-relaxed md:mt-8 md:text-xl md:leading-relaxed">
-          Sofa is a movie and TV tracker you run yourself, in one Docker container. Follow shows
+          Mediarium is a movie and TV tracker you run yourself, in one Docker container. Follow shows
           episode by episode, log watches straight from your media server, and keep your history off
           someone else’s servers.
         </p>
@@ -193,7 +193,7 @@ export default function HomePage() {
           <div className="screen-image overflow-hidden rounded-lg border border-white/10 md:rounded-xl">
             <Image
               src={screenshot}
-              alt="Sofa’s page for Better Call Saul: the series backdrop and poster, a Completed status, where to watch it, and the episode list for season one with every episode checked off."
+              alt="Mediarium’s page for Better Call Saul: the series backdrop and poster, a Completed status, where to watch it, and the episode list for season one with every episode checked off."
               loading="eager"
               fetchPriority="high"
               placeholder="blur"
@@ -271,7 +271,7 @@ export default function HomePage() {
           Ready in minutes
         </h2>
         <p className="text-fd-muted-foreground mt-4 max-w-[36rem] text-lg leading-relaxed">
-          This is the whole deployment. Sofa keeps everything in a single SQLite file, so there’s no
+          This is the whole deployment. Mediarium keeps everything in a single SQLite file, so there’s no
           database server to set up alongside it.
         </p>
 

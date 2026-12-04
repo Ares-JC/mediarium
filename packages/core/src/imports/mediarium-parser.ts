@@ -1,4 +1,4 @@
-import { SofaExportSchema } from "@mediarium/api/schemas";
+import { MediariumExportSchema } from "@mediarium/api/schemas";
 import { createLogger } from "@mediarium/logger";
 
 import type { NormalizedImport, ParseResult } from "./parsers";
@@ -6,15 +6,15 @@ import { finalizeParseResult } from "./parsers";
 
 const log = createLogger("imports");
 
-export function parseSofaExport(data: unknown): ParseResult {
+export function parseMediariumExport(data: unknown): ParseResult {
   const warnings: string[] = [];
 
-  const parsed = SofaExportSchema.safeParse(data);
+  const parsed = MediariumExportSchema.safeParse(data);
   if (!parsed.success) {
     const issues = parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);
     return {
       data: { source: "sofa", movies: [], episodes: [], watchlist: [], ratings: [] },
-      warnings: [`Invalid Sofa export file: ${issues.join("; ")}`],
+      warnings: [`Invalid Mediarium export file: ${issues.join("; ")}`],
       diagnostics: { unresolved: 0, unsupported: 0 },
     };
   }
@@ -56,7 +56,7 @@ export function parseSofaExport(data: unknown): ParseResult {
   };
 
   log.info(
-    `Parsed Sofa export: ${normalized.movies.length} movies, ${normalized.episodes.length} episodes, ${normalized.watchlist.length} library, ${normalized.ratings.length} ratings`,
+    `Parsed Mediarium export: ${normalized.movies.length} movies, ${normalized.episodes.length} episodes, ${normalized.watchlist.length} library, ${normalized.ratings.length} ratings`,
   );
 
   return finalizeParseResult(normalized, warnings);

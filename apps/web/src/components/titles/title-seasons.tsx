@@ -68,7 +68,7 @@ export function SeasonsSkeleton() {
 
 /** Extra season holding episodes an alternative ordering skipped (named by the server). */
 const OTHER_EPISODES = "Other episodes";
-const ORDER_KEY = "sofa:season-order";
+const ORDER_KEY = "mediarium:season-order";
 
 type SeasonConfirm = { season: Season; action: "watch" | "unwatch" } | null;
 

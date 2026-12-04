@@ -361,13 +361,13 @@ export function AccountSection({
           </div>
           <IconArrowRight aria-hidden={true} className="text-muted-foreground size-3.5 shrink-0" />
         </button>
-        <SofaImportDialog />
+        <MediariumImportDialog />
       </div>
     </Card>
   );
 }
 
-// ─── Sofa Import Dialog ─────────────────────────────────────
+// ─── Mediarium Import Dialog ─────────────────────────────────────
 
 interface ImportPreview {
   data: NormalizedImport;
@@ -376,7 +376,7 @@ interface ImportPreview {
   stats: { movies: number; episodes: number; watchlist: number; ratings: number };
 }
 
-function SofaImportDialog() {
+function MediariumImportDialog() {
   const { t } = useLingui();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
@@ -415,7 +415,7 @@ function SofaImportDialog() {
   }
 
   const job = useImportJob({
-    successMessage: (importedCount) => t`Imported ${importedCount} items from Sofa export`,
+    successMessage: (importedCount) => t`Imported ${importedCount} items from Mediarium export`,
     onDetached: handleClose,
   });
 
@@ -474,7 +474,7 @@ function SofaImportDialog() {
             {isParsing ? <Trans>Parsing file...</Trans> : <Trans>Import</Trans>}
           </p>
           <p className="text-muted-foreground text-xs">
-            <Trans>Restore from a Sofa export file</Trans>
+            <Trans>Restore from a Mediarium export file</Trans>
           </p>
         </div>
         <IconArrowRight aria-hidden={true} className="text-muted-foreground size-3.5 shrink-0" />
@@ -493,7 +493,7 @@ function SofaImportDialog() {
                 <>
                   <DialogHeader>
                     <DialogTitle>
-                      <Trans>Import Sofa data</Trans>
+                      <Trans>Import Mediarium data</Trans>
                     </DialogTitle>
                     <DialogDescription>
                       <Trans>Review what was found and choose what to import.</Trans>
@@ -513,21 +513,21 @@ function SofaImportDialog() {
                         <Trans>Import options</Trans>
                       </p>
                       <OptionCheckbox
-                        idPrefix="sofa-import"
+                        idPrefix="mediarium-import"
                         label={t`Watch history`}
                         description={t`${movieCount} movies, ${episodeCount} episodes`}
                         checked={options.importWatches}
                         onChange={(v) => setOptions({ ...options, importWatches: v })}
                       />
                       <OptionCheckbox
-                        idPrefix="sofa-import"
+                        idPrefix="mediarium-import"
                         label={t`Library statuses`}
                         description={t`${watchlistCount} items`}
                         checked={options.importWatchlist}
                         onChange={(v) => setOptions({ ...options, importWatchlist: v })}
                       />
                       <OptionCheckbox
-                        idPrefix="sofa-import"
+                        idPrefix="mediarium-import"
                         label={t`Ratings`}
                         description={t`${ratingCount} ratings`}
                         checked={options.importRatings}
@@ -561,10 +561,10 @@ function SofaImportDialog() {
               );
             })()}
 
-          {step === "importing" && <ImportingStep source="Sofa" progress={job.progress} />}
+          {step === "importing" && <ImportingStep source="Mediarium" progress={job.progress} />}
 
           {step === "done" && job.result && (
-            <DoneStep source="Sofa" result={job.result} onClose={handleClose} />
+            <DoneStep source="Mediarium" result={job.result} onClose={handleClose} />
           )}
         </DialogContent>
       </Dialog>

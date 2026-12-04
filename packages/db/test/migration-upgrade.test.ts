@@ -27,7 +27,7 @@ function migrationFolders(): string[] {
 }
 
 function createDbAt(lastMigration: string) {
-  const dir = mkdtempSync(path.join(os.tmpdir(), "sofa-migrations-"));
+  const dir = mkdtempSync(path.join(os.tmpdir(), "mediarium-migrations-"));
   tempDirs.push(dir);
   for (const name of migrationFolders().filter((n) => n <= lastMigration)) {
     cpSync(path.join(MIGRATIONS_DIR, name, ""), path.join(dir, name), { recursive: true });

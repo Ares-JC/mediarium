@@ -3,7 +3,7 @@ title: Emby
 description: Automatically log watches from Emby.
 ---
 
-Sofa can automatically log movies and episodes when you finish watching them on Emby.
+Mediarium can automatically log movies and episodes when you finish watching them on Emby.
 
 ## Requirements
 
@@ -12,7 +12,7 @@ Sofa can automatically log movies and episodes when you finish watching them on 
 
 ## Setup
 
-1. In Sofa, go to **Settings → Integrations** and click **Connect** next to Emby
+1. In Mediarium, go to **Settings → Integrations** and click **Connect** next to Emby
 2. Copy the generated webhook URL
 3. In Emby, go to **Settings → Webhooks**
 4. Add a new webhook and paste the URL
@@ -27,13 +27,13 @@ https://sofa.example.com/api/webhooks/{token}
 
 ## Only your watches
 
-If other people use your Emby server, type your Emby username in **Settings → Integrations → Emby → Emby user** and click **Save**. Sofa then ignores anything played by other users (it reads the user from the payload's `User.Name` field). Leave the field empty to log watches from every user.
+If other people use your Emby server, type your Emby username in **Settings → Integrations → Emby → Emby user** and click **Save**. Mediarium then ignores anything played by other users (it reads the user from the payload's `User.Name` field). Leave the field empty to log watches from every user.
 
 ## How It Works
 
-When you finish watching something on Emby, it sends a `playback.stop` event to Sofa. Sofa only processes events where `PlayedToCompletion` is `true`.
+When you finish watching something on Emby, it sends a `playback.stop` event to Mediarium. Mediarium only processes events where `PlayedToCompletion` is `true`.
 
-Sofa resolves titles using TMDB, IMDB, or TVDB IDs from Emby's provider metadata.
+Mediarium resolves titles using TMDB, IMDB, or TVDB IDs from Emby's provider metadata.
 
 ## Deduplication
 

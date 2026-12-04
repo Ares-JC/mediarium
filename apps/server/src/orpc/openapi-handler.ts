@@ -20,10 +20,10 @@ export const openApiHandler = new OpenAPIHandler(implementedRouter, {
   plugins: [
     new SmartCoercionHandlerPlugin({ converters: schemaConverters }),
     new OpenAPIReferenceHandlerPlugin({
-      docsTitle: "Sofa API",
+      docsTitle: "Mediarium API",
       spec: () =>
         generateOpenApiSpec({
-          title: "Sofa API",
+          title: "Mediarium API",
           version: process.env.APP_VERSION || "0.0.0",
           servers: [{ url: "/api/v1" }],
           sessionCookieName,

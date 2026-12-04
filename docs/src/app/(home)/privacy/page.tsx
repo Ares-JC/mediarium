@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Sofa handles your data.",
+  description: "How Mediarium handles your data.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -13,8 +13,8 @@ export default function PrivacyPolicyPage() {
       <p className="text-fd-muted-foreground/60 !mt-0 mb-8 text-sm">Last updated: March 22, 2026</p>
 
       <p>
-        Sofa is a self-hosted application. When you run Sofa, your data lives on your own server and
-        is under your control. This policy describes what data Sofa stores, what it sends
+        Mediarium is a self-hosted application. When you run Mediarium, your data lives on your own server and
+        is under your control. This policy describes what data Mediarium stores, what it sends
         externally, and how you can control it.
       </p>
 
@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
 
       <p>
         All of the following data is stored locally in a single SQLite database file on the machine
-        running Sofa.
+        running Mediarium.
       </p>
 
       <h3>Account Information</h3>
@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
 
       <h2>External Services</h2>
 
-      <p>Sofa communicates with the following external services during normal operation.</p>
+      <p>Mediarium communicates with the following external services during normal operation.</p>
 
       <h3>The Movie Database (TMDB)</h3>
       <p>
@@ -79,8 +79,8 @@ export default function PrivacyPolicyPage() {
         directly from TMDB&rsquo;s CDN by the client.
       </p>
 
-      <h3>Sofa Public API</h3>
-      <p>Your server may contact the Sofa public API for two purposes:</p>
+      <h3>Mediarium Public API</h3>
+      <p>Your server may contact the Mediarium public API for two purposes:</p>
       <ul>
         <li>
           <strong>Update checks</strong> &mdash; a periodic request to{" "}
@@ -89,7 +89,7 @@ export default function PrivacyPolicyPage() {
         </li>
         <li>
           <strong>Telemetry</strong> &mdash; an optional, anonymous report sent at most once every
-          24 hours. It includes a random instance ID, the Sofa version, CPU architecture, bucketed
+          24 hours. It includes a random instance ID, the Mediarium version, CPU architecture, bucketed
           user and title counts (e.g. &ldquo;2-5&rdquo;), and which optional features are enabled.
           No personal data, watch history, or exact counts are included. Telemetry is{" "}
           <strong>disabled by default</strong> and must be explicitly enabled by an admin. See the{" "}
@@ -116,25 +116,25 @@ export default function PrivacyPolicyPage() {
       <h3>Media Server Integrations</h3>
       <p>
         If you connect Plex, Jellyfin, or Emby, those services send webhook events <em>to</em> your
-        Sofa server when you finish watching something. This data is processed and stored locally.
-        Sofa does not send data back to your media servers.
+        Mediarium server when you finish watching something. This data is processed and stored locally.
+        Mediarium does not send data back to your media servers.
       </p>
 
       <h3>Sonarr & Radarr</h3>
       <p>
-        If you use Sonarr or Radarr integration, those services pull your watchlist from Sofa via
-        authenticated API requests. Sofa does not push data to them.
+        If you use Sonarr or Radarr integration, those services pull your watchlist from Mediarium via
+        authenticated API requests. Mediarium does not push data to them.
       </p>
 
       <h2>Cookies</h2>
       <p>
-        Sofa uses a session cookie to keep you logged in. This cookie is HTTP-only, same-site, and
+        Mediarium uses a session cookie to keep you logged in. This cookie is HTTP-only, same-site, and
         contains only a session token. No third-party cookies are set by the web app.
       </p>
 
       <h2>Data Sharing</h2>
       <p>
-        Because Sofa is self-hosted, there is no central service that has access to your data. The
+        Because Mediarium is self-hosted, there is no central service that has access to your data. The
         project maintainers have no access to your database, your watch history, or your account
         information. The only data that leaves your server is described in the{" "}
         <a href="#external-services">External Services</a> section above.
@@ -159,15 +159,15 @@ export default function PrivacyPolicyPage() {
 
       <h2>Children</h2>
       <p>
-        Sofa is not directed at children under 13. Since the application is self-hosted, account
+        Mediarium is not directed at children under 13. Since the application is self-hosted, account
         creation is controlled entirely by the server administrator.
       </p>
 
       <h2>Open Source</h2>
       <p>
-        Sofa is open source under the MIT License. You can audit exactly what data is collected and
+        Mediarium is open source under the MIT License. You can audit exactly what data is collected and
         how it is handled by reviewing the{" "}
-        <a href="https://github.com/jakejarvis/sofa" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/Ares-JC/mediarium" target="_blank" rel="noopener noreferrer">
           source code
         </a>
         .
@@ -183,7 +183,7 @@ export default function PrivacyPolicyPage() {
       <p>
         Questions or concerns about privacy can be raised via{" "}
         <a
-          href="https://github.com/jakejarvis/sofa/issues"
+          href="https://github.com/Ares-JC/mediarium/issues"
           target="_blank"
           rel="noopener noreferrer"
         >

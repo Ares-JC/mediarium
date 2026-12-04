@@ -7,7 +7,9 @@ const APP_VERSION = process.env.APP_VERSION || "0.0.0";
 const log = createLogger("update-check");
 
 const VERSION_PREFIX_RE = /^v/;
-const PUBLIC_API_URL = process.env.PUBLIC_API_URL || "https://public-api.sofa.watch";
+// Mediarium's releases on GitHub. PUBLIC_API_URL, when set, points to a public API that answers
+// /v1/version instead.
+const GITHUB_LATEST_RELEASE_URL = "https://api.github.com/repos/Ares-JC/mediarium/releases/latest";
 const CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 hours
 // Cron fires on exact boundaries but the timestamp is written after the network
 // call finishes, so allow some slack or every other scheduled run is skipped.
@@ -72,14 +74,29 @@ export async function performUpdateCheck(): Promise<UpdateCheckResult> {
   }
 
   try {
-    const res = await fetch(`${PUBLIC_API_URL}/v1/version`, {
-      headers: { "User-Agent": "sofa-update-check" },
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!res.ok) throw new Error(`Public API ${res.status}`);
+    const publicApiUrl = process.env.PUBLIC_API_URL;
+    const res = await fetch(
+      publicApiUrl ? `${publicApiUrl}/v1/version` : GITHUB_LATEST_RELEASE_URL,
+      {
+        headers: {
+          "User-Agent": "mediarium-update-check",
+          ...(publicApiUrl ? {} : { Accept: "application/vnd.github+json" }),
+        },
+        signal: AbortSignal.timeout(10_000),
+      },
+    );
+    if (!res.ok) throw new Error(`Update check ${res.status}`);
 
-    const data = (await res.json()) as { version: string; release_url: string };
-    const version = data.version;
+    // Public API: { version, release_url }. GitHub: { tag_name, html_url }.
+    const raw = (await res.json()) as {
+      version?: string;
+      release_url?: string;
+      tag_name?: string;
+      html_url?: string;
+    };
+    const version = (raw.version ?? raw.tag_name ?? "").replace(VERSION_PREFIX_RE, "");
+    if (!version) throw new Error("Update check: no version in the answer");
+    const data = { version, release_url: raw.release_url ?? raw.html_url ?? "" };
 
     setSetting("updateCheckLatestVersion", version);
     setSetting("updateCheckReleaseUrl", data.release_url);

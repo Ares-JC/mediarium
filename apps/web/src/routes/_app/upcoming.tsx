@@ -35,7 +35,7 @@ export const Route = createFileRoute("/_app/upcoming")({
       }),
     );
   },
-  head: () => ({ meta: [{ title: "Upcoming — Sofa" }] }),
+  head: () => ({ meta: [{ title: "Upcoming — Mediarium" }] }),
   pendingComponent: UpcomingSkeleton,
   errorComponent: RouteError,
   component: UpcomingPage,

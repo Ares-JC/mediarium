@@ -40,7 +40,7 @@ If the change is user-facing, it also needs a changeset — see [Releases](#rele
 
 ## Architecture
 
-**Sofa** is a self-hosted movie & TV tracking app built as a Turborepo monorepo.
+**Mediarium** is a self-hosted movie & TV tracking app built as a Turborepo monorepo.
 
 ```
 couch-potato/
@@ -171,7 +171,7 @@ Versions and changelogs are managed with [Changesets](https://changesets.dev). *
 Add a "Rewatch" button to title pages
 ```
 
-- **The summary is user-facing** — it lands verbatim in `CHANGELOG.md` and the GitHub release notes, so write it for people running Sofa. Skip the changeset for changes users won't notice (refactors, tests, CI, internal docs).
+- **The summary is user-facing** — it lands verbatim in `CHANGELOG.md` and the GitHub release notes, so write it for people running Mediarium. Skip the changeset for changes users won't notice (refactors, tests, CI, internal docs).
 - **Server release** — `@mediarium/server`, `@mediarium/web`, and every `packages/*` library are a fixed group sharing one version: the Docker image tag and the `vX.Y.Z` GitHub release. Name the packages you changed; any bump moves the whole group.
 - **`@mediarium/native`** is left out of Changesets (`ignore` in the config): its version is the App Store / Play Store version, bumped by hand for store submissions. Never name it in a changeset — Changesets rejects a changeset that mixes it with other packages and silently skips one that names only it.
 - **`@mediarium/public-api`** is versioned on its own and deploys continuously; a changeset is optional.

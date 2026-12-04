@@ -3,11 +3,11 @@ title: Radarr
 description: Export your movie watchlist to Radarr.
 ---
 
-Sofa can export your movie watchlist as a custom import list that Radarr polls automatically.
+Mediarium can export your movie watchlist as a custom import list that Radarr polls automatically.
 
 ## Setup
 
-1. In Sofa, go to **Settings → Integrations** and click **Connect** next to Radarr
+1. In Mediarium, go to **Settings → Integrations** and click **Connect** next to Radarr
 2. Copy the generated list URL
 3. In Radarr, go to **Settings → Import Lists**
 4. Click **+** and select **Custom Lists**
@@ -40,4 +40,4 @@ https://sofa.example.com/api/lists/{token}?status=watchlist,in_progress,complete
 
 ## How It Works
 
-When Radarr polls the list, Sofa returns all matching movies in Radarr's custom list format with TMDB IDs. Only movies are included — TV shows are filtered out.
+When Radarr polls the list, Mediarium returns all matching movies in Radarr's custom list format with TMDB IDs. Only movies are included — TV shows are filtered out.

@@ -6,7 +6,7 @@ icon: Settings
 
 ## Required Variables
 
-These three environment variables must be set for Sofa to start:
+These three environment variables must be set for Mediarium to start:
 
 | Variable | Description | Example |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ The database uses SQLite with WAL (Write-Ahead Logging) mode for concurrent read
 | --------------------- | ------- | ------------------------- |
 | `IMAGE_CACHE_ENABLED` | `true`  | Cache TMDB images locally |
 
-When enabled, Sofa downloads poster, backdrop, and other images from TMDB and serves them from disk. This improves load times and reduces external requests but uses disk space.
+When enabled, Mediarium downloads poster, backdrop, and other images from TMDB and serves them from disk. This improves load times and reduces external requests but uses disk space.
 
 Cached images are stored in subdirectories under `CACHE_DIR`:
 
@@ -55,11 +55,11 @@ Set `IMAGE_CACHE_ENABLED=false` to serve images directly from TMDB's CDN instead
 | ----------- | ------- | ----------------------------------------- |
 | `LOG_LEVEL` | `info`  | `error`, `warn`, `info`, `debug`, `trace` |
 
-Sofa uses structured JSON logging via [Pino](https://getpino.io/). Set to `debug` for troubleshooting.
+Mediarium uses structured JSON logging via [Pino](https://getpino.io/). Set to `debug` for troubleshooting.
 
 ## OIDC / SSO
 
-Sofa supports any OpenID Connect provider (Authentik, Keycloak, Authelia, Google Workspace, etc.). OIDC is enabled when all three of `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, and `OIDC_ISSUER_URL` are set.
+Mediarium supports any OpenID Connect provider (Authentik, Keycloak, Authelia, Google Workspace, etc.). OIDC is enabled when all three of `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, and `OIDC_ISSUER_URL` are set.
 
 | Variable                 | Default | Description                                  |
 | ------------------------ | ------- | -------------------------------------------- |
@@ -113,7 +113,7 @@ To enforce SSO-only login, set `DISABLE_PASSWORD_LOGIN=true`. This only takes ef
 
 ### Account Linking
 
-When OIDC is enabled, account linking is active by default. If a user logs in via OIDC with an email address that matches an existing Sofa account, the accounts are automatically linked — no manual confirmation is required. This means existing users can start using SSO without losing their library or watch history.
+When OIDC is enabled, account linking is active by default. If a user logs in via OIDC with an email address that matches an existing Mediarium account, the accounts are automatically linked — no manual confirmation is required. This means existing users can start using SSO without losing their library or watch history.
 
 ### Auto-Registration and Password Login
 
@@ -145,11 +145,11 @@ These are only needed if you're proxying TMDB requests or using an alternative e
 
 Set `CORS_ORIGIN` to your public URL when using a reverse proxy.
 
-Sofa rate-limits sign-in attempts per client IP. The default works when Sofa is reached directly, or through a reverse proxy or Cloudflare Tunnel (`cloudflared`) running on the same host or Docker network. If your proxy runs elsewhere (for example on a VPS that reaches Sofa over the internet or Tailscale, or Cloudflare proxying straight to Sofa's port), add its addresses to `TRUSTED_PROXIES` (Cloudflare publishes its ranges at https://www.cloudflare.com/ips/). Otherwise every user shares the proxy's rate limit, and Sofa logs `Ignored X-Forwarded-For from …` once. Set `none` if untrusted devices on your LAN can reach Sofa directly and you don't use a proxy.
+Mediarium rate-limits sign-in attempts per client IP. The default works when Mediarium is reached directly, or through a reverse proxy or Cloudflare Tunnel (`cloudflared`) running on the same host or Docker network. If your proxy runs elsewhere (for example on a VPS that reaches Mediarium over the internet or Tailscale, or Cloudflare proxying straight to Mediarium's port), add its addresses to `TRUSTED_PROXIES` (Cloudflare publishes its ranges at https://www.cloudflare.com/ips/). Otherwise every user shares the proxy's rate limit, and Mediarium logs `Ignored X-Forwarded-For from …` once. Set `none` if untrusted devices on your LAN can reach Mediarium directly and you don't use a proxy.
 
 ## Update Checks
 
-Sofa checks for new versions every 6 hours by contacting the public API.
+Mediarium checks for new versions every 6 hours by contacting the public API.
 
 | Variable         | Default                         | Description                 |
 | ---------------- | ------------------------------- | --------------------------- |
@@ -159,7 +159,7 @@ Update checks can be disabled in **Settings → Admin → Update Checks**. When 
 
 ## Telemetry
 
-Sofa includes opt-in anonymous telemetry. It is **disabled by default**. See the [Telemetry](/docs/telemetry) page for full details on what is and isn't collected.
+Mediarium includes opt-in anonymous telemetry. It is **disabled by default**. See the [Telemetry](/docs/telemetry) page for full details on what is and isn't collected.
 
 ## Scheduled Backups
 
@@ -176,7 +176,7 @@ Backups are SQLite database dumps stored in the `backups/` directory inside `DAT
 
 ## Background Jobs
 
-Sofa runs several background jobs automatically:
+Mediarium runs several background jobs automatically:
 
 | Job                    | Schedule          | Description                                  |
 | ---------------------- | ----------------- | -------------------------------------------- |
@@ -186,7 +186,7 @@ Sofa runs several background jobs automatically:
 | New episodes           | Every 12 hours    | Checks for new episodes of tracked TV shows  |
 | Image caching          | Twice daily       | Caches images for tracked titles             |
 | Credits refresh        | Daily at 2:00 AM  | Updates cast and crew information            |
-| Update check           | Every 6 hours     | Checks for new Sofa versions                 |
+| Update check           | Every 6 hours     | Checks for new Mediarium versions                 |
 | Telemetry              | Daily at 12:30 AM | Sends anonymized usage data (if enabled)     |
 
 All schedules are in UTC. TMDB API calls are rate-limited with a 300ms delay between requests per title to stay within API limits.

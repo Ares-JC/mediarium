@@ -38,7 +38,7 @@ export function OfflineBanner() {
     };
   }, []);
 
-  // The OS can report "no internet" while the Sofa server still answers (e.g. a LAN server on
+  // The OS can report "no internet" while the Mediarium server still answers (e.g. a LAN server on
   // Android Wi-Fi without validated internet), so only claim offline when the server is
   // unreachable too. Before a server is configured there is no reachability signal.
   const visible = isDeviceOffline && (!hasServerUrl || !isReachable);

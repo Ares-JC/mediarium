@@ -3,7 +3,7 @@ title: Plex
 description: Automatically log watches from Plex.
 ---
 
-Sofa can automatically log movies and episodes when you finish watching them on Plex.
+Mediarium can automatically log movies and episodes when you finish watching them on Plex.
 
 ## Requirements
 
@@ -11,7 +11,7 @@ Sofa can automatically log movies and episodes when you finish watching them on 
 
 ## Setup
 
-1. In Sofa, go to **Settings → Integrations** and click **Connect** next to Plex
+1. In Mediarium, go to **Settings → Integrations** and click **Connect** next to Plex
 2. Copy the generated webhook URL
 3. Open [Plex Webhook Settings](https://app.plex.tv/desktop/#!/settings/webhooks)
 4. Click **Add Webhook** and paste the URL
@@ -24,29 +24,29 @@ https://sofa.example.com/api/webhooks/{token}
 
 ## Only your watches
 
-Plex sends webhooks for **everyone** who plays something on servers tied to your Plex account, including friends and Home users. If other people use your server, type your Plex username in **Settings → Integrations → Plex → Plex user** and click **Save**. Sofa then ignores anything played by other accounts, and doesn't record what they watched.
+Plex sends webhooks for **everyone** who plays something on servers tied to your Plex account, including friends and Home users. If other people use your server, type your Plex username in **Settings → Integrations → Plex → Plex user** and click **Save**. Mediarium then ignores anything played by other accounts, and doesn't record what they watched.
 
-Everyone with their own Sofa account can connect Plex with their own URL and username. Leave the field empty to log watches from every user.
+Everyone with their own Mediarium account can connect Plex with their own URL and username. Leave the field empty to log watches from every user.
 
 ## How It Works
 
-When you finish watching something on Plex, it sends a `media.scrobble` event to Sofa. Sofa then:
+When you finish watching something on Plex, it sends a `media.scrobble` event to Mediarium. Mediarium then:
 
 1. Extracts the media IDs (TMDB, IMDB, or TVDB) from the webhook payload
 2. Resolves the title in the TMDB database
-3. Logs the watch to your Sofa account with a `plex` source tag
+3. Logs the watch to your Mediarium account with a `plex` source tag
 
-For TV shows, Sofa matches the specific season and episode number to track your progress accurately.
+For TV shows, Mediarium matches the specific season and episode number to track your progress accurately.
 
 ## Deduplication
 
-If Plex sends the same event multiple times within 5 minutes (which can happen with some clients), Sofa ignores the duplicates.
+If Plex sends the same event multiple times within 5 minutes (which can happen with some clients), Mediarium ignores the duplicates.
 
 ## Troubleshooting
 
 If watches aren't being logged, check the event log in **Settings → Integrations → Plex**:
 
 - **"Could not resolve TMDB ID"** — the media's external IDs don't map to a TMDB entry. This is rare but can happen with obscure titles.
-- **"Season/episode not found"** — the show's season data hasn't been loaded yet. Try searching for the show in Sofa first.
+- **"Season/episode not found"** — the show's season data hasn't been loaded yet. Try searching for the show in Mediarium first.
 - **"Played by another plex user"** — the watch came from a different Plex account than the one in the **Plex user** field. Check the spelling of your username (case doesn't matter).
-- **No events appearing** — verify the webhook URL is correct in Plex settings and that your Sofa server is reachable from the Plex server.
+- **No events appearing** — verify the webhook URL is correct in Plex settings and that your Mediarium server is reachable from the Plex server.

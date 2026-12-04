@@ -22,13 +22,14 @@ function formatTimestamp(date: Date): string {
 
 const log = createLogger("backup");
 
-const MANUAL_PATTERN = /^sofa-manual-\d{4}-\d{2}-\d{2}-\d{6}(?:\d{3})?\.db$/;
-const SCHEDULED_PATTERN = /^sofa-scheduled-\d{4}-\d{2}-\d{2}-\d{6}(?:\d{3})?\.db$/;
+// Backups made before the rename to Mediarium are named sofa-*; keep recognizing them.
+const MANUAL_PATTERN = /^(?:mediarium|sofa)-manual-\d{4}-\d{2}-\d{2}-\d{6}(?:\d{3})?\.db$/;
+const SCHEDULED_PATTERN = /^(?:mediarium|sofa)-scheduled-\d{4}-\d{2}-\d{2}-\d{6}(?:\d{3})?\.db$/;
 const PRE_RESTORE_PATTERN = /^pre-restore-\d{4}-\d{2}-\d{2}-\d{6}(?:\d{3})?\.db$/;
 const PRE_MIGRATION_PATTERN = /^pre-migration-\d{4}-\d{2}-\d{2}-\d{6}(?:\d{3})?\.db$/;
 
 export type BackupSource = "manual" | "scheduled" | "pre-restore" | "pre-migration";
-type BackupPrefix = "sofa-manual" | "sofa-scheduled" | "pre-restore" | "pre-migration";
+type BackupPrefix = "mediarium-manual" | "mediarium-scheduled" | "pre-restore" | "pre-migration";
 
 export interface BackupInfo {
   filename: string;
@@ -112,7 +113,7 @@ async function createBackupInternal(prefix: BackupPrefix): Promise<BackupInfo> {
   };
 }
 
-export async function createBackup(prefix: BackupPrefix = "sofa-manual"): Promise<BackupInfo> {
+export async function createBackup(prefix: BackupPrefix = "mediarium-manual"): Promise<BackupInfo> {
   return withBackupLock(async () => createBackupInternal(prefix));
 }
 

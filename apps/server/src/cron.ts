@@ -262,7 +262,7 @@ async function scheduledBackupJob() {
   }
 
   await ensureBackupDir();
-  await createBackup("sofa-scheduled");
+  await createBackup("mediarium-scheduled");
 
   const maxStr = getSetting("maxBackupRetention");
   const max = maxStr ? Number.parseInt(maxStr, 10) : 7;

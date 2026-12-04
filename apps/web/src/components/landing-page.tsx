@@ -2,7 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 
-import { SofaLogo } from "@/components/sofa-logo";
+import { MediariumLogo } from "@/components/mediarium-logo";
 
 // Poster positions arranged in angled columns behind the hero
 const posterLayout = [
@@ -116,7 +116,7 @@ export function LandingPage({
               delay: 0.1,
             }}
           >
-            <SofaLogo className="size-24 sm:size-28 md:size-32" />
+            <MediariumLogo className="size-24 sm:size-28 md:size-32" />
           </motion.div>
           <motion.p
             className="text-muted-foreground mx-auto max-w-md text-lg leading-relaxed"
@@ -192,7 +192,7 @@ export function LandingPage({
         transition={{ duration: 0.8, delay: 0.6 }}
       >
         <a
-          href="https://sofa.watch"
+          href="https://github.com/Ares-JC/mediarium"
           target="_blank"
           rel="noopener noreferrer"
           className="group text-muted-foreground/70 inline-flex items-center gap-1.5 text-xs"
@@ -200,8 +200,8 @@ export function LandingPage({
           <Trans>
             Powered by{" "}
             <span className="text-foreground/80 group-hover:text-primary inline-flex items-center gap-1 transition-colors">
-              <SofaLogo className="size-3.5" />
-              <span className="font-display text-sm leading-none">Sofa</span>
+              <MediariumLogo className="size-3.5" />
+              <span className="font-display text-sm leading-none">Mediarium</span>
             </span>
           </Trans>
         </a>

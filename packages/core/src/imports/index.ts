@@ -13,7 +13,7 @@ export {
   parseTraktExport,
   parseTraktPayload,
 } from "./parsers";
-export { parseSofaExport } from "./sofa-parser";
+export { parseMediariumExport } from "./mediarium-parser";
 export {
   type ImportOptions,
   type ImportResult,

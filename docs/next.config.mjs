@@ -19,7 +19,7 @@ const config = {
       },
       {
         source: "/support",
-        destination: "https://github.com/jakejarvis/sofa/discussions",
+        destination: "https://github.com/Ares-JC/mediarium/discussions",
         permanent: false,
       },
     ];

@@ -3,7 +3,7 @@ title: Jellyfin
 description: Automatically log watches from Jellyfin.
 ---
 
-Sofa can automatically log movies and episodes when you finish watching them on Jellyfin.
+Mediarium can automatically log movies and episodes when you finish watching them on Jellyfin.
 
 ## Requirements
 
@@ -12,7 +12,7 @@ Sofa can automatically log movies and episodes when you finish watching them on 
 ## Setup
 
 1. Install the Webhook plugin: **Dashboard → Plugins → Catalog → Webhook** and restart Jellyfin
-2. In Sofa, go to **Settings → Integrations** and click **Connect** next to Jellyfin
+2. In Mediarium, go to **Settings → Integrations** and click **Connect** next to Jellyfin
 3. Copy the generated webhook URL
 4. In Jellyfin, go to **Dashboard → Plugins → Webhook**
 5. Click **Add Generic Destination**
@@ -28,13 +28,13 @@ https://sofa.example.com/api/webhooks/{token}
 
 ## Only your watches
 
-If other people use your Jellyfin server, type your Jellyfin username in **Settings → Integrations → Jellyfin → Jellyfin user** and click **Save**. Sofa then ignores anything played by other users (it reads the user from the payload's `NotificationUsername` field). Leave the field empty to log watches from every user.
+If other people use your Jellyfin server, type your Jellyfin username in **Settings → Integrations → Jellyfin → Jellyfin user** and click **Save**. Mediarium then ignores anything played by other users (it reads the user from the payload's `NotificationUsername` field). Leave the field empty to log watches from every user.
 
 ## How It Works
 
-When you finish watching something on Jellyfin, the Webhook plugin sends a `PlaybackStop` event to Sofa. Sofa only processes events where `PlayedToCompletion` is `true` — partially watched content is ignored.
+When you finish watching something on Jellyfin, the Webhook plugin sends a `PlaybackStop` event to Mediarium. Mediarium only processes events where `PlayedToCompletion` is `true` — partially watched content is ignored.
 
-Sofa resolves titles using TMDB, IMDB, or TVDB IDs from Jellyfin's provider metadata.
+Mediarium resolves titles using TMDB, IMDB, or TVDB IDs from Jellyfin's provider metadata.
 
 ## Deduplication
 

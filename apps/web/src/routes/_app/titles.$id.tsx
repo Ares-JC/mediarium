@@ -31,7 +31,7 @@ export const Route = createFileRoute("/_app/titles/$id")({
     const { title } = loaderData;
     const year = (title.releaseDate ?? title.firstAirDate)?.slice(0, 4);
     return {
-      meta: [{ title: `${title.title}${year ? ` (${year})` : ""} — Sofa` }],
+      meta: [{ title: `${title.title}${year ? ` (${year})` : ""} — Mediarium` }],
     };
   },
   pendingComponent: TitleDetailLoading,

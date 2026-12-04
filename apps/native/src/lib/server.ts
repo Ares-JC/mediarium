@@ -369,7 +369,7 @@ function buildAuthClient() {
     plugins: [
       adminClient(),
       expoClient({
-        scheme: "sofa",
+        scheme: "mediarium",
         storagePrefix: getStoragePrefix(),
         storage: SecureStore,
       }),

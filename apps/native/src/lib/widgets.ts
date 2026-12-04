@@ -371,7 +371,7 @@ async function refreshUpcoming(
     }
 
     // The list is capped, so running out of fetched items doesn't mean nothing is upcoming.
-    const terminalLabel = nextCursor ? i18n._(msg`Open Sofa to see what's next`) : undefined;
+    const terminalLabel = nextCursor ? i18n._(msg`Open Mediarium to see what's next`) : undefined;
 
     const refreshToken = nextRefreshToken("up");
 

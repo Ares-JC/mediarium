@@ -1132,7 +1132,7 @@ const titleLanguageChecks = new Set<string>();
 
 /**
  * Two small fixes made in the background when a title is opened (one request; ready on the
- * next visit): titles saved before Sofa kept the official English title get it ("" when TMDB
+ * next visit): titles saved before Mediarium kept the official English title get it ("" when TMDB
  * has none), and titles saved in English although a real translation exists get it
  * (e.g. "Ant-Man y la Avispa: Quantumanía"; checked once per server start).
  */

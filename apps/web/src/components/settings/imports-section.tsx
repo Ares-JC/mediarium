@@ -514,7 +514,7 @@ function ChooseStep({
               <Trans>Connect with {sourceLabel}</Trans>
             </p>
             <p className="text-muted-foreground text-xs">
-              <Trans>Authorize Sofa to read your {sourceLabel} library. No password shared.</Trans>
+              <Trans>Authorize Mediarium to read your {sourceLabel} library. No password shared.</Trans>
             </p>
           </div>
         </button>
@@ -568,7 +568,7 @@ function DeviceCodeStep({
           <Trans>Connect to {source}</Trans>
         </DialogTitle>
         <DialogDescription>
-          <Trans>Enter the code below on {source}'s website to authorize Sofa.</Trans>
+          <Trans>Enter the code below on {source}'s website to authorize Mediarium.</Trans>
         </DialogDescription>
       </DialogHeader>
 

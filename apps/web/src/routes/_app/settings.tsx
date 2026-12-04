@@ -33,7 +33,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { orpc } from "@/lib/orpc/client";
 
-const GITHUB_REPO = "jakejarvis/sofa";
+const GITHUB_REPO = "Ares-JC/mediarium";
 
 export const Route = createFileRoute("/_app/settings")({
   staleTime: 30_000,
@@ -54,7 +54,7 @@ export const Route = createFileRoute("/_app/settings")({
     }
     await Promise.all(promises);
   },
-  head: () => ({ meta: [{ title: "Settings — Sofa" }] }),
+  head: () => ({ meta: [{ title: "Settings — Mediarium" }] }),
   pendingComponent: SettingsSkeleton,
   errorComponent: RouteError,
   component: SettingsPage,
@@ -224,12 +224,12 @@ function SettingsPage() {
       <footer className="border-border/50 text-muted-foreground border-t pt-6 pb-2 text-center text-xs">
         <p>
           <a
-            href="https://sofa.watch"
+            href="https://github.com/Ares-JC/mediarium"
             target="_blank"
             rel="noopener noreferrer"
             className="text-primary/80 hover:text-primary font-medium transition-colors"
           >
-            Sofa
+            Mediarium
           </a>{" "}
           v{__APP_VERSION__}
           {__GIT_COMMIT_SHA__ && (

@@ -8,7 +8,7 @@ import { z } from "zod";
 import { getImporter, getImporterConfig, ProviderEnum } from "./importers";
 import { authorizedPollBody } from "./poll-response";
 
-const GITHUB_RELEASES_URL = "https://api.github.com/repos/jakejarvis/sofa/releases/latest";
+const GITHUB_RELEASES_URL = "https://api.github.com/repos/Ares-JC/mediarium/releases/latest";
 const VERSION_PREFIX_RE = /^v/;
 
 const app = new Hono();
@@ -28,7 +28,7 @@ app.get("/v1/version", async (c) => {
     const res = await fetch(GITHUB_RELEASES_URL, {
       headers: {
         Accept: "application/vnd.github.v3+json",
-        "User-Agent": "sofa-public-api",
+        "User-Agent": "mediarium-public-api",
         ...(process.env.GITHUB_TOKEN && {
           Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
         }),

@@ -4,7 +4,7 @@ export { getAppErrorCode, getAuthErrorMessage, getErrorMessage } from "@mediariu
 
 /**
  * HTTP status behind an oRPC error. oRPC v2 errors carry no `status`: well-formed errors map their
- * code through oRPC's standard table, and non-oRPC responses (a proxy's 401, or an older Sofa
+ * code through oRPC's standard table, and non-oRPC responses (a proxy's 401, or an older Mediarium
  * server whose error format differs) surface as `MALFORMED_ORPC_RESPONSE` with the raw response
  * on `cause`.
  */

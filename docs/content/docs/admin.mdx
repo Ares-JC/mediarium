@@ -53,7 +53,7 @@ See [Background Jobs](/docs/configuration#background-jobs) for the full schedule
 
 ### Manual Backups
 
-Click **Create backup** to generate an immediate database backup. Each backup is an atomic SQLite dump named with a timestamp (e.g. `sofa-manual-2025-01-15-143052123.db`). You can download or delete individual backups from the list.
+Click **Create backup** to generate an immediate database backup. Each backup is an atomic SQLite dump named with a timestamp (e.g. `mediarium-manual-2025-01-15-143052123.db`). You can download or delete individual backups from the list.
 
 ### Scheduled Backups
 
@@ -66,14 +66,14 @@ Enable scheduled backups with the toggle and configure:
 | Day of week | Sunday    | For weekly backups only                 |
 | Retention   | 7         | Max number of scheduled backups to keep |
 
-Old backups beyond the retention count are automatically pruned. Scheduled backups are named `sofa-scheduled-*.db`.
+Old backups beyond the retention count are automatically pruned. Scheduled backups are named `mediarium-scheduled-*.db`.
 
 ### Restoring from a Backup
 
 Upload a backup file or select one from the existing backup list to restore. Before restoring:
 
 1. A **pre-restore snapshot** of the current database is automatically created, so you can revert if needed.
-2. The backup is **validated** — Sofa checks database integrity, foreign key consistency, and required tables before proceeding.
+2. The backup is **validated** — Mediarium checks database integrity, foreign key consistency, and required tables before proceeding.
 3. After the database is replaced, **migrations run automatically** to bring older backups up to the current schema.
 
 <Callout type="warn">
@@ -83,7 +83,7 @@ Upload a backup file or select one from the existing backup list to restore. Bef
 
 ## Background Jobs
 
-Sofa runs several automated background jobs. Each can be triggered manually from the Background Jobs card in Settings by clicking the play button next to any job.
+Mediarium runs several automated background jobs. Each can be triggered manually from the Background Jobs card in Settings by clicking the play button next to any job.
 
 This is useful for:
 
@@ -97,7 +97,7 @@ See the [Background Jobs](/docs/configuration#background-jobs) table in Configur
 
 ## Update Checking
 
-Found in **Settings → Security**. When enabled (the default), Sofa checks for new versions every 6 hours. If an update is available, the current and latest versions are displayed with a link to the release notes.
+Found in **Settings → Security**. When enabled (the default), Mediarium checks for new versions every 6 hours. If an update is available, the current and latest versions are displayed with a link to the release notes.
 
 Toggle this off if you prefer to check for updates manually or manage updates through your own deployment pipeline.
 

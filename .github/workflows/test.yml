@@ -40,12 +40,8 @@ jobs:
         run: bunx turbo run check-types
 
       - name: Run tests
-        run: bunx turbo run test -- --coverage
+        run: bunx turbo run test
 
       - name: Backup/restore smoke test
         run: bun run smoke:backup
 
-      - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v7
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}

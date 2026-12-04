@@ -64,7 +64,7 @@ export async function GET(_req: Request, { params }: RouteContext<"/og/docs/[...
       {/* Header */}
       <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
         <svg width="28" height="28" viewBox="0 0 24 24">
-          <title>Sofa Logo</title>
+          <title>Mediarium Logo</title>
           <path
             fill={PRIMARY}
             d="M7 12v1h10v-1a3 3 0 0 1 2.993-3a4.6 4.6 0 0 0-.07-.78a4 4 0 0 0-3.143-3.143C16.394 5 15.93 5 15 5H9c-.93 0-1.394 0-1.78.077A4 4 0 0 0 4.077 8.22a4.6 4.6 0 0 0-.07.78A3 3 0 0 1 7 12"
@@ -82,7 +82,7 @@ export async function GET(_req: Request, { params }: RouteContext<"/og/docs/[...
             letterSpacing: "0.02em",
           }}
         >
-          Sofa
+          Mediarium
         </span>
       </div>
 

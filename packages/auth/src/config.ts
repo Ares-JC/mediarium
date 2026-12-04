@@ -46,7 +46,7 @@ export function getOidcRedirectURI(): string | undefined {
  * address and trusted proxy hops (see apps/server/src/client-ip.ts). Better Auth reads only this
  * header for rate limiting; apps/server overwrites or removes any client-sent value.
  */
-export const CLIENT_IP_HEADER = "x-sofa-client-ip";
+export const CLIENT_IP_HEADER = "x-mediarium-client-ip";
 
 /** The OIDC discovery document URL, or `undefined` when `OIDC_ISSUER_URL` isn't set. */
 export function getOidcDiscoveryURL(): string | undefined {

@@ -75,7 +75,7 @@ const removePhotoIcon = Icon.select({
   android: import("@expo/material-symbols/delete.xml"),
 });
 
-// Per-app language is in system settings: iOS 13+ (Settings → Sofa → Language) and Android 13+
+// Per-app language is in system settings: iOS 13+ (Settings → Mediarium → Language) and Android 13+
 // (App info → Language). Older Android only has the device language.
 const canOpenLanguageSettings =
   process.env.EXPO_OS === "ios" ||
@@ -587,11 +587,11 @@ export default function SettingsScreen() {
       {/* GitHub */}
       <Animated.View entering={FadeInDown.duration(300).delay(450)} className="mt-3 items-center">
         <Pressable
-          onPress={() => Linking.openURL("https://github.com/jakejarvis/sofa")}
+          onPress={() => Linking.openURL("https://github.com/Ares-JC/mediarium")}
           className="flex-row items-center gap-1 active:opacity-70"
         >
           <ScaledIcon icon={IconBrandGithub} size={14} color={mutedFgColor} />
-          <Text className="text-muted-foreground text-xs">jakejarvis/sofa</Text>
+          <Text className="text-muted-foreground text-xs">Ares-JC/mediarium</Text>
         </Pressable>
       </Animated.View>
 

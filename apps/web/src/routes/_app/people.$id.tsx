@@ -32,7 +32,7 @@ export const Route = createFileRoute("/_app/people/$id")({
   },
   head: ({ loaderData }) => {
     if (!loaderData?.personName) return {};
-    return { meta: [{ title: `${loaderData.personName} — Sofa` }] };
+    return { meta: [{ title: `${loaderData.personName} — Mediarium` }] };
   },
   pendingComponent: () => <PersonDetailSkeleton />,
   errorComponent: RouteError,

@@ -3,11 +3,11 @@ title: Sonarr
 description: Export your TV watchlist to Sonarr.
 ---
 
-Sofa can export your TV show watchlist as a custom import list that Sonarr polls automatically.
+Mediarium can export your TV show watchlist as a custom import list that Sonarr polls automatically.
 
 ## Setup
 
-1. In Sofa, go to **Settings → Integrations** and click **Connect** next to Sonarr
+1. In Mediarium, go to **Settings → Integrations** and click **Connect** next to Sonarr
 2. Copy the generated list URL
 3. In Sonarr, go to **Settings → Import Lists**
 4. Click **+** and select **Custom Lists**
@@ -40,6 +40,6 @@ https://sofa.example.com/api/lists/{token}?status=watchlist,in_progress,complete
 
 ## How It Works
 
-When Sonarr polls the list, Sofa returns all matching TV shows in Sonarr's custom list format with TVDB IDs. Only TV shows are included — movies are filtered out.
+When Sonarr polls the list, Mediarium returns all matching TV shows in Sonarr's custom list format with TVDB IDs. Only TV shows are included — movies are filtered out.
 
-If a show in your watchlist doesn't have a TVDB ID cached, Sofa fetches it from TMDB on the fly and caches it for future requests.
+If a show in your watchlist doesn't have a TVDB ID cached, Mediarium fetches it from TMDB on the fly and caches it for future requests.

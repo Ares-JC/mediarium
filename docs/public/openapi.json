@@ -1,6 +1,6 @@
 {
   "info": {
-    "title": "Sofa API",
+    "title": "Mediarium API",
     "version": "0.2.0"
   },
   "servers": [
@@ -5142,7 +5142,7 @@
       "get": {
         "operationId": "system.publicInfo",
         "summary": "Get public instance info",
-        "description": "Fetch public information about this Sofa instance including authentication configuration. Does not require authentication.",
+        "description": "Fetch public information about this Mediarium instance including authentication configuration. Does not require authentication.",
         "tags": [
           "System"
         ],
@@ -5931,7 +5931,7 @@
       "post": {
         "operationId": "imports.parseFile",
         "summary": "Parse import file",
-        "description": "Upload and parse an export file from Trakt, Simkl, Letterboxd, or Sofa. Returns a preview of items found without importing anything.",
+        "description": "Upload and parse an export file from Trakt, Simkl, Letterboxd, or Mediarium. Returns a preview of items found without importing anything.",
         "tags": [
           "Imports"
         ],
@@ -6157,7 +6157,7 @@
                                 "type": "integer",
                                 "minimum": 1,
                                 "maximum": 5,
-                                "description": "Sofa 1-5 star rating"
+                                "description": "Mediarium 1-5 star rating"
                               },
                               "ratedAt": {
                                 "type": "string",
@@ -6496,7 +6496,7 @@
                                 "type": "integer",
                                 "minimum": 1,
                                 "maximum": 5,
-                                "description": "Sofa 1-5 star rating"
+                                "description": "Mediarium 1-5 star rating"
                               },
                               "ratedAt": {
                                 "type": "string",
@@ -6787,7 +6787,7 @@
                               "type": "integer",
                               "minimum": 1,
                               "maximum": 5,
-                              "description": "Sofa 1-5 star rating"
+                              "description": "Mediarium 1-5 star rating"
                             },
                             "ratedAt": {
                               "type": "string",

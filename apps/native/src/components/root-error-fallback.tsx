@@ -18,7 +18,7 @@ export function RootErrorFallback({ resetError }: { resetError: () => void }) {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>{i18n._(msg`Something went wrong`)}</Text>
-      <Text style={styles.body}>{i18n._(msg`Sofa hit an unexpected error.`)}</Text>
+      <Text style={styles.body}>{i18n._(msg`Mediarium hit an unexpected error.`)}</Text>
       <Pressable accessibilityRole="button" onPress={resetError} style={styles.button}>
         <Text style={styles.buttonLabel}>{i18n._(msg`Try again`)}</Text>
       </Pressable>

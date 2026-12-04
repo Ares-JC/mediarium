@@ -103,7 +103,7 @@ export function getLibraryTitlesDueForRefresh(libraryIds: string[], now = new Da
     .map((t) => t.id);
 }
 
-/** Season numbers Sofa has stored for a title. */
+/** Season numbers Mediarium has stored for a title. */
 export function getStoredSeasonNumbers(titleId: string): number[] {
   return getSeasonsForTitle(titleId).map((s) => s.seasonNumber);
 }

@@ -4,7 +4,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
-import { SofaLogo } from "@/components/sofa-logo";
+import { MediariumLogo } from "@/components/mediarium-logo";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -109,7 +109,7 @@ export function AuthForm({
       >
         <div className="space-y-2 text-center">
           <Link to="/" className="text-primary inline-flex justify-center">
-            <SofaLogo className="size-9" />
+            <MediariumLogo className="size-9" />
           </Link>
           <h1 className="text-lg font-medium text-balance">
             {isRegister ? <Trans>Create your account</Trans> : <Trans>Welcome back</Trans>}

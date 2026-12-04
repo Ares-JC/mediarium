@@ -7,7 +7,7 @@ import {
   insertImportJob,
   parseLetterboxdExport,
   parseSimklPayload,
-  parseSofaExport,
+  parseMediariumExport,
   parseTraktExport,
   parseTraktPayload,
   processImportJob,
@@ -66,7 +66,7 @@ export const parseFile = os.imports.parseFile.use(authed).handler(async ({ input
           data: { code: AppErrorCode.IMPORT_INVALID_FILE },
         });
       }
-      result = parseSofaExport(json);
+      result = parseMediariumExport(json);
       break;
     }
   }

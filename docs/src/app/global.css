@@ -8,7 +8,7 @@
   --font-sans: var(--font-dm-sans);
 }
 
-/* Dark cinema palette — matching Sofa web app */
+/* Dark cinema palette — matching Mediarium web app */
 .dark {
   --color-fd-background: oklch(0.13 0.006 55);
   --color-fd-foreground: oklch(0.93 0.015 80);

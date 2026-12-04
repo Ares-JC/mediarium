@@ -492,7 +492,7 @@ describe("refreshWidgets", () => {
 
     const last = entries[6]?.props;
     expect(last?.titleName).toBe("");
-    expect(last?.emptyLabel).toBe("Open Sofa to see what's next");
+    expect(last?.emptyLabel).toBe("Open Mediarium to see what's next");
     expect(entries[6]?.date).toEqual(new Date(2026, 3, 11));
 
     // Each item's artwork is downloaded once, however many entries show it.

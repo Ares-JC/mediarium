@@ -89,9 +89,9 @@ describe("expo-authorization-proxy guard", () => {
 describe("auth handler forwarding", () => {
   test("never trusts a client-sent IP header on its own", async () => {
     await app.request("/get-session", {
-      headers: { "x-forwarded-for": "6.6.6.6", "x-sofa-client-ip": "6.6.6.6" },
+      headers: { "x-forwarded-for": "6.6.6.6", "x-mediarium-client-ip": "6.6.6.6" },
     });
-    expect(handler.mock.calls[0][0].headers.get("x-sofa-client-ip")).toBeNull();
+    expect(handler.mock.calls[0][0].headers.get("x-mediarium-client-ip")).toBeNull();
   });
 
   test("forwards the legacy callback path to the core endpoint", async () => {

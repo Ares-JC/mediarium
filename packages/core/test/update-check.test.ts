@@ -81,6 +81,26 @@ describe("performUpdateCheck", () => {
     expect(result.latestVersion).toBe("9.9.9");
   });
 
+  test("reads Mediarium's latest GitHub release by default", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(
+      (async () =>
+        new Response(
+          JSON.stringify({
+            tag_name: "v9.9.9",
+            html_url: "https://github.com/Ares-JC/mediarium/releases/tag/v9.9.9",
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        )) as unknown as typeof fetch,
+    );
+
+    const result = await performUpdateCheck();
+
+    const url = String(vi.mocked(globalThis.fetch).mock.calls[0][0]);
+    expect(url).toBe("https://api.github.com/repos/Ares-JC/mediarium/releases/latest");
+    expect(result.latestVersion).toBe("9.9.9");
+    expect(result.releaseUrl).toBe("https://github.com/Ares-JC/mediarium/releases/tag/v9.9.9");
+  });
+
   test("skips when checked within the last few minutes", async () => {
     setSetting("updateCheckLastCheckedAt", new Date(TEST_NOW.getTime() - 60_000).toISOString());
 

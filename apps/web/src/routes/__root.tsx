@@ -10,7 +10,7 @@ import { Provider as StoreProvider } from "jotai";
 import { MotionConfig } from "motion/react";
 
 import { NavigationProgress } from "@/components/navigation-progress";
-import { SofaLogo } from "@/components/sofa-logo";
+import { MediariumLogo } from "@/components/mediarium-logo";
 import { DirectionProvider } from "@/components/ui/direction";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -35,12 +35,12 @@ export const Route = createRootRouteWithContext<{
           "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover",
       },
       { name: "theme-color", content: "#090706" },
-      // Added to the iPhone home screen: full screen, the clock drawn over Sofa's own dark bar
+      // Added to the iPhone home screen: full screen, the clock drawn over Mediarium's own dark bar
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      { name: "apple-mobile-web-app-title", content: "Sofa" },
-      { title: "Sofa" },
+      { name: "apple-mobile-web-app-title", content: "Mediarium" },
+      { title: "Mediarium" },
       { name: "description", content: "Track your movies and TV shows" },
     ],
     links: [
@@ -141,7 +141,7 @@ function GlobalNotFound() {
           className="animate-stagger-item text-muted-foreground/20 mt-16"
           style={{ "--stagger-index": 3 } as React.CSSProperties}
         >
-          <SofaLogo className="size-8" />
+          <MediariumLogo className="size-8" />
         </div>
       </div>
     </div>

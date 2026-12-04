@@ -1,6 +1,6 @@
 ---
 title: Getting Started
-description: Deploy Sofa with Docker in under a minute.
+description: Deploy Mediarium with Docker in under a minute.
 icon: Zap
 ---
 
@@ -16,20 +16,20 @@ Create a `docker-compose.yml`:
 ```yaml title="docker-compose.yml"
 services:
   sofa:
-    image: ghcr.io/jakejarvis/sofa:edge
+    image: mediarium:latest
     container_name: sofa
     restart: unless-stopped
     ports:
       - "3000:3000"
     volumes:
-      - sofa-data:/data
+      - mediarium-data:/data
     environment:
       - TMDB_API_READ_ACCESS_TOKEN=${TMDB_API_READ_ACCESS_TOKEN}
       - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
       - BETTER_AUTH_URL=${BETTER_AUTH_URL:-http://localhost:3000}
 
 volumes:
-  sofa-data:
+  mediarium-data:
 ```
 
 Create a `.env` file next to it with your configuration:
@@ -65,12 +65,12 @@ The first account you create automatically becomes the **admin**. After that, re
 
 ## Reverse Proxy
 
-If you're running Sofa behind a reverse proxy (Caddy, nginx, Traefik, etc.), make sure to:
+If you're running Mediarium behind a reverse proxy (Caddy, nginx, Traefik, etc.), make sure to:
 
 1. Set `BETTER_AUTH_URL` to your public URL (e.g. `https://sofa.example.com`)
 2. Set `CORS_ORIGIN` to the same URL if your proxy uses a different origin
 3. Forward the `Host` header and WebSocket connections
-4. If your proxy doesn't run on the same host, Docker network, or private LAN as Sofa (for example a VPS reaching it over the internet or Tailscale), set `TRUSTED_PROXIES` to the proxy's address so sign-in rate limits apply per user (see [Configuration](/docs/configuration#network)).
+4. If your proxy doesn't run on the same host, Docker network, or private LAN as Mediarium (for example a VPS reaching it over the internet or Tailscale), set `TRUSTED_PROXIES` to the proxy's address so sign-in rate limits apply per user (see [Configuration](/docs/configuration#network)).
 
 Example with Caddy:
 
@@ -109,7 +109,7 @@ Database migrations run automatically on startup — no manual steps needed.
 
 ## Health Check
 
-Sofa exposes a health endpoint at `GET /api/health`:
+Mediarium exposes a health endpoint at `GET /api/health`:
 
 ```json
 {
@@ -134,5 +134,5 @@ All persistent data lives in the `/data` volume:
 
 To back up your instance, you can either:
 
-- Use Sofa's built-in backup system (Settings → Admin → Backups)
+- Use Mediarium's built-in backup system (Settings → Admin → Backups)
 - Copy the Docker volume directly: `docker cp sofa:/data ./sofa-backup`

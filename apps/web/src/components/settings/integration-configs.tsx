@@ -77,7 +77,7 @@ export const INTEGRATION_CONFIGS: IntegrationConfig[] = [
         </li>
         <li>
           <Trans>
-            Sofa will automatically log movies and episodes when you finish watching them
+            Mediarium will automatically log movies and episodes when you finish watching them
           </Trans>
         </li>
       </>
@@ -131,7 +131,7 @@ export const INTEGRATION_CONFIGS: IntegrationConfig[] = [
         </li>
         <li>
           <Trans>
-            Sofa will automatically log movies and episodes when you finish watching them
+            Mediarium will automatically log movies and episodes when you finish watching them
           </Trans>
         </li>
       </>
@@ -184,7 +184,7 @@ export const INTEGRATION_CONFIGS: IntegrationConfig[] = [
         </li>
         <li>
           <Trans>
-            Sofa will automatically log movies and episodes when you finish watching them
+            Mediarium will automatically log movies and episodes when you finish watching them
           </Trans>
         </li>
       </>
@@ -222,7 +222,7 @@ export const INTEGRATION_CONFIGS: IntegrationConfig[] = [
         </li>
         <li>
           <Trans>
-            Titles on your Sofa watchlist will be automatically added for download when Sonarr polls
+            Titles on your Mediarium watchlist will be automatically added for download when Sonarr polls
             this list (every 6 hours by default)
           </Trans>
         </li>
@@ -259,7 +259,7 @@ export const INTEGRATION_CONFIGS: IntegrationConfig[] = [
         </li>
         <li>
           <Trans>
-            Titles on your Sofa watchlist will be automatically added for download when Radarr polls
+            Titles on your Mediarium watchlist will be automatically added for download when Radarr polls
             this list (every 12 hours by default)
           </Trans>
         </li>

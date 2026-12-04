@@ -39,7 +39,7 @@ export const Route = createFileRoute("/_app/history")({
       }),
     );
   },
-  head: () => ({ meta: [{ title: "History — Sofa" }] }),
+  head: () => ({ meta: [{ title: "History — Mediarium" }] }),
   pendingComponent: HistorySkeleton,
   errorComponent: RouteError,
   component: HistoryPage,

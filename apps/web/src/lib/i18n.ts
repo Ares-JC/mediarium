@@ -1,6 +1,6 @@
 import { activateLocale, getDirection, SUPPORTED_LOCALES, type SupportedLocale } from "@mediarium/i18n";
 
-const LOCALE_STORAGE_KEY = "sofa:locale";
+const LOCALE_STORAGE_KEY = "mediarium:locale";
 
 export function getPersistedLocale(): SupportedLocale {
   const stored = localStorage.getItem(LOCALE_STORAGE_KEY);

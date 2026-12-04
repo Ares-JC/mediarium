@@ -30,7 +30,7 @@ export function SonarrSection() {
   /** The server's reasons are in English; show the known ones in the app's language. */
   const errorMessage = (error?: string) => {
     if (error === "Sonarr didn't answer in time")
-      return t`Sonarr didn't answer in time. Check the address (from Sofa's container, use Sonarr's container name, e.g. http://sonarr:8989).`;
+      return t`Sonarr didn't answer in time. Check the address (from Mediarium's container, use Sonarr's container name, e.g. http://sonarr:8989).`;
     if (error === "Sonarr rejected the API key") return t`Sonarr rejected the API key`;
     if (error === "Missing URL or API key") return t`Enter the address and the API key`;
     return error ?? t`Couldn't connect`;

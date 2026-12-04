@@ -1,5 +1,5 @@
 /**
- * Text size chosen in Settings (per browser). Everything in Sofa is sized relative to the page's
+ * Text size chosen in Settings (per browser). Everything in Mediarium is sized relative to the page's
  * base font size, so changing it scales text, spacing and buttons together, like a zoom, and the
  * layout keeps its proportions.
  */
@@ -12,7 +12,7 @@ export const TEXT_SIZES: Record<TextSize, number> = {
   xlarge: 19.5,
 };
 
-const STORAGE_KEY = "sofa:text-size";
+const STORAGE_KEY = "mediarium:text-size";
 
 export function getTextSize(): TextSize {
   try {

@@ -64,7 +64,7 @@ const UpcomingWidget = (props: UpcomingProps, _env: WidgetEnvironment) => {
       modifiers={[
         frame(fill),
         containerBackground("#101010", "widget"),
-        widgetURL(`sofa://title/${props.titleId}`),
+        widgetURL(`mediarium://title/${props.titleId}`),
       ]}
     >
       {/* Full-bleed artwork; the container background shows through when there is none */}

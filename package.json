@@ -60,10 +60,7 @@
     "i18n:extract": "lingui extract",
     "i18n:claude": "bun packages/i18n/scripts/claude.ts",
     "sync:providers": "bun scripts/sync-tmdb-providers.ts",
-    "smoke:backup": "bun scripts/backup-restore-smoke.ts",
-    "changeset": "changeset",
-    "version-packages": "bun scripts/version-packages.ts",
-    "release": "bun scripts/release.ts"
+    "smoke:backup": "bun scripts/backup-restore-smoke.ts"
   },
   "devDependencies": {
     "@changesets/changelog-github": "1.0.1",

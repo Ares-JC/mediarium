@@ -103,7 +103,7 @@ app.use("*", async (c, next) => {
   await next();
 });
 
-// Browsers may only call the API from Sofa's own origin(s).
+// Browsers may only call the API from Mediarium's own origin(s).
 app.use("/rpc/*", rejectCrossSiteRequests);
 app.use("/api/v1/*", rejectCrossSiteRequests);
 
@@ -204,7 +204,7 @@ const server = Bun.serve({
 });
 
 log.info(
-  `🍿 Sofa${process.env.APP_VERSION ? ` v${process.env.APP_VERSION}` : ""}: Now playing at ${server.url.origin}`,
+  `🍿 Mediarium${process.env.APP_VERSION ? ` v${process.env.APP_VERSION}` : ""}: Now playing at ${server.url.origin}`,
   {
     address: server.hostname,
     port: server.port,

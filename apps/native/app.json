@@ -1,9 +1,8 @@
 {
   "expo": {
-    "name": "Sofa",
-    "slug": "sofa",
-    "owner": "jakejarvis",
-    "scheme": "sofa",
+    "name": "Mediarium",
+    "slug": "mediarium",
+    "scheme": "mediarium",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "ios": {
@@ -12,10 +11,9 @@
       },
       "deploymentTarget": "17.0",
       "icon": "./assets/images/sofa.icon",
-      "bundleIdentifier": "com.jakejarvis.sofa",
-      "appleTeamId": "B5ZWKBCUTU",
+      "bundleIdentifier": "com.aresjc.mediarium",
       "infoPlist": {
-        "NSLocalNetworkUsageDescription": "Sofa connects to your server when it's on your local network."
+        "NSLocalNetworkUsageDescription": "Mediarium connects to your server when it's on your local network."
       },
       "privacyManifests": {
         "NSPrivacyCollectedDataTypes": [
@@ -66,7 +64,7 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "package": "com.jakejarvis.sofa"
+      "package": "com.aresjc.mediarium"
     },
     "plugins": [
       "expo-router",
@@ -167,8 +165,8 @@
       [
         "expo-widgets",
         {
-          "groupIdentifier": "group.com.jakejarvis.sofa",
-          "bundleIdentifier": "com.jakejarvis.sofa.ExpoWidgetsTarget",
+          "groupIdentifier": "group.com.aresjc.mediarium",
+          "bundleIdentifier": "com.aresjc.mediarium.ExpoWidgetsTarget",
           "widgets": [
             {
               "name": "ContinueWatching",
@@ -194,8 +192,8 @@
       [
         "@sentry/react-native/expo",
         {
-          "organization": "jarvis-0a",
-          "project": "sofa-native"
+          "organization": "ares-jc",
+          "project": "mediarium-native"
         }
       ],
       "expo-image",
@@ -207,7 +205,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": "a9f021eb-f58d-49af-b291-d72f7dc34051"
+        "projectId": ""
       }
     }
   }

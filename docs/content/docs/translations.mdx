@@ -4,7 +4,7 @@ description: Language support and how to contribute translations.
 icon: Languages
 ---
 
-Sofa supports multiple languages for the web and mobile apps. The current supported locales are:
+Mediarium supports multiple languages for the web and mobile apps. The current supported locales are:
 
 - English (source)
 - Arabic
@@ -19,11 +19,11 @@ Sofa supports multiple languages for the web and mobile apps. The current suppor
 - Portuguese
 - Spanish
 
-On the web, switch languages in **Settings > Language**. Sofa detects your browser language on first visit, and the choice is saved in that browser only. The mobile app follows your device's language. To use a different language for Sofa only, change it in your phone's settings (iOS: **Settings > Apps > Sofa > Language**; Android 13+: **App info > Language**). Language preferences are never saved to the server.
+On the web, switch languages in **Settings > Language**. Mediarium detects your browser language on first visit, and the choice is saved in that browser only. The mobile app follows your device's language. To use a different language for Mediarium only, change it in your phone's settings (iOS: **Settings > Apps > Mediarium > Language**; Android 13+: **App info > Language**). Language preferences are never saved to the server.
 
 ## How translations work
 
-Sofa uses [Lingui](https://lingui.dev) for internationalization. All translatable strings are extracted from the source code into PO files (an industry-standard format), which live in [`packages/i18n/src/po/`](https://github.com/jakejarvis/sofa/tree/main/packages/i18n/src/po).
+Mediarium uses [Lingui](https://lingui.dev) for internationalization. All translatable strings are extracted from the source code into PO files (an industry-standard format), which live in [`packages/i18n/src/po/`](https://github.com/Ares-JC/mediarium/tree/main/packages/i18n/src/po).
 
 The translation pipeline:
 
@@ -37,11 +37,11 @@ The translation pipeline:
 
 The easiest way to contribute translations is through [Crowdin](https://crowdin.com/project/sofa), a community translation platform. No development setup required — just sign up and start translating in the browser!
 
-When source strings change on `main`, they are automatically uploaded to Crowdin [via GitHub Actions](https://github.com/jakejarvis/sofa/blob/main/.github/workflows/crowdin.yml). To pull completed translations back into the repo, a maintainer triggers the download workflow which creates a PR with the updated `.po` files.
+When source strings change on `main`, they are automatically uploaded to Crowdin [via GitHub Actions](https://github.com/Ares-JC/mediarium/blob/main/.github/workflows/crowdin.yml). To pull completed translations back into the repo, a maintainer triggers the download workflow which creates a PR with the updated `.po` files.
 
 ## AI translation with Claude
 
-For maintainers, Sofa includes a script, [`claude.ts`](https://github.com/jakejarvis/sofa/blob/main/packages/i18n/scripts/claude.ts), that uses [Claude Code](https://docs.anthropic.com/en/docs/claude-code) to roughly translate any yet-to-be-translated strings.
+For maintainers, Mediarium includes a script, [`claude.ts`](https://github.com/Ares-JC/mediarium/blob/main/packages/i18n/scripts/claude.ts), that uses [Claude Code](https://docs.anthropic.com/en/docs/claude-code) to roughly translate any yet-to-be-translated strings.
 
 ```bash
 # Translate a single locale
@@ -57,7 +57,7 @@ bun packages/i18n/scripts/claude.ts all --dry-run
 bun packages/i18n/scripts/claude.ts all --model opus
 ```
 
-The script only translates strings with empty `msgstr` — existing translations are never overwritten. It reads the locale list from [`lingui.config.ts`](https://github.com/jakejarvis/sofa/blob/main/lingui.config.ts) automatically.
+The script only translates strings with empty `msgstr` — existing translations are never overwritten. It reads the locale list from [`lingui.config.ts`](https://github.com/Ares-JC/mediarium/blob/main/lingui.config.ts) automatically.
 
 <Callout type="info">
   Using this script really only makes sense if you have a [Claude Max
@@ -66,11 +66,11 @@ The script only translates strings with empty `msgstr` — existing translations
 
 ## Adding a new language
 
-1. Add the locale code to the `locales` array in [`lingui.config.ts`](https://github.com/jakejarvis/sofa/blob/main/lingui.config.ts)
+1. Add the locale code to the `locales` array in [`lingui.config.ts`](https://github.com/Ares-JC/mediarium/blob/main/lingui.config.ts)
 2. Run `bun run i18n:extract` — this creates a new `.po` file for the locale
 3. Translate the strings (via Crowdin, manually, or with `bun packages/i18n/scripts/claude.ts <locale>`)
-4. Add the locale to the `LOCALE_INFO` array in [`packages/i18n/src/locales.ts`](https://github.com/jakejarvis/sofa/blob/main/packages/i18n/src/locales.ts) with its native name
-5. Add the locale to `supportedLocales` in the `expo-localization` plugin in [`apps/native/app.json`](https://github.com/jakejarvis/sofa/blob/main/apps/native/app.json) so iOS and Android offer it (a native test fails until you do)
+4. Add the locale to the `LOCALE_INFO` array in [`packages/i18n/src/locales.ts`](https://github.com/Ares-JC/mediarium/blob/main/packages/i18n/src/locales.ts) with its native name
+5. Add the locale to `supportedLocales` in the `expo-localization` plugin in [`apps/native/app.json`](https://github.com/Ares-JC/mediarium/blob/main/apps/native/app.json) so iOS and Android offer it (a native test fails until you do)
 
 ## Translation guidelines
 
@@ -79,4 +79,4 @@ Whether translating via Crowdin, AI, or manually, these rules apply:
 - **Keep it concise** — these are UI labels, buttons, and short messages
 - **Preserve placeholders** — `{0}`, `{name}`, `{count, plural, ...}`, `<0>text</0>` must appear in the translation exactly as in the source
 - **Adapt plurals** — ICU plural blocks should use the correct plural categories for your language (e.g. French needs `one`/`other`, Czech needs `one`/`few`/`many`/`other`)
-- **Don't translate brand names** — Sofa, TMDB, Plex, Jellyfin, etc. stay as-is
+- **Don't translate brand names** — Mediarium, TMDB, Plex, Jellyfin, etc. stay as-is

@@ -5,7 +5,6 @@ import { imageCacheEnabled } from "./image-cache";
 import { getInstanceId, getSetting, getUserCount, setSetting } from "./settings";
 
 const APP_VERSION = process.env.APP_VERSION || "0.0.0";
-const PUBLIC_API_URL = process.env.PUBLIC_API_URL || "https://public-api.sofa.watch";
 const REPORT_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 hours
 // Cron fires on exact boundaries but the timestamp is written after the network
 // call finishes, so allow some slack or every other scheduled run is skipped.
@@ -38,6 +37,12 @@ export async function performTelemetryReport(): Promise<void> {
     log.debug("Telemetry disabled, skipping");
     return;
   }
+  // Mediarium has no telemetry service of its own: reports go only to a PUBLIC_API_URL you set.
+  const publicApiUrl = process.env.PUBLIC_API_URL;
+  if (!publicApiUrl) {
+    log.debug("No PUBLIC_API_URL set, skipping telemetry");
+    return;
+  }
 
   // Respect report interval
   const lastReported = getSetting("telemetryLastReportedAt");
@@ -66,11 +71,11 @@ export async function performTelemetryReport(): Promise<void> {
       },
     };
 
-    const res = await fetch(`${PUBLIC_API_URL}/v1/telemetry`, {
+    const res = await fetch(`${publicApiUrl}/v1/telemetry`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "User-Agent": "sofa-telemetry",
+        "User-Agent": "mediarium-telemetry",
       },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(10_000),

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_app/onboarding")({
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData(orpc.discover.platforms.queryOptions());
   },
-  head: () => ({ meta: [{ title: "Get Started — Sofa" }] }),
+  head: () => ({ meta: [{ title: "Get Started — Mediarium" }] }),
   errorComponent: RouteError,
   component: OnboardingPage,
 });

@@ -8,8 +8,8 @@ import "./global.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://sofa.watch"),
   title: {
-    default: "Sofa — Self-hosted movie & TV tracker",
-    template: "%s | Sofa",
+    default: "Mediarium — Self-hosted movie & TV tracker",
+    template: "%s | Mediarium",
   },
   description:
     "Track movies and TV shows on your own server. Episode-level progress, media server sync, and a single Docker container.",

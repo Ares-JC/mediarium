@@ -24,7 +24,7 @@ icon: LifeBuoy
 
 ### Rate Limiting
 
-Sofa includes a 300ms delay between TMDB requests per title to stay within API limits. If you see intermittent errors during large library refreshes, the affected titles will be retried on the next scheduled run. Avoid manually triggering multiple jobs at the same time.
+Mediarium includes a 300ms delay between TMDB requests per title to stay within API limits. If you see intermittent errors during large library refreshes, the affected titles will be retried on the next scheduled run. Avoid manually triggering multiple jobs at the same time.
 
 ## Webhook Integration Issues
 
@@ -33,7 +33,7 @@ Sofa includes a 300ms delay between TMDB requests per title to stay within API l
 Check the **event log** in Settings → Integrations → your provider. Common errors:
 
 - **"Could not resolve TMDB ID"** — The media's external IDs (TMDB, IMDB, or TVDB) in your media server don't match a TMDB entry. Refresh the metadata in your media server.
-- **"Season/episode not found"** — The show's season data hasn't been loaded in Sofa. Search for the show in Sofa first to trigger a metadata import, then try playing again.
+- **"Season/episode not found"** — The show's season data hasn't been loaded in Mediarium. Search for the show in Mediarium first to trigger a metadata import, then try playing again.
 - **"Failed to import"** — A TMDB API error occurred. Check the TMDB connection in [System Health](/docs/admin#status).
 
 ### Events Showing as "Ignored"
@@ -46,7 +46,7 @@ Check the **event log** in Settings → Integrations → your provider. Common e
 
 - Plex Pass is required for webhooks.
 - Configure webhooks at [app.plex.tv → Settings → Webhooks](https://app.plex.tv/desktop/#!/settings/webhooks).
-- Plex's "Test Webhook" button sends a non-scrobble event that Sofa will ignore — this is expected.
+- Plex's "Test Webhook" button sends a non-scrobble event that Mediarium will ignore — this is expected.
 
 ### Jellyfin
 
@@ -84,7 +84,7 @@ All three OIDC environment variables must be set for the SSO button to appear: `
 
 ### "Account Not Found" After OIDC Login
 
-If `OIDC_AUTO_REGISTER` is set to `false`, new users must have a pre-existing Sofa account with a matching email address. Either set `OIDC_AUTO_REGISTER=true` to auto-create accounts on first OIDC login, or create accounts manually before users attempt SSO.
+If `OIDC_AUTO_REGISTER` is set to `false`, new users must have a pre-existing Mediarium account with a matching email address. Either set `OIDC_AUTO_REGISTER=true` to auto-create accounts on first OIDC login, or create accounts manually before users attempt SSO.
 
 ### Account Linking
 
@@ -112,9 +112,9 @@ Replace `https://your-sofa-url` with your `BETTER_AUTH_URL` value. The protocol,
 
 ### Database Locked or Corrupt
 
-Sofa uses SQLite with WAL (Write-Ahead Logging) mode. If the database appears locked:
+Mediarium uses SQLite with WAL (Write-Ahead Logging) mode. If the database appears locked:
 
-- Ensure only **one Sofa instance** is accessing the same database file. Running multiple containers against the same volume will cause locking issues.
+- Ensure only **one Mediarium instance** is accessing the same database file. Running multiple containers against the same volume will cause locking issues.
 - After an unclean shutdown, stale `-wal` and `-shm` files may remain alongside the database. These are usually handled automatically on next startup.
 - If corruption is detected, [restore from a backup](/docs/admin#restoring-from-a-backup).
 
@@ -134,7 +134,7 @@ The `/data` directory (or your custom `DATA_DIR`) must be writable by the contai
 
 ### Checking Logs
 
-Set `LOG_LEVEL=debug` for verbose output during troubleshooting. Sofa uses structured JSON logging via [Pino](https://getpino.io/).
+Set `LOG_LEVEL=debug` for verbose output during troubleshooting. Mediarium uses structured JSON logging via [Pino](https://getpino.io/).
 
 ```bash
 # View logs
