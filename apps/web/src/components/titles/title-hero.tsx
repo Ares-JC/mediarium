@@ -26,6 +26,7 @@ export function TitleHero({
   actions,
   tagline,
   hideSynopsis = false,
+  tabs,
   children,
 }: {
   title: ResolvedTitle;
@@ -35,6 +36,8 @@ export function TitleHero({
   tagline?: ReactNode;
   /** Leave the synopsis out of the header (it's shown in the Overview tab instead). */
   hideSynopsis?: boolean;
+  /** Tab buttons, at the bottom of the details, level with the poster's bottom edge. */
+  tabs?: ReactNode;
   children?: ReactNode;
 }) {
   const { t } = useLingui();
@@ -260,6 +263,8 @@ export function TitleHero({
           {actions}
 
           {children && <div className="order-3 md:order-none">{children}</div>}
+
+          {tabs && <div className="order-4 md:order-none md:mt-auto">{tabs}</div>}
         </div>
       </div>
     </>

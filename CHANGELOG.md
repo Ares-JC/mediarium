@@ -2,6 +2,25 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.2 — 2026-12-04
+
+La cabecera de la ficha queda más ordenada.
+
+### Qué cambia
+
+- **Botones Resumen | Episodios junto al póster:** ahora están en la cabecera, a la derecha del póster y alineados con su borde de abajo. Al bajar la página aparece una copia que se queda fija bajo la barra de arriba, con una animación suave, y desaparece al volver arriba.
+- **"Dónde ver" vuelve a la cabecera**, debajo de los botones de estado, ❤️ y estrellas. En **Resumen** quedan arriba la frase y la sinopsis.
+- **Fecha del próximo episodio siempre visible** bajo tu progreso:
+  - Con fecha: **"Próximo episodio: 12 dic · en 8 días"** o **"La temporada 24 se estrena…"**, en verde.
+  - Si la serie sigue pero todavía no hay fecha: **"Próximo episodio: fecha por confirmar"**, en verde.
+  - Si terminó o la cancelaron: **"La serie terminó"** o **"La serie fue cancelada"**.
+
+### Detalles técnicos
+
+- `title-tabs.tsx` se divide en `useTitleTabs`, `TitleTabBar` (en `TitleHero`, con copia flotante por `IntersectionObserver` y `createPortal`) y `TitleTabPanels`; `TitleBody` en `title-detail-content.tsx` los une.
+- `TitleHero` acepta `tabs` (al final de la columna, con `md:mt-auto`).
+- Versión 1.7.2.
+
 ## 1.7.1 — 2026-12-04
 
 Ajustes a la ficha: sin spoilers, el resumen dentro de Resumen y la fecha del próximo estreno.

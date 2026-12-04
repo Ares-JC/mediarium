@@ -5303,3 +5303,15 @@ msgstr "La temporada {n} se estrena el {date}"
 #: apps/web/src/components/titles/title-overview.tsx
 msgid "Next episode {date}"
 msgstr "Próximo episodio: {date}"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "The series was canceled"
+msgstr "La serie fue cancelada"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "The series has ended"
+msgstr "La serie terminó"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Next episode: date to be announced"
+msgstr "Próximo episodio: fecha por confirmar"

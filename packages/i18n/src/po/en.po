@@ -5303,3 +5303,15 @@ msgstr ""
 #: apps/web/src/components/titles/title-overview.tsx
 msgid "Next episode {date}"
 msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "The series was canceled"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "The series has ended"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Next episode: date to be announced"
+msgstr ""

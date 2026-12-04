@@ -8,7 +8,7 @@ import { TitleHero } from "./title-hero";
 import { TitleKeyboardShortcuts } from "./title-keyboard-shortcuts";
 import { TitleOverview, TitleTagline } from "./title-overview";
 import { TitleProvider } from "./title-provider";
-import { type TitleTab, TitleTabs } from "./title-tabs";
+import { type TitleTab, TitleTabBar, TitleTabPanels, useTitleTabs } from "./title-tabs";
 import { TitleTheme } from "./title-theme";
 
 export interface TitleDetailData {
@@ -32,7 +32,7 @@ export function TitleDetailContent({
   /** Keyboard shortcuts (Escape goes back etc.). */
   shortcuts?: boolean;
 }) {
-  const { title, seasons, availability, cast } = data;
+  const { title, seasons } = data;
   const themeStyle = getThemeCssProperties(title.colorPalette);
 
   return (
@@ -45,38 +45,59 @@ export function TitleDetailContent({
         titleName={title.title}
         seasons={seasons}
       >
-        {/* The header keeps the essentials (poster, title, buttons); the synopsis and where to
-            watch open the Overview tab, like a summary */}
-        <TitleHero
-          title={title}
-          trailerVideoKey={title.trailerVideoKey}
-          actions={<TitleActions />}
-          hideSynopsis={true}
-        />
-
-        <TitleTabs
-          tab={tab}
-          onTabChange={onTabChange}
-          anime={isAnimeTitle(title)}
-          overview={(openTab) => (
-            <TitleOverview
-              title={title}
-              cast={cast}
-              openTab={openTab}
-              about={
-                <>
-                  <TitleTagline titleId={title.id} />
-                  {title.overview && <ExpandableText text={title.overview} />}
-                  <TitleAvailability availability={availability} />
-                </>
-              }
-            />
-          )}
-        />
+        <TitleBody data={data} tab={tab} onTabChange={onTabChange} />
 
         {shortcuts && <TitleKeyboardShortcuts />}
       </TitleProvider>
     </div>
+  );
+}
+
+/**
+ * Header and tabs. The header keeps the essentials (poster, title, buttons, where to watch) with
+ * the tab buttons level with the poster's bottom; the tagline and synopsis open the Overview tab,
+ * like a summary.
+ */
+function TitleBody({
+  data: { title, availability, cast },
+  tab,
+  onTabChange,
+}: {
+  data: TitleDetailData;
+  tab?: TitleTab;
+  onTabChange?: (tab: TitleTab) => void;
+}) {
+  const tabs = useTitleTabs({ tab, onTabChange });
+  return (
+    <>
+      <TitleHero
+        title={title}
+        trailerVideoKey={title.trailerVideoKey}
+        actions={<TitleActions />}
+        hideSynopsis={true}
+        tabs={<TitleTabBar state={tabs} />}
+      >
+        <TitleAvailability availability={availability} />
+      </TitleHero>
+
+      <TitleTabPanels
+        state={tabs}
+        anime={isAnimeTitle(title)}
+        overview={(openTab) => (
+          <TitleOverview
+            title={title}
+            cast={cast}
+            openTab={openTab}
+            about={
+              <>
+                <TitleTagline titleId={title.id} />
+                {title.overview && <ExpandableText text={title.overview} />}
+              </>
+            }
+          />
+        )}
+      />
+    </>
   );
 }
 

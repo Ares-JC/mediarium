@@ -75,7 +75,11 @@ export function TitleOverview({
   return (
     <div className="space-y-12">
       {about && <div className="max-w-4xl space-y-4">{about}</div>}
-      {title.type === "tv" ? <ShowSpotlight openTab={openTab} /> : <MovieSpotlight />}
+      {title.type === "tv" ? (
+        <ShowSpotlight openTab={openTab} status={title.status} />
+      ) : (
+        <MovieSpotlight />
+      )}
       <div className="space-y-6">
         <TitleCast cast={cast} titleType={title.type} />
         <People cast={cast} creators={extras?.creators ?? []} type={title.type} />
@@ -111,7 +115,14 @@ function useHoursMinutes() {
 }
 
 /** Next episode to watch, the latest or upcoming one, and how far along you are. */
-function ShowSpotlight({ openTab }: { openTab?: (tab: TitleTab) => void }) {
+function ShowSpotlight({
+  openTab,
+  status,
+}: {
+  openTab?: (tab: TitleTab) => void;
+  /** TMDB status ("Returning Series", "Ended"…), for when no next date is known. */
+  status: string | null;
+}) {
   const { t } = useLingui();
   const { seasons } = useTitleContext();
   const { episodeWatches, firstWatchedAt, lastWatchedAt } = useTitleUserInfo();
@@ -207,7 +218,19 @@ function ShowSpotlight({ openTab }: { openTab?: (tab: TitleTab) => void }) {
             {lastWatchedAt ? ` · ${t`last watched ${formatShortDate(lastWatchedAt)}`}` : ""}
           </p>
         )}
-        {upcoming?.episode.airDate && <NextAirDate ref_={upcoming} />}
+        {upcoming?.episode.airDate ? (
+          <NextAirDate ref_={upcoming} />
+        ) : status === "Ended" || status === "Canceled" ? (
+          <p className="text-muted-foreground flex items-center gap-1.5 text-sm">
+            <IconCalendarEvent aria-hidden={true} className="size-4 shrink-0" />
+            {status === "Canceled" ? t`The series was canceled` : t`The series has ended`}
+          </p>
+        ) : (
+          <p className="text-status-completed flex items-center gap-1.5 text-sm font-medium">
+            <IconCalendarEvent aria-hidden={true} className="size-4 shrink-0" />
+            {t`Next episode: date to be announced`}
+          </p>
+        )}
       </div>
       </div>
     </section>
