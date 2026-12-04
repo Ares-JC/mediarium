@@ -11,6 +11,7 @@ import {
   extractMovieContentRating,
   extractTvContentRating,
   pickBestTrailer,
+  pickTrailer,
 } from "../src/metadata";
 
 beforeEach(() => {
@@ -381,5 +382,38 @@ describe("episodeIdsForGroupSeason", () => {
 
   test("returns no episodes for an unknown title", () => {
     expect(episodeIdsForGroupSeason("group:missing:1")).toEqual([]);
+  });
+});
+
+describe("pickTrailer by language and country", () => {
+  const videos = [
+    makeVideo({ key: "en", iso_639_1: "en", iso_3166_1: "US", type: "Trailer", official: true }),
+    makeVideo({ key: "es-es", iso_639_1: "es", iso_3166_1: "ES", type: "Trailer", official: true }),
+    makeVideo({ key: "es-mx", iso_639_1: "es", iso_3166_1: "MX", type: "Trailer", official: true }),
+  ];
+
+  test("Latin America gets the Latin American dub", () => {
+    expect(pickTrailer(videos, { language: "es", region: "PE" })).toEqual({
+      key: "es-mx",
+      language: "es",
+    });
+  });
+
+  test("Spain gets Spain's dub", () => {
+    expect(pickTrailer(videos, { language: "es", region: "ES" })?.key).toBe("es-es");
+  });
+
+  test("any Spanish before English, English (with subtitles) before nothing", () => {
+    const spainOnly = videos.filter((v) => v.key !== "es-mx");
+    expect(pickTrailer(spainOnly, { language: "es", region: "PE" })?.key).toBe("es-es");
+    const englishOnly = videos.filter((v) => v.key === "en");
+    expect(pickTrailer(englishOnly, { language: "es", region: "PE" })).toEqual({
+      key: "en",
+      language: "en",
+    });
+  });
+
+  test("English users get English", () => {
+    expect(pickTrailer(videos, { language: "en", region: "US" })?.key).toBe("en");
   });
 });

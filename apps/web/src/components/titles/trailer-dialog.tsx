@@ -3,6 +3,7 @@ import { IconPlayerPlayFilled } from "@tabler/icons-react";
 import { lazy, Suspense, useState } from "react";
 
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { youtubeConfig } from "@/lib/youtube";
 
 const YoutubeVideo = lazy(() => import("youtube-video-element/react"));
 const MediaThemeSutro = lazy(() => import("@player.style/sutro/react"));
@@ -10,9 +11,12 @@ const MediaThemeSutro = lazy(() => import("@player.style/sutro/react"));
 export function TrailerDialog({
   videoKey,
   variant = "badge",
+  subtitles,
 }: {
   videoKey: string;
   variant?: "badge" | "backdrop";
+  /** Subtitle language when the trailer isn't in the app's language. */
+  subtitles?: string | null;
 }) {
   const { t } = useLingui();
   const [open, setOpen] = useState(false);
@@ -55,6 +59,7 @@ export function TrailerDialog({
                 src={`https://www.youtube-nocookie.com/watch?v=${videoKey}`}
                 playsInline
                 crossOrigin="anonymous"
+                {...({ config: youtubeConfig(subtitles) } as Record<string, unknown>)}
               />
             </MediaThemeSutro>
           </Suspense>
@@ -69,10 +74,12 @@ export function VideoDialog({
   videoKey,
   title,
   onClose,
+  subtitles,
 }: {
   videoKey: string | null;
   title: string;
   onClose: () => void;
+  subtitles?: string | null;
 }) {
   return (
     <Dialog open={videoKey != null} onOpenChange={(open) => !open && onClose()}>
@@ -87,6 +94,7 @@ export function VideoDialog({
                   src={`https://www.youtube-nocookie.com/watch?v=${videoKey}`}
                   playsInline
                   crossOrigin="anonymous"
+                  {...({ config: youtubeConfig(subtitles) } as Record<string, unknown>)}
                 />
               </MediaThemeSutro>
             </Suspense>

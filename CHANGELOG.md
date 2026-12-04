@@ -2,6 +2,29 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.6 — 2026-12-04
+
+Tráileres en tu idioma, y el tráiler de fondo ahora sí arranca.
+
+### Qué cambia
+
+- **Arreglo: el tráiler de fondo no arrancaba.** Los navegadores solo reproducen solos los videos que están en silencio, y el silencio no se aplicaba a tiempo. Por eso el video nunca empezaba y el botón ▶ seguía en su lugar. Ahora Mediarium silencia el video y lo arranca él mismo.
+- **Tráiler en tu idioma y según tu región:**
+  - En Latinoamérica (Perú, México…), primero el **tráiler doblado al español latino**.
+  - En España, el **doblado de España**.
+  - Si no hay doblaje, cualquier tráiler en español.
+  - Si no hay en español, el **tráiler en inglés con subtítulos en español**, activados solos (si YouTube los tiene).
+  - Con la app en inglés, el tráiler en inglés.
+- Los títulos que ya tenías vuelven a elegir su tráiler con esta regla **una sola vez**, al abrirlos. La primera vez que abres un título puede mostrar todavía el tráiler anterior; desde la siguiente visita aparece el nuevo.
+
+### Detalles técnicos
+
+- `pickTrailer` (core) ordena por idioma y país (`iso_639_1`, `iso_3166_1`, lista de países hispanos de América y "419"), usando el idioma de metadatos y la región del servidor; `pickBestTrailer` lo usa (inglés primero si no se indica nada). Pruebas nuevas en `metadata.test.ts`.
+- `getVideos` pide `include_video_language` con el idioma de la app, inglés y sin idioma.
+- Base de datos: columna `titles.trailerLanguage` (migración `20261204140000_trailer_language`); los títulos con tráiler pero sin idioma se vuelven a revisar una vez.
+- Web: `lib/youtube.ts` (`trailerSubtitles`, `youtubeConfig` con `cc_load_policy` y `cc_lang_pref`), usado por el tráiler de fondo, el ▶ y "Ver tráiler con sonido". `BackdropTrailer` fija `muted` y llama a `play()` al encontrar el video.
+- Versión 1.7.6.
+
 ## 1.7.5 — 2026-12-04
 
 Modo cine más limpio.

@@ -117,6 +117,8 @@ export const titles = sqliteTable(
     runtimeMinutes: int("runtimeMinutes"),
     colorPalette: text("colorPalette"),
     trailerVideoKey: text("trailerVideoKey"),
+    /** Language of that trailer (ISO 639-1, "und" if unknown); null until picked by language. */
+    trailerLanguage: text("trailerLanguage"),
     // When each enrichment was last fetched from TMDB, even if TMDB returned nothing.
     creditsCheckedAt: int("creditsCheckedAt", { mode: "timestamp" }),
     availabilityCheckedAt: int("availabilityCheckedAt", { mode: "timestamp" }),

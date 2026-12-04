@@ -543,6 +543,10 @@ export const ResolvedTitleSchema = z
     runtimeMinutes: z.number().nullable().describe("Runtime in minutes (movies only)"),
     colorPalette: ColorPaletteSchema.nullable(),
     trailerVideoKey: z.string().nullable().describe("YouTube video key for the trailer"),
+    trailerLanguage: z
+      .string()
+      .nullable()
+      .describe("Language of the trailer (ISO 639-1); subtitles are offered when it differs"),
     genres: z.array(z.string()).describe("Genre names"),
   })
   .meta({ id: "Title", description: "A fully resolved movie or TV show from TMDB" });

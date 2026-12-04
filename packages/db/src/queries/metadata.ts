@@ -57,8 +57,11 @@ export function markAllTitlesStale(at: Date = new Date(0)) {
   db.update(titles).set({ lastFetchedAt: at }).where(isNotNull(titles.lastFetchedAt)).run();
 }
 
-export function updateTrailerKey(titleId: string, key: string | null) {
-  db.update(titles).set({ trailerVideoKey: key }).where(eq(titles.id, titleId)).run();
+export function updateTrailerKey(titleId: string, key: string | null, language: string | null = null) {
+  db.update(titles)
+    .set({ trailerVideoKey: key, trailerLanguage: key ? (language ?? "und") : null })
+    .where(eq(titles.id, titleId))
+    .run();
 }
 
 export type EnrichmentKind = "credits" | "availability" | "recommendations" | "trailer" | "tvdb";

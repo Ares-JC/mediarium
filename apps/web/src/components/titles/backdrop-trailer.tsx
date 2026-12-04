@@ -20,6 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { backdropTrailerAtom } from "@/lib/atoms/backdrop-trailer";
+import { youtubeConfig } from "@/lib/youtube";
 import type { ResolvedTitle } from "@mediarium/api/schemas";
 
 import { useTitleUserInfo } from "./title-context";
@@ -66,11 +67,14 @@ type VideoElement = HTMLElement & {
 export function BackdropTrailer({
   videoKey,
   muted = true,
+  subtitles,
   onPlayingChange,
 }: {
   videoKey: string;
   /** Sound off (default) or on, from the sound button. */
   muted?: boolean;
+  /** Language for YouTube's subtitles when the trailer isn't in the app's language. */
+  subtitles?: string | null;
   onPlayingChange?: (playing: boolean) => void;
 }) {
   const enabled = useAtomValue(backdropTrailerAtom);
@@ -112,11 +116,15 @@ export function BackdropTrailer({
       video = box.querySelector("youtube-video");
       if (!video) return;
       videoRef.current = video;
+      // Browsers only autoplay silent videos: make sure it's muted, then start it ourselves
+      video.muted = true;
+      video.setAttribute("muted", "");
       window.clearInterval(find);
       video.addEventListener("playing", onPlaying);
       video.addEventListener("pause", onStopped);
       video.addEventListener("ended", onStopped);
       video.addEventListener("error", onStopped);
+      sync();
     }, 200);
     const observer = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
@@ -153,12 +161,14 @@ export function BackdropTrailer({
           <YoutubeVideo
             src={`https://www.youtube-nocookie.com/watch?v=${videoKey}`}
             playsInline={true}
-            // Media properties of the element (muted, autoplay, loop) and its size
+            // Media properties of the element (muted, autoplay, loop), its size, and YouTube's
+            // own options (subtitles in the app's language when the trailer is in another one)
             {...({
               muted: true,
               autoplay: true,
               loop: true,
               style: { width: "100%", height: "100%" },
+              config: youtubeConfig(subtitles),
             } as Record<string, unknown>)}
           />
         </Suspense>
@@ -179,6 +189,7 @@ export function TrailerControls({
   onToggleMuted,
   visible,
   cinema = false,
+  subtitles,
 }: {
   title: ResolvedTitle;
   videoKey: string;
@@ -187,6 +198,7 @@ export function TrailerControls({
   visible: boolean;
   /** Cinema mode: nothing covers the video, so the sound button sits at its bottom corner. */
   cinema?: boolean;
+  subtitles?: string | null;
 }) {
   const { t } = useLingui();
   const { isFavorite } = useTitleUserInfo();
@@ -289,6 +301,7 @@ export function TrailerControls({
       </button>
       <span onClick={stop} onKeyDown={stop} className="pointer-events-auto">
         <VideoDialog
+          subtitles={subtitles}
           videoKey={fullTrailer ? videoKey : null}
           title={t`Trailer`}
           onClose={() => setFullTrailer(false)}

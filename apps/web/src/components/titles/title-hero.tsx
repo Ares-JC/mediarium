@@ -15,7 +15,9 @@ import { ExpandableText } from "@/components/expandable-text";
 import { TmdbLogo } from "@/components/tmdb-logo";
 import { splitTitle } from "@/lib/split-title";
 import { thumbHashToUrl } from "@/lib/thumbhash";
+import { trailerSubtitles } from "@/lib/youtube";
 import type { ColorPalette, ResolvedTitle } from "@mediarium/api/schemas";
+import { i18n } from "@mediarium/i18n";
 
 import { BackdropTrailer, TrailerControls } from "./backdrop-trailer";
 import { GenreCollapse } from "./genre-collapse";
@@ -65,6 +67,8 @@ export function TitleHero({
     if (!trailerPlaying) setCinema(false);
   }, [trailerPlaying]);
   const dim = cinema ? "opacity-25" : "opacity-100";
+  // English trailer (no dub in the app's language): YouTube subtitles in the app's language
+  const subtitles = trailerSubtitles(title.trailerLanguage, i18n.locale);
 
   // Computers: the poster grows to the height of the details, so its top lines up with the
   // title and its bottom with the tab buttons (only re-measured when the details change size)
@@ -122,6 +126,7 @@ export function TitleHero({
             <BackdropTrailer
               videoKey={trailerVideoKey}
               muted={muted}
+              subtitles={subtitles}
               onPlayingChange={setTrailerPlaying}
             />
           )}
@@ -161,7 +166,7 @@ export function TitleHero({
           {/* While the trailer plays by itself, the play button steps aside for its controls */}
           {trailerVideoKey && !trailerPlaying && (
             <div className="absolute inset-0 z-10 flex items-center justify-center md:mb-28">
-              <TrailerDialog videoKey={trailerVideoKey} variant="backdrop" />
+              <TrailerDialog videoKey={trailerVideoKey} variant="backdrop" subtitles={subtitles} />
             </div>
           )}
           {trailerVideoKey && trailerPlaying && (
@@ -172,6 +177,7 @@ export function TitleHero({
               onToggleMuted={() => setMuted((m) => !m)}
               visible={controlsShown || !cinema}
               cinema={cinema}
+              subtitles={subtitles}
             />
           )}
         </div>

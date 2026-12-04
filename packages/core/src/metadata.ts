@@ -1032,7 +1032,11 @@ async function ensureEnriched(
     );
   }
 
-  if (!title.trailerVideoKey && !checkedRecently(title.trailerCheckedAt)) {
+  // No trailer yet, or one chosen before trailers were picked by language (re-picked once)
+  if (
+    (!title.trailerVideoKey && !checkedRecently(title.trailerCheckedAt)) ||
+    (title.trailerVideoKey && title.trailerLanguage == null)
+  ) {
     tasks.push(
       refreshTrailer(titleId).catch((err) => log.debug("Trailer enrichment failed:", err)),
     );
@@ -1287,6 +1291,7 @@ export async function getOrFetchTitle(
     runtimeMinutes: title.runtimeMinutes,
     colorPalette: palette,
     trailerVideoKey: title.trailerVideoKey,
+    trailerLanguage: title.trailerLanguage ?? null,
     genres: titleGenreRows.map((r) => r.name),
   };
 
@@ -1301,32 +1306,62 @@ export async function getOrFetchTitle(
   };
 }
 
-export function pickBestTrailer(videos: TmdbVideo[]): string | null {
-  let candidates = videos.filter((v) => v.site === "YouTube");
-  if (candidates.length === 0) return null;
+/** Spanish-speaking countries of the Americas (and the "Latin America" code) for dubs. */
+const LATAM = new Set([
+  "419", "AR", "BO", "CL", "CO", "CR", "CU", "DO", "EC", "GT", "HN", "MX", "NI", "PA", "PE",
+  "PR", "PY", "SV", "US", "UY", "VE",
+]);
 
-  // Prefer English, fall back to any language
-  const english = candidates.filter((v) => v.iso_639_1 === "en");
-  if (english.length > 0) candidates = english;
+export interface TrailerPrefs {
+  /** App language, ISO 639-1 ("es", "en"…). */
+  language: string;
+  /** Country of the server ("PE", "ES"…): picks Latin American or Spain's Spanish. */
+  region: string;
+}
+
+/**
+ * The trailer to show, in the user's language first: for Spanish, the Latin American dub (or
+ * Spain's, when the country is Spain), then the other Spanish, then English (shown with
+ * subtitles), then anything. Within each group: official trailers, then trailers, then teasers,
+ * newest first.
+ */
+export function pickTrailer(
+  videos: TmdbVideo[],
+  prefs: TrailerPrefs = { language: "en", region: "US" },
+): { key: string; language: string } | null {
+  const youtube = videos.filter((v) => v.site === "YouTube" && v.key);
+  const lang = prefs.language.toLowerCase();
+  const spain = prefs.region.toUpperCase() === "ES";
+  const isLang = (v: TmdbVideo, l: string) => (v.iso_639_1 ?? "").toLowerCase() === l;
+  const country = (v: TmdbVideo) => (v.iso_3166_1 ?? "").toUpperCase();
+
+  const groups: TmdbVideo[][] = [];
+  if (lang === "es") {
+    const spanish = youtube.filter((v) => isLang(v, "es"));
+    const latam = spanish.filter((v) => LATAM.has(country(v)));
+    const fromSpain = spanish.filter((v) => country(v) === "ES");
+    groups.push(spain ? fromSpain : latam, spanish.filter((v) => !(spain ? fromSpain : latam).includes(v)));
+  } else {
+    groups.push(youtube.filter((v) => isLang(v, lang)));
+  }
+  if (lang !== "en") groups.push(youtube.filter((v) => isLang(v, "en")));
+  groups.push(youtube);
 
   const byDate = (a: TmdbVideo, b: TmdbVideo) =>
     (b.published_at ?? "").localeCompare(a.published_at ?? "");
-
-  // Tier 1: official trailers
-  const officialTrailers = candidates
-    .filter((v) => v.official && v.type === "Trailer")
-    .sort(byDate);
-  if (officialTrailers.length > 0) return officialTrailers[0].key ?? null;
-
-  // Tier 2: any trailer
-  const trailers = candidates.filter((v) => v.type === "Trailer").sort(byDate);
-  if (trailers.length > 0) return trailers[0].key ?? null;
-
-  // Tier 3: teasers
-  const teasers = candidates.filter((v) => v.type === "Teaser").sort(byDate);
-  if (teasers.length > 0) return teasers[0].key ?? null;
-
+  for (const group of groups) {
+    const best =
+      group.filter((v) => v.official && v.type === "Trailer").sort(byDate)[0] ??
+      group.filter((v) => v.type === "Trailer").sort(byDate)[0] ??
+      group.filter((v) => v.type === "Teaser").sort(byDate)[0];
+    if (best?.key) return { key: best.key, language: (best.iso_639_1 ?? "und").toLowerCase() };
+  }
   return null;
+}
+
+/** The best trailer's key (English first unless told otherwise). */
+export function pickBestTrailer(videos: TmdbVideo[], prefs?: TrailerPrefs): string | null {
+  return pickTrailer(videos, prefs)?.key ?? null;
 }
 
 export async function refreshTrailer(titleId: string) {
@@ -1335,8 +1370,12 @@ export async function refreshTrailer(titleId: string) {
 
   try {
     const response = await getVideos(title.tmdbId, title.type);
-    const key = pickBestTrailer(response.results ?? []);
-    updateTrailerKey(titleId, key);
+    const picked = pickTrailer(response.results ?? [], {
+      language: getMetadataLanguage().split("-")[0] ?? "en",
+      region: getWatchRegion(),
+    });
+    const key = picked?.key ?? null;
+    updateTrailerKey(titleId, key, picked?.language ?? null);
     markEnrichmentChecked(titleId, "trailer");
     log.debug(`Trailer for "${title.title}": ${key ? `YouTube ${key}` : "none found"}`);
   } catch (err) {
