@@ -2,6 +2,27 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.1.0 — 2026-12-04
+
+Primera parte de la identidad propia: el mismo diseño de siempre, con los colores y las letras de Mediarium. Nada cambia de lugar.
+
+### Qué cambia
+
+- **Colores del logo:** el fondo pasa de negro café a **negro morado**, y el color principal (botones, enlaces, selección, anillos de foco) pasa de ámbar a **morado** `#8F6CFF`.
+- **Naranja** `#FF8A3D` para lo que estás **viendo** (estado "Viendo" y su progreso). Las sagas completas conservan su aspecto dorado.
+- **Títulos con letra nueva:** Sora, la misma letra geométrica del logo, en lugar de la letra con serifas de Sofa. El texto normal y los datos no cambian.
+- **iPhone y Android:** la barra de estado y la pantalla de inicio de la app instalada usan el nuevo negro morado.
+- En la página de cada título, los colores se siguen tomando del póster, como antes.
+
+### Detalles técnicos
+
+- `apps/web/src/styles/globals.css`: nueva paleta (oklch); token nuevo `--highlight` (naranja) disponible como `text-highlight` / `bg-highlight`; `--status-watching` en naranja; selección de texto en morado.
+- Contraste comprobado: texto oscuro sobre el morado 5,3:1 y morado sobre el fondo 5,3:1 (mínimo 4,5:1).
+- Letra Sora variable (pesos 100–800) incluida en la app (`apps/web/src/assets/fonts/`, 52 KB, solo alfabeto latino), sin cargarla de Google: no hay consultas externas. Licencia SIL OFL en `Sora-OFL.txt`. Los títulos con `font-display` usan peso 600 por defecto.
+- Se deja de cargar DM Serif Display.
+- `theme-color` y `manifest.webmanifest`: `#0D0B14`.
+- Versión 1.1.0 (paquetes, `bun.lock`, `APP_VERSION` del Dockerfile).
+
 ## 1.0.0 — 2026-12-04
 
 Primera versión de Mediarium. Parte de una copia de Sofa (de Jake Jarvis, licencia MIT) con meses de mejoras propias, y ahora es un proyecto independiente.

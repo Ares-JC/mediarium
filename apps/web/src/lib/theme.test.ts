@@ -61,7 +61,7 @@ describe("getTitleThemeStyle", () => {
       lightMuted: null,
     });
     expect(style["--primary" as keyof typeof style]).toBe("#1a1a2e");
-    expect(style["--primary-foreground" as keyof typeof style]).toBe("oklch(0.93 0.015 80)");
+    expect(style["--primary-foreground" as keyof typeof style]).toBe("oklch(0.952 0.014 304)");
   });
 
   test("bright color produces dark foreground", () => {
@@ -74,7 +74,7 @@ describe("getTitleThemeStyle", () => {
       lightMuted: null,
     });
     expect(style["--primary" as keyof typeof style]).toBe("#ffff00");
-    expect(style["--primary-foreground" as keyof typeof style]).toBe("oklch(0.13 0.006 55)");
+    expect(style["--primary-foreground" as keyof typeof style]).toBe("oklch(0.157 0.019 294)");
   });
 
   test("sets all expected CSS custom properties", () => {

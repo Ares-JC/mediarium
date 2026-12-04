@@ -5,8 +5,8 @@
 <p align="center"><strong>Mediarium</strong> — Rastreador autoalojado de series, películas y anime</p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="Licencia AGPL-3.0" src="https://img.shields.io/badge/licencia-AGPL--3.0-e8a87c" /></a>
-  <a href="CHANGELOG.md"><img alt="Versión" src="https://img.shields.io/badge/versión-1.0.0-e8a87c" /></a>
+  <a href="LICENSE"><img alt="Licencia AGPL-3.0" src="https://img.shields.io/badge/licencia-AGPL--3.0-8f6cff" /></a>
+  <a href="CHANGELOG.md"><img alt="Versión" src="https://img.shields.io/badge/versión-1.1.0-8f6cff" /></a>
 </p>
 
 **Mediarium** es un rastreador autoalojado para llevar la cuenta de todo lo que ves: series, películas y anime, y más adelante manga, libros y videojuegos. Corre en tu propio servidor (por ejemplo un NAS), se conecta a Plex, Jellyfin, Sonarr y Radarr, y tus datos no salen de tu casa.

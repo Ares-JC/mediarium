@@ -3,17 +3,26 @@
 @import "shadcn/tailwind.css";
 
 @import "@fontsource-variable/dm-sans";
-@import "@fontsource/dm-serif-display/400.css";
 @import "@fontsource-variable/geist-mono";
 
 @custom-variant dark (&:is(.dark *));
+
+/* Sora (SIL Open Font License, see assets/fonts/Sora-OFL.txt): Mediarium's display face,
+   the same geometric style as the logo's wordmark. Latin subset, all weights. */
+@font-face {
+  font-family: "Sora Variable";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../assets/fonts/sora-variable.woff") format("woff");
+}
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-dm-sans);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-dm-serif);
+  --font-display: var(--font-sora);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -53,47 +62,51 @@
   --color-status-watchlist: var(--status-watchlist);
   --color-status-watching: var(--status-watching);
   --color-status-completed: var(--status-completed);
+  --color-highlight: var(--highlight);
 }
 
-/* Dark cinema — warm charcoal base, amber accent light */
+/* Mediarium — deep violet-black base, violet accent, orange highlight (the logo's colors) */
 :root {
   --font-dm-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-dm-serif: "DM Serif Display", ui-serif, Georgia, serif;
+  --font-sora: "Sora Variable", "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-geist-mono: "Geist Mono Variable", ui-monospace, monospace;
-  --background: oklch(0.13 0.006 55);
-  --foreground: oklch(0.93 0.015 80);
-  --card: oklch(0.19 0.008 55);
-  --card-foreground: oklch(0.93 0.015 80);
-  --popover: oklch(0.21 0.008 55);
-  --popover-foreground: oklch(0.93 0.015 80);
-  --primary: oklch(0.8 0.14 65);
-  --primary-foreground: oklch(0.13 0.006 55);
-  --secondary: oklch(0.22 0.008 55);
-  --secondary-foreground: oklch(0.85 0.02 80);
-  --muted: oklch(0.22 0.008 55);
-  --muted-foreground: oklch(0.63 0.02 80);
-  --accent: oklch(0.25 0.01 55);
-  --accent-foreground: oklch(0.93 0.015 80);
+  --background: oklch(0.157 0.019 294);
+  --foreground: oklch(0.952 0.014 304);
+  --card: oklch(0.205 0.024 298);
+  --card-foreground: oklch(0.952 0.014 304);
+  --popover: oklch(0.225 0.026 298);
+  --popover-foreground: oklch(0.952 0.014 304);
+  /* Violet #8F6CFF: dark text on it and as text on the background both pass 4.5:1 */
+  --primary: oklch(0.64 0.209 290);
+  --primary-foreground: oklch(0.157 0.019 294);
+  --secondary: oklch(0.235 0.029 299);
+  --secondary-foreground: oklch(0.87 0.02 300);
+  --muted: oklch(0.235 0.029 299);
+  --muted-foreground: oklch(0.68 0.035 300);
+  --accent: oklch(0.26 0.032 298);
+  --accent-foreground: oklch(0.952 0.014 304);
   --destructive: oklch(0.65 0.2 25);
-  --border: oklch(1 0.015 65 / 10%);
+  --border: oklch(1 0.02 300 / 10%);
   --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.8 0.14 65);
-  --chart-1: oklch(0.8 0.14 65);
-  --chart-2: oklch(0.65 0.15 30);
-  --chart-3: oklch(0.58 0.12 260);
+  --ring: oklch(0.64 0.209 290);
+  /* Orange #FF8A3D, the warm end of the logo */
+  --highlight: oklch(0.75 0.167 50.5);
+  --chart-1: oklch(0.64 0.209 290);
+  --chart-2: oklch(0.75 0.167 50.5);
+  --chart-3: oklch(0.6 0.13 250);
   --chart-4: oklch(0.72 0.1 160);
-  --chart-5: oklch(0.63 0.15 310);
+  --chart-5: oklch(0.68 0.17 340);
   --radius: 0.625rem;
-  --sidebar: oklch(0.11 0.006 55);
-  --sidebar-foreground: oklch(0.93 0.015 80);
-  --sidebar-primary: oklch(0.8 0.14 65);
-  --sidebar-primary-foreground: oklch(0.13 0.006 55);
-  --sidebar-accent: oklch(0.22 0.008 55);
-  --sidebar-accent-foreground: oklch(0.93 0.015 80);
-  --sidebar-border: oklch(1 0.015 65 / 10%);
-  --sidebar-ring: oklch(0.8 0.14 65);
+  --sidebar: oklch(0.135 0.018 294);
+  --sidebar-foreground: oklch(0.952 0.014 304);
+  --sidebar-primary: oklch(0.64 0.209 290);
+  --sidebar-primary-foreground: oklch(0.157 0.019 294);
+  --sidebar-accent: oklch(0.235 0.029 299);
+  --sidebar-accent-foreground: oklch(0.952 0.014 304);
+  --sidebar-border: oklch(1 0.02 300 / 10%);
+  --sidebar-ring: oklch(0.64 0.209 290);
   --status-watchlist: oklch(0.72 0.12 220);
-  --status-watching: oklch(0.78 0.14 65);
+  --status-watching: oklch(0.75 0.167 50.5);
   --status-completed: oklch(0.75 0.14 155);
 }
 
@@ -103,6 +116,11 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+  }
+  /* Sora reads best semi-bold in headings (the serif it replaces had one weight). In the base
+     layer, so a font-weight utility on the element still wins. */
+  .font-display {
+    font-weight: 600;
   }
   /* Film grain texture overlay */
   body::before {
@@ -125,8 +143,8 @@
 
   /* Text selection */
   ::selection {
-    background: oklch(0.8 0.14 65 / 50%);
-    color: oklch(0.93 0.015 80);
+    background: oklch(0.64 0.209 290 / 50%);
+    color: oklch(0.952 0.014 304);
   }
 
   /* Scrollbar styling */

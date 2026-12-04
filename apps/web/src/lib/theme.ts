@@ -10,8 +10,8 @@ export function getThemeCssProperties(palette: ColorPalette | null): React.CSSPr
   const luminance = hexToRelativeLuminance(color);
   const foreground =
     luminance > 0.3
-      ? "oklch(0.13 0.006 55)" // dark (current --primary-foreground)
-      : "oklch(0.93 0.015 80)"; // light (current --foreground)
+      ? "oklch(0.157 0.019 294)" // dark (current --primary-foreground)
+      : "oklch(0.952 0.014 304)"; // light (current --foreground)
 
   return {
     "--primary": color,

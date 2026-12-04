@@ -39,5 +39,8 @@ SOFTWARE.
 "Sofa" es el nombre del proyecto original de Jake Jarvis. Mediarium no usa
 ese nombre ni su logo, y no está afiliado ni respaldado por él.
 
+Letra Sora: Copyright 2019 The Sora Project Authors, bajo la SIL Open Font License 1.1
+(apps/web/src/assets/fonts/Sora-OFL.txt).
+
 Datos de películas y series: TMDB (https://www.themoviedb.org). Este producto
 usa la API de TMDB pero no está respaldado ni certificado por TMDB.
