@@ -34,7 +34,7 @@ export function BackButton({
       onClick={() => {
         if (to) void router.navigate({ to, search: {} });
         else if (canGoBack) router.history.back();
-        else void router.navigate({ to: "/dashboard" });
+        else void router.navigate({ to: "/discover" });
       }}
       className={cn(
         "border-border/60 bg-background/70 hover:border-primary/50 hover:bg-primary/15 hover:text-primary h-9 rounded-lg ps-3 pe-4 text-sm backdrop-blur-md transition-colors hover:shadow-[0_0_14px_-4px] hover:shadow-primary/50",

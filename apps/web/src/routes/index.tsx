@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
       authClient.getSession(),
       client.system.publicInfo(),
     ]);
-    if (session?.user) throw redirect({ to: "/dashboard" });
+    if (session?.user) throw redirect({ to: "/discover" });
     if (!info.tmdbConfigured) throw redirect({ to: "/setup" });
     return { info };
   },

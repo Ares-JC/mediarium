@@ -74,7 +74,7 @@ export function AuthForm({
           }
         }
         resetUserState();
-        void navigate({ to: isRegister ? "/onboarding" : "/dashboard" });
+        void navigate({ to: isRegister ? "/onboarding" : "/discover" });
       } catch {
         setError(t`Something went wrong`);
       }
@@ -87,7 +87,7 @@ export function AuthForm({
     try {
       await authClient.signIn.social({
         provider: "oidc",
-        callbackURL: "/dashboard",
+        callbackURL: "/discover",
       });
     } catch {
       setError(t`Failed to start SSO login`);

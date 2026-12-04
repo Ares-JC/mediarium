@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { IconDeviceTv, IconFlame, IconMovie, IconSparkles } from "@tabler/icons-react";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { useMemo } from "react";
 
 import { DiscoverSection } from "@/components/explore/discover-section";
@@ -23,31 +23,6 @@ export const Route = createFileRoute("/_app/explore")({
     return list ? { list } : {};
   },
   staleTime: 60_000,
-  loader: async ({ context }) => {
-    await Promise.all([
-      context.queryClient.ensureInfiniteQueryData(
-        orpc.discover.trending.infiniteOptions({
-          input: (pageParam: number) => ({ type: "all" as const, page: pageParam }),
-          initialPageParam: 1,
-          getNextPageParam: (lastPage) =>
-            lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
-          staleTime: EXPLORE_STALE_MS,
-        }),
-      ),
-      context.queryClient.ensureQueryData(
-        orpc.discover.popular.queryOptions({ input: { type: "movie" } }),
-      ),
-      context.queryClient.ensureQueryData(
-        orpc.discover.popular.queryOptions({ input: { type: "tv" } }),
-      ),
-      context.queryClient.ensureQueryData(
-        orpc.discover.genres.queryOptions({ input: { type: "movie" } }),
-      ),
-      context.queryClient.ensureQueryData(
-        orpc.discover.genres.queryOptions({ input: { type: "tv" } }),
-      ),
-    ]);
-  },
   head: () => ({ meta: [{ title: "Explore — Mediarium" }] }),
   pendingComponent: ExploreSkeletons,
   errorComponent: RouteError,
@@ -83,7 +58,8 @@ function mergeMaps<T>(...maps: (Record<string, T> | undefined)[]): Record<string
 
 function ExplorePage() {
   const { list } = Route.useSearch();
-  return list ? <ExploreListPage list={list} /> : <ExploreHome />;
+  // The rows now live in Descubrir; Explore only serves the full "See all" lists
+  return list ? <ExploreListPage list={list} /> : <Navigate to="/discover" replace />;
 }
 
 const ANIME_INPUT = {

@@ -16,6 +16,7 @@ import {
   getSeasonsByTitleIds,
   getTitleByIdOrNull,
   getTitlesByIds,
+  getAnimeTitleIds,
   getTvTitlesByIds,
   getRecentUnwatchedEpisodes,
   getUpcomingEpisodes,
@@ -177,6 +178,11 @@ export interface ContinueWatchingItem {
 
 /** Half-watched items older than this drop out of Continue Watching. */
 const PLAYBACK_PROGRESS_WINDOW_MS = 60 * 24 * 60 * 60 * 1000;
+
+/** Which of these titles are anime (Japanese animation), so lists can be split by type. */
+export function getAnimeTitleIdSet(titleIds: string[]): Set<string> {
+  return getAnimeTitleIds(titleIds);
+}
 
 export function getContinueWatchingFeed(userId: string): ContinueWatchingItem[] {
   // Where the user stopped things on their media server (newest first)

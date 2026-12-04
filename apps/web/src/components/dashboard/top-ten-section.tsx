@@ -7,31 +7,60 @@ import { RowHeading } from "@/components/explore/row-heading";
 import { TitleCard } from "@/components/title-card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
+import { type MediaKind, todayIso } from "@/lib/discover-kinds";
+import { ANIME_GENRE_ID } from "@/lib/explore-lists";
 import { orpc } from "@/lib/orpc/client";
 
 /** How many titles a Top row shows. */
 const TOP_COUNT = 10;
 
 /**
- * Today's top 10 movies or series (TMDB trending). Each rank is a big outlined number, its edge
- * in the logo's violet-to-orange gradient, laid half over the poster's lower-left corner.
+ * Today's top 10 for a content type. Movies and series follow TMDB's trending list; anime, the
+ * most popular Japanese animation. Only what has already come out counts: a big premiere
+ * people are searching for (but can't watch yet) belongs in "Most anticipated", not here.
+ * Each rank is a big outlined number in the logo's violet-to-orange gradient, laid half over
+ * the poster's lower-left corner.
  */
-export function TopTenSection({ type }: { type: "movie" | "tv" }) {
+export function TopTenSection({ type }: { type: MediaKind }) {
   const { t } = useLingui();
-  const { data, isPending } = useQuery(
-    orpc.discover.trending.queryOptions({ input: { type, page: 1 } }),
-  );
+  const trending = useQuery({
+    ...orpc.discover.trending.queryOptions({
+      input: { type: type === "movie" ? "movie" : "tv", page: 1 },
+    }),
+    enabled: type !== "anime",
+  });
+  const anime = useQuery({
+    ...orpc.discover.browse.queryOptions({
+      input: { type: "tv", genreId: ANIME_GENRE_ID, anime: true, sortBy: "popularity.desc" },
+    }),
+    enabled: type === "anime",
+  });
+  const query = type === "anime" ? anime : trending;
+  const { data, isPending } = query;
 
   if (isPending) return <TopTenSkeleton />;
-  const items = (data?.items ?? []).slice(0, TOP_COUNT);
+  const today = todayIso();
+  const items = (data?.items ?? [])
+    .filter((item) => {
+      const date = item.releaseDate ?? item.firstAirDate;
+      if (!date || date > today) return false;
+      return type === "tv" ? !item.isAnime : true;
+    })
+    .slice(0, TOP_COUNT);
   if (items.length === 0) return null;
+  const heading =
+    type === "movie"
+      ? t`Top 10 movies today`
+      : type === "tv"
+        ? t`Top 10 series today`
+        : t`Top 10 anime`;
 
   return (
     <section className="space-y-4">
       <RowHeading
-        heading={type === "movie" ? t`Top 10 movies today` : t`Top 10 series today`}
+        heading={heading}
         icon={<IconTrophy aria-hidden={true} className="text-highlight size-5" />}
-        list="trending"
+        list={type === "anime" ? "anime" : "trending"}
       />
       <ScrollArea scrollFade hideScrollbar className="-mx-6 sm:-mx-2">
         <ol className="flex gap-3 px-6 py-2 sm:gap-4 sm:px-2">

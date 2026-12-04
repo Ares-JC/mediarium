@@ -4,7 +4,6 @@ import {
   IconCalendarEvent,
   IconCompass,
   IconHistory,
-  IconHome,
   IconSearch,
   IconSettings,
   IconUser,
@@ -37,7 +36,7 @@ function isLinkActive(pathname: string, href: string) {
   return (
     pathname === href ||
     pathname.startsWith(`${href}/`) ||
-    (href === "/dashboard" && pathname === "/") ||
+    (href === "/discover" && (pathname === "/" || pathname.startsWith("/explore"))) ||
     // Settings opens from the profile, so the Profile tab stays lit there
     (href === "/profile" && (pathname === "/settings" || pathname.startsWith("/settings/")))
   );
@@ -116,9 +115,8 @@ export function NavBar({
   const setCommandPaletteOpen = useSetAtom(commandPaletteOpenAtom);
 
   const navLinks = [
-    { href: "/dashboard", label: t`Home`, icon: IconHome },
+    { href: "/discover", label: t`Discover`, icon: IconCompass },
     { href: "/library", label: t`Library`, icon: IconBooks },
-    { href: "/explore", label: t`Explore`, icon: IconCompass },
     { href: "/upcoming", label: t`Upcoming`, icon: IconCalendarEvent },
     { href: "/history", label: t`History`, icon: IconHistory },
     { href: "/profile", label: t`Profile`, icon: IconUser },
@@ -145,11 +143,11 @@ export function NavBar({
             <BackButton
               compact={true}
               className="-ms-1 h-9 px-2.5 sm:ps-3 sm:pe-4"
-              {...(backTarget === "explore" ? { label: t`Explore`, to: "/explore" as const } : {})}
+              {...(backTarget === "explore" ? { label: t`Discover`, to: "/discover" as const } : {})}
             />
           )}
           <Link
-            to="/dashboard"
+            to="/discover"
             aria-label="Mediarium"
             className="text-primary hover:text-highlight shrink-0 transition-colors"
           >
@@ -254,10 +252,10 @@ export function MobileTabBar() {
   const { pathname } = useLocation();
 
   const mobileTabs = [
-    { href: "/dashboard", label: t`Home`, icon: IconHome },
+    { href: "/discover", label: t`Discover`, icon: IconCompass },
     { href: "/library", label: t`Library`, icon: IconBooks },
-    { href: "/explore", label: t`Explore`, icon: IconCompass },
     { href: "/upcoming", label: t`Upcoming`, icon: IconCalendarEvent },
+    { href: "/history", label: t`History`, icon: IconHistory },
     { href: "/profile", label: t`Profile`, icon: IconUser },
   ] as const;
 

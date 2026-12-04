@@ -50,7 +50,7 @@ function OnboardingPage() {
           platformIds: [...selectedIds],
         });
       }
-      void navigate({ to: "/dashboard" });
+      void navigate({ to: "/discover" });
     } catch {
       toast.error(t`Failed to update setting`);
     } finally {
@@ -59,7 +59,7 @@ function OnboardingPage() {
   }
 
   function handleSkip() {
-    void navigate({ to: "/dashboard" });
+    void navigate({ to: "/discover" });
   }
 
   return (

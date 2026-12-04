@@ -4747,3 +4747,155 @@ msgstr "Mi lista de pendientes"
 #: apps/web/src/routes/_app/profile.tsx
 msgid "Add to watchlist"
 msgstr "Añadir a pendientes"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Books"
+msgstr "Libros"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Games"
+msgstr "Juegos"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Comics"
+msgstr "Cómics"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Manga"
+msgstr "Manga"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Content type"
+msgstr "Tipo de contenido"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Soon"
+msgstr "Pronto"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Books in Mediarium"
+msgstr "Libros en Mediarium"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Track what you read like your series: pages, series in order and what's next from your authors."
+msgstr "Sigue lo que lees igual que tus series: páginas, sagas en orden y lo que viene de tus autores."
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Progress by page and by series (1, 2, 2.5…)"
+msgstr "Progreso por página y por saga (1, 2, 2.5…)"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Titles in Latin American Spanish and English"
+msgstr "Títulos en español latino e inglés"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Connected to your BookOrbit library"
+msgstr "Conectado con tu biblioteca de BookOrbit"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Games in Mediarium"
+msgstr "Juegos en Mediarium"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Keep a log of what you play, what you finished and what's waiting in your backlog."
+msgstr "Lleva el registro de lo que juegas, lo que terminaste y lo que tienes pendiente."
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Playing, finished and backlog"
+msgstr "Jugando, terminados y pendientes"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Hours played and platforms"
+msgstr "Horas jugadas y plataformas"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "New releases and ratings"
+msgstr "Lanzamientos y puntajes"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Comics in Mediarium"
+msgstr "Cómics en Mediarium"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Follow your comic series issue by issue, with reading order and new issues."
+msgstr "Sigue tus series de cómics número por número, con orden de lectura y números nuevos."
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Issue-by-issue progress"
+msgstr "Progreso número por número"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Reading order for events and crossovers"
+msgstr "Orden de lectura de eventos y crossovers"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "New issues of what you follow"
+msgstr "Números nuevos de lo que sigues"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Manga in Mediarium"
+msgstr "Manga en Mediarium"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Manga and manhwa with chapters and volumes, linked to the anime you already watch."
+msgstr "Manga y manhwa con capítulos y tomos, enlazados al anime que ya ves."
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Progress by chapter and by volume"
+msgstr "Progreso por capítulo y por tomo"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Manga and manhwa"
+msgstr "Manga y manhwa"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Linked to its anime adaptation"
+msgstr "Enlazado a su adaptación al anime"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Planned for stage {stage} of Mediarium."
+msgstr "Planeado para la etapa {stage} de Mediarium."
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Top 10 anime"
+msgstr "Top 10 anime"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "New anime"
+msgstr "Anime nuevo"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "What's new"
+msgstr "Novedades"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Most anticipated"
+msgstr "Próximos estrenos más esperados"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "tomorrow"
+msgstr "mañana"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "in {days} days"
+msgstr "en {days} días"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Popular movies"
+msgstr "Películas populares"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Popular series"
+msgstr "Series populares"
+
+#: apps/web/src/routes/_app/discover.tsx
+msgid "Popular anime"
+msgstr "Anime popular"
+
+#: apps/web/src/components/discover/discover-pills.tsx
+msgid "Shows"
+msgstr "Series"
+
+#: apps/web/src/components/discover/discover-pills.tsx
+msgid "Not here yet"
+msgstr "Muy pronto"

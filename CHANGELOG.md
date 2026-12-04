@@ -2,6 +2,34 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.4.0 — 2026-12-04
+
+**Descubrir** reemplaza a Inicio y Explorar: un solo lugar para todo lo nuevo, separado por tipo de contenido. Es el primer paso para que Mediarium deje de parecerse a Sofa.
+
+### Qué cambia
+
+- **Menú nuevo:** Descubrir · Biblioteca · Próximamente · Historial · Perfil, en la computadora y en la barra de abajo del celular. Inicio y Explorar ya no existen. Los enlaces viejos te llevan a Descubrir.
+- **Píldoras de tipo** arriba de Descubrir: **Películas, Series, Anime, Libros, Juegos, Cómics y Manga**.
+  - La activa es morada y muestra su nombre. En el celular las demás solo muestran el ícono y se deslizan de lado; en la computadora muestran también el nombre.
+  - Descubrir recuerda la última píldora que usaste.
+- **Cada tipo (Películas, Series, Anime) muestra:**
+  1. **Continuar viendo**, solo de ese tipo (en Anime, solo anime; en Series, las series sin el anime).
+  2. **Top 10 de hoy**, con los números con borde, **solo con lo ya estrenado**: *Avengers: Doomsday* ya no aparece en el Top antes de estrenarse. En Anime es el Top 10 de los más populares.
+  3. **Novedades:** lo recién estrenado de este año y el anterior, lo más nuevo primero (solo títulos con suficientes votos, para que sean reales).
+  4. **Próximos estrenos más esperados:** lo que la gente ya está buscando pero todavía no sale (aquí van *Avengers: Doomsday* y *Duna: Parte tres*), con la fecha y "en N días" en vez de un número.
+  5. **Populares**, con botones de género para filtrar.
+- **Libros, Juegos, Cómics y Manga** tienen su píldora con una pantalla **"Muy pronto"** que cuenta qué podrás hacer y en qué etapa llega. En la computadora llevan la etiqueta "PRONTO".
+- "Ver todo" sigue abriendo la lista completa, y el botón Atrás vuelve a Descubrir.
+
+### Detalles técnicos
+
+- Ruta nueva `/discover?type=movie|tv|anime|books|games|comics|manga` (`routes/_app/discover.tsx`); `/dashboard` redirige ahí y `/explore` sin lista también. `routeTree.gen.ts` actualizado.
+- `library.continueWatching` ahora dice si cada título es anime (`isAnime`: idioma japonés y género Animación de TMDB, con una consulta para toda la lista).
+- `TopTenSection` acepta `anime` y quita lo que aún no se estrena; nuevos `NewReleasesRow`, `MostAnticipatedRow`, `DiscoverPills` y `ComingSoon` (`components/discover/`).
+- Explorar ya no precarga sus 5 listas de TMDB al abrir un "Ver todo".
+- Textos nuevos traducidos al español.
+- Versión 1.4.0.
+
 ## 1.3.2 — 2026-12-04
 
 ### Qué cambia

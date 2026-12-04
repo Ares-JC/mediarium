@@ -8,6 +8,7 @@ import {
   platforms,
   seasons,
   titleAvailability,
+  titleGenres,
   titleRecommendations,
   titles,
   userEpisodeWatches,
@@ -457,4 +458,22 @@ export function getAvailabilityByTitleIds(titleIds: string[]) {
       sql`CASE ${titleAvailability.offerType} WHEN 'flatrate' THEN 0 WHEN 'free' THEN 1 ELSE 2 END`,
     )
     .all();
+}
+
+/** Of the given titles, the ones that are anime: Japanese-language with TMDB's Animation genre (16). */
+export function getAnimeTitleIds(titleIds: string[]): Set<string> {
+  if (titleIds.length === 0) return new Set();
+  const rows = db
+    .selectDistinct({ id: titles.id })
+    .from(titles)
+    .innerJoin(titleGenres, eq(titleGenres.titleId, titles.id))
+    .where(
+      and(
+        inArray(titles.id, titleIds),
+        eq(titles.originalLanguage, "ja"),
+        eq(titleGenres.genreId, 16),
+      ),
+    )
+    .all();
+  return new Set(rows.map((r) => r.id));
 }

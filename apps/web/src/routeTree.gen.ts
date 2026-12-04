@@ -19,6 +19,7 @@ import { Route as AppHistoryRouteImport } from './routes/_app/history'
 import { Route as AppLibraryRouteImport } from './routes/_app/library'
 import { Route as AppOnboardingRouteImport } from './routes/_app/onboarding'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
+import { Route as AppDiscoverRouteImport } from './routes/_app/discover'
 import { Route as AppSettingsRouteImport } from './routes/_app/settings'
 import { Route as AppUpcomingRouteImport } from './routes/_app/upcoming'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
@@ -74,6 +75,11 @@ const AppProfileRoute = AppProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => AppRoute,
 } as any)
+const AppDiscoverRoute = AppDiscoverRouteImport.update({
+  id: '/discover',
+  path: '/discover',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSettingsRoute = AppSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -114,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/library': typeof AppLibraryRoute
   '/onboarding': typeof AppOnboardingRoute
   '/profile': typeof AppProfileRoute
+  '/discover': typeof AppDiscoverRoute
   '/settings': typeof AppSettingsRoute
   '/upcoming': typeof AppUpcomingRoute
   '/login': typeof AuthLoginRoute
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/library': typeof AppLibraryRoute
   '/onboarding': typeof AppOnboardingRoute
   '/profile': typeof AppProfileRoute
+  '/discover': typeof AppDiscoverRoute
   '/settings': typeof AppSettingsRoute
   '/upcoming': typeof AppUpcomingRoute
   '/login': typeof AuthLoginRoute
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/_app/library': typeof AppLibraryRoute
   '/_app/onboarding': typeof AppOnboardingRoute
   '/_app/profile': typeof AppProfileRoute
+  '/_app/discover': typeof AppDiscoverRoute
   '/_app/settings': typeof AppSettingsRoute
   '/_app/upcoming': typeof AppUpcomingRoute
   '/_auth/login': typeof AuthLoginRoute
@@ -167,6 +176,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/onboarding'
     | '/profile'
+    | '/discover'
     | '/settings'
     | '/upcoming'
     | '/login'
@@ -183,6 +193,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/onboarding'
     | '/profile'
+    | '/discover'
     | '/settings'
     | '/upcoming'
     | '/login'
@@ -201,6 +212,7 @@ export interface FileRouteTypes {
     | '/_app/library'
     | '/_app/onboarding'
     | '/_app/profile'
+    | '/_app/discover'
     | '/_app/settings'
     | '/_app/upcoming'
     | '/_auth/login'
@@ -288,6 +300,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppProfileRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/discover': {
+      id: '/_app/discover'
+      path: '/discover'
+      fullPath: '/discover'
+      preLoaderRoute: typeof AppDiscoverRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/settings': {
       id: '/_app/settings'
       path: '/settings'
@@ -340,6 +359,7 @@ interface AppRouteChildren {
   AppLibraryRoute: typeof AppLibraryRoute
   AppOnboardingRoute: typeof AppOnboardingRoute
   AppProfileRoute: typeof AppProfileRoute
+  AppDiscoverRoute: typeof AppDiscoverRoute
   AppSettingsRoute: typeof AppSettingsRoute
   AppUpcomingRoute: typeof AppUpcomingRoute
   AppPeopleIdRoute: typeof AppPeopleIdRoute
@@ -353,6 +373,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppLibraryRoute: AppLibraryRoute,
   AppOnboardingRoute: AppOnboardingRoute,
   AppProfileRoute: AppProfileRoute,
+  AppDiscoverRoute: AppDiscoverRoute,
   AppSettingsRoute: AppSettingsRoute,
   AppUpcomingRoute: AppUpcomingRoute,
   AppPeopleIdRoute: AppPeopleIdRoute,

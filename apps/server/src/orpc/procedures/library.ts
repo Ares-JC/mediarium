@@ -1,4 +1,9 @@
-import { getContinueWatchingFeed, getUserStats, getUpcomingFeed } from "@mediarium/core/discovery";
+import {
+  getAnimeTitleIdSet,
+  getContinueWatchingFeed,
+  getUserStats,
+  getUpcomingFeed,
+} from "@mediarium/core/discovery";
 import { getFilteredLibraryFeed, getLibraryGenresList } from "@mediarium/core/library";
 import { getProfileOverview } from "@mediarium/core/profile";
 import { tmdbImageUrl } from "@mediarium/tmdb/image";
@@ -65,6 +70,7 @@ export const profile = os.library.profile.use(authed).handler(({ context }) => {
 
 export const continueWatching = os.library.continueWatching.use(authed).handler(({ context }) => {
   const feed = getContinueWatchingFeed(context.user.id);
+  const anime = getAnimeTitleIdSet(feed.map((item) => item.title.id));
   const items = feed.map((item) => ({
     title: {
       id: item.title.id,
@@ -85,6 +91,7 @@ export const continueWatching = os.library.continueWatching.use(authed).handler(
     totalEpisodes: item.totalEpisodes,
     watchedEpisodes: item.watchedEpisodes,
     titleType: item.title.type === "movie" ? ("movie" as const) : ("tv" as const),
+    isAnime: anime.has(item.title.id),
     playback: item.playback
       ? {
           positionSeconds: item.playback.positionSeconds,

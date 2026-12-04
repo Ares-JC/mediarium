@@ -838,6 +838,7 @@ export const ContinueWatchingOutput = z
           titleType: z
             .enum(["movie", "tv"])
             .describe("Movie (half-watched on the media server) or TV show"),
+          isAnime: z.boolean().describe("Japanese animation (Japanese-language, Animation genre)"),
           playback: z
             .object({
               positionSeconds: z.number().describe("Where playback stopped, in seconds"),
