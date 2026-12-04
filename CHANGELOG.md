@@ -2,6 +2,24 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.6.4 — 2026-12-04
+
+Siguiendo se ordena en secciones, sin botones grandes.
+
+### Qué cambia
+
+- **Vuelve "Continuar viendo"** a Siguiendo, con las tarjetas grandes de siempre: la imagen del episodio, "Continuar · quedan N min" o "A continuación", la barra de avance y el ✓ de mantener presionado. Muestra solo el tipo de la píldora (en Películas, las que dejaste a medias; en Series, las series; en Anime, el anime).
+- **Se quitan los botones grandes** "Viendo ahora / Próximos episodios" y "Por ver / Próximos estrenos". Ahora Siguiendo se lee de arriba abajo, sin tener que elegir:
+  1. **Continuar viendo**.
+  2. **Próximos episodios** (o **Próximos estrenos** en Películas): los 6 más cercanos de lo que sigues, con "Ver todo" para el calendario completo. Si no hay nada próximo, esta parte no aparece.
+  3. **Tu biblioteca** con buscador, Filtros, Ordenar y los botones de estado. En Películas empieza en **En la lista** (lo que tienes por ver), y también tiene Vistas y Todas.
+
+### Detalles técnicos
+
+- `routes/_app/following.tsx`: sin `?view=`; secciones `ContinueWatchingSection`, `ComingUpPreview` y `FollowingLibrary`.
+- Se quitan `WatchingNow`, `MoviesToWatch`, `ComingUp` y `watching-row.tsx`.
+- Versión 1.6.4.
+
 ## 1.6.3 — 2026-12-04
 
 **Siguiendo es ahora el inicio**, y las píldoras de tipo se guardan en la barra de arriba al bajar.
