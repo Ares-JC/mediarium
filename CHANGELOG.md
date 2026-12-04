@@ -2,6 +2,28 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.6.2 — 2026-12-04
+
+Más arreglos pequeños en Siguiendo, la ficha y las pantallas grandes.
+
+### Qué cambia
+
+- **Siguiendo → Tu biblioteca:** "Más filtros" ya no te lleva a otra página. Ahora están ahí mismo los mismos botones que en la Biblioteca:
+  - **Filtros** abre la barra con Género, Valoración, Año, Edad y "En mis servicios" (y Limpiar), debajo del buscador.
+  - **Ordenar** abre el menú: fecha de adición, título A-Z y Z-A, fecha de estreno, tu valoración, valoración de TMDB, visto por última vez y popularidad. Empieza en "visto por última vez".
+  - Los botones de estado (Todo, Viendo, Al día, Completado, En la lista) siguen debajo.
+- **Pantallas grandes:** en un monitor ancho, Mediarium usa más espacio y ya no deja franjas vacías a los lados. La parrilla de portadas pasa a 6 columnas en pantallas grandes y 7 en las muy grandes, y las filas de "Viendo ahora" y "Próximos" a 3 columnas.
+- **Ficha:** los botones Resumen | Episodios son más pequeños, del tamaño de los demás botones de la ficha, y van alineados a la izquierda en vez de quedar grandes al centro.
+- **Arreglo:** al entrar a una serie desde el buscador (o desde cualquier lado) y tocar **Episodios**, ahora baja sola hasta el episodio que te toca y lo ilumina. Antes solo pasaba al entrar desde Siguiendo.
+- **El "episodio que te toca" es más listo:** es el siguiente después del último que viste. Si en temporadas viejas quedó algún episodio sin marcar, ya no te manda de vuelta a la temporada 1 (útil en animes largos como One Piece).
+
+### Detalles técnicos
+
+- `LibraryToolbar` y `LibraryFilters` aceptan `hideType`, `hideStatus`, `hideCount` y `searchPlaceholder`; `FollowingLibrary` los usa con su propio estado de filtros y orden.
+- Ancho del contenido: `max-w-6xl xl:max-w-7xl 2xl:max-w-[110rem]` en la barra superior, el contenido y el pie; `TitleGrid` con `xl:grid-cols-6 2xl:grid-cols-7`.
+- `TitleSeasons`: `focusNext` activo por defecto; el siguiente episodio se calcula después del último visto.
+- Versión 1.6.2.
+
 ## 1.6.1 — 2026-12-04
 
 Tres mejoras pequeñas.

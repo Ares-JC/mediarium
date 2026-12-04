@@ -1,18 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import {
-  IconAdjustmentsHorizontal,
-  IconBooks,
-  IconCalendarEvent,
-  IconCompass,
-  IconPlayerPlay,
-  IconSearch,
-} from "@tabler/icons-react";
+import { IconBooks, IconCalendarEvent, IconCompass, IconPlayerPlay } from "@tabler/icons-react";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useState } from "react";
 
 import { TitleGrid, TitleGridSectionSkeleton } from "@/components/dashboard/title-grid";
 import { UpcomingRow } from "@/components/dashboard/upcoming-item";
+import { LibraryToolbar } from "@/components/library/library-toolbar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
 import { type MediaKind, todayIso } from "@/lib/discover-kinds";
@@ -24,7 +18,7 @@ import { WatchingRow } from "./watching-row";
 
 function RowsSkeleton() {
   return (
-    <div className="grid gap-3 lg:grid-cols-2">
+    <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
       {Array.from({ length: 4 }, (_, i) => (
         <div key={i} className="bg-card/50 flex items-center gap-4 rounded-2xl p-3">
           <Skeleton className="aspect-video w-32 rounded-xl sm:w-44" />
@@ -75,7 +69,7 @@ export function WatchingNow({ kind }: { kind: "tv" | "anime" }) {
     );
   }
   return (
-    <div className="grid gap-3 lg:grid-cols-2">
+    <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
       {items.map((item, i) => (
         <div
           key={item.title.id}
@@ -136,7 +130,7 @@ export function MoviesToWatch() {
           <h2 className="text-muted-foreground text-sm font-semibold tracking-wider uppercase">
             {t`Halfway through`}
           </h2>
-          <div className="grid gap-3 lg:grid-cols-2">
+          <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
             {halfway.map((item) => (
               <WatchingRow key={item.title.id} item={item} />
             ))}
@@ -214,7 +208,7 @@ export function ComingUp({ kind }: { kind: MediaKind }) {
             </span>
             <span aria-hidden={true} className="bg-border/60 h-px flex-1" />
           </div>
-          <div className="grid gap-3 lg:grid-cols-2">
+          <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
             {bucket.items.map((item, i) => (
               <UpcomingRow key={`${item.titleId}-${item.date}-${i}`} item={item} />
             ))}
@@ -229,10 +223,27 @@ export function ComingUp({ kind }: { kind: MediaKind }) {
 
 type LibraryStatus = "in_watchlist" | "watching" | "caught_up" | "completed";
 type StatusChip = { id: string; label: string; statuses?: LibraryStatus[] };
+type LibrarySort =
+  | "title"
+  | "added_at"
+  | "release_date"
+  | "popularity"
+  | "user_rating"
+  | "vote_average"
+  | "last_watched";
+type ExtraFilters = {
+  genreId?: number;
+  ratingMin?: number;
+  yearMin?: number;
+  yearMax?: number;
+  contentRating?: string;
+  onMyServices?: boolean;
+};
 
 /**
- * Everything of this type in your library, right on the page: status chips, a search box and the
- * poster grid (more loads while scrolling). The full Library page keeps the advanced filters.
+ * Everything of this type in your library, right on the page: search, the same Filters and Sort
+ * as the Library page (opened here, not on another page), status buttons and the poster grid
+ * (more loads while scrolling).
  */
 export function FollowingLibrary({ kind }: { kind: MediaKind }) {
   const { t } = useLingui();
@@ -253,6 +264,11 @@ export function FollowingLibrary({ kind }: { kind: MediaKind }) {
   const chip = chips.find((c) => c.id === chipId) ?? chips[0];
   const [text, setText] = useState("");
   const [search, setSearch] = useState("");
+  const [filters, setFilters] = useState<ExtraFilters>({});
+  const [sort, setSort] = useState<{ sortBy: LibrarySort; sortDirection: "asc" | "desc" }>({
+    sortBy: "last_watched",
+    sortDirection: "desc",
+  });
   // Search 300 ms after the last key, not on every letter
   useEffect(() => {
     const timer = window.setTimeout(() => setSearch(text.trim()), 300);
@@ -268,8 +284,9 @@ export function FollowingLibrary({ kind }: { kind: MediaKind }) {
           anime: kind === "movie" ? undefined : kind === "anime",
           statuses: chip.statuses,
           search: search || undefined,
-          sortBy: "last_watched",
-          sortDirection: "desc",
+          ...filters,
+          sortBy: sort.sortBy,
+          sortDirection: sort.sortDirection,
         }),
         initialPageParam: 1,
         getNextPageParam: (last) => (last.page < last.totalPages ? last.page + 1 : undefined),
@@ -280,64 +297,78 @@ export function FollowingLibrary({ kind }: { kind: MediaKind }) {
     hasNextPage,
     isFetchingNextPage,
     isFetchNextPageError,
+    rootMargin: "1500px",
   });
   const items = data?.pages.flatMap((p) => p.items) ?? [];
   const total = data?.pages[0]?.totalResults ?? 0;
+  const activeFilterCount = [
+    filters.genreId,
+    filters.ratingMin,
+    filters.yearMin ?? filters.yearMax,
+    filters.contentRating,
+    filters.onMyServices,
+  ].filter((v) => v !== undefined && v !== false).length;
+
+  function changeFilter(key: string, value: unknown) {
+    setFilters((prev) => ({
+      ...prev,
+      [key]: value === "" || value === false ? undefined : value,
+    }));
+  }
 
   return (
-    <section className="space-y-5 pt-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-display flex items-center gap-2.5 text-2xl tracking-tight sm:text-[1.75rem]">
-          <IconBooks aria-hidden={true} className="text-primary size-6" />
-          {t`Your library`}
-          {!isPending && (
-            <span className="bg-primary/10 text-primary border-primary/25 rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums">
-              {formatNumber(total)}
-            </span>
-          )}
-        </h2>
-        <Link
-          to="/library"
-          search={{ type: kind === "movie" ? "movie" : "tv" }}
-          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm"
-        >
-          <IconAdjustmentsHorizontal aria-hidden={true} className="size-4" />
-          {t`More filters`}
-        </Link>
-      </div>
+    <section className="space-y-4 pt-4">
+      <h2 className="font-display flex items-center gap-2.5 text-2xl tracking-tight sm:text-[1.75rem]">
+        <IconBooks aria-hidden={true} className="text-primary size-6" />
+        {t`Your library`}
+        {!isPending && (
+          <span className="bg-primary/10 text-primary border-primary/25 rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums">
+            {formatNumber(total)}
+          </span>
+        )}
+      </h2>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="relative sm:w-72">
-          <IconSearch
-            aria-hidden={true}
-            className="text-muted-foreground pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2"
-          />
-          <input
-            type="search"
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder={t`Search your library…`}
-            aria-label={t`Search your library…`}
-            className="border-border/60 bg-card/50 focus:border-primary/50 focus:ring-primary/20 h-10 w-full rounded-xl border ps-9 pe-3 text-sm outline-none focus:ring-2"
-          />
-        </div>
-        <div className="-mx-6 flex gap-2 overflow-x-auto px-6 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
-          {chips.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              aria-pressed={c.id === chip.id}
-              onClick={() => setChipId(c.id)}
-              className={`h-9 shrink-0 rounded-full border px-3.5 text-sm transition-colors ${
-                c.id === chip.id
-                  ? "border-primary/60 bg-primary/15 text-primary font-semibold"
-                  : "border-border/60 text-muted-foreground hover:text-foreground hover:border-primary/30"
-              }`}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
+      <LibraryToolbar
+        search={text}
+        onSearchChange={setText}
+        searchPlaceholder={t`Search your library…`}
+        filters={filters}
+        onFilterChange={changeFilter}
+        onClearAll={() => {
+          setFilters({});
+          setText("");
+        }}
+        sortBy={sort.sortBy}
+        sortDirection={sort.sortDirection}
+        onSortChange={(sortBy, sortDirection) =>
+          setSort({
+            sortBy: sortBy as LibrarySort,
+            sortDirection: sortDirection === "asc" ? "asc" : "desc",
+          })
+        }
+        totalResults={total}
+        activeFilterCount={activeFilterCount}
+        hideType={true}
+        hideStatus={true}
+        hideCount={true}
+      />
+
+      <div className="-mx-6 flex gap-2 overflow-x-auto px-6 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
+        {chips.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            aria-pressed={c.id === chip.id}
+            onClick={() => setChipId(c.id)}
+            className={`h-9 shrink-0 rounded-full border px-3.5 text-sm transition-colors ${
+              c.id === chip.id
+                ? "border-primary/60 bg-primary/15 text-primary font-semibold"
+                : "border-border/60 text-muted-foreground hover:text-foreground hover:border-primary/30"
+            }`}
+          >
+            {c.label}
+          </button>
+        ))}
       </div>
 
       {isPending ? (

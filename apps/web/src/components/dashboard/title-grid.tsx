@@ -22,7 +22,7 @@ export function TitleGridSectionSkeleton() {
         <Skeleton className="size-5 rounded" />
         <Skeleton className="h-6 w-32" />
       </div>
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7">
         <TitleCardSkeleton />
         <TitleCardSkeleton />
         <TitleCardSkeleton />
@@ -38,7 +38,7 @@ const STAGGER_BATCH = 20;
 
 export function TitleGrid({ items }: { items: TitleGridItem[] }) {
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7">
       {items.map((t, i) => (
         <div
           key={t.id}

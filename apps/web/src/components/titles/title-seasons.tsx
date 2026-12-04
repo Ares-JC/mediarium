@@ -75,12 +75,12 @@ type SeasonConfirm = { season: Season; action: "watch" | "unwatch" } | null;
 export function TitleSeasons({
   seasons: streamedSeasons,
   anime = false,
-  focusNext = false,
+  focusNext = true,
 }: {
   seasons?: Season[];
   /** Anime are known by their running number (#20), however short. */
   anime?: boolean;
-  /** Scroll to the next episode to watch and light it up (opened from Following). */
+  /** Scroll to the next episode to watch and light it up when the list opens (default on). */
   focusNext?: boolean;
 } = {}) {
   const { t } = useLingui();
@@ -145,20 +145,23 @@ export function TitleSeasons({
   const showMenu = canChangeOrder || userStatus !== "completed";
 
   /**
-   * The next episode to watch: the first unwatched one that already aired, in story order
-   * (specials and extras aside). Its season opens on its own.
+   * The next episode to watch, in story order (specials and extras aside): the first unwatched
+   * one after the last episode watched, so an old gap doesn't send you back to season 1; with
+   * nothing watched yet, the first one. Only episodes that already aired count. Its season opens
+   * on its own.
    */
   const nextEpisode = useMemo(() => {
     const today = new Date().toISOString().slice(0, 10);
-    for (const season of seasons) {
-      if (season.seasonNumber === 0 || season.name === OTHER_EPISODES) continue;
-      for (const ep of season.episodes) {
-        if (watchedSet.has(ep.id)) continue;
-        if (ep.airDate && ep.airDate > today) return null;
-        return { seasonId: season.id, episodeId: ep.id };
-      }
-    }
-    return null;
+    const story = seasons
+      .filter((season) => season.seasonNumber !== 0 && season.name !== OTHER_EPISODES)
+      .flatMap((season) => season.episodes.map((ep) => ({ season, ep })));
+    let lastWatched = -1;
+    story.forEach(({ ep }, i) => {
+      if (watchedSet.has(ep.id)) lastWatched = i;
+    });
+    const next = story.slice(lastWatched + 1).find(({ ep }) => !watchedSet.has(ep.id));
+    if (!next || (next.ep.airDate && next.ep.airDate > today)) return null;
+    return { seasonId: next.season.id, episodeId: next.ep.id };
   }, [seasons, watchedSet]);
   const [highlightId, setHighlightId] = useState<string | null>(null);
   const autoOpened = useRef(false);

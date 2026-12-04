@@ -26,6 +26,12 @@ export interface LibraryToolbarProps {
   onSortChange: (sortBy: string, sortDirection: string) => void;
   totalResults: number;
   activeFilterCount: number;
+  /** Hide the type pills, the status menu or the result count (used inside Following). */
+  hideType?: boolean;
+  hideStatus?: boolean;
+  hideCount?: boolean;
+  /** Placeholder for the search box. */
+  searchPlaceholder?: string;
 }
 
 export function LibraryToolbar({
@@ -39,6 +45,10 @@ export function LibraryToolbar({
   onSortChange,
   totalResults,
   activeFilterCount,
+  hideType = false,
+  hideStatus = false,
+  hideCount = false,
+  searchPlaceholder,
 }: LibraryToolbarProps) {
   const { t } = useLingui();
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -68,16 +78,18 @@ export function LibraryToolbar({
           <Input
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder={t`Search library...`}
+            placeholder={searchPlaceholder ?? t`Search library...`}
             className="py-3 pl-7"
             aria-label={t`Search library`}
           />
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground text-sm">
-            {plural(totalResults, { one: "# result", other: "# results" })}
-          </span>
+          {!hideCount && (
+            <span className="text-muted-foreground text-sm">
+              {plural(totalResults, { one: "# result", other: "# results" })}
+            </span>
+          )}
 
           {/* Filter toggle */}
           <CollapsibleTrigger
@@ -136,6 +148,8 @@ export function LibraryToolbar({
             onFilterChange={onFilterChange}
             onClearAll={onClearAll}
             activeFilterCount={activeFilterCount}
+            hideType={hideType}
+            hideStatus={hideStatus}
           />
         </div>
       </CollapsibleContent>

@@ -180,7 +180,7 @@ function UpcomingPage() {
 
   if (allItems.length === 0) {
     return (
-      <div className="mx-auto max-w-6xl space-y-8">
+      <div className="space-y-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <UpcomingHeader view={view} />
           {filterToggles}
@@ -202,7 +202,7 @@ function UpcomingPage() {
   const buckets = groupByDateBucket(allItems, { past: isRecent });
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
+    <div className="space-y-8">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <UpcomingHeader view={view} />

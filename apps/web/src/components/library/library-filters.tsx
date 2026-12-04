@@ -31,6 +31,10 @@ export interface LibraryFiltersProps {
   onFilterChange: (key: string, value: unknown) => void;
   onClearAll: () => void;
   activeFilterCount: number;
+  /** Leave out the type pills (the page already picks movies or series). */
+  hideType?: boolean;
+  /** Leave out the status menu (the page has its own status buttons). */
+  hideStatus?: boolean;
 }
 
 const DECADES = [
@@ -64,6 +68,8 @@ export function LibraryFilters({
   onFilterChange,
   onClearAll,
   activeFilterCount,
+  hideType = false,
+  hideStatus = false,
 }: LibraryFiltersProps) {
   const { t } = useLingui();
   const { data: genreData } = useQuery(orpc.library.genres.queryOptions());
@@ -133,7 +139,7 @@ export function LibraryFilters({
   return (
     <div className="flex flex-wrap items-center gap-2 py-1">
       {/* Type pills */}
-      {types.map((typ) => (
+      {!hideType && types.map((typ) => (
         <Button
           key={typ.value ?? "all"}
           variant={filters.type === typ.value ? "default" : "outline"}
@@ -145,46 +151,48 @@ export function LibraryFilters({
         </Button>
       ))}
 
-      <Divider />
+      {!hideType && <Divider />}
 
       {/* Status — multi-select dropdown */}
-      <Popover>
-        <PopoverTrigger
-          render={
-            <Button
-              variant="outline"
-              size="sm"
-              data-active={(filters.statuses ?? []).length > 0 ? "" : undefined}
-              className="data-[active]:border-primary/40 data-[active]:text-foreground"
-            >
-              {statusLabel}
-              <IconChevronDown aria-hidden={true} className="text-muted-foreground size-3" />
-            </Button>
-          }
-        />
-        <PopoverContent className="w-44 p-1">
-          {statuses.map((s) => {
-            const isActive = (filters.statuses ?? []).includes(s.value);
-            return (
-              <button
-                key={s.value}
-                type="button"
-                onClick={() => toggleStatus(s.value)}
-                className="hover:bg-muted/50 flex w-full items-center gap-2 rounded px-2 py-1.5 text-sm"
+      {!hideStatus && (
+        <Popover>
+          <PopoverTrigger
+            render={
+              <Button
+                variant="outline"
+                size="sm"
+                data-active={(filters.statuses ?? []).length > 0 ? "" : undefined}
+                className="data-[active]:border-primary/40 data-[active]:text-foreground"
               >
-                <div
-                  className={`flex size-3.5 items-center justify-center rounded border transition-colors ${
-                    isActive ? "border-primary bg-primary text-primary-foreground" : "border-border"
-                  }`}
+                {statusLabel}
+                <IconChevronDown aria-hidden={true} className="text-muted-foreground size-3" />
+              </Button>
+            }
+          />
+          <PopoverContent className="w-44 p-1">
+            {statuses.map((s) => {
+              const isActive = (filters.statuses ?? []).includes(s.value);
+              return (
+                <button
+                  key={s.value}
+                  type="button"
+                  onClick={() => toggleStatus(s.value)}
+                  className="hover:bg-muted/50 flex w-full items-center gap-2 rounded px-2 py-1.5 text-sm"
                 >
-                  {isActive && <IconCheck className="size-2.5" strokeWidth={3} />}
-                </div>
-                {s.label}
-              </button>
-            );
-          })}
-        </PopoverContent>
-      </Popover>
+                  <div
+                    className={`flex size-3.5 items-center justify-center rounded border transition-colors ${
+                      isActive ? "border-primary bg-primary text-primary-foreground" : "border-border"
+                    }`}
+                  >
+                    {isActive && <IconCheck className="size-2.5" strokeWidth={3} />}
+                  </div>
+                  {s.label}
+                </button>
+              );
+            })}
+          </PopoverContent>
+        </Popover>
+      )}
 
       {/* Genre */}
       <Select

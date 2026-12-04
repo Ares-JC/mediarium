@@ -35,8 +35,6 @@ export function TitleTabs({
   const { titleType, seasons } = useTitleContext();
   const saga = useCollection();
   const anchorRef = useRef<HTMLDivElement>(null);
-  // Opened straight on Episodes (from Following or Continue watching): jump to the next episode
-  const [focusNext] = useState(requested === "episodes");
   const [localTab, setLocalTab] = useState<TitleTab | undefined>(requested);
   const wanted = onTabChange ? requested : localTab;
 
@@ -65,9 +63,9 @@ export function TitleTabs({
   }
 
   const buttonClass = (isActive: boolean) =>
-    `flex h-12 flex-1 items-center justify-center gap-2 rounded-xl px-3 text-[0.9375rem] font-semibold transition-colors focus-visible:ring-primary/50 focus-visible:ring-2 focus-visible:outline-none ${
+    `flex h-10 flex-1 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors focus-visible:ring-primary/50 focus-visible:ring-2 focus-visible:outline-none ${
       isActive
-        ? "bg-primary text-primary-foreground shadow-primary/30 shadow-[0_6px_20px_-8px]"
+        ? "bg-primary text-primary-foreground shadow-primary/30 shadow-[0_4px_14px_-6px]"
         : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
     }`;
 
@@ -78,7 +76,7 @@ export function TitleTabs({
         <div
           role="tablist"
           aria-label={t`Sections`}
-          className="border-border/60 bg-card/70 mx-auto flex max-w-2xl gap-1 rounded-2xl border p-1"
+          className="border-border/60 bg-card/70 flex w-full gap-1 rounded-xl border p-1 sm:max-w-md"
         >
           <button
             type="button"
@@ -87,7 +85,7 @@ export function TitleTabs({
             onClick={() => select("overview")}
             className={buttonClass(active === "overview")}
           >
-            <IconInfoCircle aria-hidden={true} className="size-4.5" />
+            <IconInfoCircle aria-hidden={true} className="size-4" />
             {t`Overview`}
           </button>
           <button
@@ -99,7 +97,7 @@ export function TitleTabs({
           >
             {second === "episodes" ? (
               <>
-                <IconListDetails aria-hidden={true} className="size-4.5" />
+                <IconListDetails aria-hidden={true} className="size-4" />
                 {t`Episodes`}
                 <span className="font-mono text-xs font-medium tabular-nums opacity-75">
                   {t`${seasonCount} S · ${episodeCount} EP`}
@@ -114,7 +112,7 @@ export function TitleTabs({
 
       <div role="tabpanel" className="space-y-6">
         {active === "overview" && overview}
-        {active === "episodes" && <TitleSeasons anime={anime} focusNext={focusNext} />}
+        {active === "episodes" && <TitleSeasons anime={anime} />}
         {active === "saga" && saga && <CollectionPanel state={saga} />}
       </div>
     </div>

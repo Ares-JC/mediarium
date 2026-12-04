@@ -54,7 +54,7 @@ function AppLayout() {
         <div className="bg-primary/3 pointer-events-none fixed top-1/4 left-1/2 h-[600px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[200px]" />
         <main
           id="main-content"
-          className="relative mx-auto max-w-6xl py-6 ps-[max(1rem,env(safe-area-inset-left))] pe-[max(1rem,env(safe-area-inset-right))] sm:ps-[max(1.5rem,env(safe-area-inset-left))] sm:pe-[max(1.5rem,env(safe-area-inset-right))]"
+          className="relative mx-auto max-w-6xl py-6 xl:max-w-7xl 2xl:max-w-[110rem] ps-[max(1rem,env(safe-area-inset-left))] pe-[max(1rem,env(safe-area-inset-right))] sm:ps-[max(1.5rem,env(safe-area-inset-left))] sm:pe-[max(1.5rem,env(safe-area-inset-right))]"
         >
           <Outlet />
         </main>
@@ -70,7 +70,7 @@ function AppShellSkeleton() {
   return (
     <div className="min-h-screen">
       <div className="border-border/50 bg-background/80 sticky top-0 z-50 border-b backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-6xl xl:max-w-7xl 2xl:max-w-[110rem] items-center justify-between px-4 sm:px-6">
           <Skeleton className="size-7 rounded" />
           <Skeleton className="h-8 w-32 rounded-lg" />
           <Skeleton className="size-8 rounded-full" />
