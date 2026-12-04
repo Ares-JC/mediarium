@@ -1317,10 +1317,11 @@ export interface TrailerPrefs {
 
 /**
  * The trailer to show. In Spanish, Latin America comes first: the Latin American dub, and if
- * there isn't one, the trailer in the title's original language (shown with Spanish subtitles);
- * Spain's dub is only for servers in Spain (or a last resort). Other app languages: that
- * language, then the original one, then English. Within each group: official trailers, then
- * trailers, then teasers, newest first.
+ * there isn't one, the trailer in the title's original language (shown with Spanish subtitles).
+ * Spain's Spanish is used only for servers in Spain, or when it is the original version (a film
+ * from Spain); otherwise it's never picked. Other app languages: that language, then the
+ * original one, then English. Within each group: official trailers, then trailers, then teasers,
+ * newest first.
  */
 export function pickTrailer(
   videos: TmdbVideo[],
@@ -1340,17 +1341,25 @@ export function pickTrailer(
     const latam = spanish.filter((v) => country(v) !== "ES");
     if (spain) groups.push(fromSpain, latam);
     else groups.push(latam);
-    // No dub for the region: the original version, with subtitles
-    if (original && original !== "es") groups.push(youtube.filter((v) => isLang(v, original)));
+    // No dub for the region: the original version (with subtitles; a Spanish film keeps its own)
+    if (original) groups.push(youtube.filter((v) => isLang(v, original)));
     groups.push(youtube.filter((v) => isLang(v, "en")));
-    if (!spain) groups.push(fromSpain);
+    // Anything else, but never Spain's dub of a film that isn't Spanish
+    if (!spain && original !== "es") {
+      groups.push(youtube.filter((v) => !fromSpain.includes(v)));
+      return pickFromGroups(groups);
+    }
   } else {
     groups.push(youtube.filter((v) => isLang(v, lang)));
     if (original && original !== lang) groups.push(youtube.filter((v) => isLang(v, original)));
     if (lang !== "en") groups.push(youtube.filter((v) => isLang(v, "en")));
   }
   groups.push(youtube);
+  return pickFromGroups(groups);
+}
 
+/** The first group with a trailer: official trailers, then trailers, then teasers, newest first. */
+function pickFromGroups(groups: TmdbVideo[][]): { key: string; language: string } | null {
   const byDate = (a: TmdbVideo, b: TmdbVideo) =>
     (b.published_at ?? "").localeCompare(a.published_at ?? "");
   for (const group of groups) {

@@ -2,6 +2,25 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.8 — 2026-12-04
+
+El español de España solo para películas de España.
+
+### Qué cambia
+
+- **Tráiler en español de España solo si la película o serie es de España** (su idioma original es el español). Para todo lo demás, con un país latinoamericano:
+  1. Doblaje **latino**.
+  2. Si no hay: el tráiler en su **idioma original** con **subtítulos en español**.
+  3. Si tampoco hay: el tráiler en inglés, o cualquier otro, **pero nunca el doblaje de España**.
+- Si tu país es España, se sigue usando primero el doblaje de España.
+- Los tráileres se vuelven a elegir una vez más con esta regla, al abrir cada título.
+
+### Detalles técnicos
+
+- `pickTrailer`: fuera de España, el español con país ES solo entra como versión original (`originalLanguage = "es"`); el último recurso lo excluye. Nueva función `pickFromGroups`. Prueba actualizada.
+- Migración `20261204160000_repick_trailers_spain` (vuelve a elegir los tráileres).
+- Versión 1.7.8.
+
 ## 1.7.7 — 2026-12-04
 
 Tráiler latino primero, botones como Netflix y la cabecera más cerca de la barra.

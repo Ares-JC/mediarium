@@ -409,8 +409,10 @@ describe("pickTrailer by language and country", () => {
       language: "ja",
     });
     expect(pickTrailer(noLatam, { ...peru, originalLanguage: "en" })?.key).toBe("en");
+    // Spain's dub is never picked for Latin America, unless the film is from Spain
     const spainOnly = videos.filter((v) => v.key === "es-es");
-    expect(pickTrailer(spainOnly, peru)?.key).toBe("es-es");
+    expect(pickTrailer(spainOnly, { ...peru, originalLanguage: "en" })).toBeNull();
+    expect(pickTrailer(spainOnly, { ...peru, originalLanguage: "es" })?.key).toBe("es-es");
   });
 
   test("English users get English", () => {
