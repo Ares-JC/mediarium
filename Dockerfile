@@ -24,7 +24,7 @@ COPY --from=prepare /app/out/full/ .
 # Lingui config lives at monorepo root — turbo prune doesn't include it
 COPY lingui.config.ts .
 
-ARG APP_VERSION=1.3.0
+ARG APP_VERSION=1.3.1
 ARG GIT_COMMIT_SHA
 ENV NODE_ENV=production
 ENV APP_VERSION=${APP_VERSION}
@@ -41,7 +41,7 @@ LABEL org.opencontainers.image.title="Mediarium" \
       org.opencontainers.image.source="https://github.com/Ares-JC/mediarium" \
       org.opencontainers.image.licenses="AGPL-3.0-only AND MIT"
 
-ARG APP_VERSION=1.3.0
+ARG APP_VERSION=1.3.1
 ARG GIT_COMMIT_SHA
 ENV NODE_ENV=production
 ENV PORT=3000

@@ -1,16 +1,15 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react/macro";
 import {
   IconBooks,
   IconCalendarEvent,
   IconCompass,
   IconHistory,
   IconHome,
-  IconLogout,
   IconSearch,
   IconSettings,
   IconUser,
 } from "@tabler/icons-react";
-import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { useSetAtom } from "jotai";
 import { motion } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
@@ -18,19 +17,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { BackButton } from "@/components/back-button";
 import { MediariumMark } from "@/components/mediarium-mark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Kbd } from "@/components/ui/kbd";
-import { Separator } from "@/components/ui/separator";
-import { useResetUserState } from "@/hooks/use-reset-user-state";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { commandPaletteOpenAtom } from "@/lib/atoms/command-palette";
-import { signOut } from "@/lib/auth/client";
 
 /** Horizontal inset (px) of the desktop indicator; 0 = the highlight covers the whole link. */
 const DESKTOP_INDICATOR_INSET = 0;
@@ -110,9 +98,7 @@ function useActiveIndicator<T>(
 
 export function NavBar({
   userName,
-  userEmail,
   userImage,
-  userRole,
 }: {
   userName: string;
   userEmail: string;
@@ -120,8 +106,6 @@ export function NavBar({
   userRole?: string;
 }) {
   const { t } = useLingui();
-  const navigate = useNavigate();
-  const resetUserState = useResetUserState();
   const { pathname, search } = useLocation();
   const backTarget =
     pathname.startsWith("/titles/") || pathname.startsWith("/people/")
@@ -137,6 +121,7 @@ export function NavBar({
     { href: "/explore", label: t`Explore`, icon: IconCompass },
     { href: "/upcoming", label: t`Upcoming`, icon: IconCalendarEvent },
     { href: "/history", label: t`History`, icon: IconHistory },
+    { href: "/profile", label: t`Profile`, icon: IconUser },
   ] as const;
 
   const initial = userName?.charAt(0).toUpperCase() ?? "?";
@@ -217,16 +202,23 @@ export function NavBar({
           >
             <IconSearch aria-hidden={true} className="size-5" />
           </button>
-          {/* Desktop search trigger pill */}
-          <button
-            type="button"
-            onClick={() => setCommandPaletteOpen(true)}
-            className="border-border/50 bg-card/50 text-muted-foreground hover:border-primary/20 hover:bg-card hidden items-center gap-2 rounded-lg border px-3 py-1.5 text-sm transition-colors sm:inline-flex"
-          >
-            <IconSearch aria-hidden={true} className="size-3.5" />
-            <span>{t`Search…`}</span>
-            <Kbd className="ms-2.5">⌘ K</Kbd>
-          </button>
+          {/* Desktop search: just the magnifier (⌘K still opens it) */}
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <button
+                  type="button"
+                  onClick={() => setCommandPaletteOpen(true)}
+                  aria-label={t`Search`}
+                  aria-keyshortcuts="Meta+K"
+                  className="border-border/50 bg-card/50 text-muted-foreground hover:border-primary/30 hover:bg-card hover:text-foreground hidden size-9 items-center justify-center rounded-lg border transition-colors sm:flex"
+                />
+              }
+            >
+              <IconSearch aria-hidden={true} className="size-4" />
+            </TooltipTrigger>
+            <TooltipContent side="bottom">{t`Search`} · ⌘K</TooltipContent>
+          </Tooltip>
           {/* Settings, right next to search (phone and computer) */}
           <Link
             to="/settings"
@@ -238,73 +230,6 @@ export function NavBar({
           >
             <IconSettings aria-hidden={true} className="size-5 sm:size-4" />
           </Link>
-          <Separator
-            orientation="vertical"
-            className="bg-border/50 mx-1.5 my-auto hidden h-6 sm:block"
-          />
-          {/* User avatar dropdown */}
-          <DropdownMenu modal={false}>
-            <DropdownMenuTrigger
-              className="hover:ring-primary/40 focus-visible:ring-primary/60 hidden cursor-pointer rounded-full ring-2 ring-transparent transition-all outline-none sm:block"
-              aria-label={t`Account menu`}
-            >
-              <Avatar>
-                <AvatarImage src={userImage} alt={userName} />
-                <AvatarFallback className="bg-primary/10 font-display text-primary text-xs">
-                  {initial}
-                </AvatarFallback>
-              </Avatar>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" sideOffset={8} className="w-72 p-1.5">
-              <div className="flex items-center gap-3 px-2.5 py-3">
-                <Avatar className="size-11">
-                  <AvatarImage src={userImage} alt={userName} />
-                  <AvatarFallback className="bg-primary/10 font-display text-primary text-base">
-                    {initial}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="min-w-0 flex-1">
-                  <p className="text-foreground truncate text-[0.9375rem] leading-tight font-medium">
-                    {userName}
-                    {userRole === "admin" && (
-                      <Badge className="bg-primary/10 text-primary ms-1.5 mb-0.5 rounded-md border-0 align-middle">
-                        <Trans>Admin</Trans>
-                      </Badge>
-                    )}
-                  </p>
-                  <p className="text-muted-foreground mt-0.5 truncate text-sm">{userEmail}</p>
-                </div>
-              </div>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                render={<Link to="/profile" />}
-                className="min-h-10 cursor-pointer gap-3 px-2.5 text-sm"
-              >
-                <IconUser className="size-4" />
-                <Trans>Profile</Trans>
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                render={<Link to="/settings" />}
-                className="min-h-10 cursor-pointer gap-3 px-2.5 text-sm"
-              >
-                <IconSettings className="size-4" />
-                <Trans>Settings</Trans>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                variant="destructive"
-                onSelect={async () => {
-                  await signOut();
-                  await navigate({ to: "/" });
-                  resetUserState();
-                }}
-                className="min-h-10 cursor-pointer gap-3 px-2.5 text-sm"
-              >
-                <IconLogout className="size-4" />
-                <Trans>Sign out</Trans>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
           {/* Mobile: avatar opens the profile */}
           <Link
             to="/profile"

@@ -2,6 +2,22 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.3.1 — 2026-12-04
+
+Barra superior más limpia en la computadora.
+
+### Qué cambia
+
+- **Búsqueda:** el recuadro "Buscar… ⌘K" pasa a ser **solo una lupa**, del mismo tamaño que el engranaje. ⌘K sigue abriendo el buscador, y al pasar el mouse lo recuerda.
+- **Perfil** es ahora un botón más del menú de arriba (Inicio · Biblioteca · Explorar · Próximamente · Historial · **Perfil**), en lugar del círculo con tu inicial.
+- **Cerrar sesión** queda en Ajustes → Cuenta, donde ya estaba.
+- En el celular no cambia nada: lupa, engranaje y tu círculo con la inicial, que abre el Perfil.
+
+### Detalles técnicos
+
+- `nav-bar.tsx`: se quita el menú desplegable de la cuenta en la computadora. La lupa es un botón de 36 px con aviso al pasar el mouse y `aria-keyshortcuts`. "Perfil" se suma a los enlaces principales.
+- Versión 1.3.1.
+
 ## 1.3.0 — 2026-12-04
 
 El Perfil completo, al estilo de las apps de seguimiento, con datos reales de tu Mediarium.
