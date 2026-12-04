@@ -5363,3 +5363,79 @@ msgstr ""
 #: apps/web/src/components/titles/backdrop-trailer.tsx
 msgid "No subtitles"
 msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "YouTube key saved"
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "YouTube key removed"
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Trailers without a Latin dub will be looked up again when their titles open."
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Failed to save the YouTube key"
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "YouTube didn't accept this key"
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Check that YouTube Data API v3 is enabled for it."
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Latin American trailers (YouTube)"
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Optional. When TMDB has no Latin American dub, Mediarium looks for it once per title in the official Latin channels on YouTube. Each server uses its own free key."
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Key set in the server's environment (••••{0})"
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Key saved (••••{0})"
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Paste a new key to replace it"
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Paste your YouTube key"
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "YouTube key"
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Check and save"
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "How to get a key (free, 3 minutes)"
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Open Google Cloud Console and create a project (for example \"Mediarium\")."
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Enable \"YouTube Data API v3\" for that project."
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Open"
+msgstr ""
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Go to Credentials, create an API key restricted to YouTube Data API v3, and paste it here."
+msgstr ""

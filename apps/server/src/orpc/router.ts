@@ -73,6 +73,7 @@ export const implementedRouter = {
     settings: {
       get: admin.settingsGet,
       update: admin.settingsUpdate,
+      testYoutube: admin.settingsTestYoutube,
     },
     backups: {
       list: admin.backupsList,

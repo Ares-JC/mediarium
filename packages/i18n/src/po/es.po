@@ -5363,3 +5363,79 @@ msgstr "Subtítulos"
 #: apps/web/src/components/titles/backdrop-trailer.tsx
 msgid "No subtitles"
 msgstr "Sin subtítulos"
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "YouTube key saved"
+msgstr "Clave de YouTube guardada"
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "YouTube key removed"
+msgstr "Clave de YouTube quitada"
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Trailers without a Latin dub will be looked up again when their titles open."
+msgstr "Los tráileres sin doblaje latino se buscarán de nuevo al abrir cada título."
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Failed to save the YouTube key"
+msgstr "No se pudo guardar la clave de YouTube"
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "YouTube didn't accept this key"
+msgstr "YouTube no aceptó esta clave"
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Check that YouTube Data API v3 is enabled for it."
+msgstr "Revisa que YouTube Data API v3 esté habilitada para ella."
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Latin American trailers (YouTube)"
+msgstr "Tráileres latinos (YouTube)"
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Optional. When TMDB has no Latin American dub, Mediarium looks for it once per title in the official Latin channels on YouTube. Each server uses its own free key."
+msgstr "Opcional. Cuando TMDB no tiene el doblaje latino, Mediarium lo busca una vez por título en los canales oficiales latinos de YouTube. Cada servidor usa su propia clave gratuita."
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Key set in the server's environment (••••{0})"
+msgstr "Clave puesta en el entorno del servidor (••••{0})"
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Key saved (••••{0})"
+msgstr "Clave guardada (••••{0})"
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Paste a new key to replace it"
+msgstr "Pega una clave nueva para reemplazarla"
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Paste your YouTube key"
+msgstr "Pega tu clave de YouTube"
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "YouTube key"
+msgstr "Clave de YouTube"
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Check and save"
+msgstr "Comprobar y guardar"
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "How to get a key (free, 3 minutes)"
+msgstr "Cómo conseguir una clave (gratis, 3 minutos)"
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Open Google Cloud Console and create a project (for example \"Mediarium\")."
+msgstr "Abre Google Cloud Console y crea un proyecto (por ejemplo \"Mediarium\")."
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Enable \"YouTube Data API v3\" for that project."
+msgstr "Habilita \"YouTube Data API v3\" en ese proyecto."
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Open"
+msgstr "Abrir"
+
+#: apps/web/src/components/settings/youtube-key-section.tsx
+msgid "Go to Credentials, create an API key restricted to YouTube Data API v3, and paste it here."
+msgstr "Ve a Credenciales, crea una clave de API restringida a YouTube Data API v3 y pégala aquí."

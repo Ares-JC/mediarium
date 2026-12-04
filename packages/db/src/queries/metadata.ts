@@ -1,4 +1,4 @@
-import { and, eq, inArray, isNotNull, sql } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, ne, sql } from "drizzle-orm";
 
 import { db } from "../client";
 import {
@@ -61,6 +61,14 @@ export function updateTrailerKey(titleId: string, key: string | null, language: 
   db.update(titles)
     .set({ trailerVideoKey: key, trailerLanguage: key ? (language ?? "und") : null })
     .where(eq(titles.id, titleId))
+    .run();
+}
+
+/** Trailers that aren't in Spanish are picked again the next time their title opens. */
+export function resetTrailerLanguages(): void {
+  db.update(titles)
+    .set({ trailerLanguage: null })
+    .where(and(isNotNull(titles.trailerVideoKey), ne(titles.trailerLanguage, "es")))
     .run();
 }
 

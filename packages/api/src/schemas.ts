@@ -296,6 +296,14 @@ export const AdminSettingsOutput = z
       language: MetadataLanguageSchema,
       region: WatchRegionSchema,
     }),
+    youtube: z.object({
+      configured: z.boolean().describe("Whether a YouTube Data API key is set"),
+      source: z
+        .enum(["settings", "env"])
+        .nullable()
+        .describe("Where the key comes from: Settings or the YOUTUBE_API_KEY variable"),
+      last4: z.string().nullable().describe("Last 4 characters of the key (never the whole key)"),
+    }),
   })
   .meta({ description: "Combined admin settings for registration, update checks, and telemetry" });
 
@@ -316,8 +324,28 @@ export const AdminSettingsUpdateInput = z
         region: WatchRegionSchema.optional(),
       })
       .optional(),
+    youtube: z
+      .object({
+        apiKey: z
+          .string()
+          .max(200)
+          .nullable()
+          .describe("YouTube Data API key to save; null or empty removes it"),
+      })
+      .optional(),
   })
   .meta({ description: "Partial update to admin settings" });
+
+export const TestYoutubeKeyInput = z
+  .object({ apiKey: z.string().min(1).max(200).describe("YouTube Data API key to check") })
+  .meta({ description: "A YouTube key to check" });
+
+export const TestYoutubeKeyOutput = z
+  .object({
+    ok: z.boolean().describe("Whether YouTube accepted the key"),
+    reason: z.string().nullable().describe("Why it failed (YouTube's reason), when it did"),
+  })
+  .meta({ description: "Result of checking a YouTube key" });
 
 const cronJobName = z.enum([
   "scheduledBackup",

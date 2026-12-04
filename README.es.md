@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="Licencia AGPL-3.0" src="https://img.shields.io/badge/licencia-AGPL--3.0-8f6cff" /></a>
-  <a href="CHANGELOG.md"><img alt="Versión" src="https://img.shields.io/badge/versión-1.7.9-8f6cff" /></a>
+  <a href="CHANGELOG.md"><img alt="Versión" src="https://img.shields.io/badge/versión-1.7.10-8f6cff" /></a>
 </p>
 
 **Mediarium** es un rastreador autoalojado para llevar la cuenta de todo lo que ves: series, películas y anime, y más adelante manga, libros y videojuegos. Corre en tu propio servidor (por ejemplo un NAS), se conecta a Plex, Jellyfin, Sonarr y Radarr, y tus datos no salen de tu casa.
@@ -98,7 +98,7 @@ Mediarium usa la misma base de datos que Sofa. Con el contenedor de Mediarium de
 | `TMDB_API_READ_ACCESS_TOKEN` | Sí          | Datos de TMDB (pósteres, repartos, recomendaciones). Usa el *API Read Access Token* |
 | `BETTER_AUTH_SECRET`         | Sí          | Clave larga y al azar para las sesiones (`openssl rand -base64 32`)                  |
 | `BETTER_AUTH_URL`            | Sí          | Dirección con la que abres Mediarium (p. ej. `http://192.168.1.10:7341`)             |
-| `YOUTUBE_API_KEY`            | No          | Busca en YouTube el tráiler doblado al latino cuando TMDB no lo tiene               |
+| `YOUTUBE_API_KEY`            | No          | Tráiler latino desde YouTube cuando TMDB no lo tiene (también se pone en Ajustes) |
 | `TRUSTED_ORIGINS`            | No          | Otras direcciones desde las que entras (p. ej. la de Tailscale), separadas por comas |
 | `DATA_DIR`                   | No          | Carpeta de datos. En Docker es `/data`                                               |
 | `IMAGE_CACHE_ENABLED`        | No          | `false` para usar las imágenes de TMDB sin guardarlas                                |

@@ -2,6 +2,28 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.10 — 2026-12-04
+
+La clave de YouTube se pone desde Ajustes.
+
+### Qué cambia
+
+- **Ajustes → Servidor → Tráileres latinos (YouTube)** (solo para el administrador):
+  - Pegas tu clave y pulsas **Comprobar y guardar**. Mediarium le pregunta a YouTube si funciona antes de guardarla; si no, te dice por qué (por ejemplo, que la API no está habilitada).
+  - Después solo se muestran los **últimos 4 caracteres** (••••1234), nunca la clave completa.
+  - **Quitar** la borra.
+  - Incluye una guía corta para crear la clave, con el enlace directo a Google Cloud.
+- Al guardar una clave nueva, todos los tráileres que no están en español se vuelven a buscar al abrir cada título.
+- Cada persona que instale Mediarium usa su propia clave gratis. Sin clave, todo funciona con los tráileres de TMDB.
+- La variable `YOUTUBE_API_KEY` del `.env` sigue funcionando; la de Ajustes tiene prioridad.
+
+### Detalles técnicos
+
+- Core: `getYoutubeApiKey` (ajuste `youtubeApiKey`, luego entorno), `describeYoutubeApiKey`, `setYoutubeApiKey` (borra `trailerLanguage` de los tráileres que no están en español) y `testYoutubeApiKey` (`videos.list`, 1 unidad). Pruebas en `youtube-trailer.test.ts`.
+- API: `admin.settings.get` incluye `youtube { configured, source, last4 }`; `admin.settings.update` acepta `youtube.apiKey`; nuevo `admin.settings.testYoutube` (`POST /admin/settings/youtube/test`).
+- Web: `YoutubeKeySection`.
+- Versión 1.7.10.
+
 ## 1.7.9 — 2026-12-04
 
 Tráileres latinos desde YouTube y botón de subtítulos.

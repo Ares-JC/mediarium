@@ -29,6 +29,7 @@ import { SonarrSection } from "@/components/settings/sonarr-section";
 import { TextSizeSection } from "@/components/settings/text-size-section";
 import { UpdateCheckSection } from "@/components/settings/update-check-section";
 import { WatchRegionSection } from "@/components/settings/watch-region-section";
+import { YoutubeKeySection } from "@/components/settings/youtube-key-section";
 import { TmdbLogo } from "@/components/tmdb-logo";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -165,6 +166,9 @@ function SettingsPage() {
             </Card>
             <Card className="border-s-primary/30 border-s-2">
               <WatchRegionSection />
+            </Card>
+            <Card className="border-s-primary/30 border-s-2">
+              <YoutubeKeySection />
             </Card>
             <Card className="border-s-primary/30 border-s-2">
               <SonarrSection />

@@ -1,7 +1,63 @@
 import { YOUTUBE_API_KEY } from "@mediarium/config";
+import { resetTrailerLanguages } from "@mediarium/db/queries/metadata";
 import { createLogger } from "@mediarium/logger";
 
+import { getSetting, setSetting } from "./settings";
+
 const log = createLogger("youtube-trailer");
+
+const KEY_SETTING = "youtubeApiKey";
+
+/** The YouTube key: the one saved in Settings, else YOUTUBE_API_KEY from the environment. */
+export function getYoutubeApiKey(): string {
+  return getSetting(KEY_SETTING)?.trim() || YOUTUBE_API_KEY;
+}
+
+/** Where the key comes from, and its last 4 characters (it's never shown whole). */
+export function describeYoutubeApiKey(): {
+  configured: boolean;
+  source: "settings" | "env" | null;
+  last4: string | null;
+} {
+  const saved = getSetting(KEY_SETTING)?.trim();
+  const key = saved || YOUTUBE_API_KEY;
+  return {
+    configured: key !== "",
+    source: saved ? "settings" : YOUTUBE_API_KEY ? "env" : null,
+    last4: key ? key.slice(-4) : null,
+  };
+}
+
+/**
+ * Save (or, with null/empty, remove) the key in Settings. With a new key, every trailer that
+ * isn't the Latin dub is looked at again the next time its title opens.
+ */
+export function setYoutubeApiKey(key: string | null): void {
+  const next = key?.trim() ?? "";
+  setSetting(KEY_SETTING, next);
+  if (next) resetTrailerLanguages();
+  log.info(next ? "YouTube key saved; trailers will be looked up again" : "YouTube key removed");
+}
+
+/**
+ * Checks a key with the cheapest YouTube request (1 unit). Returns null when it works, or the
+ * reason it doesn't.
+ */
+export async function testYoutubeApiKey(key: string): Promise<string | null> {
+  const params = new URLSearchParams({ part: "id", id: "M7lc1UVf-VE", key: key.trim() });
+  try {
+    const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?${params}`, {
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.ok) return null;
+    const body = (await res.json().catch(() => null)) as {
+      error?: { message?: string; errors?: { reason?: string }[] };
+    } | null;
+    return body?.error?.errors?.[0]?.reason ?? body?.error?.message ?? `HTTP ${res.status}`;
+  } catch (err) {
+    return err instanceof Error ? err.message : "network error";
+  }
+}
 
 /**
  * Official Latin American channels of studios and streaming services (matched against the
@@ -55,7 +111,7 @@ export function normalize(text: string): string {
 
 /** A YouTube key is set: Latin trailers can be looked up. */
 export function latamSearchEnabled(): boolean {
-  return YOUTUBE_API_KEY !== "";
+  return getYoutubeApiKey() !== "";
 }
 
 export interface YoutubeResult {
@@ -98,7 +154,8 @@ export async function findLatamTrailer(opts: {
   year?: string | null;
   type: "movie" | "tv";
 }): Promise<string | null> {
-  if (!YOUTUBE_API_KEY) return null;
+  const apiKey = getYoutubeApiKey();
+  if (!apiKey) return null;
   const query = [opts.title, opts.year, "tráiler oficial español latino", opts.type === "tv" ? "serie" : ""]
     .filter(Boolean)
     .join(" ");
@@ -109,7 +166,7 @@ export async function findLatamTrailer(opts: {
     q: query,
     relevanceLanguage: "es",
     regionCode: "MX",
-    key: YOUTUBE_API_KEY,
+    key: apiKey,
   });
   try {
     const res = await fetch(`https://www.googleapis.com/youtube/v3/search?${params}`, {

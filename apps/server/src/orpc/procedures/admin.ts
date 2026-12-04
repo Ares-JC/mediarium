@@ -22,6 +22,11 @@ import { getSonarrSettings, saveSonarrSettings, testSonarr } from "@mediarium/co
 import { getSystemHealth } from "@mediarium/core/system-health";
 import { isTelemetryEnabled } from "@mediarium/core/telemetry";
 import { getCachedUpdateCheck, isUpdateCheckEnabled } from "@mediarium/core/update-check";
+import {
+  describeYoutubeApiKey,
+  setYoutubeApiKey,
+  testYoutubeApiKey,
+} from "@mediarium/core/youtube-trailer";
 
 import {
   getJobSchedules,
@@ -59,8 +64,16 @@ export const settingsGet = os.admin.settings.get.use(admin).handler(() => {
       language: getMetadataLanguage(),
       region: getWatchRegion(),
     },
+    youtube: describeYoutubeApiKey(),
   };
 });
+
+export const settingsTestYoutube = os.admin.settings.testYoutube
+  .use(admin)
+  .handler(async ({ input }) => {
+    const reason = await testYoutubeApiKey(input.apiKey);
+    return { ok: reason == null, reason };
+  });
 
 export const settingsUpdate = os.admin.settings.update.use(admin).handler(({ input }) => {
   if (input.registration) {
@@ -79,6 +92,9 @@ export const settingsUpdate = os.admin.settings.update.use(admin).handler(({ inp
   if (input.metadata?.region && changeWatchRegion(input.metadata.region)) {
     // Fetch the new country's services for the library now
     triggerCronJob("refreshAvailability");
+  }
+  if (input.youtube) {
+    setYoutubeApiKey(input.youtube.apiKey);
   }
 });
 

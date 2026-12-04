@@ -56,6 +56,8 @@ import {
   SystemStatusOutput,
   TitleCollectionOutput,
   TitleDetailOutput,
+  TestYoutubeKeyInput,
+  TestYoutubeKeyOutput,
   TitleExtrasOutput,
   TitleRecommendationsOutput,
   TrendingOutput,
@@ -774,6 +776,20 @@ export const contract = {
         )
         .input(AdminSettingsUpdateInput)
         .output(z.void()),
+      testYoutube: oc
+        .meta(
+          openapi({
+            method: "POST",
+            path: "/admin/settings/youtube/test",
+            tags: ["Admin"],
+            summary: "Check a YouTube key",
+            description:
+              "Check a YouTube Data API key with the cheapest request (1 unit), without saving it.",
+            successDescription: "Whether the key works",
+          }),
+        )
+        .input(TestYoutubeKeyInput)
+        .output(TestYoutubeKeyOutput),
     },
     backups: {
       list: oc
