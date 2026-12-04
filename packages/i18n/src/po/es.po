@@ -5347,3 +5347,11 @@ msgstr "Activar sonido"
 #: apps/web/src/components/titles/backdrop-trailer.tsx
 msgid "Turn sound off"
 msgstr "Silenciar"
+
+#: apps/web/src/components/titles/backdrop-trailer.tsx
+msgid "Pause trailer"
+msgstr "Pausar tráiler"
+
+#: apps/web/src/components/titles/backdrop-trailer.tsx
+msgid "Full screen"
+msgstr "Pantalla completa"

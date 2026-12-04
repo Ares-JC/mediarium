@@ -1306,24 +1306,21 @@ export async function getOrFetchTitle(
   };
 }
 
-/** Spanish-speaking countries of the Americas (and the "Latin America" code) for dubs. */
-const LATAM = new Set([
-  "419", "AR", "BO", "CL", "CO", "CR", "CU", "DO", "EC", "GT", "HN", "MX", "NI", "PA", "PE",
-  "PR", "PY", "SV", "US", "UY", "VE",
-]);
-
 export interface TrailerPrefs {
   /** App language, ISO 639-1 ("es", "en"…). */
   language: string;
   /** Country of the server ("PE", "ES"…): picks Latin American or Spain's Spanish. */
   region: string;
+  /** The title's original language ("en", "ja"…), for the subtitled fallback. */
+  originalLanguage?: string | null;
 }
 
 /**
- * The trailer to show, in the user's language first: for Spanish, the Latin American dub (or
- * Spain's, when the country is Spain), then the other Spanish, then English (shown with
- * subtitles), then anything. Within each group: official trailers, then trailers, then teasers,
- * newest first.
+ * The trailer to show. In Spanish, Latin America comes first: the Latin American dub, and if
+ * there isn't one, the trailer in the title's original language (shown with Spanish subtitles);
+ * Spain's dub is only for servers in Spain (or a last resort). Other app languages: that
+ * language, then the original one, then English. Within each group: official trailers, then
+ * trailers, then teasers, newest first.
  */
 export function pickTrailer(
   videos: TmdbVideo[],
@@ -1331,6 +1328,7 @@ export function pickTrailer(
 ): { key: string; language: string } | null {
   const youtube = videos.filter((v) => v.site === "YouTube" && v.key);
   const lang = prefs.language.toLowerCase();
+  const original = (prefs.originalLanguage ?? "").toLowerCase();
   const spain = prefs.region.toUpperCase() === "ES";
   const isLang = (v: TmdbVideo, l: string) => (v.iso_639_1 ?? "").toLowerCase() === l;
   const country = (v: TmdbVideo) => (v.iso_3166_1 ?? "").toUpperCase();
@@ -1338,13 +1336,19 @@ export function pickTrailer(
   const groups: TmdbVideo[][] = [];
   if (lang === "es") {
     const spanish = youtube.filter((v) => isLang(v, "es"));
-    const latam = spanish.filter((v) => LATAM.has(country(v)));
     const fromSpain = spanish.filter((v) => country(v) === "ES");
-    groups.push(spain ? fromSpain : latam, spanish.filter((v) => !(spain ? fromSpain : latam).includes(v)));
+    const latam = spanish.filter((v) => country(v) !== "ES");
+    if (spain) groups.push(fromSpain, latam);
+    else groups.push(latam);
+    // No dub for the region: the original version, with subtitles
+    if (original && original !== "es") groups.push(youtube.filter((v) => isLang(v, original)));
+    groups.push(youtube.filter((v) => isLang(v, "en")));
+    if (!spain) groups.push(fromSpain);
   } else {
     groups.push(youtube.filter((v) => isLang(v, lang)));
+    if (original && original !== lang) groups.push(youtube.filter((v) => isLang(v, original)));
+    if (lang !== "en") groups.push(youtube.filter((v) => isLang(v, "en")));
   }
-  if (lang !== "en") groups.push(youtube.filter((v) => isLang(v, "en")));
   groups.push(youtube);
 
   const byDate = (a: TmdbVideo, b: TmdbVideo) =>
@@ -1369,10 +1373,11 @@ export async function refreshTrailer(titleId: string) {
   if (!title) return;
 
   try {
-    const response = await getVideos(title.tmdbId, title.type);
+    const response = await getVideos(title.tmdbId, title.type, title.originalLanguage);
     const picked = pickTrailer(response.results ?? [], {
       language: getMetadataLanguage().split("-")[0] ?? "en",
       region: getWatchRegion(),
+      originalLanguage: title.originalLanguage,
     });
     const key = picked?.key ?? null;
     updateTrailerKey(titleId, key, picked?.language ?? null);

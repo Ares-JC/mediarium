@@ -661,13 +661,17 @@ export async function discover(type: "movie" | "tv", params: Record<string, stri
 
 // ─── Videos ─────────────────────────────────────────────────────────
 
-export async function getVideos(tmdbId: number, type: "movie" | "tv") {
-  // Videos in the app's language and in English (and with no language), to pick a dub or fall
-  // back to the original with subtitles
-  const lang = metadataLanguage.split("-")[0];
-  const query = {
-    include_video_language: lang === "en" ? "en,null" : `${lang},en,null`,
-  } as Record<string, unknown>;
+export async function getVideos(
+  tmdbId: number,
+  type: "movie" | "tv",
+  originalLanguage?: string | null,
+) {
+  // Videos in the app's language, the original one and English (and with no language), to pick
+  // a dub or fall back to the original version with subtitles
+  const langs = [metadataLanguage.split("-")[0], originalLanguage, "en", "null"].filter(
+    (l, i, all): l is string => !!l && all.indexOf(l) === i,
+  );
+  const query = { include_video_language: langs.join(",") } as Record<string, unknown>;
   if (type === "movie") {
     const { data, error } = await client.GET("/3/movie/{movie_id}/videos", {
       params: { path: { movie_id: tmdbId }, query },

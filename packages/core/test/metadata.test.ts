@@ -390,27 +390,27 @@ describe("pickTrailer by language and country", () => {
     makeVideo({ key: "en", iso_639_1: "en", iso_3166_1: "US", type: "Trailer", official: true }),
     makeVideo({ key: "es-es", iso_639_1: "es", iso_3166_1: "ES", type: "Trailer", official: true }),
     makeVideo({ key: "es-mx", iso_639_1: "es", iso_3166_1: "MX", type: "Trailer", official: true }),
+    makeVideo({ key: "ja", iso_639_1: "ja", iso_3166_1: "JP", type: "Trailer", official: true }),
   ];
+  const peru = { language: "es", region: "PE" };
 
   test("Latin America gets the Latin American dub", () => {
-    expect(pickTrailer(videos, { language: "es", region: "PE" })).toEqual({
-      key: "es-mx",
-      language: "es",
-    });
+    expect(pickTrailer(videos, peru)).toEqual({ key: "es-mx", language: "es" });
   });
 
   test("Spain gets Spain's dub", () => {
     expect(pickTrailer(videos, { language: "es", region: "ES" })?.key).toBe("es-es");
   });
 
-  test("any Spanish before English, English (with subtitles) before nothing", () => {
-    const spainOnly = videos.filter((v) => v.key !== "es-mx");
-    expect(pickTrailer(spainOnly, { language: "es", region: "PE" })?.key).toBe("es-es");
-    const englishOnly = videos.filter((v) => v.key === "en");
-    expect(pickTrailer(englishOnly, { language: "es", region: "PE" })).toEqual({
-      key: "en",
-      language: "en",
+  test("no Latin dub: the original version (subtitled), never Spain's dub first", () => {
+    const noLatam = videos.filter((v) => v.key !== "es-mx");
+    expect(pickTrailer(noLatam, { ...peru, originalLanguage: "ja" })).toEqual({
+      key: "ja",
+      language: "ja",
     });
+    expect(pickTrailer(noLatam, { ...peru, originalLanguage: "en" })?.key).toBe("en");
+    const spainOnly = videos.filter((v) => v.key === "es-es");
+    expect(pickTrailer(spainOnly, peru)?.key).toBe("es-es");
   });
 
   test("English users get English", () => {

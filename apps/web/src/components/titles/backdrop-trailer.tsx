@@ -4,7 +4,10 @@ import {
   IconExternalLink,
   IconHeart,
   IconHeartFilled,
+  IconMaximize,
+  IconPlayerPauseFilled,
   IconPlayerPlay,
+  IconPlayerPlayFilled,
   IconShare,
   IconVolume,
   IconVolumeOff,
@@ -52,51 +55,76 @@ export function canPlayBackdropTrailer(): boolean {
   return connection?.type === "wifi";
 }
 
-/**
- * The title's trailer playing muted behind the header, like streaming apps. It starts a few
- * seconds after the page opens, fades in once it's really playing, pauses while the header is
- * off screen or the tab is hidden, and can be turned off in Settings. The video streams from
- * YouTube to the browser: the server isn't involved.
- */
 type VideoElement = HTMLElement & {
   play?: () => Promise<void>;
   pause?: () => void;
   muted?: boolean;
 };
 
+export interface TrailerState {
+  /** The video has appeared (it played at least once). */
+  shown: boolean;
+  playing: boolean;
+}
+
+/**
+ * The title's trailer playing behind the header, like streaming apps. It starts by itself (muted,
+ * a few seconds after the page opens) only where allowed, or right away when the ▶ button asks
+ * for it. It fades in once it's really playing, pauses while off screen, in a hidden tab or when
+ * paused with the button, and can be turned off in Settings. The video streams from YouTube to
+ * the browser: the server isn't involved.
+ */
 export function BackdropTrailer({
   videoKey,
   muted = true,
+  paused = false,
+  start = false,
   subtitles,
-  onPlayingChange,
+  onStateChange,
 }: {
   videoKey: string;
   /** Sound off (default) or on, from the sound button. */
   muted?: boolean;
+  /** Paused with the button. */
+  paused?: boolean;
+  /** Start now, even where it wouldn't start by itself (the user pressed ▶). */
+  start?: boolean;
   /** Language for YouTube's subtitles when the trailer isn't in the app's language. */
   subtitles?: string | null;
-  onPlayingChange?: (playing: boolean) => void;
+  onStateChange?: (state: TrailerState) => void;
 }) {
   const enabled = useAtomValue(backdropTrailerAtom);
   const [mounted, setMounted] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [shown, setShown] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<VideoElement | null>(null);
+  const pausedRef = useRef(paused);
+  const syncRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     if (videoRef.current) videoRef.current.muted = muted;
   }, [muted, playing]);
 
-  // Start after a short wait, only where it's allowed
   useEffect(() => {
+    pausedRef.current = paused;
+    syncRef.current();
+  }, [paused]);
+
+  // By itself: after a short wait, only where allowed. Asked for: right away.
+  useEffect(() => {
+    if (start) {
+      setMounted(true);
+      return;
+    }
     if (!enabled || !canPlayBackdropTrailer()) return;
     const timer = window.setTimeout(() => setMounted(true), START_DELAY_MS);
     return () => window.clearTimeout(timer);
-  }, [enabled]);
+  }, [enabled, start]);
 
   useEffect(() => {
-    onPlayingChange?.(mounted && playing && enabled);
-  }, [mounted, playing, enabled, onPlayingChange]);
+    onStateChange?.({ shown, playing });
+  }, [shown, playing, onStateChange]);
 
   // Follow the video, and pause it while unseen
   useEffect(() => {
@@ -106,10 +134,15 @@ export function BackdropTrailer({
     let onScreen = true;
     const sync = () => {
       if (!video) return;
-      if (onScreen && document.visibilityState === "visible") void video.play?.()?.catch(() => {});
-      else video.pause?.();
+      if (onScreen && document.visibilityState === "visible" && !pausedRef.current) {
+        void video.play?.()?.catch(() => {});
+      } else video.pause?.();
     };
-    const onPlaying = () => setPlaying(true);
+    syncRef.current = sync;
+    const onPlaying = () => {
+      setPlaying(true);
+      setShown(true);
+    };
     const onStopped = () => setPlaying(false);
     // The video element appears once its code has loaded
     const find = window.setInterval(() => {
@@ -136,6 +169,7 @@ export function BackdropTrailer({
       window.clearInterval(find);
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
+      syncRef.current = () => {};
       video?.removeEventListener("playing", onPlaying);
       video?.removeEventListener("pause", onStopped);
       video?.removeEventListener("ended", onStopped);
@@ -143,7 +177,7 @@ export function BackdropTrailer({
     };
   }, [mounted]);
 
-  if (!enabled || !mounted) return null;
+  if (!mounted || (!enabled && !start)) return null;
   return (
     <div
       ref={boxRef}
@@ -151,7 +185,7 @@ export function BackdropTrailer({
       // Sized like "object-fit: cover" with container units, so the 16:9 video fills the header
       style={{ containerType: "size" }}
       className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-1000 ${
-        playing ? "opacity-100" : "opacity-0"
+        shown ? "opacity-100" : "opacity-0"
       }`}
     >
       {/* Zoomed in a bit: most trailers are widescreen with black bars baked into the video,
@@ -178,14 +212,17 @@ export function BackdropTrailer({
 }
 
 /**
- * Buttons over the playing trailer: heart and "more" at the top right, sound at the bottom
- * right. They fade out in cinema mode after a moment (the trailer stays clean) and come back when
- * the mouse moves.
+ * Buttons over the trailer area, like Netflix: heart and "more" at the top right; play/pause,
+ * sound and full screen in a row of round buttons at the bottom right. In cinema mode they fade
+ * out after a moment (the trailer stays clean) and come back when the mouse moves.
  */
 export function TrailerControls({
   title,
   videoKey,
+  playing,
+  shown,
   muted,
+  onTogglePlay,
   onToggleMuted,
   visible,
   cinema = false,
@@ -193,10 +230,15 @@ export function TrailerControls({
 }: {
   title: ResolvedTitle;
   videoKey: string;
+  /** The background trailer is playing right now. */
+  playing: boolean;
+  /** The background trailer has appeared (so sound makes sense). */
+  shown: boolean;
   muted: boolean;
+  onTogglePlay: () => void;
   onToggleMuted: () => void;
   visible: boolean;
-  /** Cinema mode: nothing covers the video, so the sound button sits at its bottom corner. */
+  /** Cinema mode: nothing covers the video, so the buttons sit at its bottom edge. */
   cinema?: boolean;
   subtitles?: string | null;
 }) {
@@ -220,6 +262,9 @@ export function TrailerControls({
 
   const round =
     "flex size-11 items-center justify-center rounded-full bg-black/45 text-white ring-1 ring-white/15 backdrop-blur-md transition-colors hover:bg-black/65";
+  // Netflix-style: outlined circles
+  const outlined =
+    "flex size-11 items-center justify-center rounded-full border-2 border-white/85 bg-black/25 text-white backdrop-blur-sm transition-[background-color,transform] hover:bg-white/15 active:scale-95";
   // Clicks on the buttons shouldn't also switch cinema mode
   const stop = (e: React.SyntheticEvent) => e.stopPropagation();
 
@@ -281,24 +326,54 @@ export function TrailerControls({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <button
-        type="button"
-        onClick={(e) => {
-          stop(e);
-          onToggleMuted();
-        }}
-        aria-pressed={!muted}
-        aria-label={muted ? t`Turn sound on` : t`Turn sound off`}
-        className={`${round} pointer-events-auto absolute end-4 transition-[bottom] duration-700 md:end-6 ${
-          cinema ? "bottom-6" : "bottom-40 md:bottom-32"
+
+      <div
+        className={`pointer-events-auto absolute end-4 flex gap-2.5 transition-[bottom] duration-700 md:end-6 ${
+          cinema ? "bottom-6" : "bottom-40 md:bottom-52"
         }`}
+        onClick={stop}
+        onKeyDown={stop}
       >
-        {muted ? (
-          <IconVolumeOff aria-hidden={true} className="size-5" />
-        ) : (
-          <IconVolume aria-hidden={true} className="size-5" />
+        <button
+          type="button"
+          onClick={onTogglePlay}
+          aria-label={playing ? t`Pause trailer` : t`Play trailer`}
+          title={playing ? t`Pause trailer` : t`Play trailer`}
+          className={outlined}
+        >
+          {playing ? (
+            <IconPlayerPauseFilled aria-hidden={true} className="size-5" />
+          ) : (
+            <IconPlayerPlayFilled aria-hidden={true} className="size-5" />
+          )}
+        </button>
+        {shown && (
+          <button
+            type="button"
+            onClick={onToggleMuted}
+            aria-pressed={!muted}
+            aria-label={muted ? t`Turn sound on` : t`Turn sound off`}
+            title={muted ? t`Turn sound on` : t`Turn sound off`}
+            className={outlined}
+          >
+            {muted ? (
+              <IconVolumeOff aria-hidden={true} className="size-5" />
+            ) : (
+              <IconVolume aria-hidden={true} className="size-5" />
+            )}
+          </button>
         )}
-      </button>
+        <button
+          type="button"
+          onClick={() => setFullTrailer(true)}
+          aria-label={t`Watch trailer with sound`}
+          title={t`Full screen`}
+          className={outlined}
+        >
+          <IconMaximize aria-hidden={true} className="size-5" />
+        </button>
+      </div>
+
       <span onClick={stop} onKeyDown={stop} className="pointer-events-auto">
         <VideoDialog
           subtitles={subtitles}

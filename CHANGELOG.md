@@ -2,6 +2,31 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.7 — 2026-12-04
+
+Tráiler latino primero, botones como Netflix y la cabecera más cerca de la barra.
+
+### Qué cambia
+
+- **Tráiler en latino, o en su idioma original con subtítulos:**
+  - Si tu país es latinoamericano (Perú, México…), primero el **doblaje latino**.
+  - Si no hay doblaje latino, ya no se usa el de España: sale el tráiler en el **idioma original** de la película o serie (inglés, japonés…) con **subtítulos en español**.
+  - El doblaje de España solo se usa si tu país es España, o como último recurso si no hay nada más.
+  - Todos los títulos vuelven a elegir su tráiler con esta regla, una vez, al abrirlos.
+- **Botones como Netflix:** se quita el botón ▶ grande del centro. Abajo a la derecha hay una fila de botones redondos con borde:
+  - **▶ / ⏸**: reproduce o pausa el tráiler de fondo. Donde no arranca solo (celular con datos, iPhone, ahorro de datos), al tocarlo **empieza igual**, porque lo pediste tú.
+  - **Sonido**: activar o silenciar.
+  - **Pantalla completa**: abre el tráiler en grande y con sonido.
+  - Arriba a la derecha siguen ❤️ y ⋯.
+- **Menos espacio arriba:** el póster y el título quedan más cerca de la barra superior.
+
+### Detalles técnicos
+
+- `pickTrailer`: para español fuera de España, doblaje latino (español sin país España), luego idioma original (`originalLanguage`), luego inglés, luego España; `getVideos` pide también el idioma original. Migración `20261204150000_repick_trailers` borra `trailerLanguage` para que todos se vuelvan a elegir. Pruebas actualizadas.
+- `BackdropTrailer`: props `paused` y `start`, informa `{ shown, playing }`; `TrailerControls` con fila de botones (reproducir/pausar, sonido, pantalla completa).
+- Cabecera de 24 rem en computadora (antes 28).
+- Versión 1.7.7.
+
 ## 1.7.6 — 2026-12-04
 
 Tráileres en tu idioma, y el tráiler de fondo ahora sí arranca.

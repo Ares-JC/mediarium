@@ -19,9 +19,8 @@ import { trailerSubtitles } from "@/lib/youtube";
 import type { ColorPalette, ResolvedTitle } from "@mediarium/api/schemas";
 import { i18n } from "@mediarium/i18n";
 
-import { BackdropTrailer, TrailerControls } from "./backdrop-trailer";
+import { BackdropTrailer, TrailerControls, type TrailerState } from "./backdrop-trailer";
 import { GenreCollapse } from "./genre-collapse";
-import { TrailerDialog } from "./trailer-dialog";
 
 export function TitleHero({
   title,
@@ -49,7 +48,11 @@ export function TitleHero({
   const palette = title.colorPalette;
   // Background trailer: playing, sound, and "cinema" mode (a click on it makes it taller and
   // brighter, pushing the details down; another click brings them back)
-  const [trailerPlaying, setTrailerPlaying] = useState(false);
+  const [trailer, setTrailer] = useState<TrailerState>({ shown: false, playing: false });
+  const trailerPlaying = trailer.shown;
+  // ▶ pressed where it doesn't start by itself (phone, data saver…), and the pause button
+  const [startTrailer, setStartTrailer] = useState(false);
+  const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(true);
   const [cinema, setCinema] = useState(false);
   const [controlsShown, setControlsShown] = useState(false);
@@ -104,7 +107,7 @@ export function TitleHero({
           }
           onMouseMove={trailerPlaying ? showControls : undefined}
           className={`group/backdrop relative -mt-6 mr-[calc(-50vw+50%)] ml-[calc(-50vw+50%)] overflow-hidden transition-[height] duration-700 ease-out ${
-            cinema ? "h-[26rem] md:h-[38rem]" : "h-80 md:h-[28rem]"
+            cinema ? "h-[26rem] md:h-[38rem]" : "h-80 md:h-[24rem]"
           } ${trailerPlaying ? "cursor-pointer" : ""}`}
           style={
             title.backdropThumbHash
@@ -127,7 +130,9 @@ export function TitleHero({
               videoKey={trailerVideoKey}
               muted={muted}
               subtitles={subtitles}
-              onPlayingChange={setTrailerPlaying}
+              paused={paused}
+              start={startTrailer}
+              onStateChange={setTrailer}
             />
           )}
           {/* Shades over the picture; lighter in cinema mode so the trailer shows in full color.
@@ -163,17 +168,21 @@ export function TitleHero({
               backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
             }}
           />
-          {/* While the trailer plays by itself, the play button steps aside for its controls */}
-          {trailerVideoKey && !trailerPlaying && (
-            <div className="absolute inset-0 z-10 flex items-center justify-center md:mb-28">
-              <TrailerDialog videoKey={trailerVideoKey} variant="backdrop" subtitles={subtitles} />
-            </div>
-          )}
-          {trailerVideoKey && trailerPlaying && (
+          {/* Netflix-style buttons: play/pause, sound and full screen at the bottom right;
+              heart and more at the top right */}
+          {trailerVideoKey && (
             <TrailerControls
               title={title}
               videoKey={trailerVideoKey}
+              playing={trailer.playing}
+              shown={trailer.shown}
               muted={muted}
+              onTogglePlay={() => {
+                if (!trailer.shown && !startTrailer) {
+                  setStartTrailer(true);
+                  setPaused(false);
+                } else setPaused(trailer.playing);
+              }}
               onToggleMuted={() => setMuted((m) => !m)}
               visible={controlsShown || !cinema}
               cinema={cinema}
