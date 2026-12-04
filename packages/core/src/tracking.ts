@@ -1,5 +1,5 @@
-import { getTitlesByIds } from "@sofa/db/queries/discovery";
-import { getTitleById } from "@sofa/db/queries/title";
+import { getTitlesByIds } from "@mediarium/db/queries/discovery";
+import { getTitleById } from "@mediarium/db/queries/title";
 import {
   batchInsertEpisodeWatchesTransaction,
   batchInsertMissingEpisodeWatches,
@@ -31,7 +31,7 @@ import {
   restoreRemovedMovieWatches,
   upsertRating,
   upsertTitleStatus,
-} from "@sofa/db/queries/tracking";
+} from "@mediarium/db/queries/tracking";
 
 import type { DisplayStatus } from "./display-status";
 import { getDisplayStatus } from "./display-status";

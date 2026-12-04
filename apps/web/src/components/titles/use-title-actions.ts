@@ -6,7 +6,7 @@ import { toast } from "sonner";
 
 import { orpc } from "@/lib/orpc/client";
 import { invalidateTrackingQueries, patchExploreStatus } from "@/lib/orpc/invalidate";
-import type { Season } from "@sofa/api/schemas";
+import type { Season } from "@mediarium/api/schemas";
 
 import { useTitleContext } from "./title-context";
 

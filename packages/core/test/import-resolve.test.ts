@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import * as tmdbClient from "@sofa/tmdb/client";
+import * as tmdbClient from "@mediarium/tmdb/client";
 
 import {
   resolveEpisodeByExternalIds,

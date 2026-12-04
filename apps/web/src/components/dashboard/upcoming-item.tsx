@@ -16,8 +16,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { thumbHashToUrl } from "@/lib/thumbhash";
-import type { UpcomingItem } from "@sofa/api/schemas";
-import { formatLocalDate } from "@sofa/i18n/date-buckets";
+import type { UpcomingItem } from "@mediarium/api/schemas";
+import { formatLocalDate } from "@mediarium/i18n/date-buckets";
 
 import { useQuickWatchEpisode } from "./use-quick-watch";
 

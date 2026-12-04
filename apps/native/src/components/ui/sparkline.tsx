@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { StyleSheet, View, type LayoutChangeEvent } from "react-native";
 import Svg, { Defs, LinearGradient, Path, Stop } from "react-native-svg";
 
-import { computeMonotonePath, type SparklinePoint } from "@sofa/api/utils";
+import { computeMonotonePath, type SparklinePoint } from "@mediarium/api/utils";
 
 interface SparklineProps {
   data: Array<{ bucket: string; count: number }>;

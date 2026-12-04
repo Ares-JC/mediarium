@@ -5,7 +5,7 @@ import {
   userMovieWatches,
   userRatings,
   userTitleStatus,
-} from "@sofa/db/schema";
+} from "@mediarium/db/schema";
 import {
   and,
   clearAllTables,
@@ -14,7 +14,7 @@ import {
   insertTvShow,
   insertUser,
   testDb,
-} from "@sofa/test/db";
+} from "@mediarium/test/db";
 
 import {
   getUserTitleInfo,

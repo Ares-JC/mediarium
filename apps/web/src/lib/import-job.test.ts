@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 
-import type { NormalizedImport } from "@sofa/api/schemas";
+import type { NormalizedImport } from "@mediarium/api/schemas";
 
 import { runImportJob } from "./import-job";
 import type { ImportJobApi, ImportOptions, ImportProgress } from "./import-job";

@@ -1,4 +1,4 @@
-import { activateLocale, getDirection, SUPPORTED_LOCALES, type SupportedLocale } from "@sofa/i18n";
+import { activateLocale, getDirection, SUPPORTED_LOCALES, type SupportedLocale } from "@mediarium/i18n";
 
 const LOCALE_STORAGE_KEY = "sofa:locale";
 

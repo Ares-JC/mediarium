@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { getTitleIdsCheckedBefore } from "@sofa/db/queries/cron";
-import { titles } from "@sofa/db/schema";
-import { clearAllTables, eq, insertTitle, testDb } from "@sofa/test/db";
+import { getTitleIdsCheckedBefore } from "@mediarium/db/queries/cron";
+import { titles } from "@mediarium/db/schema";
+import { clearAllTables, eq, insertTitle, testDb } from "@mediarium/test/db";
 
 const { getVideos } = vi.hoisted(() => ({
   getVideos: vi.fn<() => Promise<{ results: unknown[] }>>(async () => ({ results: [] })),
 }));
 
-vi.mock("@sofa/tmdb/client", () => ({
+vi.mock("@mediarium/tmdb/client", () => ({
   getVideos,
   getRecommendations: async () => ({ results: [] }),
   getSimilar: async () => ({ results: [] }),

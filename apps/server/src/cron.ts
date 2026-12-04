@@ -1,8 +1,8 @@
 import { Cron } from "croner";
 
-import { refreshAvailability } from "@sofa/core/availability";
-import { createBackup, ensureBackupDir, pruneBackups } from "@sofa/core/backup";
-import { refreshCredits, syncCastProfileThumbHashes } from "@sofa/core/credits";
+import { refreshAvailability } from "@mediarium/core/availability";
+import { createBackup, ensureBackupDir, pruneBackups } from "@mediarium/core/backup";
+import { refreshCredits, syncCastProfileThumbHashes } from "@mediarium/core/credits";
 import {
   completeCronRun,
   failCronRun,
@@ -18,27 +18,27 @@ import {
   markTitleRefreshAttempted,
   runIsolated,
   startCronRun,
-} from "@sofa/core/cron";
+} from "@mediarium/core/cron";
 import {
   cacheEpisodeStills,
   cacheImagesForTitle,
   cacheProfilePhotos,
   cacheProviderLogos,
   imageCacheEnabled,
-} from "@sofa/core/image-cache";
+} from "@mediarium/core/image-cache";
 import {
   refreshRecommendations,
   refreshTitle,
   refreshTvChildren,
   seasonsToRefresh,
   syncTvChildArt,
-} from "@sofa/core/metadata";
-import { getSetting } from "@sofa/core/settings";
-import { performTelemetryReport } from "@sofa/core/telemetry";
-import { generateTitleBackdropThumbHash, generateTitlePosterThumbHash } from "@sofa/core/thumbhash";
-import { performUpdateCheck } from "@sofa/core/update-check";
-import { createLogger } from "@sofa/logger";
-import { getTvDetails } from "@sofa/tmdb/client";
+} from "@mediarium/core/metadata";
+import { getSetting } from "@mediarium/core/settings";
+import { performTelemetryReport } from "@mediarium/core/telemetry";
+import { generateTitleBackdropThumbHash, generateTitlePosterThumbHash } from "@mediarium/core/thumbhash";
+import { performUpdateCheck } from "@mediarium/core/update-check";
+import { createLogger } from "@mediarium/logger";
+import { getTvDetails } from "@mediarium/tmdb/client";
 
 export type BackupFrequency = "6h" | "12h" | "1d" | "7d";
 
@@ -326,11 +326,11 @@ export function startJobs() {
     await performTelemetryReport();
   });
   schedule("optimizeDb", "0 4 * * 0", async () => {
-    const { optimizeDatabase } = await import("@sofa/db/client");
-    const { deleteOldCronRuns } = await import("@sofa/db/queries/cron");
-    const { deleteOldIntegrationEvents } = await import("@sofa/db/queries/webhooks");
+    const { optimizeDatabase } = await import("@mediarium/db/client");
+    const { deleteOldCronRuns } = await import("@mediarium/db/queries/cron");
+    const { deleteOldIntegrationEvents } = await import("@mediarium/db/queries/webhooks");
     const { deleteExpiredSessions, deleteExpiredVerifications } =
-      await import("@sofa/db/queries/auth-cleanup");
+      await import("@mediarium/db/queries/auth-cleanup");
 
     const retentionDate = new Date(Date.now() - 30 * DAY);
     const cronDeleted = deleteOldCronRuns(retentionDate);

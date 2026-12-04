@@ -1,7 +1,7 @@
 import type { MiddlewareHandler } from "hono";
 import { bodyLimit } from "hono/body-limit";
 
-import { auth } from "@sofa/auth/server";
+import { auth } from "@mediarium/auth/server";
 
 const MB = 1024 * 1024;
 

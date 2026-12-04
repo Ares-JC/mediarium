@@ -31,7 +31,7 @@ import { usePullToRefresh } from "@/hooks/use-pull-to-refresh";
 import { orpc } from "@/lib/orpc";
 import { queryClient } from "@/lib/query-client";
 import { authClient } from "@/lib/server";
-import type { TimePeriod } from "@sofa/api/schemas";
+import type { TimePeriod } from "@mediarium/api/schemas";
 
 const dashboardContentContainerStyle = {
   paddingTop: 8,

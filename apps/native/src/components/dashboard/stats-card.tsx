@@ -8,7 +8,7 @@ import { ScaledIcon } from "@/components/ui/scaled-icon";
 import { Sparkline } from "@/components/ui/sparkline";
 import { Text } from "@/components/ui/text";
 import * as Haptics from "@/utils/haptics";
-import type { HistoryBucket, TimePeriod } from "@sofa/api/schemas";
+import type { HistoryBucket, TimePeriod } from "@mediarium/api/schemas";
 
 interface StatsCardProps {
   label: string;

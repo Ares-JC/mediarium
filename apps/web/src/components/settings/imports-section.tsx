@@ -28,8 +28,8 @@ import { Spinner } from "@/components/ui/spinner";
 import { startDevicePoll } from "@/lib/device-code-poll";
 import { getErrorMessage } from "@/lib/error-messages";
 import { orpc } from "@/lib/orpc/client";
-import type { NormalizedImport } from "@sofa/api/schemas";
-import { formatList } from "@sofa/i18n/format";
+import type { NormalizedImport } from "@mediarium/api/schemas";
+import { formatList } from "@mediarium/i18n/format";
 
 // ─── Source Configs ──────────────────────────────────────────
 

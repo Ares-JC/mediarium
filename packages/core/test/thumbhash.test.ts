@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { episodes, seasons, titles } from "@sofa/db/schema";
-import { clearAllTables, eq, testDb } from "@sofa/test/db";
+import { episodes, seasons, titles } from "@mediarium/db/schema";
+import { clearAllTables, eq, testDb } from "@mediarium/test/db";
 
 const TINY_PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEUlEQVQImWP4z8DwH4QZYAwAR8oH+Xm0fdIAAAAASUVORK5CYII=",

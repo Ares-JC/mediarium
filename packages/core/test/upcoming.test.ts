@@ -9,7 +9,7 @@ import {
   insertTitle,
   insertTvShow,
   insertUser,
-} from "@sofa/test/db";
+} from "@mediarium/test/db";
 
 import { getUpcomingFeed } from "../src/discovery";
 

@@ -1,7 +1,7 @@
 import { getIP } from "@better-auth/core/utils/ip";
 import { describe, expect, test } from "vitest";
 
-import { CLIENT_IP_HEADER } from "@sofa/auth/config";
+import { CLIENT_IP_HEADER } from "@mediarium/auth/config";
 
 import {
   buildTrustedProxyList,

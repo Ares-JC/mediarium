@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { persons, titleCast } from "@sofa/db/schema";
-import { clearAllTables, eq, insertTitle, testClient, testDb } from "@sofa/test/db";
+import { persons, titleCast } from "@mediarium/db/schema";
+import { clearAllTables, eq, insertTitle, testClient, testDb } from "@mediarium/test/db";
 
 const { mockGetMovieCredits, mockGetTvAggregateCredits } = vi.hoisted(() => ({
   mockGetMovieCredits: vi.fn<
@@ -22,7 +22,7 @@ const { mockGetMovieCredits, mockGetTvAggregateCredits } = vi.hoisted(() => ({
   })),
 }));
 
-vi.mock("@sofa/tmdb/client", () => ({
+vi.mock("@mediarium/tmdb/client", () => ({
   getMovieCredits: mockGetMovieCredits,
   getTvAggregateCredits: mockGetTvAggregateCredits,
 }));

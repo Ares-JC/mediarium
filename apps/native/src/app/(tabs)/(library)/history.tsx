@@ -16,8 +16,8 @@ import { usePullToRefresh } from "@/hooks/use-pull-to-refresh";
 import { orpc } from "@/lib/orpc";
 import { queryClient } from "@/lib/query-client";
 import * as Haptics from "@/utils/haptics";
-import { formatLocalDate } from "@sofa/i18n/date-buckets";
-import { formatDate } from "@sofa/i18n/format";
+import { formatLocalDate } from "@mediarium/i18n/date-buckets";
+import { formatDate } from "@mediarium/i18n/format";
 
 const contentContainerStyle = { paddingBottom: 24 };
 

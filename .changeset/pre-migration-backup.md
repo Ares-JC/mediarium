@@ -1,5 +1,5 @@
 ---
-"@sofa/server": minor
+"@mediarium/server": minor
 ---
 
 commit: a4439dddb11fdf25ffac5660a3a64d1b2706d333

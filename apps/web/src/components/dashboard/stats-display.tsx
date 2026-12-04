@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { orpc } from "@/lib/orpc/client";
-import type { HistoryBucket, LibraryStats, TimePeriod } from "@sofa/api/schemas";
+import type { HistoryBucket, LibraryStats, TimePeriod } from "@mediarium/api/schemas";
 
 import { Sparkline } from "./sparkline";
 

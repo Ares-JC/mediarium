@@ -1,6 +1,6 @@
 import { ORPCError } from "@orpc/server";
 
-import { type ImportJob, NormalizedImportSchema } from "@sofa/api/schemas";
+import { type ImportJob, NormalizedImportSchema } from "@mediarium/api/schemas";
 import {
   backdateTitleStatusAddedAt,
   clearFinishedImportPayloads,
@@ -14,11 +14,11 @@ import {
   hasRating,
   getTitleStatusValue,
   updateImportJobProgress,
-} from "@sofa/db/queries/imports";
-import { refreshPlannerStats } from "@sofa/db/queries/maintenance";
-import { findEpisodeBySeasonAndNumber, findSeasonByTitleAndNumber } from "@sofa/db/queries/title";
-import { createLogger } from "@sofa/logger";
-import { getTvDetails } from "@sofa/tmdb/client";
+} from "@mediarium/db/queries/imports";
+import { refreshPlannerStats } from "@mediarium/db/queries/maintenance";
+import { findEpisodeBySeasonAndNumber, findSeasonByTitleAndNumber } from "@mediarium/db/queries/title";
+import { createLogger } from "@mediarium/logger";
+import { getTvDetails } from "@mediarium/tmdb/client";
 
 import { getOrFetchTitleByTmdbId, refreshTvChildren } from "../metadata";
 import { logEpisodeWatch, logMovieWatch, rateTitleStars, setTitleStatus } from "../tracking";

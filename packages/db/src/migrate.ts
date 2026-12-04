@@ -5,7 +5,7 @@ import { sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/bun-sqlite/migrator";
 import { readMigrationFiles } from "drizzle-orm/migrator";
 
-import { createLogger } from "@sofa/logger";
+import { createLogger } from "@mediarium/logger";
 
 import { db } from "./client";
 

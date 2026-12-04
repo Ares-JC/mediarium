@@ -1,4 +1,4 @@
-import type { CastMember } from "@sofa/api/schemas";
+import type { CastMember } from "@mediarium/api/schemas";
 
 import { CastCarousel } from "./cast-carousel";
 

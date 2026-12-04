@@ -1,6 +1,6 @@
 import { and, asc, countDistinct, desc, eq, gte, isNotNull, lte, ne, sql } from "drizzle-orm";
 
-import { localDateString } from "@sofa/config";
+import { localDateString } from "@mediarium/config";
 
 import { db } from "../client";
 import {
@@ -19,7 +19,7 @@ import {
 
 // ─── Display status SQL ─────────────────────────────────────────────
 // Derives the user-facing display status inline for filtering/output.
-// Mirrors the logic in @sofa/core/display-status.ts.
+// Mirrors the logic in @mediarium/core/display-status.ts.
 // Drizzle has no CASE/WHEN builder, but subqueries built with db.select()
 // can be embedded in sql`` templates for type-safe column references.
 
@@ -64,7 +64,7 @@ function displayStatusExpr() {
   const aired = airedEpisodeCount(titles.id, today);
   const watched = watchedEpisodeCount(titles.id, userTitleStatus.userId, today);
 
-  // Order must match @sofa/core/display-status.ts:
+  // Order must match @mediarium/core/display-status.ts:
   // 1. watchlist → in_watchlist (any type)
   // 2. movie → completed if stored=completed, else in_watchlist
   // 3. TV completed → completed

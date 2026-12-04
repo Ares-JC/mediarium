@@ -17,9 +17,9 @@ import changesetConfig from "../.changeset/config.json" with { type: "json" };
 
 const CHANGE_TYPES = ["Major Changes", "Minor Changes", "Patch Changes"];
 // The whole group moves in lockstep, so its dependency bumps are noise: "- Updated dependencies
-// [abc1234]:" then "  - @sofa/api@1.2.3" lines (the default changelog generator leaves out the first
+// [abc1234]:" then "  - @mediarium/api@1.2.3" lines (the default changelog generator leaves out the first
 // line when only the fixed group caused the bump)
-const DEPENDENCY_ENTRY = /^- (?:Updated dependencies|@sofa\/[\w-]+@\d)/;
+const DEPENDENCY_ENTRY = /^- (?:Updated dependencies|@mediarium\/[\w-]+@\d)/;
 
 const dryRun = process.argv.includes("--dry-run");
 

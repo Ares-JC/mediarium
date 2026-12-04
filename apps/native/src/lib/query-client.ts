@@ -7,7 +7,7 @@ import { posthog } from "@/lib/posthog";
 import { QUERY_GC_TIME } from "@/lib/query-config";
 import { authClient, getIsReachable, isNetworkError } from "@/lib/server";
 import { toast } from "@/lib/toast";
-import { i18n } from "@sofa/i18n";
+import { i18n } from "@mediarium/i18n";
 
 // The server rejected the session: re-validate it (at most once per 5s) so the
 // session-loss redirect runs instead of every screen erroring until foreground.

@@ -4,7 +4,7 @@ import type {
   Episode,
   ResolvedTitle,
   Season,
-} from "@sofa/api/schemas";
+} from "@mediarium/api/schemas";
 import {
   batchUpsertEpisodes,
   ensureBrowseTitlesTransaction,
@@ -29,12 +29,12 @@ import {
   upsertGenresTransaction,
   upsertRecommendationsTransaction,
   upsertSeasonReturning,
-} from "@sofa/db/queries/metadata";
-import { getTitleById } from "@sofa/db/queries/title";
-import { getUserPlatformIds } from "@sofa/db/queries/user-platforms";
-import type { titles } from "@sofa/db/schema";
-import { createLogger } from "@sofa/logger";
-import type { TmdbMovieDetails, TmdbTvDetails, TmdbVideo } from "@sofa/tmdb/client";
+} from "@mediarium/db/queries/metadata";
+import { getTitleById } from "@mediarium/db/queries/title";
+import { getUserPlatformIds } from "@mediarium/db/queries/user-platforms";
+import type { titles } from "@mediarium/db/schema";
+import { createLogger } from "@mediarium/logger";
+import type { TmdbMovieDetails, TmdbTvDetails, TmdbVideo } from "@mediarium/tmdb/client";
 import {
   getEpisodeGroupDetails,
   getMovieDetails,
@@ -44,8 +44,8 @@ import {
   getTvEpisodeGroups,
   getTvSeasonDetails,
   getVideos,
-} from "@sofa/tmdb/client";
-import { tmdbImageUrl } from "@sofa/tmdb/image";
+} from "@mediarium/tmdb/client";
+import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import { refreshAvailability } from "./availability";
 import { extractAndStoreColors, parseColorPalette } from "./colors";

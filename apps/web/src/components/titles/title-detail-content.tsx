@@ -1,5 +1,5 @@
 import { getThemeCssProperties } from "@/lib/theme";
-import type { AvailabilityOffer, CastMember, ResolvedTitle, Season } from "@sofa/api/schemas";
+import type { AvailabilityOffer, CastMember, ResolvedTitle, Season } from "@mediarium/api/schemas";
 
 import { TitleActions } from "./title-actions";
 import { TitleAvailability } from "./title-availability";

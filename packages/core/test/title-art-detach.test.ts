@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { clearAllTables, insertTitle } from "@sofa/test/db";
+import { clearAllTables, insertTitle } from "@mediarium/test/db";
 
 const { mockRefreshCredits, mockRefreshAvailability, mockCacheEpisodeStills } = vi.hoisted(() => ({
   mockRefreshCredits: vi.fn<(titleId: string) => Promise<void>>(async () => {}),
@@ -11,7 +11,7 @@ const { mockRefreshCredits, mockRefreshAvailability, mockCacheEpisodeStills } = 
   ),
 }));
 
-vi.mock("@sofa/tmdb/client", () => ({
+vi.mock("@mediarium/tmdb/client", () => ({
   getMovieDetails: async () => {
     throw new Error("not used");
   },

@@ -1,4 +1,4 @@
-import type { NormalizedImport } from "@sofa/api/schemas";
+import type { NormalizedImport } from "@mediarium/api/schemas";
 
 export interface ImportProgress {
   current: number;

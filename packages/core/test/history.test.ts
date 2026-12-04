@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test } from "vitest";
 
-import { userEpisodeWatches, userMovieWatches } from "@sofa/db/schema";
-import { clearAllTables, insertTitle, insertTvShow, insertUser, testDb } from "@sofa/test/db";
+import { userEpisodeWatches, userMovieWatches } from "@mediarium/db/schema";
+import { clearAllTables, insertTitle, insertTvShow, insertUser, testDb } from "@mediarium/test/db";
 
 import { listWatchHistory } from "../src/tracking";
 

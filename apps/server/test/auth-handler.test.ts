@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { auth } from "@sofa/auth/server";
+import { auth } from "@mediarium/auth/server";
 
 import { clearAuthorizationEndpointCache } from "../src/expo-proxy-guard";
 import app from "../src/routes/auth";
 
-vi.mock("@sofa/auth/server", () => ({
+vi.mock("@mediarium/auth/server", () => ({
   auth: {
     api: {},
     handler: vi.fn<(req: Request) => Promise<Response>>(async () => new Response("ok")),

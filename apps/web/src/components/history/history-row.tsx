@@ -11,8 +11,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { thumbHashToUrl } from "@/lib/thumbhash";
-import type { WatchHistoryItemSchema } from "@sofa/api/schemas";
-import { formatDate } from "@sofa/i18n/format";
+import type { WatchHistoryItemSchema } from "@mediarium/api/schemas";
+import { formatDate } from "@mediarium/i18n/format";
 
 import { useDeleteWatch } from "./use-delete-watch";
 

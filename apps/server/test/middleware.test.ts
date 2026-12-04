@@ -1,13 +1,13 @@
 import { call } from "@orpc/server";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { auth } from "@sofa/auth/server";
-import { importJobs } from "@sofa/db/schema";
-import { clearAllTables, insertUser, testDb } from "@sofa/test/db";
+import { auth } from "@mediarium/auth/server";
+import { importJobs } from "@mediarium/db/schema";
+import { clearAllTables, insertUser, testDb } from "@mediarium/test/db";
 
 import { implementedRouter } from "../src/orpc/router";
 
-vi.mock("@sofa/auth/server", () => ({
+vi.mock("@mediarium/auth/server", () => ({
   auth: {
     api: { getSession: vi.fn<() => void>(), updateUser: vi.fn<() => void>() },
     handler: vi.fn<() => void>(),

@@ -38,7 +38,7 @@ vi.mock("react-native", () => ({
   Platform: platform,
 }));
 
-vi.mock("@sofa/i18n", () => ({
+vi.mock("@mediarium/i18n", () => ({
   i18n: {
     locale: "en",
     _: (descriptor: { id?: string; message?: string } | string) =>

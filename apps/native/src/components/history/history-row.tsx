@@ -13,7 +13,7 @@ import { formatLocalTimeOfDay } from "@/lib/format-time";
 import { client } from "@/lib/orpc";
 import { invalidateTitleQueries } from "@/lib/title-actions";
 import { toast } from "@/lib/toast";
-import type { WatchHistoryItemSchema } from "@sofa/api/schemas";
+import type { WatchHistoryItemSchema } from "@mediarium/api/schemas";
 
 type WatchHistoryItem = z.infer<typeof WatchHistoryItemSchema>;
 

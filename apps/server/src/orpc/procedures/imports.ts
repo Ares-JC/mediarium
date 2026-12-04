@@ -1,7 +1,7 @@
 import { ORPCError } from "@orpc/server";
 
-import { AppErrorCode } from "@sofa/api/errors";
-import type { ParseResult } from "@sofa/core/imports";
+import { AppErrorCode } from "@mediarium/api/errors";
+import type { ParseResult } from "@mediarium/core/imports";
 import {
   getActiveImportJobForUser,
   insertImportJob,
@@ -13,8 +13,8 @@ import {
   processImportJob,
   readImportJob,
   updateImportJobProgress,
-} from "@sofa/core/imports";
-import { createLogger } from "@sofa/logger";
+} from "@mediarium/core/imports";
+import { createLogger } from "@mediarium/logger";
 
 import { os } from "../context";
 import { authed } from "../middleware";

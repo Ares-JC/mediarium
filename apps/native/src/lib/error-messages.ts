@@ -1,6 +1,6 @@
 import { COMMON_ERROR_STATUS_MAP, MalformedResponseError, ORPCError } from "@orpc/client";
 
-export { getAppErrorCode, getAuthErrorMessage, getErrorMessage } from "@sofa/i18n/errors";
+export { getAppErrorCode, getAuthErrorMessage, getErrorMessage } from "@mediarium/i18n/errors";
 
 /**
  * HTTP status behind an oRPC error. oRPC v2 errors carry no `status`: well-formed errors map their

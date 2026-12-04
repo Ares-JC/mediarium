@@ -1,5 +1,5 @@
 {
-  "name": "@sofa/db",
+  "name": "@mediarium/db",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -23,12 +23,12 @@
     "db:studio": "bun --bun drizzle-kit studio"
   },
   "dependencies": {
-    "@sofa/config": "workspace:*",
-    "@sofa/logger": "workspace:*",
+    "@mediarium/config": "workspace:*",
+    "@mediarium/logger": "workspace:*",
     "drizzle-orm": "catalog:"
   },
   "devDependencies": {
-    "@sofa/tsconfig": "workspace:*",
+    "@mediarium/tsconfig": "workspace:*",
     "@types/bun": "catalog:",
     "drizzle-kit": "catalog:",
     "typescript": "catalog:"

@@ -1,15 +1,15 @@
 import { ORPCError } from "@orpc/server";
 
-import { AppErrorCode } from "@sofa/api/errors";
-import { getTitleCollection } from "@sofa/core/browse";
-import { getRecommendationsForTitle } from "@sofa/core/discovery";
+import { AppErrorCode } from "@mediarium/api/errors";
+import { getTitleCollection } from "@mediarium/core/browse";
+import { getRecommendationsForTitle } from "@mediarium/core/discovery";
 import {
   backfillEnglishTitle,
   getOrFetchTitle,
   listEpisodeGroups,
   setEpisodeGroup,
-} from "@sofa/core/metadata";
-import { getDisplayStatusesByTitleIds } from "@sofa/core/tracking";
+} from "@mediarium/core/metadata";
+import { getDisplayStatusesByTitleIds } from "@mediarium/core/tracking";
 
 import { os } from "../context";
 import { admin, authed } from "../middleware";

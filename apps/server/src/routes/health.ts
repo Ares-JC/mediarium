@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 
-import { getInstanceId } from "@sofa/core/settings";
-import { createLogger } from "@sofa/logger";
+import { getInstanceId } from "@mediarium/core/settings";
+import { createLogger } from "@mediarium/logger";
 
 const log = createLogger("health");
 

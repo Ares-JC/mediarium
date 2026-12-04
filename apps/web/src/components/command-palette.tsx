@@ -43,7 +43,7 @@ import {
   recentSearchesAtom,
 } from "@/lib/atoms/command-palette";
 import { orpc } from "@/lib/orpc/client";
-import { i18n } from "@sofa/i18n";
+import { i18n } from "@mediarium/i18n";
 
 // Static shortcut descriptions for the help dialog, pre-grouped by scope.
 // TanStack's HotkeyManager/SequenceManager handle all actual key listening.

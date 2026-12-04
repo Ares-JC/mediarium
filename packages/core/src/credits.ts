@@ -1,4 +1,4 @@
-import type { CastMember } from "@sofa/api/schemas";
+import type { CastMember } from "@mediarium/api/schemas";
 import {
   batchUpsertPersonsTransaction,
   getCastForTitleJoined,
@@ -6,13 +6,13 @@ import {
   getFallbackPersonsByTmdbIds,
   getPersonsForTitleCast,
   replaceTitleCastTransaction,
-} from "@sofa/db/queries/credits";
-import { markEnrichmentChecked } from "@sofa/db/queries/metadata";
-import { getTitleById } from "@sofa/db/queries/title";
-import type { titleCast } from "@sofa/db/schema";
-import { createLogger } from "@sofa/logger";
-import { getMovieCredits, getTvAggregateCredits } from "@sofa/tmdb/client";
-import { tmdbImageUrl } from "@sofa/tmdb/image";
+} from "@mediarium/db/queries/credits";
+import { markEnrichmentChecked } from "@mediarium/db/queries/metadata";
+import { getTitleById } from "@mediarium/db/queries/title";
+import type { titleCast } from "@mediarium/db/schema";
+import { createLogger } from "@mediarium/logger";
+import { getMovieCredits, getTvAggregateCredits } from "@mediarium/tmdb/client";
+import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import { cacheProfilePhotos, deleteOrphanedImage, imageCacheEnabled } from "./image-cache";
 import { generatePersonThumbHash } from "./thumbhash";

@@ -5,8 +5,8 @@ import { useState } from "react";
 import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/card";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { setPersistedLocale } from "@/lib/i18n";
-import { activateLocale, type SupportedLocale } from "@sofa/i18n";
-import { LOCALE_INFO } from "@sofa/i18n/locales";
+import { activateLocale, type SupportedLocale } from "@mediarium/i18n";
+import { LOCALE_INFO } from "@mediarium/i18n/locales";
 
 export function LanguageSection() {
   const { t, i18n } = useLingui();

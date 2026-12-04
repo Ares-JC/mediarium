@@ -1,5 +1,5 @@
 {
-  "extends": "@sofa/tsconfig/base.json",
+  "extends": "@mediarium/tsconfig/base.json",
   "compilerOptions": {
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "jsx": "react-jsx",

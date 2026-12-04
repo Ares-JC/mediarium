@@ -1,6 +1,6 @@
 import type { QueryClient, QueryKey } from "@tanstack/react-query";
 
-import { trackingDerivedQueryKeys, trackingStateQueryKeys } from "@sofa/api/query-keys";
+import { trackingDerivedQueryKeys, trackingStateQueryKeys } from "@mediarium/api/query-keys";
 
 import { orpc } from "./client";
 

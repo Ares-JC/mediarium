@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 
 import { afterEach, describe, expect, test } from "vitest";
 
-import { testClient } from "@sofa/test/db";
+import { testClient } from "@mediarium/test/db";
 
 import { hasPendingMigrations } from "../src/migrate";
 

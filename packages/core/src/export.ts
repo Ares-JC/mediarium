@@ -1,10 +1,10 @@
-import type { SofaExport } from "@sofa/api/schemas";
+import type { SofaExport } from "@mediarium/api/schemas";
 import {
   getUserEpisodeWatches,
   getUserLibrary,
   getUserMovieWatches,
   getUserRatings,
-} from "@sofa/db/queries/export";
+} from "@mediarium/db/queries/export";
 
 function extractYear(
   releaseDate?: string | null,

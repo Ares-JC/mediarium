@@ -15,7 +15,7 @@ import { ExpandableText } from "@/components/expandable-text";
 import { TmdbLogo } from "@/components/tmdb-logo";
 import { splitTitle } from "@/lib/split-title";
 import { thumbHashToUrl } from "@/lib/thumbhash";
-import type { ColorPalette, ResolvedTitle } from "@sofa/api/schemas";
+import type { ColorPalette, ResolvedTitle } from "@mediarium/api/schemas";
 
 import { GenreCollapse } from "./genre-collapse";
 import { TrailerDialog } from "./trailer-dialog";

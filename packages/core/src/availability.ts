@@ -2,12 +2,12 @@ import {
   ensurePlatformForTmdbProvider,
   getAvailabilityForTitle,
   replaceAvailabilityTransaction,
-} from "@sofa/db/queries/availability";
-import { markEnrichmentChecked } from "@sofa/db/queries/metadata";
-import { getTitleById } from "@sofa/db/queries/title";
-import type { titleAvailability } from "@sofa/db/schema";
-import { createLogger } from "@sofa/logger";
-import { getWatchProviders } from "@sofa/tmdb/client";
+} from "@mediarium/db/queries/availability";
+import { markEnrichmentChecked } from "@mediarium/db/queries/metadata";
+import { getTitleById } from "@mediarium/db/queries/title";
+import type { titleAvailability } from "@mediarium/db/schema";
+import { createLogger } from "@mediarium/logger";
+import { getWatchProviders } from "@mediarium/tmdb/client";
 
 import { getDirectLinks, serviceKey } from "./justwatch";
 import { providerSearchName } from "./providers";

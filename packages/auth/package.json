@@ -1,5 +1,5 @@
 {
-  "name": "@sofa/auth",
+  "name": "@mediarium/auth",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -16,13 +16,13 @@
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.7.7",
     "@better-auth/expo": "catalog:",
-    "@sofa/core": "workspace:*",
-    "@sofa/db": "workspace:*",
-    "@sofa/logger": "workspace:*",
+    "@mediarium/core": "workspace:*",
+    "@mediarium/db": "workspace:*",
+    "@mediarium/logger": "workspace:*",
     "better-auth": "catalog:"
   },
   "devDependencies": {
-    "@sofa/tsconfig": "workspace:*",
+    "@mediarium/tsconfig": "workspace:*",
     "@types/bun": "catalog:",
     "typescript": "catalog:"
   }

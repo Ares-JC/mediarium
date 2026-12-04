@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { clearAllTables } from "@sofa/test/db";
+import { clearAllTables } from "@mediarium/test/db";
 
 import { setSetting } from "../src/settings";
 import { isNewerVersion, performUpdateCheck } from "../src/update-check";

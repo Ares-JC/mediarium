@@ -3,7 +3,7 @@ import { OpenAPIHandler } from "@orpc/openapi/fetch";
 import { OpenAPIReferenceHandlerPlugin } from "@orpc/openapi/plugins";
 import { onError } from "@orpc/server";
 
-import { createLogger } from "@sofa/logger";
+import { createLogger } from "@mediarium/logger";
 
 import { generateOpenApiSpec, openApiTags, schemaConverters } from "./openapi-spec";
 import { restoreRootFileType } from "./restore-file-type";

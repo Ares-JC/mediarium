@@ -28,7 +28,7 @@ import { Text } from "@/components/ui/text";
 import { useTitleActions } from "@/hooks/use-title-actions";
 import { orpc } from "@/lib/orpc";
 import { addRecentlyViewed } from "@/lib/recently-viewed";
-import { calculateAge, formatDate } from "@sofa/i18n/format";
+import { calculateAge, formatDate } from "@mediarium/i18n/format";
 
 const FILMOGRAPHY_GAP = 12;
 const FILMOGRAPHY_PADDING = 16;

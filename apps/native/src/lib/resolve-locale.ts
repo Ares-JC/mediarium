@@ -1,4 +1,4 @@
-import { SUPPORTED_LOCALES, type SupportedLocale } from "@sofa/i18n/locales";
+import { SUPPORTED_LOCALES, type SupportedLocale } from "@mediarium/i18n/locales";
 
 const SUBTAG_SEPARATOR = /[-_]/;
 

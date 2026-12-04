@@ -8,7 +8,7 @@ import {
   insertTitle,
   insertTvShow,
   insertUser,
-} from "@sofa/test/db";
+} from "@mediarium/test/db";
 
 import { getFilteredLibraryFeed, getLibraryGenresList } from "../src/library";
 

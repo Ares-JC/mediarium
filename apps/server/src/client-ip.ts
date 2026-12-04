@@ -3,8 +3,8 @@ import { BlockList, isIP } from "node:net";
 import type { Context } from "hono";
 import { getConnInfo } from "hono/bun";
 
-import { CLIENT_IP_HEADER } from "@sofa/auth/config";
-import { createLogger } from "@sofa/logger";
+import { CLIENT_IP_HEADER } from "@mediarium/auth/config";
+import { createLogger } from "@mediarium/logger";
 
 const log = createLogger("server");
 

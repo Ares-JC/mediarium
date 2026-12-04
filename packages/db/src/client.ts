@@ -7,8 +7,8 @@ import type { Logger } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/bun-sqlite";
 import { readMigrationFiles } from "drizzle-orm/migrator";
 
-import { DATABASE_URL } from "@sofa/config";
-import { createLogger } from "@sofa/logger";
+import { DATABASE_URL } from "@mediarium/config";
+import { createLogger } from "@mediarium/logger";
 
 import { findMissingBackupTables, isFromNewerVersion } from "./backup-tables";
 

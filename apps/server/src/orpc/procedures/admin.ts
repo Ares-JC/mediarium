@@ -2,26 +2,26 @@ import path from "node:path";
 
 import { ORPCError } from "@orpc/server";
 
-import { AppErrorCode } from "@sofa/api/errors";
-import { BACKUP_DIR } from "@sofa/config";
+import { AppErrorCode } from "@mediarium/api/errors";
+import { BACKUP_DIR } from "@mediarium/config";
 import {
   createBackup,
   deleteBackup,
   ensureBackupDir,
   listBackups,
   restoreFromBackup,
-} from "@sofa/core/backup";
+} from "@mediarium/core/backup";
 import {
   purgeImageCache as purgeImagesFn,
   purgeMetadataCache as purgeMetadataFn,
-} from "@sofa/core/cache";
-import { changeMetadataLanguage, getMetadataLanguage } from "@sofa/core/metadata-language";
-import { changeWatchRegion, getWatchRegion } from "@sofa/core/watch-region";
-import { getSetting, setSetting } from "@sofa/core/settings";
-import { getSonarrSettings, saveSonarrSettings, testSonarr } from "@sofa/core/sonarr";
-import { getSystemHealth } from "@sofa/core/system-health";
-import { isTelemetryEnabled } from "@sofa/core/telemetry";
-import { getCachedUpdateCheck, isUpdateCheckEnabled } from "@sofa/core/update-check";
+} from "@mediarium/core/cache";
+import { changeMetadataLanguage, getMetadataLanguage } from "@mediarium/core/metadata-language";
+import { changeWatchRegion, getWatchRegion } from "@mediarium/core/watch-region";
+import { getSetting, setSetting } from "@mediarium/core/settings";
+import { getSonarrSettings, saveSonarrSettings, testSonarr } from "@mediarium/core/sonarr";
+import { getSystemHealth } from "@mediarium/core/system-health";
+import { isTelemetryEnabled } from "@mediarium/core/telemetry";
+import { getCachedUpdateCheck, isUpdateCheckEnabled } from "@mediarium/core/update-check";
 
 import {
   getJobSchedules,

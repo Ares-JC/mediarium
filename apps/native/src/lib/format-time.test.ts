@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 
-vi.mock("@sofa/i18n", () => ({ i18n: { locale: "en" } }));
+vi.mock("@mediarium/i18n", () => ({ i18n: { locale: "en" } }));
 
 import { formatLocalTimeOfDay } from "@/lib/format-time";
 

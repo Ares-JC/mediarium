@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 
-import { auth } from "@sofa/auth/server";
-import { generateUserExport } from "@sofa/core/export";
+import { auth } from "@mediarium/auth/server";
+import { generateUserExport } from "@mediarium/core/export";
 
 const app = new Hono();
 

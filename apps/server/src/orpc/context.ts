@@ -1,6 +1,6 @@
 import { implement } from "@orpc/server";
 
-import { contract } from "@sofa/api/contract";
+import { contract } from "@mediarium/api/contract";
 
 export interface Context {
   headers: Headers;

@@ -1,14 +1,14 @@
-import { updateIntegrationSettings } from "@sofa/db/queries/integrations";
-import { deletePlaybackProgress, upsertPlaybackProgress } from "@sofa/db/queries/playback";
-import { findEpisodeBySeasonAndNumber, findSeasonByTitleAndNumber } from "@sofa/db/queries/title";
+import { updateIntegrationSettings } from "@mediarium/db/queries/integrations";
+import { deletePlaybackProgress, upsertPlaybackProgress } from "@mediarium/db/queries/playback";
+import { findEpisodeBySeasonAndNumber, findSeasonByTitleAndNumber } from "@mediarium/db/queries/title";
 import {
   getLibraryShows,
   getRecentEpisodeWatch,
   getRecentMovieWatch,
   insertIntegrationEventTransaction,
-} from "@sofa/db/queries/webhooks";
-import { createLogger } from "@sofa/logger";
-import { getTvDetails } from "@sofa/tmdb/client";
+} from "@mediarium/db/queries/webhooks";
+import { createLogger } from "@mediarium/logger";
+import { getTvDetails } from "@mediarium/tmdb/client";
 
 import {
   resolveEpisodeByExternalIds,

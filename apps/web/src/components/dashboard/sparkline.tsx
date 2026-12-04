@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
-import { computeMonotonePath, type SparklinePoint } from "@sofa/api/utils";
+import { computeMonotonePath, type SparklinePoint } from "@mediarium/api/utils";
 
 interface SparklineProps {
   data: Array<{ bucket: string; count: number }>;

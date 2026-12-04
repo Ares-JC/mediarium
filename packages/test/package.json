@@ -1,5 +1,5 @@
 {
-  "name": "@sofa/test",
+  "name": "@mediarium/test",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -8,12 +8,12 @@
     "./db": "./src/db.ts"
   },
   "dependencies": {
-    "@sofa/db": "workspace:*",
+    "@mediarium/db": "workspace:*",
     "better-sqlite3": "13.0.3",
     "drizzle-orm": "catalog:"
   },
   "devDependencies": {
-    "@sofa/tsconfig": "workspace:*",
+    "@mediarium/tsconfig": "workspace:*",
     "@types/better-sqlite3": "9.6.0",
     "typescript": "catalog:",
     "vitest": "catalog:"

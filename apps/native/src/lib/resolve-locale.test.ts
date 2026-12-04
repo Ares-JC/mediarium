@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 
 import { resolveLocale } from "@/lib/resolve-locale";
-import { SUPPORTED_LOCALES } from "@sofa/i18n/locales";
+import { SUPPORTED_LOCALES } from "@mediarium/i18n/locales";
 
 describe("resolveLocale", () => {
   test("matches a supported language with a region", () => {

@@ -22,7 +22,7 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { orpc } from "@/lib/orpc/client";
 import { invalidateTrackingQueries, patchExploreStatus } from "@/lib/orpc/invalidate";
-import { formatShortDate } from "@sofa/i18n/format";
+import { formatShortDate } from "@mediarium/i18n/format";
 
 import { useTitleContext } from "./title-context";
 

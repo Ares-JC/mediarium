@@ -7,7 +7,7 @@ import {
   hasUserPlatforms,
   platformIdsExist,
   setUserPlatforms,
-} from "@sofa/db/queries/user-platforms";
+} from "@mediarium/db/queries/user-platforms";
 
 export function listPlatforms() {
   return getAllPlatforms();

@@ -6,10 +6,10 @@ import { resolveUrl } from "@/lib/server";
 import { getWidgetIconAsset } from "@/lib/widget-assets";
 import type { ContinueWatchingProps } from "@/widgets/continue-watching";
 import type { UpcomingProps } from "@/widgets/upcoming";
-import type { UpcomingItem } from "@sofa/api/schemas";
-import { i18n } from "@sofa/i18n";
-import { formatLocalDate } from "@sofa/i18n/date-buckets";
-import { formatDate } from "@sofa/i18n/format";
+import type { UpcomingItem } from "@mediarium/api/schemas";
+import { i18n } from "@mediarium/i18n";
+import { formatLocalDate } from "@mediarium/i18n/date-buckets";
+import { formatDate } from "@mediarium/i18n/format";
 
 import {
   clearWidgetImages,

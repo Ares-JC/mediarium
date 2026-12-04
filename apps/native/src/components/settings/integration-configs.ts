@@ -10,7 +10,7 @@ import {
   SonarrIcon,
 } from "@/components/settings/icons";
 import { getServerUrl } from "@/lib/server";
-import { listStatus, webhookStatus } from "@sofa/i18n/integration-status";
+import { listStatus, webhookStatus } from "@mediarium/i18n/integration-status";
 
 export interface IntegrationConfig {
   provider: "plex" | "jellyfin" | "emby" | "sonarr" | "radarr";

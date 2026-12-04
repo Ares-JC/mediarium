@@ -9,7 +9,7 @@
       "style",
       "unknown"
     ],
-    "internalPattern": ["@/", "@sofa/"],
+    "internalPattern": ["@/", "@mediarium/"],
     "newlinesBetween": true,
     "order": "asc"
   },

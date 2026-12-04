@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
-import type { AppErrorCode } from "@sofa/api/errors";
+import type { AppErrorCode } from "@mediarium/api/errors";
 
 import { i18n } from "./index";
 

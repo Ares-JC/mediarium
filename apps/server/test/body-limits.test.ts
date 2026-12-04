@@ -1,12 +1,12 @@
 import { Hono } from "hono";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { UpdateUserPlatformsInput, WatchInput } from "@sofa/api/schemas";
-import { auth } from "@sofa/auth/server";
+import { UpdateUserPlatformsInput, WatchInput } from "@mediarium/api/schemas";
+import { auth } from "@mediarium/auth/server";
 
 import { apiBodyLimit } from "../src/body-limits";
 
-vi.mock("@sofa/auth/server", () => ({
+vi.mock("@mediarium/auth/server", () => ({
   auth: {
     api: { getSession: vi.fn<() => void>() },
   },

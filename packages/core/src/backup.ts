@@ -4,16 +4,16 @@ import path from "node:path";
 
 import { ORPCError } from "@orpc/server";
 
-import { AppErrorCode } from "@sofa/api/errors";
-import { BACKUP_DIR, DATABASE_URL } from "@sofa/config";
+import { AppErrorCode } from "@mediarium/api/errors";
+import { BACKUP_DIR, DATABASE_URL } from "@mediarium/config";
 import {
   closeDatabase,
   vacuumDatabase,
   validateBackupDatabase,
   withDatabaseAccessBlocked,
-} from "@sofa/db/client";
-import { migrateDatabaseFile, runMigrations } from "@sofa/db/migrate";
-import { createLogger } from "@sofa/logger";
+} from "@mediarium/db/client";
+import { migrateDatabaseFile, runMigrations } from "@mediarium/db/migrate";
+import { createLogger } from "@mediarium/logger";
 
 function formatTimestamp(date: Date): string {
   const p = (n: number, len = 2) => String(n).padStart(len, "0");

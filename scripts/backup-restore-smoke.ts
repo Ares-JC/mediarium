@@ -8,10 +8,10 @@ process.env.DATA_DIR = dataDir;
 process.env.LOG_LEVEL ??= "error";
 
 try {
-  const { runMigrations } = await import("@sofa/db/migrate");
-  const { BACKUP_DIR } = await import("@sofa/config");
-  const { createBackup, restoreFromBackup } = await import("@sofa/core/backup");
-  const { getSetting, setSetting } = await import("@sofa/core/settings");
+  const { runMigrations } = await import("@mediarium/db/migrate");
+  const { BACKUP_DIR } = await import("@mediarium/config");
+  const { createBackup, restoreFromBackup } = await import("@mediarium/core/backup");
+  const { getSetting, setSetting } = await import("@mediarium/core/settings");
 
   runMigrations();
   setSetting("smokeMarker", "before");
@@ -52,7 +52,7 @@ try {
 
   console.log("backup/restore smoke OK");
 } finally {
-  const { closeDatabase } = await import("@sofa/db/client");
+  const { closeDatabase } = await import("@mediarium/db/client");
   closeDatabase();
   rmSync(dataDir, { recursive: true, force: true });
 }

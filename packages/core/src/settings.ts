@@ -3,7 +3,7 @@ import {
   getSettingValue,
   getUserCount as queryGetUserCount,
   upsertSetting,
-} from "@sofa/db/queries/settings";
+} from "@mediarium/db/queries/settings";
 
 export function getSetting(key: string): string | null {
   return getSettingValue(key);

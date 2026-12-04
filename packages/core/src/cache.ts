@@ -1,9 +1,9 @@
 import { readdir, stat, unlink } from "node:fs/promises";
 import path from "node:path";
 
-import { CACHE_DIR } from "@sofa/config";
-import { purgeShellTitlesTransaction } from "@sofa/db/queries/cache";
-import { createLogger } from "@sofa/logger";
+import { CACHE_DIR } from "@mediarium/config";
+import { purgeShellTitlesTransaction } from "@mediarium/db/queries/cache";
+import { createLogger } from "@mediarium/logger";
 
 import { deleteOrphanedImage } from "./image-cache";
 

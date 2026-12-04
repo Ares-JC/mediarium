@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import { Uniwind } from "uniwind";
 
-import type { ColorPalette } from "@sofa/api/schemas";
-import { hexToRelativeLuminance } from "@sofa/api/utils";
+import type { ColorPalette } from "@mediarium/api/schemas";
+import { hexToRelativeLuminance } from "@mediarium/api/utils";
 
 export function useTitleTheme(palette: ColorPalette | null | undefined): void {
   const vibrant = palette?.vibrant ?? null;

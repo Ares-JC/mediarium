@@ -1,4 +1,4 @@
-import type { PersonCredit, ResolvedPerson } from "@sofa/api/schemas";
+import type { PersonCredit, ResolvedPerson } from "@mediarium/api/schemas";
 import {
   batchInsertShellTitlesTransaction,
   ensureBrowsePersonsTransaction,
@@ -8,12 +8,12 @@ import {
   insertPersonReturning,
   replaceFilmographyTransaction,
   updatePerson,
-} from "@sofa/db/queries/person";
-import { getExistingTitlesByTmdbIds } from "@sofa/db/queries/title";
-import type { personFilmography } from "@sofa/db/schema";
-import { createLogger } from "@sofa/logger";
-import { getPersonCombinedCredits, getPersonDetails } from "@sofa/tmdb/client";
-import { tmdbImageUrl } from "@sofa/tmdb/image";
+} from "@mediarium/db/queries/person";
+import { getExistingTitlesByTmdbIds } from "@mediarium/db/queries/title";
+import type { personFilmography } from "@mediarium/db/schema";
+import { createLogger } from "@mediarium/logger";
+import { getPersonCombinedCredits, getPersonDetails } from "@mediarium/tmdb/client";
+import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import { generatePersonThumbHash } from "./thumbhash";
 
@@ -22,7 +22,7 @@ const FILMOGRAPHY_STALE_MS = 30 * 24 * 60 * 60 * 1000;
 
 async function ensureProfileThumbHash(
   person: Pick<
-    typeof import("@sofa/db/schema").persons.$inferSelect,
+    typeof import("@mediarium/db/schema").persons.$inferSelect,
     "id" | "profilePath" | "profileThumbHash"
   >,
 ) {
@@ -178,7 +178,7 @@ export function getLocalFilmography(personId: string): PersonCredit[] {
 }
 
 async function syncPersonFilmography(
-  person: Pick<typeof import("@sofa/db/schema").persons.$inferSelect, "id" | "tmdbId">,
+  person: Pick<typeof import("@mediarium/db/schema").persons.$inferSelect, "id" | "tmdbId">,
 ) {
   const credits = await getPersonCombinedCredits(person.tmdbId);
 

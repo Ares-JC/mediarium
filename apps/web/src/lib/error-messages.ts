@@ -1,1 +1,1 @@
-export { getAppErrorCode, getAuthErrorMessage, getErrorMessage } from "@sofa/i18n/errors";
+export { getAppErrorCode, getAuthErrorMessage, getErrorMessage } from "@mediarium/i18n/errors";

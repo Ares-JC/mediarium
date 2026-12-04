@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
-import { titles } from "@sofa/db/schema";
-import { clearAllTables, eq, insertTitle, testDb } from "@sofa/test/db";
-import { applyDetailFallback, getTmdbLanguage, setTmdbLanguage } from "@sofa/tmdb/client";
+import { titles } from "@mediarium/db/schema";
+import { clearAllTables, eq, insertTitle, testDb } from "@mediarium/test/db";
+import { applyDetailFallback, getTmdbLanguage, setTmdbLanguage } from "@mediarium/tmdb/client";
 
 import {
   changeMetadataLanguage,

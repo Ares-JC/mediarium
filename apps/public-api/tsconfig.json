@@ -1,5 +1,5 @@
 {
-  "extends": "@sofa/tsconfig/base.json",
+  "extends": "@mediarium/tsconfig/base.json",
   "compilerOptions": {
     "typeRoots": ["./node_modules/@types", "../../node_modules/@types"]
   },

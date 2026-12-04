@@ -5,21 +5,21 @@ import { Hono } from "hono";
 import { secureHeaders } from "hono/secure-headers";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { auth } from "@sofa/auth/server";
-import { AVATAR_DIR } from "@sofa/config";
+import { auth } from "@mediarium/auth/server";
+import { AVATAR_DIR } from "@mediarium/config";
 
 import { IMAGE_CONTENT_SECURITY_POLICY, imageSecurityHeaders } from "../src/image-headers";
 import { SECURITY_HEADERS_OPTIONS } from "../src/request-guards";
 import avatars from "../src/routes/avatars";
 import images from "../src/routes/images";
 
-vi.mock("@sofa/auth/server", () => ({
+vi.mock("@mediarium/auth/server", () => ({
   auth: {
     api: { getSession: vi.fn<() => void>(), updateUser: vi.fn<() => void>() },
     handler: vi.fn<() => void>(),
   },
 }));
-vi.mock("@sofa/core/image-cache", () => ({
+vi.mock("@mediarium/core/image-cache", () => ({
   imageCacheEnabled: () => true,
   fetchAndMaybeCache: vi.fn<() => Promise<{ buffer: Buffer; contentType: string }>>(async () => ({
     buffer: Buffer.from([1, 2, 3]),
@@ -28,12 +28,12 @@ vi.mock("@sofa/core/image-cache", () => ({
 }));
 // A throwaway avatar directory. The factory is hoisted above the imports, so it loads its own
 // Node modules; the test reads the same path back through the mocked `AVATAR_DIR` import.
-vi.mock("@sofa/config", async (importOriginal) => {
+vi.mock("@mediarium/config", async (importOriginal) => {
   const { mkdtempSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
   const { join } = await import("node:path");
   return {
-    ...(await importOriginal<typeof import("@sofa/config")>()),
+    ...(await importOriginal<typeof import("@mediarium/config")>()),
     AVATAR_DIR: mkdtempSync(join(tmpdir(), "sofa-avatars-")),
   };
 });

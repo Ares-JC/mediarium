@@ -1,5 +1,5 @@
 ---
-"@sofa/web": patch
+"@mediarium/web": patch
 ---
 
 Fix a batch of web app issues

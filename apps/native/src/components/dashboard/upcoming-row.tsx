@@ -9,8 +9,8 @@ import { Image } from "@/components/ui/image";
 import { ScaledIcon } from "@/components/ui/scaled-icon";
 import { Text } from "@/components/ui/text";
 import { titleActions } from "@/lib/title-actions";
-import type { UpcomingItem } from "@sofa/api/schemas";
-import { formatLocalDate } from "@sofa/i18n/date-buckets";
+import type { UpcomingItem } from "@mediarium/api/schemas";
+import { formatLocalDate } from "@mediarium/i18n/date-buckets";
 
 const statusColors = {
   in_watchlist: "--color-status-watchlist",

@@ -1,11 +1,11 @@
-import { markAllTitlesStale } from "@sofa/db/queries/metadata";
-import { createLogger } from "@sofa/logger";
+import { markAllTitlesStale } from "@mediarium/db/queries/metadata";
+import { createLogger } from "@mediarium/logger";
 import {
   METADATA_LANGUAGES,
   type MetadataLanguage,
   getTmdbLanguage,
   setTmdbLanguage,
-} from "@sofa/tmdb/client";
+} from "@mediarium/tmdb/client";
 
 import { getSetting, setSetting } from "./settings";
 

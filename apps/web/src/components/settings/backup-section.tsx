@@ -30,8 +30,8 @@ import { CardContent, CardDescription, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { orpc } from "@/lib/orpc/client";
-import type { BackupInfo } from "@sofa/api/schemas";
-import { formatBytes as formatBytesI18n, formatDate, formatRelativeTime } from "@sofa/i18n/format";
+import type { BackupInfo } from "@mediarium/api/schemas";
+import { formatBytes as formatBytesI18n, formatDate, formatRelativeTime } from "@mediarium/i18n/format";
 
 function formatBackupDate(dateStr: string): string {
   return formatDate(dateStr, {

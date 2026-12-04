@@ -1,6 +1,6 @@
 import { os as baseOs, ORPCError } from "@orpc/server";
 
-import { auth } from "@sofa/auth/server";
+import { auth } from "@mediarium/auth/server";
 
 const base = baseOs.$context<{ headers: Headers }>();
 

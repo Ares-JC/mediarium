@@ -34,7 +34,7 @@ import { QUERY_PERSIST_MAX_AGE } from "@/lib/query-config";
 import { initSentry, Sentry } from "@/lib/sentry";
 import { getScopeKey, initSession, onStorageScopeChange } from "@/lib/server";
 import { sofaTheme } from "@/lib/theme";
-import { i18n } from "@sofa/i18n";
+import { i18n } from "@mediarium/i18n";
 
 SplashScreen.preventAutoHideAsync();
 enableFreeze(true);

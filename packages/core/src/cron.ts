@@ -12,8 +12,8 @@ import {
   markTitleRefreshAttempted as queryMarkTitleRefreshAttempted,
   updateCronRunError,
   updateCronRunSuccess,
-} from "@sofa/db/queries/cron";
-import { getSeasonsForTitle } from "@sofa/db/queries/metadata";
+} from "@mediarium/db/queries/cron";
+import { getSeasonsForTitle } from "@mediarium/db/queries/metadata";
 
 /**
  * Run `fn` for each item in order, isolating failures so one bad item (e.g. a

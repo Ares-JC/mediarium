@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 
-import { auth } from "@sofa/auth/server";
+import { auth } from "@mediarium/auth/server";
 
 import { withClientIp } from "../client-ip";
 import { isAllowedAuthorizationURL } from "../expo-proxy-guard";

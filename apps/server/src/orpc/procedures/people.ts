@@ -1,8 +1,8 @@
 import { ORPCError } from "@orpc/server";
 
-import { AppErrorCode } from "@sofa/api/errors";
-import { fetchFullFilmography, getOrFetchPerson } from "@sofa/core/person";
-import { getDisplayStatusesByTitleIds } from "@sofa/core/tracking";
+import { AppErrorCode } from "@mediarium/api/errors";
+import { fetchFullFilmography, getOrFetchPerson } from "@mediarium/core/person";
+import { getDisplayStatusesByTitleIds } from "@mediarium/core/tracking";
 
 import { os } from "../context";
 import { authed } from "../middleware";

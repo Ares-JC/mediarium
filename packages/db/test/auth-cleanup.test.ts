@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from "vitest";
 
-import { clearAllTables, insertUser, testDb } from "@sofa/test/db";
+import { clearAllTables, insertUser, testDb } from "@mediarium/test/db";
 
 import { deleteExpiredSessions, deleteExpiredVerifications } from "../src/queries/auth-cleanup";
 import { session, verification } from "../src/schema";

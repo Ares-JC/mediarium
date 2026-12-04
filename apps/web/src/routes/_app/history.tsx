@@ -11,8 +11,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
 import { orpc } from "@/lib/orpc/client";
-import { formatLocalDate } from "@sofa/i18n/date-buckets";
-import { formatDate } from "@sofa/i18n/format";
+import { formatLocalDate } from "@mediarium/i18n/date-buckets";
+import { formatDate } from "@mediarium/i18n/format";
 
 const historySearchSchema = z.object({
   type: z.enum(["all", "movie", "tv"]).optional().catch(undefined),

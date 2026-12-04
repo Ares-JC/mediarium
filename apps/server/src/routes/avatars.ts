@@ -3,8 +3,8 @@ import path from "node:path";
 
 import { Hono } from "hono";
 
-import { auth } from "@sofa/auth/server";
-import { AVATAR_DIR } from "@sofa/config";
+import { auth } from "@mediarium/auth/server";
+import { AVATAR_DIR } from "@mediarium/config";
 
 const AVATAR_USER_ID = /^[A-Za-z0-9_-]{1,128}$/;
 // Keep in sync with MIME_TO_EXT in orpc/procedures/account.ts (the extensions uploads are saved with).

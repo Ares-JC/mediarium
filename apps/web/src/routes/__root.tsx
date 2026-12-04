@@ -16,7 +16,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { initLocale } from "@/lib/i18n";
 import type { orpc } from "@/lib/orpc/client";
-import { getDirection, i18n } from "@sofa/i18n";
+import { getDirection, i18n } from "@mediarium/i18n";
 
 import "@/styles/globals.css";
 

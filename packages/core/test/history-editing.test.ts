@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, test } from "vitest";
 
-import { userEpisodeWatches, userMovieWatches, userTitleStatus } from "@sofa/db/schema";
+import { userEpisodeWatches, userMovieWatches, userTitleStatus } from "@mediarium/db/schema";
 import {
   clearAllTables,
   insertStatus,
@@ -9,7 +9,7 @@ import {
   insertTvShow,
   insertUser,
   testDb,
-} from "@sofa/test/db";
+} from "@mediarium/test/db";
 
 import { deleteWatch, logWatchAt } from "../src/tracking";
 

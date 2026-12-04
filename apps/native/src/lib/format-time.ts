@@ -1,4 +1,4 @@
-import { formatDate } from "@sofa/i18n/format";
+import { formatDate } from "@mediarium/i18n/format";
 
 /**
  * Formats the device-local time of day (e.g. "9:05 PM" / "21:05") for a Date.

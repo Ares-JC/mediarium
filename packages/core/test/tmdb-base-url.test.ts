@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { resolveTmdbBase, tmdbApiUrl } from "@sofa/tmdb/config";
+import { resolveTmdbBase, tmdbApiUrl } from "@mediarium/tmdb/config";
 
 describe("resolveTmdbBase", () => {
   test.each([

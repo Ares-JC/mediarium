@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { episodes, seasons, titles } from "@sofa/db/schema";
-import { clearAllTables, eq, insertTitle, testDb } from "@sofa/test/db";
+import { episodes, seasons, titles } from "@mediarium/db/schema";
+import { clearAllTables, eq, insertTitle, testDb } from "@mediarium/test/db";
 
 interface MockSeasonEpisode {
   episode_number: number;
@@ -43,7 +43,7 @@ const { mockGetTvSeasonDetails } = vi.hoisted(() => ({
   mockGetTvSeasonDetails: vi.fn<() => Promise<MockSeasonDetails>>(),
 }));
 
-vi.mock("@sofa/tmdb/client", () => ({
+vi.mock("@mediarium/tmdb/client", () => ({
   getMovieDetails: async () => {
     throw new Error("not used");
   },

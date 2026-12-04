@@ -4,7 +4,7 @@ import type { RouterContractClient } from "@orpc/contract";
 import { createTanstackQueryUtils } from "@orpc/tanstack-query";
 
 import { authClient, getServerUrl, serverFetch } from "@/lib/server";
-import type { contract } from "@sofa/api/contract";
+import type { contract } from "@mediarium/api/contract";
 
 export const link = new RPCLink({
   // The server URL may carry a path prefix (reverse proxy); the link concatenates origin + url.

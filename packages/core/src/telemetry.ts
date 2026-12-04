@@ -1,5 +1,5 @@
-import { getTitleCount } from "@sofa/db/queries/title";
-import { createLogger } from "@sofa/logger";
+import { getTitleCount } from "@mediarium/db/queries/title";
+import { createLogger } from "@mediarium/logger";
 
 import { imageCacheEnabled } from "./image-cache";
 import { getInstanceId, getSetting, getUserCount, setSetting } from "./settings";

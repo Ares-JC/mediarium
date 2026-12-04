@@ -1,4 +1,4 @@
-import { localDateString } from "@sofa/config";
+import { localDateString } from "@mediarium/config";
 import {
   getKnownTitleIds,
   getAvailabilityByTitleIds,
@@ -21,9 +21,9 @@ import {
   getUpcomingEpisodes,
   getUpcomingMovies,
   getUserStatusCounts,
-} from "@sofa/db/queries/discovery";
-import { getLatestMovieWatchDates, getRecentPlaybackProgress } from "@sofa/db/queries/playback";
-import { tmdbImageUrl } from "@sofa/tmdb/image";
+} from "@mediarium/db/queries/discovery";
+import { getLatestMovieWatchDates, getRecentPlaybackProgress } from "@mediarium/db/queries/playback";
+import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import type { DisplayStatus } from "./display-status";
 import { getDisplayStatusesByTitleIds } from "./tracking";
@@ -385,7 +385,7 @@ function getHalfWatchedMovies(
     }));
 }
 
-export { getNewAvailableFeed } from "@sofa/db/queries/discovery";
+export { getNewAvailableFeed } from "@mediarium/db/queries/discovery";
 
 export function getRecommendationsFeed(userId: string) {
   // Get recommendations from user's highly-rated or completed titles

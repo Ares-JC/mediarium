@@ -2,7 +2,7 @@ import {
   getFilteredLibrary,
   getLibraryGenres,
   type LibraryFilters,
-} from "@sofa/db/queries/library";
+} from "@mediarium/db/queries/library";
 
 import { getDisplayStatusesByTitleIds } from "./tracking";
 

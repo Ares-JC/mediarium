@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { getNextEpisode } from "@sofa/api/utils";
-import { upsertPlaybackProgress } from "@sofa/db/queries/playback";
+import { getNextEpisode } from "@mediarium/api/utils";
+import { upsertPlaybackProgress } from "@mediarium/db/queries/playback";
 import {
   clearAllTables,
   insertPlatform,
@@ -14,7 +14,7 @@ import {
   insertTitle,
   insertTvShow,
   insertUser,
-} from "@sofa/test/db";
+} from "@mediarium/test/db";
 
 import {
   getContinueWatchingFeed,

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-import { formatRelativeTime } from "@sofa/i18n/format";
+import { formatRelativeTime } from "@mediarium/i18n/format";
 
 // Shared ticker — one interval regardless of how many components subscribe
 const TICK_MS = 30_000;

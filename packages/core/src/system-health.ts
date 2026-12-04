@@ -1,9 +1,9 @@
 import { access, constants, readdir } from "node:fs/promises";
 import path from "node:path";
 
-import { CACHE_DIR, DATA_DIR, DATABASE_URL } from "@sofa/config";
-import { getLatestCronRuns, getTableCounts } from "@sofa/db/queries/system-health";
-import { tmdbApiUrl } from "@sofa/tmdb/config";
+import { CACHE_DIR, DATA_DIR, DATABASE_URL } from "@mediarium/config";
+import { getLatestCronRuns, getTableCounts } from "@mediarium/db/queries/system-health";
+import { tmdbApiUrl } from "@mediarium/tmdb/config";
 
 import { listBackups } from "./backup";
 import { imageCacheEnabled } from "./image-cache";

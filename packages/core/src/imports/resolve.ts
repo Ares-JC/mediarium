@@ -1,5 +1,5 @@
-import { createLogger } from "@sofa/logger";
-import { findByExternalId, searchMovies, searchTv } from "@sofa/tmdb/client";
+import { createLogger } from "@mediarium/logger";
+import { findByExternalId, searchMovies, searchTv } from "@mediarium/tmdb/client";
 
 const log = createLogger("imports");
 

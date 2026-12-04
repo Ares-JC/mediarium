@@ -22,7 +22,7 @@ import { Text } from "@/components/ui/text";
 import { Input } from "@/components/ui/text-field";
 import { getServerUrl, serverManager, type ValidationError } from "@/lib/server";
 import * as Haptics from "@/utils/haptics";
-import { i18n } from "@sofa/i18n";
+import { i18n } from "@mediarium/i18n";
 
 const TRAILING_SLASHES_RE = /\/+$/;
 

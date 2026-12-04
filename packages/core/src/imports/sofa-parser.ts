@@ -1,5 +1,5 @@
-import { SofaExportSchema } from "@sofa/api/schemas";
-import { createLogger } from "@sofa/logger";
+import { SofaExportSchema } from "@mediarium/api/schemas";
+import { createLogger } from "@mediarium/logger";
 
 import type { NormalizedImport, ParseResult } from "./parsers";
 import { finalizeParseResult } from "./parsers";

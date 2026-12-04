@@ -3,7 +3,7 @@
   "proseWrap": "never",
   "sortImports": {
     "groups": ["builtin", "external", "internal", "parent", "sibling", "index"],
-    "internalPattern": ["@/", "@sofa/", "collections/"],
+    "internalPattern": ["@/", "@mediarium/", "collections/"],
     "newlinesBetween": true,
     "order": "asc"
   },

@@ -1,7 +1,7 @@
-import { getOidcProviderName, isOidcConfigured, isPasswordLoginDisabled } from "@sofa/auth/config";
-import { getInstanceId, getUserCount, isRegistrationOpen } from "@sofa/core/settings";
-import { isTmdbConfigured } from "@sofa/tmdb/config";
-import { tmdbImageUrl } from "@sofa/tmdb/image";
+import { getOidcProviderName, isOidcConfigured, isPasswordLoginDisabled } from "@mediarium/auth/config";
+import { getInstanceId, getUserCount, isRegistrationOpen } from "@mediarium/core/settings";
+import { isTmdbConfigured } from "@mediarium/tmdb/config";
+import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import { os } from "../context";
 import { authed } from "../middleware";

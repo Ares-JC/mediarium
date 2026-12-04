@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import type { AvailabilityOffer } from "@sofa/api/schemas";
+import type { AvailabilityOffer } from "@mediarium/api/schemas";
 
 const MAX_VISIBLE = 4;
 

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Label } from "@/components/ui/label";
-import { formatRelativeTime } from "@sofa/i18n/format";
+import { formatRelativeTime } from "@mediarium/i18n/format";
 
 import type { IntegrationConnection } from "./integration-card";
 

@@ -1,5 +1,5 @@
 {
-  "name": "sofa-monorepo",
+  "name": "mediarium-monorepo",
   "private": true,
   "workspaces": {
     "packages": [
@@ -46,8 +46,8 @@
   },
   "scripts": {
     "dev": "turbo run dev",
-    "dev:web": "turbo run dev --filter=@sofa/web --filter=@sofa/server",
-    "dev:native": "turbo run dev --filter=@sofa/native",
+    "dev:web": "turbo run dev --filter=@mediarium/web --filter=@mediarium/server",
+    "dev:native": "turbo run dev --filter=@mediarium/native",
     "dev:docs": "cd docs && bun run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",

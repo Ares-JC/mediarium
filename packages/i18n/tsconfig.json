@@ -1,5 +1,5 @@
 {
-  "extends": "@sofa/tsconfig/base.json",
+  "extends": "@mediarium/tsconfig/base.json",
   "compilerOptions": {
     "jsx": "react-jsx"
   },

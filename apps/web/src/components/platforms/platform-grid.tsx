@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { IconCheck } from "@tabler/icons-react";
 import { AnimatePresence, motion } from "motion/react";
 
-import type { Platform } from "@sofa/api/schemas";
+import type { Platform } from "@mediarium/api/schemas";
 
 interface PlatformGridProps {
   platforms: Platform[];

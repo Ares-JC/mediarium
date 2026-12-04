@@ -1,6 +1,6 @@
 import createClient, { type Middleware } from "openapi-fetch";
 
-import { createLogger } from "@sofa/logger";
+import { createLogger } from "@mediarium/logger";
 
 import { resolveTmdbBase } from "./config";
 import type { operations, paths } from "./schema";

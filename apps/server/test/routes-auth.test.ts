@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { auth } from "@sofa/auth/server";
-import { clearAllTables } from "@sofa/test/db";
+import { auth } from "@mediarium/auth/server";
+import { clearAllTables } from "@mediarium/test/db";
 
 import avatars from "../src/routes/avatars";
 import backups from "../src/routes/backups";
@@ -9,7 +9,7 @@ import exportRoute from "../src/routes/export";
 import lists from "../src/routes/lists";
 import webhooks from "../src/routes/webhooks";
 
-vi.mock("@sofa/auth/server", () => ({
+vi.mock("@mediarium/auth/server", () => ({
   auth: {
     api: { getSession: vi.fn<() => void>(), updateUser: vi.fn<() => void>() },
     handler: vi.fn<() => void>(),

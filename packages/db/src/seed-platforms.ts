@@ -1,6 +1,6 @@
 import { eq, sql } from "drizzle-orm";
 
-import { createLogger } from "@sofa/logger";
+import { createLogger } from "@mediarium/logger";
 
 import { db } from "./client";
 import platformData from "./platforms.json";

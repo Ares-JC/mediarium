@@ -1,7 +1,7 @@
 import { Vibrant } from "node-vibrant/node";
 
-import { updateTitleColorPalette } from "@sofa/db/queries/colors";
-import { createLogger } from "@sofa/logger";
+import { updateTitleColorPalette } from "@mediarium/db/queries/colors";
+import { createLogger } from "@mediarium/logger";
 
 import { loadImageBuffer } from "./image-cache";
 

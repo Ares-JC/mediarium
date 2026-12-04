@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "sofa-monorepo",
+      "name": "mediarium-monorepo",
       "devDependencies": {
         "@changesets/changelog-github": "1.0.1",
         "@changesets/cli": "3.0.3",
@@ -27,7 +27,7 @@
       },
     },
     "apps/native": {
-      "name": "@sofa/native",
+      "name": "@mediarium/native",
       "version": "0.3.0",
       "dependencies": {
         "@better-auth/expo": "catalog:",
@@ -42,13 +42,13 @@
         "@formatjs/intl-relativetimeformat": "12.3.15",
         "@lingui/core": "catalog:",
         "@lingui/react": "catalog:",
+        "@mediarium/api": "workspace:*",
+        "@mediarium/i18n": "workspace:*",
         "@orpc/client": "catalog:",
         "@orpc/contract": "catalog:",
         "@orpc/tanstack-query": "catalog:",
         "@sentry/react-native": "~8.29.0",
         "@shopify/flash-list": "2.0.2",
-        "@sofa/api": "workspace:*",
-        "@sofa/i18n": "workspace:*",
         "@tabler/icons-react-native": "3.48.0",
         "@tanstack/query-async-storage-persister": "5.104.1",
         "@tanstack/react-form": "catalog:",
@@ -106,7 +106,7 @@
       },
     },
     "apps/public-api": {
-      "name": "@sofa/public-api",
+      "name": "@mediarium/public-api",
       "version": "0.2.0",
       "dependencies": {
         "@hono/zod-validator": "0.9.1",
@@ -115,39 +115,39 @@
         "zod": "catalog:",
       },
       "devDependencies": {
-        "@sofa/tsconfig": "workspace:*",
+        "@mediarium/tsconfig": "workspace:*",
         "@types/bun": "catalog:",
         "typescript": "catalog:",
       },
     },
     "apps/server": {
-      "name": "@sofa/server",
+      "name": "@mediarium/server",
       "version": "0.2.0",
       "dependencies": {
+        "@mediarium/api": "workspace:*",
+        "@mediarium/auth": "workspace:*",
+        "@mediarium/config": "workspace:*",
+        "@mediarium/core": "workspace:*",
+        "@mediarium/db": "workspace:*",
+        "@mediarium/logger": "workspace:*",
+        "@mediarium/tmdb": "workspace:*",
         "@orpc/contract": "catalog:",
         "@orpc/json-schema": "catalog:",
         "@orpc/openapi": "catalog:",
         "@orpc/server": "catalog:",
         "@orpc/zod": "catalog:",
-        "@sofa/api": "workspace:*",
-        "@sofa/auth": "workspace:*",
-        "@sofa/config": "workspace:*",
-        "@sofa/core": "workspace:*",
-        "@sofa/db": "workspace:*",
-        "@sofa/logger": "workspace:*",
-        "@sofa/tmdb": "workspace:*",
         "croner": "10.0.2-dev.3",
         "hono": "4.13.13",
         "zod": "catalog:",
       },
       "devDependencies": {
-        "@sofa/tsconfig": "workspace:*",
+        "@mediarium/tsconfig": "workspace:*",
         "@types/bun": "catalog:",
         "typescript": "catalog:",
       },
     },
     "apps/web": {
-      "name": "@sofa/web",
+      "name": "@mediarium/web",
       "version": "0.2.0",
       "dependencies": {
         "@base-ui/react": "1.8.0",
@@ -156,13 +156,13 @@
         "@fontsource/dm-serif-display": "5.3.0",
         "@lingui/core": "catalog:",
         "@lingui/react": "catalog:",
+        "@mediarium/api": "workspace:*",
+        "@mediarium/i18n": "workspace:*",
         "@orpc/client": "catalog:",
         "@orpc/contract": "catalog:",
         "@orpc/tanstack-query": "catalog:",
         "@player.style/sutro": "0.2.1",
         "@rolldown/plugin-babel": "0.2.4",
-        "@sofa/api": "workspace:*",
-        "@sofa/i18n": "workspace:*",
         "@tabler/icons-react": "3.48.0",
         "@tanstack/react-form": "catalog:",
         "@tanstack/react-hotkeys": "0.13.0",
@@ -187,7 +187,7 @@
       "devDependencies": {
         "@lingui/babel-plugin-lingui-macro": "catalog:",
         "@lingui/vite-plugin": "catalog:",
-        "@sofa/tsconfig": "workspace:*",
+        "@mediarium/tsconfig": "workspace:*",
         "@tailwindcss/vite": "4.3.3",
         "@tanstack/devtools-vite": "0.8.5",
         "@tanstack/react-devtools": "0.10.13",
@@ -209,7 +209,7 @@
       },
     },
     "packages/api": {
-      "name": "@sofa/api",
+      "name": "@mediarium/api",
       "version": "0.2.0",
       "dependencies": {
         "@orpc/contract": "catalog:",
@@ -217,46 +217,46 @@
         "zod": "catalog:",
       },
       "devDependencies": {
-        "@sofa/tsconfig": "workspace:*",
+        "@mediarium/tsconfig": "workspace:*",
         "typescript": "catalog:",
       },
     },
     "packages/auth": {
-      "name": "@sofa/auth",
+      "name": "@mediarium/auth",
       "version": "0.2.0",
       "dependencies": {
         "@better-auth/drizzle-adapter": "1.7.7",
         "@better-auth/expo": "catalog:",
-        "@sofa/core": "workspace:*",
-        "@sofa/db": "workspace:*",
-        "@sofa/logger": "workspace:*",
+        "@mediarium/core": "workspace:*",
+        "@mediarium/db": "workspace:*",
+        "@mediarium/logger": "workspace:*",
         "better-auth": "catalog:",
       },
       "devDependencies": {
-        "@sofa/tsconfig": "workspace:*",
+        "@mediarium/tsconfig": "workspace:*",
         "@types/bun": "catalog:",
         "typescript": "catalog:",
       },
     },
     "packages/config": {
-      "name": "@sofa/config",
+      "name": "@mediarium/config",
       "version": "0.2.0",
       "devDependencies": {
-        "@sofa/tsconfig": "workspace:*",
+        "@mediarium/tsconfig": "workspace:*",
         "@types/bun": "catalog:",
         "typescript": "catalog:",
       },
     },
     "packages/core": {
-      "name": "@sofa/core",
+      "name": "@mediarium/core",
       "version": "0.2.0",
       "dependencies": {
+        "@mediarium/api": "workspace:*",
+        "@mediarium/config": "workspace:*",
+        "@mediarium/db": "workspace:*",
+        "@mediarium/logger": "workspace:*",
+        "@mediarium/tmdb": "workspace:*",
         "@orpc/server": "catalog:",
-        "@sofa/api": "workspace:*",
-        "@sofa/config": "workspace:*",
-        "@sofa/db": "workspace:*",
-        "@sofa/logger": "workspace:*",
-        "@sofa/tmdb": "workspace:*",
         "adm-zip": "0.6.1",
         "node-vibrant": "4.0.4",
         "sharp": "0.35.5",
@@ -264,40 +264,40 @@
         "zod": "catalog:",
       },
       "devDependencies": {
-        "@sofa/tsconfig": "workspace:*",
+        "@mediarium/tsconfig": "workspace:*",
         "@types/bun": "catalog:",
         "typescript": "catalog:",
         "vitest": "catalog:",
       },
     },
     "packages/db": {
-      "name": "@sofa/db",
+      "name": "@mediarium/db",
       "version": "0.2.0",
       "dependencies": {
-        "@sofa/config": "workspace:*",
-        "@sofa/logger": "workspace:*",
+        "@mediarium/config": "workspace:*",
+        "@mediarium/logger": "workspace:*",
         "drizzle-orm": "catalog:",
       },
       "devDependencies": {
-        "@sofa/tsconfig": "workspace:*",
+        "@mediarium/tsconfig": "workspace:*",
         "@types/bun": "catalog:",
         "drizzle-kit": "catalog:",
         "typescript": "catalog:",
       },
     },
     "packages/i18n": {
-      "name": "@sofa/i18n",
+      "name": "@mediarium/i18n",
       "version": "0.2.0",
       "dependencies": {
         "@lingui/core": "catalog:",
         "@lingui/react": "catalog:",
-        "@sofa/api": "workspace:*",
+        "@mediarium/api": "workspace:*",
       },
       "devDependencies": {
         "@lingui/cli": "catalog:",
         "@lingui/conf": "catalog:",
         "@lingui/format-po": "catalog:",
-        "@sofa/tsconfig": "workspace:*",
+        "@mediarium/tsconfig": "workspace:*",
         "@types/bun": "catalog:",
         "react": "catalog:",
         "typescript": "catalog:",
@@ -305,48 +305,48 @@
       },
     },
     "packages/logger": {
-      "name": "@sofa/logger",
+      "name": "@mediarium/logger",
       "version": "0.2.0",
       "dependencies": {
         "pino": "10.4.0",
         "pino-pretty": "13.2.0",
       },
       "devDependencies": {
-        "@sofa/tsconfig": "workspace:*",
+        "@mediarium/tsconfig": "workspace:*",
         "@types/bun": "catalog:",
         "typescript": "catalog:",
       },
     },
     "packages/test": {
-      "name": "@sofa/test",
+      "name": "@mediarium/test",
       "version": "0.2.0",
       "dependencies": {
-        "@sofa/db": "workspace:*",
+        "@mediarium/db": "workspace:*",
         "better-sqlite3": "13.0.3",
         "drizzle-orm": "catalog:",
       },
       "devDependencies": {
-        "@sofa/tsconfig": "workspace:*",
+        "@mediarium/tsconfig": "workspace:*",
         "@types/better-sqlite3": "9.6.0",
         "typescript": "catalog:",
         "vitest": "catalog:",
       },
     },
     "packages/tmdb": {
-      "name": "@sofa/tmdb",
+      "name": "@mediarium/tmdb",
       "version": "0.2.0",
       "dependencies": {
-        "@sofa/logger": "workspace:*",
+        "@mediarium/logger": "workspace:*",
         "openapi-fetch": "0.17.0",
       },
       "devDependencies": {
-        "@sofa/tsconfig": "workspace:*",
+        "@mediarium/tsconfig": "workspace:*",
         "@types/bun": "catalog:",
         "typescript": "catalog:",
       },
     },
     "packages/tsconfig": {
-      "name": "@sofa/tsconfig",
+      "name": "@mediarium/tsconfig",
       "version": "0.2.0",
     },
   },
@@ -952,6 +952,34 @@
 
     "@manypkg/tools": ["@manypkg/tools@2.1.2", "", { "dependencies": { "jju": "^1.4.0", "tinyglobby": "^0.2.13", "yaml": "^2.9.0" } }, "sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ=="],
 
+    "@mediarium/api": ["@mediarium/api@workspace:packages/api"],
+
+    "@mediarium/auth": ["@mediarium/auth@workspace:packages/auth"],
+
+    "@mediarium/config": ["@mediarium/config@workspace:packages/config"],
+
+    "@mediarium/core": ["@mediarium/core@workspace:packages/core"],
+
+    "@mediarium/db": ["@mediarium/db@workspace:packages/db"],
+
+    "@mediarium/i18n": ["@mediarium/i18n@workspace:packages/i18n"],
+
+    "@mediarium/logger": ["@mediarium/logger@workspace:packages/logger"],
+
+    "@mediarium/native": ["@mediarium/native@workspace:apps/native"],
+
+    "@mediarium/public-api": ["@mediarium/public-api@workspace:apps/public-api"],
+
+    "@mediarium/server": ["@mediarium/server@workspace:apps/server"],
+
+    "@mediarium/test": ["@mediarium/test@workspace:packages/test"],
+
+    "@mediarium/tmdb": ["@mediarium/tmdb@workspace:packages/tmdb"],
+
+    "@mediarium/tsconfig": ["@mediarium/tsconfig@workspace:packages/tsconfig"],
+
+    "@mediarium/web": ["@mediarium/web@workspace:apps/web"],
+
     "@messageformat/date-skeleton": ["@messageformat/date-skeleton@1.1.0", "", {}, "sha512-rmGAfB1tIPER+gh3p/RgA+PVeRE/gxuQ2w4snFWPF5xtb5mbWR7Cbw7wCOftcUypbD6HVoxrVdyyghPm3WzP5A=="],
 
     "@messageformat/parser": ["@messageformat/parser@5.1.1", "", { "dependencies": { "moo": "^0.5.1" } }, "sha512-3p0YRGCcTUCYvBKLIxtDDyrJ0YijGIwrTRu1DT8gIviIDZru8H23+FkY6MJBzM1n9n20CiM4VeDYuBsrrwnLjg=="],
@@ -1281,34 +1309,6 @@
     "@sinclair/typebox": ["@sinclair/typebox@0.27.10", "", {}, "sha512-MTBk/3jGLNB2tVxv6uLlFh1iu64iYOQ2PbdOSK3NW8JZsmlaOh2q6sdtKowBhfw8QFLmYNzTW4/oK4uATIi6ZA=="],
 
     "@sindresorhus/merge-streams": ["@sindresorhus/merge-streams@4.0.0", "", {}, "sha512-tlqY9xq5ukxTUZBmoOp+m61cqwQD5pHJtFY3Mn8CA8ps6yghLH/Hw8UPdqg4OLmFW3IFlcXnQNmo/dh8HzXYIQ=="],
-
-    "@sofa/api": ["@sofa/api@workspace:packages/api"],
-
-    "@sofa/auth": ["@sofa/auth@workspace:packages/auth"],
-
-    "@sofa/config": ["@sofa/config@workspace:packages/config"],
-
-    "@sofa/core": ["@sofa/core@workspace:packages/core"],
-
-    "@sofa/db": ["@sofa/db@workspace:packages/db"],
-
-    "@sofa/i18n": ["@sofa/i18n@workspace:packages/i18n"],
-
-    "@sofa/logger": ["@sofa/logger@workspace:packages/logger"],
-
-    "@sofa/native": ["@sofa/native@workspace:apps/native"],
-
-    "@sofa/public-api": ["@sofa/public-api@workspace:apps/public-api"],
-
-    "@sofa/server": ["@sofa/server@workspace:apps/server"],
-
-    "@sofa/test": ["@sofa/test@workspace:packages/test"],
-
-    "@sofa/tmdb": ["@sofa/tmdb@workspace:packages/tmdb"],
-
-    "@sofa/tsconfig": ["@sofa/tsconfig@workspace:packages/tsconfig"],
-
-    "@sofa/web": ["@sofa/web@workspace:apps/web"],
 
     "@solid-primitives/event-listener": ["@solid-primitives/event-listener@2.4.6", "", { "dependencies": { "@solid-primitives/utils": "^6.4.1" }, "peerDependencies": { "solid-js": "^1.6.12" } }, "sha512-5I0YJcTVYIWoMmgBSROBZGcz+ymhew/pGTg2dHW74BUjFKsV8Li4bOZYl0YAGP4mHw5o4UBd9/BEesqBci3wxw=="],
 

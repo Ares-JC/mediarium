@@ -1,5 +1,5 @@
 ---
-"@sofa/web": minor
+"@mediarium/web": minor
 ---
 
 commit: cb5e0c19e7efbb9d3a6e3e0a933e33ad203bb01d

@@ -2,7 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import { IconExternalLink, IconInfoCircle } from "@tabler/icons-react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { listStatus, webhookStatus } from "@sofa/i18n/integration-status";
+import { listStatus, webhookStatus } from "@mediarium/i18n/integration-status";
 
 import { EmbyIcon, JellyfinIcon, PlexIcon, RadarrIcon, SonarrIcon } from "./icons";
 import type { IntegrationConfig } from "./integration-card";

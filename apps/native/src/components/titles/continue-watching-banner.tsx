@@ -8,8 +8,8 @@ import { useCSSVariable } from "uniwind";
 import { Image } from "@/components/ui/image";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Text } from "@/components/ui/text";
-import type { Season } from "@sofa/api/schemas";
-import { getNextEpisode } from "@sofa/api/utils";
+import type { Season } from "@mediarium/api/schemas";
+import { getNextEpisode } from "@mediarium/api/utils";
 
 export function ContinueWatchingBanner({
   seasons,

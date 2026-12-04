@@ -3,17 +3,17 @@ import path from "node:path";
 
 import { ORPCError } from "@orpc/server";
 
-import { AppErrorCode } from "@sofa/api/errors";
-import { auth } from "@sofa/auth/server";
-import { AVATAR_DIR } from "@sofa/config";
+import { AppErrorCode } from "@mediarium/api/errors";
+import { auth } from "@mediarium/auth/server";
+import { AVATAR_DIR } from "@mediarium/config";
 import {
   createOrUpdateIntegration,
   deleteIntegration as coreDeleteIntegration,
   listUserIntegrations,
   regenerateToken as coreRegenerateToken,
   serializeIntegration,
-} from "@sofa/core/integrations";
-import { getUserPlatformIdList, updateUserPlatforms } from "@sofa/core/platforms";
+} from "@mediarium/core/integrations";
+import { getUserPlatformIdList, updateUserPlatforms } from "@mediarium/core/platforms";
 
 import { os } from "../context";
 import { authed } from "../middleware";

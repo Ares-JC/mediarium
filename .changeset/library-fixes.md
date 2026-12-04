@@ -1,5 +1,5 @@
 ---
-"@sofa/server": patch
+"@mediarium/server": patch
 ---
 
 Fix several library, discovery, and stats issues

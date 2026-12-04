@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { z } from "zod";
 
-import { fetchAndMaybeCache, imageCacheEnabled } from "@sofa/core/image-cache";
+import { fetchAndMaybeCache, imageCacheEnabled } from "@mediarium/core/image-cache";
 
 const categorySchema = z.enum(["posters", "backdrops", "stills", "logos", "profiles"]);
 

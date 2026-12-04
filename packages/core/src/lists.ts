@@ -5,10 +5,10 @@ import {
   getRadarrMovies,
   getSonarrShows,
   resolveListIntegration,
-} from "@sofa/db/queries/lists";
-import { markEnrichmentChecked } from "@sofa/db/queries/metadata";
-import { createLogger } from "@sofa/logger";
-import { getTvExternalIds } from "@sofa/tmdb/client";
+} from "@mediarium/db/queries/lists";
+import { markEnrichmentChecked } from "@mediarium/db/queries/metadata";
+import { createLogger } from "@mediarium/logger";
+import { getTvExternalIds } from "@mediarium/tmdb/client";
 
 import { mapWithConcurrency } from "./concurrency";
 

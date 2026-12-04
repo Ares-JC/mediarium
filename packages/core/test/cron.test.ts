@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { cronRuns, seasons, titles } from "@sofa/db/schema";
-import { clearAllTables, eq, insertStatus, insertTitle, insertUser, testDb } from "@sofa/test/db";
+import { cronRuns, seasons, titles } from "@mediarium/db/schema";
+import { clearAllTables, eq, insertStatus, insertTitle, insertUser, testDb } from "@mediarium/test/db";
 
 import {
   completeCronRun,

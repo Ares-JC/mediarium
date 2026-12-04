@@ -2,7 +2,7 @@ import { reloadAppAsync } from "expo";
 import * as Localization from "expo-localization";
 import { I18nManager } from "react-native";
 
-import { activateLocale, isLocaleRTL, type SupportedLocale } from "@sofa/i18n";
+import { activateLocale, isLocaleRTL, type SupportedLocale } from "@mediarium/i18n";
 
 import { globalStorage } from "./mmkv";
 import { resolveLocale } from "./resolve-locale";

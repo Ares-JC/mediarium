@@ -4,14 +4,14 @@ import { client, orpc } from "@/lib/orpc";
 import { queryClient } from "@/lib/query-client";
 import { toast } from "@/lib/toast";
 import { refreshWidgets } from "@/lib/widgets";
-import { trackingDerivedQueryKeys, trackingStateQueryKeys } from "@sofa/api/query-keys";
-import { i18n } from "@sofa/i18n";
+import { trackingDerivedQueryKeys, trackingStateQueryKeys } from "@mediarium/api/query-keys";
+import { i18n } from "@mediarium/i18n";
 
 let widgetRefreshTimer: ReturnType<typeof setTimeout> | null = null;
 
 /**
  * Mark every query that depends on the user's tracking state as stale — the shared
- * `trackingStateQueryKeys` and `trackingDerivedQueryKeys` lists from `@sofa/api/query-keys`.
+ * `trackingStateQueryKeys` and `trackingDerivedQueryKeys` lists from `@mediarium/api/query-keys`.
  * Title details (`titles.get`) are excluded — they don't depend on tracking (same rule as the
  * web's invalidateTrackingQueries). Derived queries are fire-and-forget; resolves once the
  * tracking-state queries (tracking + library) have refetched, so mutations can stay pending

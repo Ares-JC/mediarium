@@ -9,7 +9,7 @@ import {
   insertUser,
   insertUserPlatform,
   testDb,
-} from "@sofa/test/db";
+} from "@mediarium/test/db";
 
 import { platformTmdbIds, platforms, titleAvailability, userPlatforms } from "../src/schema";
 import { SEED_DATA, seedPlatforms } from "../src/seed-platforms";

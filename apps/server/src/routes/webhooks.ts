@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 
-import { findIntegrationByToken } from "@sofa/core/integrations";
-import type { PlaybackProgressEvent, WebhookEvent } from "@sofa/core/webhooks";
+import { findIntegrationByToken } from "@mediarium/core/integrations";
+import type { PlaybackProgressEvent, WebhookEvent } from "@mediarium/core/webhooks";
 import {
   parseEmbyPayload,
   parseEmbyProgress,
@@ -11,8 +11,8 @@ import {
   parsePlexProgress,
   processPlaybackProgress,
   processWebhook,
-} from "@sofa/core/webhooks";
-import { createLogger } from "@sofa/logger";
+} from "@mediarium/core/webhooks";
+import { createLogger } from "@mediarium/logger";
 
 const log = createLogger("webhooks");
 

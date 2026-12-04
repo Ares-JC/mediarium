@@ -3,7 +3,7 @@ import { createContext, use } from "react";
 
 import { useSession } from "@/lib/auth/client";
 import { orpc } from "@/lib/orpc/client";
-import type { Season } from "@sofa/api/schemas";
+import type { Season } from "@mediarium/api/schemas";
 
 interface TitleContextValue {
   titleId: string;

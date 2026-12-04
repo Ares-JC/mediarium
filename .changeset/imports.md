@@ -1,5 +1,5 @@
 ---
-"@sofa/server": patch
+"@mediarium/server": patch
 ---
 
 Make Trakt and Simkl imports more reliable

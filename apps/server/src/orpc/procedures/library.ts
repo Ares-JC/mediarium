@@ -1,6 +1,6 @@
-import { getContinueWatchingFeed, getUserStats, getUpcomingFeed } from "@sofa/core/discovery";
-import { getFilteredLibraryFeed, getLibraryGenresList } from "@sofa/core/library";
-import { tmdbImageUrl } from "@sofa/tmdb/image";
+import { getContinueWatchingFeed, getUserStats, getUpcomingFeed } from "@mediarium/core/discovery";
+import { getFilteredLibraryFeed, getLibraryGenresList } from "@mediarium/core/library";
+import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import { os } from "../context";
 import { authed } from "../middleware";

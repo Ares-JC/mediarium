@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import type { Season } from "@sofa/api/schemas";
+import type { Season } from "@mediarium/api/schemas";
 
 import { TitleContext } from "./title-context";
 

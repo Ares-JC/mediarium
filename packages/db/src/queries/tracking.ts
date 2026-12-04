@@ -1,6 +1,6 @@
 import { and, desc, eq, inArray, lt, ne, or, sql } from "drizzle-orm";
 
-import { localDateString } from "@sofa/config";
+import { localDateString } from "@mediarium/config";
 
 import { db } from "../client";
 import {

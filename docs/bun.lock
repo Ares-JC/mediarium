@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "sofa-docs",
+      "name": "mediarium-docs",
       "dependencies": {
         "@takumi-rs/image-response": "^2.14.0",
         "@vercel/analytics": "^2.0.1",

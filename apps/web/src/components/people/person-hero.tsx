@@ -4,8 +4,8 @@ import { IconCalendar, IconMapPin } from "@tabler/icons-react";
 import { ExpandableText } from "@/components/expandable-text";
 import { Badge } from "@/components/ui/badge";
 import { thumbHashToUrl } from "@/lib/thumbhash";
-import type { ResolvedPerson } from "@sofa/api/schemas";
-import { calculateAge, formatDate } from "@sofa/i18n/format";
+import type { ResolvedPerson } from "@mediarium/api/schemas";
+import { calculateAge, formatDate } from "@mediarium/i18n/format";
 
 interface PersonHeroProps {
   person: ResolvedPerson;

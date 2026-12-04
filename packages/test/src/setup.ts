@@ -13,7 +13,7 @@ if (typeof globalThis.Bun === "undefined") {
 
 process.env.LOG_LEVEL ??= "error";
 
-vi.mock("@sofa/db/client", () => ({
+vi.mock("@mediarium/db/client", () => ({
   db: testDb,
   optimizeDatabase: () => {},
   vacuumDatabase: () => {},

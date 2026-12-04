@@ -11,7 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
 import { orpc } from "@/lib/orpc/client";
-import { groupByDateBucket } from "@sofa/i18n/date-buckets";
+import { groupByDateBucket } from "@mediarium/i18n/date-buckets";
 
 const upcomingSearchSchema = z.object({
   view: z.enum(["upcoming", "recent"]).optional().catch(undefined),

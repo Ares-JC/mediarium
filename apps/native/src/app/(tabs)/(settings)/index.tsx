@@ -58,7 +58,7 @@ import { isCrashReportingEnabled, setCrashReportingEnabled } from "@/lib/sentry"
 import { authClient, getServerUrl } from "@/lib/server";
 import { markSessionEnding } from "@/lib/session-end";
 import { toast } from "@/lib/toast";
-import { LOCALE_INFO } from "@sofa/i18n/locales";
+import { LOCALE_INFO } from "@mediarium/i18n/locales";
 
 const settingsContentContainerStyle = {
   paddingTop: 12,

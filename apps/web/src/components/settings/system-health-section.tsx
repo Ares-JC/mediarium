@@ -29,8 +29,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { useTimeAgo } from "@/hooks/use-time-ago";
 import { getErrorMessage } from "@/lib/error-messages";
 import { orpc } from "@/lib/orpc/client";
-import type { CronJobName, SystemHealthData } from "@sofa/api/schemas";
-import { i18n } from "@sofa/i18n";
+import type { CronJobName, SystemHealthData } from "@mediarium/api/schemas";
+import { i18n } from "@mediarium/i18n";
 
 const DIGITS_ONLY_RE = /^\d+$/;
 

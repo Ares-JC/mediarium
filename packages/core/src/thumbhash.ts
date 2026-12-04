@@ -9,9 +9,9 @@ import {
   updateSeasonPosterThumbHash,
   updateTitleBackdropThumbHash,
   updateTitlePosterThumbHash,
-} from "@sofa/db/queries/thumbhash";
-import { createLogger } from "@sofa/logger";
-import type { ImageCategory } from "@sofa/tmdb/image";
+} from "@mediarium/db/queries/thumbhash";
+import { createLogger } from "@mediarium/logger";
+import type { ImageCategory } from "@mediarium/tmdb/image";
 
 import { loadImageBuffer } from "./image-cache";
 

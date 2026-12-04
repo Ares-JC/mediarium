@@ -1,5 +1,5 @@
 ---
-"@sofa/web": minor
+"@mediarium/web": minor
 ---
 
 pr: #52

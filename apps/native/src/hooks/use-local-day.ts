@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AppState } from "react-native";
 
 import { msUntilNextLocalMidnight } from "@/lib/local-day";
-import { formatLocalDate } from "@sofa/i18n/date-buckets";
+import { formatLocalDate } from "@mediarium/i18n/date-buckets";
 
 /** The current local day (YYYY-MM-DD); updates at midnight and when the app returns to the foreground. */
 export function useLocalDay(): string {

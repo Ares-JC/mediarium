@@ -8,7 +8,7 @@ import { runImportJob } from "@/lib/import-job";
 import type { ImportOptions, ImportProgress, ImportResult } from "@/lib/import-job";
 import { client } from "@/lib/orpc/client";
 import { invalidateTrackingQueries } from "@/lib/orpc/invalidate";
-import type { NormalizedImport } from "@sofa/api/schemas";
+import type { NormalizedImport } from "@mediarium/api/schemas";
 
 export type ImportJobStartResult = "done" | "detached" | "failed" | "aborted";
 

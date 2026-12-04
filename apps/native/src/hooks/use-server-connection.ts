@@ -16,7 +16,7 @@ import {
 } from "@/lib/server";
 import { consumeSessionEndReason } from "@/lib/session-end";
 import { toast } from "@/lib/toast";
-import { i18n } from "@sofa/i18n";
+import { i18n } from "@mediarium/i18n";
 
 /**
  * Manages the full server connection lifecycle:

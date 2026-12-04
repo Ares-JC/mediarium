@@ -4,8 +4,8 @@ import {
   findMissingBackupTables,
   isFromNewerVersion,
   REQUIRED_BACKUP_TABLES,
-} from "@sofa/db/backup-tables";
-import { testClient } from "@sofa/test/db";
+} from "@mediarium/db/backup-tables";
+import { testClient } from "@mediarium/test/db";
 
 import { getBackupSource, isKnownBackup, isValidBackupFilename } from "../src/backup";
 

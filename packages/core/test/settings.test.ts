@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test } from "vitest";
 
-import { user } from "@sofa/db/schema";
-import { clearAllTables, eq, insertUser, testDb } from "@sofa/test/db";
+import { user } from "@mediarium/db/schema";
+import { clearAllTables, eq, insertUser, testDb } from "@mediarium/test/db";
 
 import {
   claimInitialAdmin,

@@ -1,20 +1,20 @@
 import { call } from "@orpc/server";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { auth } from "@sofa/auth/server";
-import { clearAllTables, insertUser } from "@sofa/test/db";
-import { isTmdbConfigured } from "@sofa/tmdb/config";
+import { auth } from "@mediarium/auth/server";
+import { clearAllTables, insertUser } from "@mediarium/test/db";
+import { isTmdbConfigured } from "@mediarium/tmdb/config";
 
 import { implementedRouter } from "../src/orpc/router";
 
-vi.mock("@sofa/auth/server", () => ({
+vi.mock("@mediarium/auth/server", () => ({
   auth: {
     api: { getSession: vi.fn<() => void>(), updateUser: vi.fn<() => void>() },
     handler: vi.fn<() => void>(),
   },
 }));
 
-vi.mock("@sofa/tmdb/config", () => ({
+vi.mock("@mediarium/tmdb/config", () => ({
   isTmdbConfigured: vi.fn<() => boolean>(() => true),
 }));
 
@@ -32,7 +32,7 @@ const tmdb = vi.hoisted(() => ({
   findByExternalId: vi.fn<AnyFn>(),
 }));
 
-vi.mock("@sofa/tmdb/client", () => tmdb);
+vi.mock("@mediarium/tmdb/client", () => tmdb);
 
 const getSession = vi.mocked(auth.api.getSession);
 const ctx = { context: { headers: new Headers() } };

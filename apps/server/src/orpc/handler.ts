@@ -1,7 +1,7 @@
 import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
 
-import { createLogger } from "@sofa/logger";
+import { createLogger } from "@mediarium/logger";
 
 import { restoreRootFileType } from "./restore-file-type";
 import { router } from "./router";

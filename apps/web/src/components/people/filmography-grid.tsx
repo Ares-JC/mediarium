@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { PersonCredit } from "@sofa/api/schemas";
+import type { PersonCredit } from "@mediarium/api/schemas";
 
 type Filter = "all" | "movie" | "tv";
 type Sort = "newest" | "rating";

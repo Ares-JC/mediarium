@@ -5,10 +5,10 @@ import {
   getTmdbGenres,
   getTrendingFeed,
   searchCatalog,
-} from "@sofa/core/browse";
-import { getRecommendationsFeed } from "@sofa/core/discovery";
-import { getPlatformTmdbIdMap, listPlatforms } from "@sofa/core/platforms";
-import { tmdbImageUrl } from "@sofa/tmdb/image";
+} from "@mediarium/core/browse";
+import { getRecommendationsFeed } from "@mediarium/core/discovery";
+import { getPlatformTmdbIdMap, listPlatforms } from "@mediarium/core/platforms";
+import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import { os } from "../context";
 import { authed } from "../middleware";

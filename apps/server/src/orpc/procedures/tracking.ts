@@ -1,9 +1,9 @@
 import { ORPCError } from "@orpc/server";
 
-import { AppErrorCode } from "@sofa/api/errors";
-import type { WatchScopeType } from "@sofa/api/schemas";
-import { getWatchCount, getWatchHistory } from "@sofa/core/discovery";
-import { episodeIdsForGroupSeason, getOrFetchTitleByTmdbId } from "@sofa/core/metadata";
+import { AppErrorCode } from "@mediarium/api/errors";
+import type { WatchScopeType } from "@mediarium/api/schemas";
+import { getWatchCount, getWatchHistory } from "@mediarium/core/discovery";
+import { episodeIdsForGroupSeason, getOrFetchTitleByTmdbId } from "@mediarium/core/metadata";
 import {
   getDisplayStatusesByTitleIds,
   deleteWatch as deleteWatchRecord,
@@ -22,10 +22,10 @@ import {
   unwatchSeason,
   unwatchSeries,
   watchSeason,
-} from "@sofa/core/tracking";
-import { getTitleById } from "@sofa/db/queries/title";
-import { createLogger } from "@sofa/logger";
-import { tmdbImageUrl } from "@sofa/tmdb/image";
+} from "@mediarium/core/tracking";
+import { getTitleById } from "@mediarium/db/queries/title";
+import { createLogger } from "@mediarium/logger";
+import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import { os } from "../context";
 import { authed } from "../middleware";

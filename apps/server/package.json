@@ -1,5 +1,5 @@
 {
-  "name": "@sofa/server",
+  "name": "@mediarium/server",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -13,24 +13,24 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@mediarium/api": "workspace:*",
+    "@mediarium/auth": "workspace:*",
+    "@mediarium/config": "workspace:*",
+    "@mediarium/core": "workspace:*",
+    "@mediarium/db": "workspace:*",
+    "@mediarium/logger": "workspace:*",
+    "@mediarium/tmdb": "workspace:*",
     "@orpc/contract": "catalog:",
     "@orpc/json-schema": "catalog:",
     "@orpc/openapi": "catalog:",
     "@orpc/server": "catalog:",
     "@orpc/zod": "catalog:",
-    "@sofa/api": "workspace:*",
-    "@sofa/auth": "workspace:*",
-    "@sofa/config": "workspace:*",
-    "@sofa/core": "workspace:*",
-    "@sofa/db": "workspace:*",
-    "@sofa/logger": "workspace:*",
-    "@sofa/tmdb": "workspace:*",
     "croner": "10.0.2-dev.3",
     "hono": "4.13.13",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@sofa/tsconfig": "workspace:*",
+    "@mediarium/tsconfig": "workspace:*",
     "@types/bun": "catalog:",
     "typescript": "catalog:"
   }

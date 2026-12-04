@@ -1,5 +1,5 @@
 {
-  "name": "@sofa/i18n",
+  "name": "@mediarium/i18n",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -22,13 +22,13 @@
   "dependencies": {
     "@lingui/core": "catalog:",
     "@lingui/react": "catalog:",
-    "@sofa/api": "workspace:*"
+    "@mediarium/api": "workspace:*"
   },
   "devDependencies": {
     "@lingui/cli": "catalog:",
     "@lingui/conf": "catalog:",
     "@lingui/format-po": "catalog:",
-    "@sofa/tsconfig": "workspace:*",
+    "@mediarium/tsconfig": "workspace:*",
     "@types/bun": "catalog:",
     "react": "catalog:",
     "typescript": "catalog:",

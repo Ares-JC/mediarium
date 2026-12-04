@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from "vitest";
 
-import { clearAllTables, insertUser } from "@sofa/test/db";
+import { clearAllTables, insertUser } from "@mediarium/test/db";
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}T/;
 

@@ -1,5 +1,5 @@
 ---
-"@sofa/server": patch
+"@mediarium/server": patch
 ---
 
 commit: e5209f80fec06509cceaa0c1b0e54ff88d8ab72b

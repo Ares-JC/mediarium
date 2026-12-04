@@ -6,7 +6,7 @@ import {
   insertStatus,
   insertTitle,
   insertUser,
-} from "@sofa/test/db";
+} from "@mediarium/test/db";
 
 const { mockGetTvExternalIds } = vi.hoisted(() => ({
   mockGetTvExternalIds: vi.fn<() => Promise<{ tvdb_id: number | null; imdb_id: string | null }>>(
@@ -14,7 +14,7 @@ const { mockGetTvExternalIds } = vi.hoisted(() => ({
   ),
 }));
 
-vi.mock("@sofa/tmdb/client", () => ({
+vi.mock("@mediarium/tmdb/client", () => ({
   getTvExternalIds: mockGetTvExternalIds,
 }));
 

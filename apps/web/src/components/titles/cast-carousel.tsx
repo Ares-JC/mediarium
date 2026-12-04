@@ -5,7 +5,7 @@ import { Link } from "@tanstack/react-router";
 
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { thumbHashToUrl } from "@/lib/thumbhash";
-import type { CastMember } from "@sofa/api/schemas";
+import type { CastMember } from "@mediarium/api/schemas";
 
 function EpisodeCountLabel({ count }: { count: number }) {
   return (

@@ -6,8 +6,8 @@ import { createTanstackQueryUtils } from "@orpc/tanstack-query";
 import { QueryCache, QueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-import type { contract } from "@sofa/api/contract";
-import { i18n } from "@sofa/i18n";
+import type { contract } from "@mediarium/api/contract";
+import { i18n } from "@mediarium/i18n";
 
 export const queryClient = new QueryClient({
   defaultOptions: {

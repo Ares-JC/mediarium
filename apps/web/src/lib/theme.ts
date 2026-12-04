@@ -1,7 +1,7 @@
-import type { ColorPalette } from "@sofa/api/schemas";
-import { hexToRelativeLuminance } from "@sofa/api/utils";
+import type { ColorPalette } from "@mediarium/api/schemas";
+import { hexToRelativeLuminance } from "@mediarium/api/utils";
 
-export { hexToRelativeLuminance } from "@sofa/api/utils";
+export { hexToRelativeLuminance } from "@mediarium/api/utils";
 
 export function getThemeCssProperties(palette: ColorPalette | null): React.CSSProperties {
   const color = palette?.vibrant;

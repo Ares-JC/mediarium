@@ -1,7 +1,7 @@
 import AdmZip from "adm-zip";
 import { describe, expect, test } from "vitest";
 
-import { NormalizedImportSchema } from "@sofa/api/schemas";
+import { NormalizedImportSchema } from "@mediarium/api/schemas";
 
 import {
   assertZipWithinLimits,

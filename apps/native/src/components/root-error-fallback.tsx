@@ -4,7 +4,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { i18n } from "@sofa/i18n";
+import { i18n } from "@mediarium/i18n";
 
 /**
  * Rendered by the app-wide error boundary, outside every provider — so it uses

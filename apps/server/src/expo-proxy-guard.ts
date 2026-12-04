@@ -1,4 +1,4 @@
-import { getOidcDiscoveryURL, isOidcConfigured } from "@sofa/auth/config";
+import { getOidcDiscoveryURL, isOidcConfigured } from "@mediarium/auth/config";
 
 let cachedEndpoint: Promise<URL | null> | undefined;
 

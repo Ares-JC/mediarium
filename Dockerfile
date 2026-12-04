@@ -6,7 +6,7 @@ FROM base AS prepare
 WORKDIR /app
 RUN bun add -g turbo@^2
 COPY . .
-RUN turbo prune @sofa/web @sofa/server --docker
+RUN turbo prune @mediarium/web @mediarium/server --docker
 
 # --- Install dependencies (cached by package.json + lockfile only) ---
 FROM base AS deps
@@ -30,7 +30,7 @@ ENV NODE_ENV=production
 ENV APP_VERSION=${APP_VERSION}
 ENV GIT_COMMIT_SHA=${GIT_COMMIT_SHA}
 
-RUN bunx turbo run build --filter=@sofa/web --filter=@sofa/server
+RUN bunx turbo run build --filter=@mediarium/web --filter=@mediarium/server
 
 # --- Production runner ---
 FROM base AS runner

@@ -7,7 +7,7 @@ import {
   playbackProgress,
   userEpisodeWatches,
   userMovieWatches,
-} from "@sofa/db/schema";
+} from "@mediarium/db/schema";
 import {
   clearAllTables,
   insertIntegration,
@@ -16,7 +16,7 @@ import {
   insertTvShow,
   insertUser,
   testDb,
-} from "@sofa/test/db";
+} from "@mediarium/test/db";
 
 import {
   isAccountAllowed,
@@ -67,7 +67,7 @@ const { mockGetTvDetails } = vi.hoisted(() => ({
   })),
 }));
 
-vi.mock("@sofa/tmdb/client", () => ({
+vi.mock("@mediarium/tmdb/client", () => ({
   getTvDetails: mockGetTvDetails,
 }));
 
@@ -490,7 +490,7 @@ describe("processWebhook", () => {
   });
 
   test("logs a movie watch on successful resolution", async () => {
-    const { insertTitle } = await import("@sofa/test/db");
+    const { insertTitle } = await import("@mediarium/test/db");
     insertTitle({ id: "title-1", tmdbId: 27205, type: "movie", title: "Inception" });
     mockResolveMovieTmdbId.mockResolvedValue(27205);
     mockGetOrFetchTitleByTmdbId.mockResolvedValue({ id: "title-1" });
@@ -541,7 +541,7 @@ describe("processWebhook", () => {
     mockGetOrFetchTitleByTmdbId.mockResolvedValue({ id: "title-1" });
 
     // Seed a recent watch
-    const { insertTitle } = await import("@sofa/test/db");
+    const { insertTitle } = await import("@mediarium/test/db");
     insertTitle({ id: "title-1", tmdbId: 27205, type: "movie", title: "Inception" });
     insertMovieWatch(userId, "title-1");
 
@@ -829,7 +829,7 @@ describe("processWebhook with a username filter", () => {
   });
 
   test("logs watches from the matching user", async () => {
-    const { insertTitle } = await import("@sofa/test/db");
+    const { insertTitle } = await import("@mediarium/test/db");
     insertTitle({ id: "title-1", tmdbId: 27205, type: "movie", title: "Inception" });
     mockResolveMovieTmdbId.mockResolvedValue(27205);
     mockGetOrFetchTitleByTmdbId.mockResolvedValue({ id: "title-1" });
@@ -1015,7 +1015,7 @@ describe("playback progress", () => {
   test("saves progress and clears it when the item is scrobbled", async () => {
     insertUser("user-1");
     const integration = insertIntegration("user-1", "plex", "plex-token-3");
-    const { insertTitle } = await import("@sofa/test/db");
+    const { insertTitle } = await import("@mediarium/test/db");
     insertTitle({ id: "title-1", tmdbId: 27205, type: "movie", title: "Inception" });
     mockResolveMovieTmdbId.mockResolvedValue(27205);
     mockGetOrFetchTitleByTmdbId.mockResolvedValue({ id: "title-1" });

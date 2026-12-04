@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, test } from "vitest";
 
-import { titles } from "@sofa/db/schema";
-import { clearAllTables, eq, insertTitle, testDb } from "@sofa/test/db";
-import type { TmdbMovieDetails, TmdbTvDetails, TmdbVideo } from "@sofa/tmdb/client";
+import { titles } from "@mediarium/db/schema";
+import { clearAllTables, eq, insertTitle, testDb } from "@mediarium/test/db";
+import type { TmdbMovieDetails, TmdbTvDetails, TmdbVideo } from "@mediarium/tmdb/client";
 
 import {
   applyEpisodeGroup,

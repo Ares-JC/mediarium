@@ -1,16 +1,16 @@
 import { mkdir, rename, unlink } from "node:fs/promises";
 import path from "node:path";
 
-import { CACHE_DIR, TMDB_IMAGE_BASE_URL } from "@sofa/config";
+import { CACHE_DIR, TMDB_IMAGE_BASE_URL } from "@mediarium/config";
 import {
   getAvailabilityLogosForTitle,
   getCastProfilePathsForTitle,
   getEpisodeStillsForTitle,
   getSeasonPostersForTitle,
   getTitleWithPaths,
-} from "@sofa/db/queries/image-cache";
-import { createLogger } from "@sofa/logger";
-import { IMAGE_CATEGORY_SIZES, type ImageCategory, tmdbCdnImageUrl } from "@sofa/tmdb/image";
+} from "@mediarium/db/queries/image-cache";
+import { createLogger } from "@mediarium/logger";
+import { IMAGE_CATEGORY_SIZES, type ImageCategory, tmdbCdnImageUrl } from "@mediarium/tmdb/image";
 
 import { mapWithConcurrency } from "./concurrency";
 

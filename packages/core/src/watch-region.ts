@@ -1,6 +1,6 @@
-import { WATCH_REGION } from "@sofa/config";
-import { resetAvailabilityChecks } from "@sofa/db/queries/metadata";
-import { createLogger } from "@sofa/logger";
+import { WATCH_REGION } from "@mediarium/config";
+import { resetAvailabilityChecks } from "@mediarium/db/queries/metadata";
+import { createLogger } from "@mediarium/logger";
 
 import { getSetting, setSetting } from "./settings";
 

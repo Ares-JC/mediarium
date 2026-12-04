@@ -8,7 +8,7 @@ import {
   insertIntegration,
   regenerateIntegrationToken,
   updateIntegrationSettings,
-} from "@sofa/db/queries/integrations";
+} from "@mediarium/db/queries/integrations";
 
 const LIST_PROVIDERS = new Set(["sonarr", "radarr"]);
 

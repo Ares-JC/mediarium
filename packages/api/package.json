@@ -1,5 +1,5 @@
 {
-  "name": "@sofa/api",
+  "name": "@mediarium/api",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -22,7 +22,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@sofa/tsconfig": "workspace:*",
+    "@mediarium/tsconfig": "workspace:*",
     "typescript": "catalog:"
   }
 }

@@ -1,4 +1,4 @@
-import { createLogger } from "@sofa/logger";
+import { createLogger } from "@mediarium/logger";
 
 import { getSetting, setSetting } from "./settings";
 

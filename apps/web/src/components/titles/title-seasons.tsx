@@ -33,8 +33,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { commandPaletteOpenAtom, commandPaletteQueryAtom } from "@/lib/atoms/command-palette";
-import type { Season } from "@sofa/api/schemas";
-import { formatShortDate } from "@sofa/i18n/format";
+import type { Season } from "@mediarium/api/schemas";
+import { formatShortDate } from "@mediarium/i18n/format";
 
 import { LogWatchDialog } from "./log-watch-dialog";
 import { SeasonOrderDialog, useCanChangeSeasonOrder } from "./season-order-menu";

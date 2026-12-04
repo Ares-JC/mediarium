@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test } from "vitest";
 
-import { titles } from "@sofa/db/schema";
-import { clearAllTables, insertTitle, testDb } from "@sofa/test/db";
+import { titles } from "@mediarium/db/schema";
+import { clearAllTables, insertTitle, testDb } from "@mediarium/test/db";
 
 import { purgeMetadataCache } from "../src/cache";
 

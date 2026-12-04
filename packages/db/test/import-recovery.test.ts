@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from "vitest";
 
-import { clearAllTables, eq, insertUser, testDb } from "@sofa/test/db";
+import { clearAllTables, eq, insertUser, testDb } from "@mediarium/test/db";
 
 import { recoverStaleImportJobs } from "../src/queries/imports";
 import { importJobs } from "../src/schema";

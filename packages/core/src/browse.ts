@@ -1,9 +1,9 @@
 import { ORPCError } from "@orpc/server";
 import type { z } from "zod";
 
-import { AppErrorCode } from "@sofa/api/errors";
-import type { DiscoverInput } from "@sofa/api/schemas";
-import { getTitleById } from "@sofa/db/queries/title";
+import { AppErrorCode } from "@mediarium/api/errors";
+import type { DiscoverInput } from "@mediarium/api/schemas";
+import { getTitleById } from "@mediarium/db/queries/title";
 import {
   discover,
   findByExternalId,
@@ -17,9 +17,9 @@ import {
   searchMulti,
   searchPerson,
   searchTv,
-} from "@sofa/tmdb/client";
-import { isTmdbConfigured } from "@sofa/tmdb/config";
-import { tmdbCdnImageUrl, tmdbImageUrl } from "@sofa/tmdb/image";
+} from "@mediarium/tmdb/client";
+import { isTmdbConfigured } from "@mediarium/tmdb/config";
+import { tmdbCdnImageUrl, tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import { ensureBrowseTitlesExist } from "./metadata";
 import { ensureBrowsePersonsExist } from "./person";

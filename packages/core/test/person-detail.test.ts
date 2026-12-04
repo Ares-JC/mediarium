@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { personFilmography, persons } from "@sofa/db/schema";
-import { clearAllTables, eq, testDb } from "@sofa/test/db";
+import { personFilmography, persons } from "@mediarium/db/schema";
+import { clearAllTables, eq, testDb } from "@mediarium/test/db";
 
 const TINY_PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEUlEQVQImWP4z8DwH4QZYAwAR8oH+Xm0fdIAAAAASUVORK5CYII=",
@@ -47,7 +47,7 @@ const { mockGetPersonDetails, mockGetPersonCombinedCredits } = vi.hoisted(() => 
   mockGetPersonCombinedCredits: vi.fn<() => Promise<typeof defaultCombinedCredits>>(),
 }));
 
-vi.mock("@sofa/tmdb/client", () => ({
+vi.mock("@mediarium/tmdb/client", () => ({
   getPersonDetails: mockGetPersonDetails,
   getPersonCombinedCredits: mockGetPersonCombinedCredits,
 }));

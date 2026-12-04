@@ -5,8 +5,8 @@ import {
   ImportMovieSchema,
   ImportRatingSchema,
   ImportWatchlistItemSchema,
-} from "@sofa/api/schemas";
-import { createLogger } from "@sofa/logger";
+} from "@mediarium/api/schemas";
+import { createLogger } from "@mediarium/logger";
 
 const log = createLogger("imports");
 

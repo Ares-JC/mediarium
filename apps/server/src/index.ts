@@ -4,17 +4,17 @@ import { serveStatic } from "hono/bun";
 import { cors } from "hono/cors";
 import { secureHeaders } from "hono/secure-headers";
 
-import { CACHE_DIR } from "@sofa/config";
-import { createBackup, ensureBackupDir } from "@sofa/core/backup";
-import { recoverInterruptedCronRuns } from "@sofa/core/cron";
-import { ensureImageDirs, imageCacheEnabled } from "@sofa/core/image-cache";
-import { applyMetadataLanguage } from "@sofa/core/metadata-language";
-import { registerJobScheduleProvider } from "@sofa/core/system-health";
-import { closeDatabase, isDatabaseAccessBlocked } from "@sofa/db/client";
-import { hasPendingMigrations, runMigrations } from "@sofa/db/migrate";
-import { clearFinishedImportPayloads, recoverStaleImportJobs } from "@sofa/db/queries/imports";
-import { seedPlatforms } from "@sofa/db/seed-platforms";
-import { createLogger } from "@sofa/logger";
+import { CACHE_DIR } from "@mediarium/config";
+import { createBackup, ensureBackupDir } from "@mediarium/core/backup";
+import { recoverInterruptedCronRuns } from "@mediarium/core/cron";
+import { ensureImageDirs, imageCacheEnabled } from "@mediarium/core/image-cache";
+import { applyMetadataLanguage } from "@mediarium/core/metadata-language";
+import { registerJobScheduleProvider } from "@mediarium/core/system-health";
+import { closeDatabase, isDatabaseAccessBlocked } from "@mediarium/db/client";
+import { hasPendingMigrations, runMigrations } from "@mediarium/db/migrate";
+import { clearFinishedImportPayloads, recoverStaleImportJobs } from "@mediarium/db/queries/imports";
+import { seedPlatforms } from "@mediarium/db/seed-platforms";
+import { createLogger } from "@mediarium/logger";
 
 import { apiBodyLimit, UPLOAD_BODY_LIMIT } from "./body-limits";
 import { getJobSchedules, startJobs, stopJobs } from "./cron";

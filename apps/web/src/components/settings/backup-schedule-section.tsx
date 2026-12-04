@@ -18,8 +18,8 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { orpc } from "@/lib/orpc/client";
-import type { BackupFrequency } from "@sofa/api/schemas";
-import { formatDate, formatRelativeTime } from "@sofa/i18n/format";
+import type { BackupFrequency } from "@mediarium/api/schemas";
+import { formatDate, formatRelativeTime } from "@mediarium/i18n/format";
 
 const FREQUENCY_OPTIONS: { value: BackupFrequency; label: string }[] = [
   { value: "6h", label: "6h" },

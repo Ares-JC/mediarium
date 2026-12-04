@@ -1,5 +1,5 @@
 ---
-"@sofa/server": patch
+"@mediarium/server": patch
 ---
 
 Harden the server against malicious requests

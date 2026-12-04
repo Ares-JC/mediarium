@@ -51,8 +51,8 @@ import { getAuthErrorMessage, getErrorMessage } from "@/lib/error-messages";
 import { useAppForm } from "@/lib/form";
 import { formatFieldErrors } from "@/lib/form/fields";
 import { orpc } from "@/lib/orpc/client";
-import type { NormalizedImport } from "@sofa/api/schemas";
-import { formatDate } from "@sofa/i18n/format";
+import type { NormalizedImport } from "@mediarium/api/schemas";
+import { formatDate } from "@mediarium/i18n/format";
 
 export function AccountSection({
   user,

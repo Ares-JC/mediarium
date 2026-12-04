@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { clearAllTables, insertUser } from "@sofa/test/db";
+import { clearAllTables, insertUser } from "@mediarium/test/db";
 
 import { setSetting } from "../src/settings";
 import { isTelemetryEnabled, performTelemetryReport } from "../src/telemetry";

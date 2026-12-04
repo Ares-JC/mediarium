@@ -5,10 +5,10 @@ import { setCookieCache } from "better-auth/cookies";
 import { type BetterAuthOptions, betterAuth } from "better-auth/minimal";
 import { admin, genericOAuth, type UserWithRole } from "better-auth/plugins";
 
-import { claimInitialAdmin, isRegistrationOpen } from "@sofa/core/settings";
-import { db } from "@sofa/db/client";
-import * as schema from "@sofa/db/schema";
-import { createLogger } from "@sofa/logger";
+import { claimInitialAdmin, isRegistrationOpen } from "@mediarium/core/settings";
+import { db } from "@mediarium/db/client";
+import * as schema from "@mediarium/db/schema";
+import { createLogger } from "@mediarium/logger";
 
 import {
   CLIENT_IP_HEADER,

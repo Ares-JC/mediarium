@@ -24,5 +24,5 @@ export {
   getActiveImportJobForUser,
   insertImportJob,
   updateImportJobProgress,
-} from "@sofa/db/queries/imports";
+} from "@mediarium/db/queries/imports";
 export { type ExternalIds, resolveMovieTmdbId, resolveShowTmdbId } from "./resolve";

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { titleAvailability, titles } from "@sofa/db/schema";
+import { titleAvailability, titles } from "@mediarium/db/schema";
 import {
   clearAllTables,
   eq,
@@ -8,7 +8,7 @@ import {
   insertTitle,
   insertTitleAvailability,
   testDb,
-} from "@sofa/test/db";
+} from "@mediarium/test/db";
 
 const { getWatchProviders } = vi.hoisted(() => ({
   getWatchProviders: vi.fn<() => Promise<{ results: Record<string, unknown> }>>(async () => ({
@@ -16,7 +16,7 @@ const { getWatchProviders } = vi.hoisted(() => ({
   })),
 }));
 
-vi.mock("@sofa/tmdb/client", () => ({
+vi.mock("@mediarium/tmdb/client", () => ({
   getWatchProviders,
 }));
 

@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { clearFinishedImportPayloads } from "@sofa/db/queries/imports";
-import * as maintenance from "@sofa/db/queries/maintenance";
+import { clearFinishedImportPayloads } from "@mediarium/db/queries/imports";
+import * as maintenance from "@mediarium/db/queries/maintenance";
 import {
   importJobs,
   titles,
@@ -13,7 +13,7 @@ import {
   userMovieWatches,
   userRatings,
   userTitleStatus,
-} from "@sofa/db/schema";
+} from "@mediarium/db/schema";
 import {
   clearAllTables,
   eq,
@@ -24,8 +24,8 @@ import {
   insertUser,
   testClient,
   testDb,
-} from "@sofa/test/db";
-import * as tmdbClient from "@sofa/tmdb/client";
+} from "@mediarium/test/db";
+import * as tmdbClient from "@mediarium/tmdb/client";
 
 import type { NormalizedImport } from "../src/imports/parsers";
 import { processImportJob, readImportJob } from "../src/imports/processor";
