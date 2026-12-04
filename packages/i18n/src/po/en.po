@@ -4663,3 +4663,7 @@ msgstr ""
 #: apps/web/src/components/dashboard/top-ten-section.tsx
 msgid "Top 10 series today"
 msgstr ""
+
+#: apps/web/src/components/dashboard/continue-watching-card.tsx
+msgid "Hold to mark S{quickWatchSeason} E{quickWatchEpisode} as watched"
+msgstr ""

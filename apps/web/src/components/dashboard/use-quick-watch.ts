@@ -7,7 +7,7 @@ import { getErrorMessage } from "@/lib/error-messages";
 import { orpc } from "@/lib/orpc/client";
 import { invalidateTrackingQueries } from "@/lib/orpc/invalidate";
 
-/** Mark a single episode watched from a dashboard card, with toast + cache refresh. */
+/** Mark a single episode or movie watched from a dashboard card, with toast + cache refresh. */
 export function useQuickWatchEpisode() {
   const { t } = useLingui();
   const queryClient = useQueryClient();
@@ -32,7 +32,13 @@ export function useQuickWatchEpisode() {
     mutate({ scope: "episode", ids: [episodeId] });
   }
 
+  function watchMovie(titleId: string, movieTitle: string) {
+    if (isPending) return;
+    setLabel(movieTitle);
+    mutate({ scope: "movie", ids: [titleId] });
+  }
+
   const pendingId = isPending ? (variables?.ids?.[0] ?? null) : null;
 
-  return { watchEpisode, pendingId };
+  return { watchEpisode, watchMovie, pendingId };
 }

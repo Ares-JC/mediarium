@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { IconTrophy } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
+import { useId } from "react";
 
 import { RowHeading } from "@/components/explore/row-heading";
 import { TitleCard } from "@/components/title-card";
@@ -12,8 +13,8 @@ import { orpc } from "@/lib/orpc/client";
 const TOP_COUNT = 10;
 
 /**
- * Today's top 10 movies or series (TMDB trending), each poster with its big rank number in the
- * logo's violet-to-orange gradient behind it.
+ * Today's top 10 movies or series (TMDB trending). Each rank is a big outlined number, its edge
+ * in the logo's violet-to-orange gradient, laid half over the poster's lower-left corner.
  */
 export function TopTenSection({ type }: { type: "movie" | "tv" }) {
   const { t } = useLingui();
@@ -33,39 +34,98 @@ export function TopTenSection({ type }: { type: "movie" | "tv" }) {
         list="trending"
       />
       <ScrollArea scrollFade hideScrollbar className="-mx-6 sm:-mx-2">
-        <ol className="flex gap-1 px-6 py-2 sm:gap-2 sm:px-2">
-          {items.map((item, i) => (
-            <li
-              key={item.id}
-              className="animate-stagger-item flex shrink-0 items-end"
-              style={{ "--stagger-index": i } as React.CSSProperties}
-            >
-              <span
-                aria-hidden={true}
-                className="font-display relative z-0 -me-5 bg-gradient-to-b from-[#9B7BFF] to-[#FF8A3D] bg-clip-text pb-12 text-[6.5rem] leading-none font-extrabold tracking-tighter text-transparent select-none [-webkit-text-stroke:2px_var(--background)] sm:-me-6 sm:text-[8.5rem] lg:text-[9.5rem]"
+        <ol className="flex gap-3 px-6 py-2 sm:gap-4 sm:px-2">
+          {items.map((item, i) => {
+            const rank = i + 1;
+            const wide = rank >= 10;
+            return (
+              <li
+                key={item.id}
+                className={`animate-stagger-item relative shrink-0 ${
+                  // Room on the left for the half of the number outside the poster
+                  wide ? "ps-[4.25rem] sm:ps-20 lg:ps-[5.75rem]" : "ps-10 sm:ps-12 lg:ps-[3.25rem]"
+                }`}
+                style={{ "--stagger-index": i } as React.CSSProperties}
               >
-                {i + 1}
-              </span>
-              <div className="relative z-10 w-[130px] sm:w-[160px] lg:w-[180px]">
-                <span className="sr-only">#{i + 1} </span>
-                <TitleCard
-                  id={item.id}
-                  type={item.type}
-                  title={item.title}
-                  posterPath={item.posterPath}
-                  posterThumbHash={item.posterThumbHash}
-                  releaseDate={item.releaseDate ?? item.firstAirDate}
-                  voteAverage={item.voteAverage}
-                  isAnime={item.isAnime}
-                  userStatus={data?.userStatuses?.[item.id]}
-                  episodeProgress={data?.episodeProgress?.[item.id]}
-                />
-              </div>
-            </li>
-          ))}
+                <div className="w-[150px] sm:w-[180px] lg:w-[200px]">
+                  <span className="sr-only">#{rank} </span>
+                  <TitleCard
+                    id={item.id}
+                    type={item.type}
+                    title={item.title}
+                    posterPath={item.posterPath}
+                    posterThumbHash={item.posterThumbHash}
+                    releaseDate={item.releaseDate ?? item.firstAirDate}
+                    voteAverage={item.voteAverage}
+                    isAnime={item.isAnime}
+                    userStatus={data?.userStatuses?.[item.id]}
+                    episodeProgress={data?.episodeProgress?.[item.id]}
+                  />
+                </div>
+                <RankNumber rank={rank} />
+              </li>
+            );
+          })}
         </ol>
       </ScrollArea>
     </section>
+  );
+}
+
+/**
+ * The rank, drawn as an outline (gradient edge, see-through inside) so the poster still shows
+ * through it. Sits over the poster's bottom-left, above the card's caption.
+ */
+function RankNumber({ rank }: { rank: number }) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const gradientId = `rank-gradient-${uid}`;
+  const maskId = `rank-mask-${uid}`;
+  const wide = rank >= 10;
+  // Sora digits are ~0.62em wide; the box fits them with a little room for the stroke
+  const width = wide ? 150 : 84;
+  const text = {
+    x: 4,
+    y: 106,
+    fontFamily: "'Sora Variable', 'DM Sans Variable', sans-serif",
+    fontWeight: 800,
+    fontSize: 124,
+    letterSpacing: -8,
+  };
+  return (
+    <svg
+      aria-hidden={true}
+      viewBox={`0 0 ${width} 112`}
+      className="pointer-events-none absolute start-0 bottom-[4.5rem] z-20 h-[6.5rem] w-auto drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)] select-none sm:h-[7.75rem] lg:h-[8.5rem]"
+    >
+      <defs>
+        <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#B49BFF" />
+          <stop offset="0.55" stopColor="#8F6CFF" />
+          <stop offset="1" stopColor="#FF8A3D" />
+        </linearGradient>
+        {/* Hides the inner half of the stroke: the variable font's digits are built from
+            overlapping pieces, and stroking them would draw those seams too */}
+        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height="112">
+          <rect width={width} height="112" fill="white" />
+          <text {...text} fill="black">
+            {rank}
+          </text>
+        </mask>
+      </defs>
+      <text {...text} fill="rgba(13, 11, 20, 0.35)">
+        {rank}
+      </text>
+      <text
+        {...text}
+        fill="none"
+        stroke={`url(#${gradientId})`}
+        strokeWidth="7"
+        strokeLinejoin="round"
+        mask={`url(#${maskId})`}
+      >
+        {rank}
+      </text>
+    </svg>
   );
 }
 
@@ -78,7 +138,7 @@ function TopTenSkeleton() {
       </div>
       <div className="flex gap-6 overflow-hidden">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="w-[150px] shrink-0 sm:w-[190px]">
+          <div key={i} className="w-[150px] shrink-0 sm:w-[180px] lg:w-[200px]">
             <Skeleton className="aspect-[2/3] w-full rounded-xl" />
           </div>
         ))}

@@ -16,7 +16,7 @@ import { motion } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 
 import { BackButton } from "@/components/back-button";
-import { MediariumLogo } from "@/components/mediarium-logo";
+import { MediariumMark } from "@/components/mediarium-mark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -165,9 +165,10 @@ export function NavBar({
           )}
           <Link
             to="/dashboard"
-            className="text-foreground hover:text-primary shrink-0 transition-colors"
+            aria-label="Mediarium"
+            className="text-primary hover:text-highlight shrink-0 transition-colors"
           >
-            <MediariumLogo className="size-7" />
+            <MediariumMark className="size-7" />
           </Link>
           <nav
             ref={navRef}

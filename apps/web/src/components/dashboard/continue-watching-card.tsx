@@ -1,10 +1,9 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { IconCheck, IconPlayerPlay } from "@tabler/icons-react";
+import { IconPlayerPlay } from "@tabler/icons-react";
 import { Link } from "@tanstack/react-router";
 
-import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { HoldToConfirmButton } from "@/components/hold-to-confirm-button";
 import { thumbHashToUrl } from "@/lib/thumbhash";
 
 import { useQuickWatchEpisode } from "./use-quick-watch";
@@ -37,7 +36,7 @@ function minutesLeft(playback: { positionSeconds: number; durationSeconds: numbe
 
 export function ContinueWatchingCard({ item }: { item: ContinueWatchingItemProps }) {
   const { t } = useLingui();
-  const { watchEpisode, pendingId } = useQuickWatchEpisode();
+  const { watchEpisode, watchMovie, pendingId } = useQuickWatchEpisode();
   const stillUrl = item.nextEpisode?.stillPath ?? item.title.backdropPath ?? null;
   const playback = item.playback ?? null;
   const isMovie = item.titleType === "movie";
@@ -53,9 +52,12 @@ export function ContinueWatchingCard({ item }: { item: ContinueWatchingItemProps
   const nextEpisode = item.nextEpisode;
   const quickWatchSeason = nextEpisode?.seasonNumber;
   const quickWatchEpisode = nextEpisode?.episodeNumber;
+  // Hold-to-confirm, like the movie cards: a tap alone never marks anything
   const quickWatchLabel = nextEpisode
-    ? t`Mark S${quickWatchSeason} E${quickWatchEpisode} watched`
-    : null;
+    ? t`Hold to mark S${quickWatchSeason} E${quickWatchEpisode} as watched`
+    : isMovie
+      ? t`Hold to mark as watched`
+      : null;
 
   return (
     <div className="relative w-64 shrink-0 sm:w-72">
@@ -125,35 +127,26 @@ export function ContinueWatchingCard({ item }: { item: ContinueWatchingItemProps
         {progress > 0 && (
           <div className="bg-muted absolute right-0 bottom-0 left-0 h-0.5">
             <div
-              className="bg-primary h-full transition-[width]"
+              className="from-primary to-highlight h-full bg-gradient-to-r transition-[width]"
               style={{ width: `${progress}%` }}
             />
           </div>
         )}
       </Link>
-      {nextEpisode && quickWatchLabel && (
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <Button
-                variant="secondary"
-                size="icon"
-                aria-label={quickWatchLabel}
-                disabled={pendingId === nextEpisode.id}
-                className="absolute end-2 top-2 rounded-full bg-black/50 text-white backdrop-blur-sm hover:bg-black/70"
-                onClick={() =>
-                  watchEpisode(
-                    nextEpisode.id,
-                    `S${nextEpisode.seasonNumber} E${nextEpisode.episodeNumber}`,
-                  )
-                }
-              />
-            }
-          >
-            <IconCheck aria-hidden={true} />
-          </TooltipTrigger>
-          <TooltipContent side="bottom">{quickWatchLabel}</TooltipContent>
-        </Tooltip>
+      {quickWatchLabel && (nextEpisode || isMovie) && (
+        <HoldToConfirmButton
+          label={quickWatchLabel}
+          pending={pendingId === (nextEpisode?.id ?? item.title.id)}
+          onConfirm={() =>
+            nextEpisode
+              ? watchEpisode(
+                  nextEpisode.id,
+                  `S${nextEpisode.seasonNumber} E${nextEpisode.episodeNumber}`,
+                )
+              : watchMovie(item.title.id, item.title.title)
+          }
+          className="absolute end-2 top-2 size-9"
+        />
       )}
     </div>
   );

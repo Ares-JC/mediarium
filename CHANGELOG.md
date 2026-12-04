@@ -2,6 +2,28 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.2.1 — 2026-12-04
+
+Ajustes de diseño sobre la 1.2.
+
+### Qué cambia
+
+- **Logo de la barra superior:** ahora es la "M" de cinta de película en **un solo color** (morado; naranja al pasar el mouse), simple y fácil de reconocer, como lo era el sofá. El ícono a color se sigue usando en la pantalla de inicio del celular, la pestaña del navegador y la pantalla de entrada.
+- **Números del Top 10:** ahora van **encima del póster**, en la esquina de abajo a la izquierda, y son **solo el borde** (en degradado morado → naranja). Por dentro se ve el póster.
+- **Espacio del Top 10:** los pósteres quedan más juntos que antes (el número ya no ocupa un hueco entero) y tienen el mismo tamaño que los de las otras filas.
+- **Continuar viendo:** el ✓ ya no marca con un toque. Hay que **mantenerlo presionado** mientras se llena el círculo, igual que en las tarjetas de películas. Si sueltas antes, no pasa nada y te avisa "Mantén presionado hasta que se llene el círculo".
+- **Películas a medio ver** (como Street Fighter) ahora también tienen su ✓ en Continuar viendo.
+- La barra de progreso de Continuar viendo pasa de morado liso al **degradado morado → naranja**.
+
+### Detalles técnicos
+
+- `MediariumMark` (`components/mediarium-mark.tsx`): SVG de un color (`currentColor`) con las perforaciones de la película hechas con máscara.
+- `HoldToConfirmButton` (`components/hold-to-confirm-button.tsx`): el botón de mantener presionado (900 ms, anillo que se llena) sale de `title-card.tsx` como componente propio y lo usan las tarjetas de películas y Continuar viendo.
+- `useQuickWatchEpisode` suma `watchMovie` (marca una película por su ID).
+- Números del Top: texto SVG con borde de 7 px enmascarado por la propia cifra, así solo queda la mitad de afuera. Evita las costuras internas que tienen las cifras de la letra variable.
+- Texto nuevo traducido: "Mantén presionado para marcar T{n} E{n} como visto".
+- Versión 1.2.1.
+
 ## 1.2.0 — 2026-12-04
 
 Inicio más limpio, una página de perfil propia y el Top 10 con números grandes.
