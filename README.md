@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-8f6cff" /></a>
-  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-1.6.4-8f6cff" /></a>
+  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-1.7.0-8f6cff" /></a>
 </p>
 
 **Mediarium** is a self-hosted tracker for everything you watch: series, movies and anime, and later manga, books and video games. It runs on your own server (a NAS, for example), connects to Plex, Jellyfin, Sonarr and Radarr, and your data never leaves your home.
@@ -22,6 +22,7 @@ The app is available in English and Spanish, with **Latin American Spanish** fir
 - **Discover**: what's new and trending, with pills per content type (Movies, Shows, Anime; Books, Games, Comics and Manga coming soon): a Top 10 of released titles, new releases, most anticipated, and popular by genre
 - **Following**: your own stuff. Shows and anime you're watching with their next episode, upcoming episodes by day, movies to watch and upcoming releases from your list
 - Title pages with **Overview | Episodes** (opens right at your next episode) or **Overview | Saga** for movies in a saga
+- A full **Overview**: up next and your progress, cast and creators, gallery, videos, networks, keywords and IMDb/TMDB links
 - **Favorites** ❤️ and **Your year in Mediarium**: hours, series of the year, movies, genres, busiest month and streaks
 - A profile with a viewer level, day streaks and statistics
 

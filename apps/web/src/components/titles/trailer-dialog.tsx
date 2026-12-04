@@ -63,3 +63,36 @@ export function TrailerDialog({
     </Dialog>
   );
 }
+
+/** A YouTube video in a window, opened from outside (the Videos row of the Overview tab). */
+export function VideoDialog({
+  videoKey,
+  title,
+  onClose,
+}: {
+  videoKey: string | null;
+  title: string;
+  onClose: () => void;
+}) {
+  return (
+    <Dialog open={videoKey != null} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="overflow-hidden border-white/10 bg-black p-0 sm:max-w-5xl">
+        <DialogTitle className="sr-only">{title}</DialogTitle>
+        <div className="aspect-video w-full">
+          {videoKey && (
+            <Suspense>
+              <MediaThemeSutro style={{ width: "100%", height: "100%" } as React.CSSProperties}>
+                <YoutubeVideo
+                  slot="media"
+                  src={`https://www.youtube-nocookie.com/watch?v=${videoKey}`}
+                  playsInline
+                  crossOrigin="anonymous"
+                />
+              </MediaThemeSutro>
+            </Suspense>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

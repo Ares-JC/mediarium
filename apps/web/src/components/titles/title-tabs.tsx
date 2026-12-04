@@ -29,7 +29,8 @@ export function TitleTabs({
   tab?: TitleTab;
   onTabChange?: (tab: TitleTab) => void;
   anime: boolean;
-  overview: ReactNode;
+  /** The Overview tab; as a function it gets a way to switch tabs (e.g. "Up next" → Episodes). */
+  overview: ReactNode | ((openTab: (tab: TitleTab) => void) => ReactNode);
 }) {
   const { t } = useLingui();
   const { titleType, seasons } = useTitleContext();
@@ -42,7 +43,9 @@ export function TitleTabs({
   const second: TitleTab | null = hasEpisodes ? "episodes" : saga ? "saga" : null;
   const active: TitleTab = wanted && wanted === second ? wanted : "overview";
 
-  if (!second) return <div className="space-y-6">{overview}</div>;
+  const renderOverview = (openTab?: (tab: TitleTab) => void) =>
+    typeof overview === "function" ? overview(openTab ?? (() => {})) : overview;
+  if (!second) return <div className="space-y-6">{renderOverview()}</div>;
 
   const regular = seasons.filter(
     (season) => season.seasonNumber !== 0 && season.name !== OTHER_EPISODES,
@@ -111,7 +114,7 @@ export function TitleTabs({
       </div>
 
       <div role="tabpanel" className="space-y-6">
-        {active === "overview" && overview}
+        {active === "overview" && renderOverview(select)}
         {active === "episodes" && <TitleSeasons anime={anime} />}
         {active === "saga" && saga && <CollectionPanel state={saga} />}
       </div>

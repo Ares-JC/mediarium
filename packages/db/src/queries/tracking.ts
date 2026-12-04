@@ -302,10 +302,40 @@ export function getUserTitleInfo(userId: string, titleId: string) {
     .all()
     .map((w) => w.episodeId);
 
+  // When the user first and last watched it, and how many watches there are (movie watches, or
+  // episode watches for a show; rewatches count)
+  const [movieSpan] = db
+    .select({
+      first: sql<number | null>`min(${userMovieWatches.watchedAt})`,
+      last: sql<number | null>`max(${userMovieWatches.watchedAt})`,
+      count: sql<number>`count(*)`,
+    })
+    .from(userMovieWatches)
+    .where(and(eq(userMovieWatches.userId, userId), eq(userMovieWatches.titleId, titleId)))
+    .all();
+  const [episodeSpan] = db
+    .select({
+      first: sql<number | null>`min(${userEpisodeWatches.watchedAt})`,
+      last: sql<number | null>`max(${userEpisodeWatches.watchedAt})`,
+      count: sql<number>`count(*)`,
+    })
+    .from(userEpisodeWatches)
+    .innerJoin(episodes, eq(userEpisodeWatches.episodeId, episodes.id))
+    .innerJoin(seasons, eq(episodes.seasonId, seasons.id))
+    .where(and(eq(userEpisodeWatches.userId, userId), eq(seasons.titleId, titleId)))
+    .all();
+  const firsts = [movieSpan?.first, episodeSpan?.first].filter((v): v is number => v != null);
+  const lasts = [movieSpan?.last, episodeSpan?.last].filter((v): v is number => v != null);
+  // Timestamps are stored in seconds
+  const toIso = (seconds: number) => new Date(seconds * 1000).toISOString();
+
   return {
     status: statusRow?.status ?? null,
     rating: ratingRow?.ratingStars ?? null,
     favorite: favoriteRow != null,
+    firstWatchedAt: firsts.length > 0 ? toIso(Math.min(...firsts)) : null,
+    lastWatchedAt: lasts.length > 0 ? toIso(Math.max(...lasts)) : null,
+    watchCount: (movieSpan?.count ?? 0) + (episodeSpan?.count ?? 0),
     episodeWatches: watchedEpisodeIds,
   };
 }

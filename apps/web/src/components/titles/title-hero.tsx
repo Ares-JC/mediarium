@@ -24,11 +24,14 @@ export function TitleHero({
   title,
   trailerVideoKey,
   actions,
+  tagline,
   children,
 }: {
   title: ResolvedTitle;
   trailerVideoKey?: string | null;
   actions: ReactNode;
+  /** A line above the synopsis (the title's tagline). */
+  tagline?: ReactNode;
   children?: ReactNode;
 }) {
   const { t } = useLingui();
@@ -244,9 +247,10 @@ export function TitleHero({
             </div>
           </div>
 
-          {title.overview && (
-            <div className="order-2 md:order-none">
-              <ExpandableText text={title.overview} />
+          {(title.overview || tagline) && (
+            <div className="order-2 space-y-2 md:order-none">
+              {tagline}
+              {title.overview && <ExpandableText text={title.overview} />}
             </div>
           )}
 

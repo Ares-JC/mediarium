@@ -297,6 +297,25 @@ export const userRatings = sqliteTable(
   (table) => [uniqueIndex("userRatings_userId_titleId").on(table.userId, table.titleId)],
 );
 
+/**
+ * Extra details for a title's Overview tab (tagline, creators, networks, companies, keywords,
+ * pictures, videos), fetched from TMDB in one request the first time it's opened and kept for a
+ * while. Lists are stored as JSON text.
+ */
+export const titleExtras = sqliteTable("titleExtras", {
+  titleId: text("titleId")
+    .primaryKey()
+    .references(() => titles.id, { onDelete: "cascade" }),
+  tagline: text("tagline"),
+  creators: text("creators"),
+  networks: text("networks"),
+  companies: text("companies"),
+  keywords: text("keywords"),
+  images: text("images"),
+  videos: text("videos"),
+  fetchedAt: int("fetchedAt", { mode: "timestamp" }).notNull(),
+});
+
 /** Titles the user marked as favorite (the heart on a title page), shown on the profile. */
 export const userFavorites = sqliteTable(
   "userFavorites",

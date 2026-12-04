@@ -5147,3 +5147,139 @@ msgstr ""
 #: apps/web/src/components/discover/nav-kind-pill.tsx
 msgid "Content type: {0}"
 msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "{h} h {m} min"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "{m} min"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Up next for you"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Start here"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "You're all caught up"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "The next episode is coming. You'll see it here."
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "No new episodes announced yet."
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Next to air"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Latest episode"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "About {0} left to catch up"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "{0, plural, one {# episode out} other {# episodes out}}"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Started {0}"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "last watched {0}"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Season finale"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Season premiere"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "{days, plural, one {in # day} other {in # days}}"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Times watched"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "First time"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Created by"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Directed by"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Gallery"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Picture {0} of {1}"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Videos"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Teaser"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Clip"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Featurette"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Behind the scenes"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Video"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Networks and studios"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Studios"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "More on"
+msgstr ""
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Keywords"
+msgstr ""
+
+#: apps/web/src/routes/_app/keywords.$id.tsx
+msgid "Keyword"
+msgstr ""
+
+#: apps/web/src/routes/_app/keywords.$id.tsx
+msgid "No titles with this keyword yet."
+msgstr ""

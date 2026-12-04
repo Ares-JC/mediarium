@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="Licencia AGPL-3.0" src="https://img.shields.io/badge/licencia-AGPL--3.0-8f6cff" /></a>
-  <a href="CHANGELOG.md"><img alt="Versión" src="https://img.shields.io/badge/versión-1.6.4-8f6cff" /></a>
+  <a href="CHANGELOG.md"><img alt="Versión" src="https://img.shields.io/badge/versión-1.7.0-8f6cff" /></a>
 </p>
 
 **Mediarium** es un rastreador autoalojado para llevar la cuenta de todo lo que ves: series, películas y anime, y más adelante manga, libros y videojuegos. Corre en tu propio servidor (por ejemplo un NAS), se conecta a Plex, Jellyfin, Sonarr y Radarr, y tus datos no salen de tu casa.
@@ -22,6 +22,7 @@ Está pensado en **español latino** primero: títulos, géneros y servicios de 
 - **Descubrir**: lo nuevo y lo que es tendencia, con píldoras por tipo (Películas, Series, Anime; Libros, Juegos, Cómics y Manga muy pronto): Top 10 de lo ya estrenado, novedades, próximos estrenos más esperados y populares por género
 - **Siguiendo**: lo tuyo. Series y anime que estás viendo con su siguiente episodio, próximos episodios por día, películas por ver y próximos estrenos de tu lista
 - Ficha de cada título con **Resumen | Episodios** (se abre directo en el episodio que te toca) o **Resumen | Saga** para las películas de una saga
+- **Resumen** completo: el episodio que te toca y tu progreso, reparto y creadores, galería, videos, cadenas, palabras clave y enlaces a IMDb/TMDB
 - **Favoritos** ❤️ y **Tu año en Mediarium**: horas, serie del año, películas, géneros, mes con más horas y rachas
 - Perfil con nivel de espectador, rachas de días y estadísticas
 

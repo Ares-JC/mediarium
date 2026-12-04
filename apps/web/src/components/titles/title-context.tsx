@@ -37,6 +37,9 @@ export function useTitleUserInfo() {
     userStatus: data?.status ?? null,
     userRating: data?.rating ?? 0,
     isFavorite: data?.favorite ?? false,
+    firstWatchedAt: data?.firstWatchedAt ?? null,
+    lastWatchedAt: data?.lastWatchedAt ?? null,
+    watchCount: data?.watchCount ?? 0,
     episodeWatches: data?.episodeWatches ?? [],
   };
 }

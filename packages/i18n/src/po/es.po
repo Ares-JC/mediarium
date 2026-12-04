@@ -5147,3 +5147,139 @@ msgstr "Todavía no hay nada aquí."
 #: apps/web/src/components/discover/nav-kind-pill.tsx
 msgid "Content type: {0}"
 msgstr "Tipo de contenido: {0}"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "{h} h {m} min"
+msgstr "{h} h {m} min"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "{m} min"
+msgstr "{m} min"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Up next for you"
+msgstr "Te toca"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Start here"
+msgstr "Empieza aquí"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "You're all caught up"
+msgstr "Estás al día"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "The next episode is coming. You'll see it here."
+msgstr "Ya viene el próximo episodio. Lo verás aquí."
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "No new episodes announced yet."
+msgstr "Aún no hay episodios nuevos anunciados."
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Next to air"
+msgstr "Próximo estreno"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Latest episode"
+msgstr "Último episodio"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "About {0} left to catch up"
+msgstr "Te faltan unas {0} para ponerte al día"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "{0, plural, one {# episode out} other {# episodes out}}"
+msgstr "{0, plural, one {# episodio emitido} other {# episodios emitidos}}"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Started {0}"
+msgstr "Empezaste el {0}"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "last watched {0}"
+msgstr "último visto el {0}"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Season finale"
+msgstr "Final de temporada"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Season premiere"
+msgstr "Estreno de temporada"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "{days, plural, one {in # day} other {in # days}}"
+msgstr "{days, plural, one {en # día} other {en # días}}"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Times watched"
+msgstr "Veces vista"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "First time"
+msgstr "La primera vez"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Created by"
+msgstr "Creado por"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Directed by"
+msgstr "Dirigido por"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Gallery"
+msgstr "Galería"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Picture {0} of {1}"
+msgstr "Imagen {0} de {1}"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Videos"
+msgstr "Videos"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Teaser"
+msgstr "Avance"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Clip"
+msgstr "Clip"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Featurette"
+msgstr "Reportaje"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Behind the scenes"
+msgstr "Detrás de cámaras"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Video"
+msgstr "Video"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Networks and studios"
+msgstr "Cadenas y estudios"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Studios"
+msgstr "Estudios"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "More on"
+msgstr "Más en"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Keywords"
+msgstr "Palabras clave"
+
+#: apps/web/src/routes/_app/keywords.$id.tsx
+msgid "Keyword"
+msgstr "Palabra clave"
+
+#: apps/web/src/routes/_app/keywords.$id.tsx
+msgid "No titles with this keyword yet."
+msgstr "Todavía no hay títulos con esta palabra clave."

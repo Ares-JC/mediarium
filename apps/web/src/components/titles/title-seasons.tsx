@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { commandPaletteOpenAtom, commandPaletteQueryAtom } from "@/lib/atoms/command-palette";
+import { findNextEpisode } from "@/lib/next-episode";
 import type { Season } from "@mediarium/api/schemas";
 import { formatShortDate } from "@mediarium/i18n/format";
 
@@ -144,24 +145,10 @@ export function TitleSeasons({
   const [confirm, setConfirm] = useState<SeasonConfirm>(null);
   const showMenu = canChangeOrder || userStatus !== "completed";
 
-  /**
-   * The next episode to watch, in story order (specials and extras aside): the first unwatched
-   * one after the last episode watched, so an old gap doesn't send you back to season 1; with
-   * nothing watched yet, the first one. Only episodes that already aired count. Its season opens
-   * on its own.
-   */
+  /** The next episode to watch (see findNextEpisode); its season opens on its own. */
   const nextEpisode = useMemo(() => {
-    const today = new Date().toISOString().slice(0, 10);
-    const story = seasons
-      .filter((season) => season.seasonNumber !== 0 && season.name !== OTHER_EPISODES)
-      .flatMap((season) => season.episodes.map((ep) => ({ season, ep })));
-    let lastWatched = -1;
-    story.forEach(({ ep }, i) => {
-      if (watchedSet.has(ep.id)) lastWatched = i;
-    });
-    const next = story.slice(lastWatched + 1).find(({ ep }) => !watchedSet.has(ep.id));
-    if (!next || (next.ep.airDate && next.ep.airDate > today)) return null;
-    return { seasonId: next.season.id, episodeId: next.ep.id };
+    const next = findNextEpisode(seasons, watchedSet);
+    return next ? { seasonId: next.season.id, episodeId: next.episode.id } : null;
   }, [seasons, watchedSet]);
   const [highlightId, setHighlightId] = useState<string | null>(null);
   const autoOpened = useRef(false);

@@ -2,6 +2,38 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.0 — 2026-12-04
+
+**Resumen completo:** la pestaña Resumen de cada ficha ahora trae todo lo importante del título, en el celular y en la computadora.
+
+### Qué cambia
+
+- **Frase del título** en dorado, arriba de la sinopsis (por ejemplo "El mal ha tenido muchos nombres"), en español cuando existe.
+- **Dónde vas (series):**
+  - **Te toca:** el próximo episodio que te falta, con su imagen, código, duración y fecha. Al tocarlo se abre Episodios justo en ese episodio. Si no has empezado dice **Empieza aquí**, y si ya viste todo, **Estás al día**.
+  - **Próximo estreno** (con "en N días") o **Último episodio**, con etiquetas **Estreno de temporada** y **Final de temporada**.
+  - **Tu progreso:** episodios vistos de los emitidos, porcentaje, cuánto tiempo te falta para ponerte al día, y cuándo empezaste y cuándo viste el último.
+- **Películas:** cuándo la viste, cuántas veces y la primera vez.
+- **Reparto** y debajo **Creado por** (series) o **Dirigido por** (películas), con foto. Si esa persona ya está en Mediarium, al tocarla abre su página.
+- **Galería:** imágenes del título (primero las que no tienen texto). Al tocar una se abre en grande, con flechas (también con el teclado) y "3 / 16".
+- **Videos:** tráileres, avances, clips y detrás de cámaras. Se reproducen dentro de Mediarium.
+- **Recomendado** sigue igual.
+- **Detalles al final:**
+  - Cadenas y estudios con su logo (Prime Video, Amazon Studios, New Line Cinema…).
+  - Botones **IMDb** y **TMDB** para abrir el título allí.
+  - **Palabras clave** (#elfos, #magia…). Al tocar una se abre una página nueva con las películas o series que la tienen, las más populares primero, con un botón para cambiar entre Películas y Series.
+- **Ligero:** la frase, los creadores, cadenas, imágenes, videos y palabras clave se piden a TMDB en **una sola consulta**, la primera vez que abres el Resumen de un título, y se guardan 30 días. Lo de "dónde vas" sale de tus datos, sin consultas externas.
+
+### Detalles técnicos
+
+- Base de datos: tabla nueva `titleExtras` (frase y listas en JSON, con fecha), migración `20261204130000_title_extras`.
+- TMDB: `getTitleExtras` con `append_to_response=keywords,images,videos` e idiomas de imágenes y videos (`null`, idioma de la app, inglés).
+- Core: `title-extras.ts` (`mapTitleExtras` ordena y recorta; `getTitleExtras` usa la copia guardada si es reciente y, si TMDB falla, la anterior). `browse` acepta `keywordId` (`with_keywords`).
+- API: `titles.extras` (`GET /titles/{id}/extras`); `tracking.userInfo` suma `firstWatchedAt`, `lastWatchedAt` y `watchCount`; `discover.browse` suma `keywordId`.
+- Web: `TitleOverview` y `TitleTagline` (`components/titles/title-overview.tsx`), `lib/next-episode.ts` compartido con Episodios, `VideoDialog`, y la ruta `/keywords/$id`.
+- Pruebas nuevas: `title-extras.test.ts` y fechas de visto en `tracking.test.ts`.
+- Versión 1.7.0.
+
 ## 1.6.4 — 2026-12-04
 
 Siguiendo se ordena en secciones, sin botones grandes.

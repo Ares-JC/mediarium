@@ -416,8 +416,10 @@ export function buildDiscoverParams(
 ): Record<string, string> {
   const params: Record<string, string> = {
     sort_by: tmdbSortBy(input.type, input.sortBy),
-    "vote_count.gte": "50",
+    // A keyword's list is short already; a lower bar keeps lesser-known titles in it
+    "vote_count.gte": input.keywordId ? "10" : "50",
   };
+  if (input.keywordId) params.with_keywords = String(input.keywordId);
   const dateKey = input.type === "movie" ? "primary_release_date" : "first_air_date";
   if (input.anime) {
     // Anime = animation (16) made in Japanese, plus the chosen genre if any (both must match)

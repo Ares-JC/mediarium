@@ -56,6 +56,7 @@ import {
   SystemStatusOutput,
   TitleCollectionOutput,
   TitleDetailOutput,
+  TitleExtrasOutput,
   TitleRecommendationsOutput,
   TrendingOutput,
   TrendingTypeParam,
@@ -141,6 +142,20 @@ export const contract = {
       )
       .input(IdParam)
       .output(TitleCollectionOutput),
+    extras: oc
+      .meta(
+        openapi({
+          method: "GET",
+          path: "/titles/{id}/extras",
+          tags: ["Titles"],
+          summary: "Get a title's extra details",
+          description:
+            "Tagline, creators, networks, production companies, keywords, pictures and videos for the Overview tab. Fetched from TMDB once and kept for 30 days.",
+          successDescription: "Extra details (empty lists when unavailable)",
+        }),
+      )
+      .input(IdParam)
+      .output(TitleExtrasOutput),
     episodeOrders: oc
       .meta(
         openapi({

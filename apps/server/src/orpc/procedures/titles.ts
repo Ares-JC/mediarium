@@ -9,7 +9,9 @@ import {
   listEpisodeGroups,
   setEpisodeGroup,
 } from "@mediarium/core/metadata";
+import { getTitleExtras } from "@mediarium/core/title-extras";
 import { getDisplayStatusesByTitleIds } from "@mediarium/core/tracking";
+import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import { os } from "../context";
 import { admin, authed } from "../middleware";
@@ -39,6 +41,24 @@ export const similar = os.titles.similar.use(authed).handler(({ input, context }
 export const collection = os.titles.collection
   .use(authed)
   .handler(({ input, context }) => getTitleCollection(input.id, context.user.id));
+
+export const extras = os.titles.extras.use(authed).handler(async ({ input }) => {
+  const extras = await getTitleExtras(input.id);
+  return {
+    ...extras,
+    creators: extras.creators.map((p) => ({
+      ...p,
+      profilePath: tmdbImageUrl(p.profilePath, "profiles"),
+    })),
+    networks: extras.networks.map((n) => ({ ...n, logoPath: tmdbImageUrl(n.logoPath, "logos") })),
+    companies: extras.companies.map((c) => ({ ...c, logoPath: tmdbImageUrl(c.logoPath, "logos") })),
+    images: extras.images.map((img) => ({
+      url: tmdbImageUrl(img.path, "backdrops") ?? "",
+      width: img.width,
+      height: img.height,
+    })),
+  };
+});
 
 export const episodeOrders = os.titles.episodeOrders
   .use(authed)

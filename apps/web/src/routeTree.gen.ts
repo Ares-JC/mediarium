@@ -28,6 +28,7 @@ import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as AuthRegisterRouteImport } from './routes/_auth/register'
 import { Route as AppPeopleIdRouteImport } from './routes/_app/people.$id'
 import { Route as AppTitlesIdRouteImport } from './routes/_app/titles.$id'
+import { Route as AppKeywordsIdRouteImport } from './routes/_app/keywords.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -122,6 +123,11 @@ const AppTitlesIdRoute = AppTitlesIdRouteImport.update({
   path: '/titles/$id',
   getParentRoute: () => AppRoute,
 } as any)
+const AppKeywordsIdRoute = AppKeywordsIdRouteImport.update({
+  id: '/keywords/$id',
+  path: '/keywords/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -141,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/register': typeof AuthRegisterRoute
   '/people/$id': typeof AppPeopleIdRoute
   '/titles/$id': typeof AppTitlesIdRoute
+  '/keywords/$id': typeof AppKeywordsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -160,6 +167,7 @@ export interface FileRoutesByTo {
   '/register': typeof AuthRegisterRoute
   '/people/$id': typeof AppPeopleIdRoute
   '/titles/$id': typeof AppTitlesIdRoute
+  '/keywords/$id': typeof AppKeywordsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -182,6 +190,7 @@ export interface FileRoutesById {
   '/_auth/register': typeof AuthRegisterRoute
   '/_app/people/$id': typeof AppPeopleIdRoute
   '/_app/titles/$id': typeof AppTitlesIdRoute
+  '/_app/keywords/$id': typeof AppKeywordsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -203,6 +212,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/people/$id'
     | '/titles/$id'
+    | '/keywords/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -222,6 +232,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/people/$id'
     | '/titles/$id'
+    | '/keywords/$id'
   id:
     | '__root__'
     | '/'
@@ -243,6 +254,7 @@ export interface FileRouteTypes {
     | '/_auth/register'
     | '/_app/people/$id'
     | '/_app/titles/$id'
+    | '/_app/keywords/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -387,6 +399,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppTitlesIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/keywords/$id': {
+      id: '/_app/keywords/$id'
+      path: '/keywords/$id'
+      fullPath: '/keywords/$id'
+      preLoaderRoute: typeof AppKeywordsIdRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
@@ -404,6 +423,7 @@ interface AppRouteChildren {
   AppUpcomingRoute: typeof AppUpcomingRoute
   AppPeopleIdRoute: typeof AppPeopleIdRoute
   AppTitlesIdRoute: typeof AppTitlesIdRoute
+  AppKeywordsIdRoute: typeof AppKeywordsIdRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -420,6 +440,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppUpcomingRoute: AppUpcomingRoute,
   AppPeopleIdRoute: AppPeopleIdRoute,
   AppTitlesIdRoute: AppTitlesIdRoute,
+  AppKeywordsIdRoute: AppKeywordsIdRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

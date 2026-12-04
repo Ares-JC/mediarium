@@ -113,7 +113,9 @@ export function NavBar({
   const { t } = useLingui();
   const { pathname, search } = useLocation();
   const backTarget =
-    pathname.startsWith("/titles/") || pathname.startsWith("/people/")
+    pathname.startsWith("/titles/") ||
+    pathname.startsWith("/people/") ||
+    pathname.startsWith("/keywords/")
       ? "back"
       : pathname === "/explore" && (search as { list?: string }).list
         ? "explore"

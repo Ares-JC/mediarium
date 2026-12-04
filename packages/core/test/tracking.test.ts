@@ -10,6 +10,7 @@ import {
   and,
   clearAllTables,
   eq,
+  insertEpisodeWatch,
   insertTitle,
   insertTvShow,
   insertUser,
@@ -760,5 +761,20 @@ describe("getUserTitleInfo", () => {
     expect(info.status).toBeNull();
     expect(info.rating).toBeNull();
     expect(info.episodeWatches).toHaveLength(0);
+    expect(info.firstWatchedAt).toBeNull();
+    expect(info.lastWatchedAt).toBeNull();
+    expect(info.watchCount).toBe(0);
+  });
+
+  test("first and last watch dates and the number of watches", () => {
+    insertUser();
+    const { titleId, episodeIds } = insertTvShow("tv-1", 99999, 1, 3);
+    insertEpisodeWatch("user-1", episodeIds[0], new Date("2026-01-02T20:00:00Z"));
+    insertEpisodeWatch("user-1", episodeIds[1], new Date("2026-03-04T20:00:00Z"));
+
+    const info = getUserTitleInfo("user-1", titleId);
+    expect(info.firstWatchedAt).toBe("2026-01-02T20:00:00.000Z");
+    expect(info.lastWatchedAt).toBe("2026-03-04T20:00:00.000Z");
+    expect(info.watchCount).toBe(2);
   });
 });

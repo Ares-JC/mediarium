@@ -3,11 +3,10 @@ import type { AvailabilityOffer, CastMember, ResolvedTitle, Season } from "@medi
 
 import { TitleActions } from "./title-actions";
 import { TitleAvailability } from "./title-availability";
-import { TitleCast } from "./title-cast";
 import { TitleHero } from "./title-hero";
 import { TitleKeyboardShortcuts } from "./title-keyboard-shortcuts";
+import { TitleOverview, TitleTagline } from "./title-overview";
 import { TitleProvider } from "./title-provider";
-import { TitleRecommendations } from "./title-recommendations";
 import { type TitleTab, TitleTabs } from "./title-tabs";
 import { TitleTheme } from "./title-theme";
 
@@ -45,7 +44,12 @@ export function TitleDetailContent({
         titleName={title.title}
         seasons={seasons}
       >
-        <TitleHero title={title} trailerVideoKey={title.trailerVideoKey} actions={<TitleActions />}>
+        <TitleHero
+          title={title}
+          trailerVideoKey={title.trailerVideoKey}
+          actions={<TitleActions />}
+          tagline={<TitleTagline titleId={title.id} />}
+        >
           <TitleAvailability availability={availability} />
         </TitleHero>
 
@@ -53,12 +57,7 @@ export function TitleDetailContent({
           tab={tab}
           onTabChange={onTabChange}
           anime={isAnimeTitle(title)}
-          overview={
-            <>
-              <TitleCast cast={cast} titleType={title.type} />
-              <TitleRecommendations titleId={title.id} />
-            </>
-          }
+          overview={(openTab) => <TitleOverview title={title} cast={cast} openTab={openTab} />}
         />
 
         {shortcuts && <TitleKeyboardShortcuts />}

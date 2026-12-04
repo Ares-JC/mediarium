@@ -136,6 +136,7 @@ export const DiscoverInput = z
       .boolean()
       .optional()
       .describe("Only anime: Japanese animation (combined with genreId when given)"),
+    keywordId: z.number().int().optional().describe("TMDB keyword ID to filter by"),
   })
   .merge(PageParam)
   .meta({ description: "Genre-based discovery filters" });
@@ -734,6 +735,15 @@ export const UserInfoOutput = z
       .describe("User's display status, or null if not in library"),
     rating: z.number().nullable().describe("User's star rating (0-5), or null if unrated"),
     favorite: z.boolean().describe("Whether the user marked the title as a favorite"),
+    firstWatchedAt: z
+      .string()
+      .nullable()
+      .describe("First time the user watched the movie or an episode (ISO 8601)"),
+    lastWatchedAt: z
+      .string()
+      .nullable()
+      .describe("Last time the user watched the movie or an episode (ISO 8601)"),
+    watchCount: z.number().describe("Movie watches, or episode watches for a show"),
     episodeWatches: z.array(z.string()).describe("IDs of episodes the user has watched"),
   })
   .meta({
@@ -818,6 +828,34 @@ export const ProfileOverviewOutput = z
       .describe("Cover art for the profile: the most-watched series"),
   })
   .meta({ description: "The user's all-time watching summary for the profile page" });
+
+export const TitleExtrasOutput = z
+  .object({
+    tagline: z.string().nullable().describe("The title's tagline, in the metadata language"),
+    creators: z
+      .array(
+        z.object({
+          tmdbId: z.number(),
+          name: z.string(),
+          profilePath: z.string().nullable().describe("Profile photo URL"),
+        }),
+      )
+      .describe("Series creators (empty for movies)"),
+    networks: z
+      .array(z.object({ tmdbId: z.number(), name: z.string(), logoPath: z.string().nullable() }))
+      .describe("TV networks or streaming services that air the series"),
+    companies: z
+      .array(z.object({ tmdbId: z.number(), name: z.string(), logoPath: z.string().nullable() }))
+      .describe("Production companies"),
+    keywords: z.array(z.object({ id: z.number(), name: z.string() })).describe("TMDB keywords"),
+    images: z
+      .array(z.object({ url: z.string(), width: z.number(), height: z.number() }))
+      .describe("Backdrop pictures, text-free ones first"),
+    videos: z
+      .array(z.object({ key: z.string(), name: z.string(), type: z.string() }))
+      .describe("YouTube videos: trailers, teasers, clips"),
+  })
+  .meta({ description: "Extra details for a title's Overview tab" });
 
 export const FavoritesOutput = z
   .object({

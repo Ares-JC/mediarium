@@ -676,6 +676,67 @@ export async function getVideos(tmdbId: number, type: "movie" | "tv") {
   return data;
 }
 
+// ─── Title extras (Overview tab) ───────────────────────────────────
+
+/** What the Overview tab adds to a title, fetched together in one request. */
+export interface TmdbTitleExtras {
+  tagline?: string | null;
+  created_by?: { id: number; name?: string; profile_path?: string | null }[];
+  networks?: { id: number; name?: string; logo_path?: string | null }[];
+  production_companies?: { id: number; name?: string; logo_path?: string | null }[];
+  /** Movies: { keywords: [...] }; TV: { results: [...] }. */
+  keywords?: {
+    keywords?: { id: number; name: string }[];
+    results?: { id: number; name: string }[];
+  };
+  images?: {
+    backdrops?: {
+      file_path: string;
+      vote_average?: number;
+      iso_639_1?: string | null;
+      width?: number;
+      height?: number;
+    }[];
+  };
+  videos?: {
+    results?: {
+      key: string;
+      name?: string;
+      site?: string;
+      type?: string;
+      official?: boolean;
+      published_at?: string;
+      iso_639_1?: string;
+    }[];
+  };
+}
+
+/**
+ * Tagline, creators, networks, companies, keywords, pictures and videos of a title, in a single
+ * request (append_to_response). Pictures without text come first; videos in the app's language
+ * and in English.
+ */
+export async function getTitleExtras(tmdbId: number, type: "movie" | "tv") {
+  const lang = metadataLanguage.split("-")[0];
+  const query = {
+    append_to_response: "keywords,images,videos",
+    include_image_language: `null,${lang},en`,
+    include_video_language: lang === "en" ? "en" : `${lang},en`,
+  } as Record<string, unknown>;
+  if (type === "movie") {
+    const { data, error } = await client.GET("/3/movie/{movie_id}", {
+      params: { path: { movie_id: tmdbId }, query },
+    });
+    if (error) throw new Error(`TMDB API error: movie/${tmdbId} extras`);
+    return data as unknown as TmdbTitleExtras;
+  }
+  const { data, error } = await client.GET("/3/tv/{series_id}", {
+    params: { path: { series_id: tmdbId }, query },
+  });
+  if (error) throw new Error(`TMDB API error: tv/${tmdbId} extras`);
+  return data as unknown as TmdbTitleExtras;
+}
+
 // ─── Find by External ID ───────────────────────────────────────────
 
 export async function findByExternalId(externalId: string, source: "imdb_id" | "tvdb_id") {
