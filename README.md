@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-8f6cff" /></a>
-  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-1.7.4-8f6cff" /></a>
+  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-1.7.5-8f6cff" /></a>
 </p>
 
 **Mediarium** is a self-hosted tracker for everything you watch: series, movies and anime, and later manga, books and video games. It runs on your own server (a NAS, for example), connects to Plex, Jellyfin, Sonarr and Radarr, and your data never leaves your home.

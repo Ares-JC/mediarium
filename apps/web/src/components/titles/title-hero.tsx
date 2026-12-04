@@ -100,7 +100,7 @@ export function TitleHero({
           }
           onMouseMove={trailerPlaying ? showControls : undefined}
           className={`group/backdrop relative -mt-6 mr-[calc(-50vw+50%)] ml-[calc(-50vw+50%)] overflow-hidden transition-[height] duration-700 ease-out ${
-            cinema ? "h-[28rem] md:h-[42rem]" : "h-80 md:h-[28rem]"
+            cinema ? "h-[26rem] md:h-[38rem]" : "h-80 md:h-[28rem]"
           } ${trailerPlaying ? "cursor-pointer" : ""}`}
           style={
             title.backdropThumbHash
@@ -171,6 +171,7 @@ export function TitleHero({
               muted={muted}
               onToggleMuted={() => setMuted((m) => !m)}
               visible={controlsShown || !cinema}
+              cinema={cinema}
             />
           )}
         </div>
@@ -183,9 +184,12 @@ export function TitleHero({
           buttons, then the synopsis (like the mobile app). Desktop: poster on the left, details
           on the right. */}
       <div
-        className={`flex flex-col gap-5 transition-opacity duration-700 md:flex-row md:gap-8 ${
-          title.backdropPath ? "relative z-10 -mt-36 md:-mt-48" : ""
-        } ${cinema ? "opacity-60" : ""}`}
+        className={`flex flex-col gap-5 transition-[margin] duration-700 ease-out md:flex-row md:gap-8 ${
+          // Cinema mode: the details move below the video, which is then seen whole
+          title.backdropPath
+            ? `relative z-10 ${cinema ? "mt-4 md:mt-6" : "-mt-36 md:-mt-48"}`
+            : ""
+        }`}
       >
         <div className="flex items-end gap-4 md:block md:shrink-0 md:self-start">
           {title.posterPath && (

@@ -2,6 +2,22 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.5 — 2026-12-04
+
+Modo cine más limpio.
+
+### Qué cambia
+
+- **Modo cine sin atenuar:** al tocar el tráiler, el póster y los datos ya no se vuelven transparentes. Ahora **bajan juntos hasta debajo del video**, con una animación suave, y el tráiler se ve entero, sin nada encima. Otro toque los sube de nuevo.
+- **Botón de sonido más abajo:** queda en la esquina de abajo a la derecha del video (en modo cine, pegado al borde inferior).
+- **Sin franja negra arriba:** muchos tráileres vienen en formato de cine, con barras negras dentro del propio video. Ahora el video se acerca un poco para recortarlas, y la imagen llega hasta la barra de arriba, en la computadora y en el celular.
+
+### Detalles técnicos
+
+- `TitleHero`: en modo cine el bloque de datos pasa de `-mt-36/-mt-48` a `mt-4/mt-6` (transición de `margin`), sin cambiar su opacidad; alto del video 26/38 rem.
+- `TrailerControls` acepta `cinema` para colocar el sonido; `BackdropTrailer` con `scale-[1.34]`.
+- Versión 1.7.5.
+
 ## 1.7.4 — 2026-12-04
 
 El tráiler de fondo ahora se controla como en las apps de streaming.

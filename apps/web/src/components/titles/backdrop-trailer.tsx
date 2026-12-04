@@ -146,7 +146,9 @@ export function BackdropTrailer({
         playing ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div className="absolute top-1/2 left-1/2 h-[max(56.25cqw,100cqh)] w-[max(100cqw,177.78cqh)] -translate-x-1/2 -translate-y-1/2 scale-110">
+      {/* Zoomed in a bit: most trailers are widescreen with black bars baked into the video,
+          and this crops them away so the picture reaches the top bar */}
+      <div className="absolute top-1/2 left-1/2 h-[max(56.25cqw,100cqh)] w-[max(100cqw,177.78cqh)] -translate-x-1/2 -translate-y-1/2 scale-[1.34]">
         <Suspense>
           <YoutubeVideo
             src={`https://www.youtube-nocookie.com/watch?v=${videoKey}`}
@@ -176,12 +178,15 @@ export function TrailerControls({
   muted,
   onToggleMuted,
   visible,
+  cinema = false,
 }: {
   title: ResolvedTitle;
   videoKey: string;
   muted: boolean;
   onToggleMuted: () => void;
   visible: boolean;
+  /** Cinema mode: nothing covers the video, so the sound button sits at its bottom corner. */
+  cinema?: boolean;
 }) {
   const { t } = useLingui();
   const { isFavorite } = useTitleUserInfo();
@@ -272,7 +277,9 @@ export function TrailerControls({
         }}
         aria-pressed={!muted}
         aria-label={muted ? t`Turn sound on` : t`Turn sound off`}
-        className={`${round} pointer-events-auto absolute end-4 bottom-40 md:end-6 md:bottom-56`}
+        className={`${round} pointer-events-auto absolute end-4 transition-[bottom] duration-700 md:end-6 ${
+          cinema ? "bottom-6" : "bottom-40 md:bottom-32"
+        }`}
       >
         {muted ? (
           <IconVolumeOff aria-hidden={true} className="size-5" />
