@@ -17,7 +17,7 @@ import { splitTitle } from "@/lib/split-title";
 import { thumbHashToUrl } from "@/lib/thumbhash";
 import type { ColorPalette, ResolvedTitle } from "@mediarium/api/schemas";
 
-import { BackdropTrailer } from "./backdrop-trailer";
+import { BackdropTrailer, TrailerControls } from "./backdrop-trailer";
 import { GenreCollapse } from "./genre-collapse";
 import { TrailerDialog } from "./trailer-dialog";
 
@@ -45,8 +45,26 @@ export function TitleHero({
   const dateStr = title.releaseDate ?? title.firstAirDate;
   const year = dateStr?.slice(0, 4);
   const palette = title.colorPalette;
-  // While the background trailer plays, hovering it fades the details so it can be seen whole
+  // Background trailer: playing, sound, and "cinema" mode (a click on it makes it taller and
+  // brighter, pushing the details down; another click brings them back)
   const [trailerPlaying, setTrailerPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
+  const [cinema, setCinema] = useState(false);
+  const [controlsShown, setControlsShown] = useState(false);
+  const hideTimer = useRef<number | null>(null);
+  const showControls = () => {
+    setControlsShown(true);
+    if (hideTimer.current) window.clearTimeout(hideTimer.current);
+    // The buttons fade after a moment, leaving the trailer clean
+    hideTimer.current = window.setTimeout(() => setControlsShown(false), 2500);
+  };
+  useEffect(() => () => {
+    if (hideTimer.current) window.clearTimeout(hideTimer.current);
+  }, []);
+  useEffect(() => {
+    if (!trailerPlaying) setCinema(false);
+  }, [trailerPlaying]);
+  const dim = cinema ? "opacity-25" : "opacity-100";
 
   // Computers: the poster grows to the height of the details, so its top lines up with the
   // title and its bottom with the tab buttons (only re-measured when the details change size)
@@ -72,7 +90,18 @@ export function TitleHero({
       {/* Backdrop hero */}
       {title.backdropPath && (
         <div
-          className="peer/backdrop relative -mt-6 mr-[calc(-50vw+50%)] ml-[calc(-50vw+50%)] h-80 overflow-hidden md:h-[28rem]"
+          onClick={
+            trailerPlaying
+              ? () => {
+                  setCinema((c) => !c);
+                  showControls();
+                }
+              : undefined
+          }
+          onMouseMove={trailerPlaying ? showControls : undefined}
+          className={`group/backdrop relative -mt-6 mr-[calc(-50vw+50%)] ml-[calc(-50vw+50%)] overflow-hidden transition-[height] duration-700 ease-out ${
+            cinema ? "h-[28rem] md:h-[42rem]" : "h-80 md:h-[28rem]"
+          } ${trailerPlaying ? "cursor-pointer" : ""}`}
           style={
             title.backdropThumbHash
               ? {
@@ -90,12 +119,23 @@ export function TitleHero({
             className="absolute inset-0 h-full w-full object-cover"
           />
           {trailerVideoKey && (
-            <BackdropTrailer videoKey={trailerVideoKey} onPlayingChange={setTrailerPlaying} />
+            <BackdropTrailer
+              videoKey={trailerVideoKey}
+              muted={muted}
+              onPlayingChange={setTrailerPlaying}
+            />
           )}
-          <div className="from-background via-background/70 to-background/30 absolute inset-0 bg-gradient-to-t" />
-          <div className="from-background/90 via-background/40 absolute inset-0 bg-gradient-to-r to-transparent" />
+          {/* Shades over the picture; lighter in cinema mode so the trailer shows in full color.
+              A long soft fade at the bottom blends it into the page (no hard edge). */}
+          <div
+            className={`from-background via-background/70 to-background/30 absolute inset-0 bg-gradient-to-t transition-opacity duration-700 ${dim}`}
+          />
+          <div className="from-background via-background/40 absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t to-transparent" />
+          <div
+            className={`from-background/90 via-background/40 absolute inset-0 bg-gradient-to-r to-transparent transition-opacity duration-700 ${dim}`}
+          />
           <div className="from-background/50 absolute inset-0 bg-gradient-to-b via-transparent to-transparent" />
-          <div className="bg-background/15 absolute inset-0" />
+          <div className={`bg-background/15 absolute inset-0 transition-opacity duration-700 ${dim}`} />
           {palette?.darkMuted && (
             <div
               className="absolute inset-0 opacity-40 mix-blend-multiply"
@@ -118,10 +158,20 @@ export function TitleHero({
               backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
             }}
           />
-          {trailerVideoKey && (
+          {/* While the trailer plays by itself, the play button steps aside for its controls */}
+          {trailerVideoKey && !trailerPlaying && (
             <div className="absolute inset-0 z-10 flex items-center justify-center md:mb-28">
               <TrailerDialog videoKey={trailerVideoKey} variant="backdrop" />
             </div>
+          )}
+          {trailerVideoKey && trailerPlaying && (
+            <TrailerControls
+              title={title}
+              videoKey={trailerVideoKey}
+              muted={muted}
+              onToggleMuted={() => setMuted((m) => !m)}
+              visible={controlsShown || !cinema}
+            />
           )}
         </div>
       )}
@@ -133,9 +183,9 @@ export function TitleHero({
           buttons, then the synopsis (like the mobile app). Desktop: poster on the left, details
           on the right. */}
       <div
-        className={`flex flex-col gap-5 transition-opacity duration-500 md:flex-row md:gap-8 ${
+        className={`flex flex-col gap-5 transition-opacity duration-700 md:flex-row md:gap-8 ${
           title.backdropPath ? "relative z-10 -mt-36 md:-mt-48" : ""
-        } ${trailerPlaying ? "md:peer-hover/backdrop:opacity-15" : ""}`}
+        } ${cinema ? "opacity-60" : ""}`}
       >
         <div className="flex items-end gap-4 md:block md:shrink-0 md:self-start">
           {title.posterPath && (

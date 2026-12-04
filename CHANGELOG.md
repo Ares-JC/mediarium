@@ -2,6 +2,28 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.4 — 2026-12-04
+
+El tráiler de fondo ahora se controla como en las apps de streaming.
+
+### Qué cambia
+
+- **Botones sobre el tráiler** mientras se reproduce:
+  - Arriba a la derecha: **❤️ favorito** y **⋯ más opciones**, con **Compartir** (o copiar el enlace), **Ver tráiler con sonido** (en grande) y **Abrir en TMDB**.
+  - Abajo a la derecha: **sonido**, para activarlo o silenciarlo.
+  - El botón ▶ del centro se quita mientras el tráiler se reproduce solo.
+- **Modo cine:** al tocar o hacer clic en el tráiler, se agranda y se ve con más color (se aclaran las sombras). El título, el póster y los datos bajan y se atenúan. Los botones aparecen y a los 2–3 segundos se desvanecen para ver el tráiler limpio; vuelven al mover el mouse. Otro clic lo deja como estaba.
+- **Sin franja negra:** el tráiler se funde con la página con un degradado largo y suave, sin un borde marcado entre el video y el póster.
+- **Celular:** el tráiler también se reproduce en el celular, pero **solo si el navegador confirma que estás en wifi** (Chrome en Android). En el iPhone no se puede confirmar, así que ahí no se reproduce. La barra de arriba del teléfono (hora, señal, batería) nunca queda encima del video: el tráiler empieza debajo de la barra de Mediarium.
+- Se mantiene: nunca con datos móviles ni con "ahorro de datos", y se apaga en Ajustes → Tráiler de fondo.
+
+### Detalles técnicos
+
+- `TrailerControls` (en `backdrop-trailer.tsx`): favorito (`useTitleActions`), menú (`DropdownMenu`, `navigator.share`/portapapeles, `VideoDialog`) y sonido; `BackdropTrailer` acepta `muted`.
+- `TitleHero`: modo cine (alto 28→42 rem en computadora, 20→28 rem en celular, sombras al 25 %, transición de 700 ms), botones que se ocultan a los 2,5 s, degradado inferior fijo.
+- `canPlayBackdropTrailer`: en celulares solo con `connection.type === "wifi"`.
+- Versión 1.7.4.
+
 ## 1.7.3 — 2026-12-04
 
 La ficha se ve más de cine: tráiler de fondo, póster a la medida y los botones en la barra de arriba.

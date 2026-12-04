@@ -5323,3 +5323,27 @@ msgstr "Tráiler de fondo"
 #: apps/web/src/components/settings/backdrop-trailer-section.tsx
 msgid "Plays the trailer without sound behind a title's header. Only on computers connected to Wi-Fi or cable, never on mobile data or with data saver on. This browser only."
 msgstr "Reproduce el tráiler sin sonido detrás de la cabecera de cada título. Solo en computadoras conectadas por wifi o cable, nunca con datos móviles ni con el ahorro de datos activado. Solo en este navegador."
+
+#: apps/web/src/components/titles/backdrop-trailer.tsx
+msgid "Link copied"
+msgstr "Enlace copiado"
+
+#: apps/web/src/components/titles/backdrop-trailer.tsx
+msgid "Share"
+msgstr "Compartir"
+
+#: apps/web/src/components/titles/backdrop-trailer.tsx
+msgid "Watch trailer with sound"
+msgstr "Ver tráiler con sonido"
+
+#: apps/web/src/components/titles/backdrop-trailer.tsx
+msgid "Open in TMDB"
+msgstr "Abrir en TMDB"
+
+#: apps/web/src/components/titles/backdrop-trailer.tsx
+msgid "Turn sound on"
+msgstr "Activar sonido"
+
+#: apps/web/src/components/titles/backdrop-trailer.tsx
+msgid "Turn sound off"
+msgstr "Silenciar"

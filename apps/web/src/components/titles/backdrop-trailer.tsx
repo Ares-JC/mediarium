@@ -1,7 +1,30 @@
+import { useLingui } from "@lingui/react/macro";
+import {
+  IconDots,
+  IconExternalLink,
+  IconHeart,
+  IconHeartFilled,
+  IconPlayerPlay,
+  IconShare,
+  IconVolume,
+  IconVolumeOff,
+} from "@tabler/icons-react";
 import { useAtomValue } from "jotai";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { backdropTrailerAtom } from "@/lib/atoms/backdrop-trailer";
+import type { ResolvedTitle } from "@mediarium/api/schemas";
+
+import { useTitleUserInfo } from "./title-context";
+import { VideoDialog } from "./trailer-dialog";
+import { useTitleActions } from "./use-title-actions";
 
 const YoutubeVideo = lazy(() => import("youtube-video-element/react"));
 
@@ -11,19 +34,21 @@ const START_DELAY_MS = 2500;
 type NetworkInfo = { type?: string; effectiveType?: string; saveData?: boolean };
 
 /**
- * Whether a silent background trailer may play here: computers only (a mouse and a wide screen),
- * never with "data saver" on or on mobile data. When the browser says what network it's on, it
- * has to be Wi-Fi or cable; browsers that don't say (Safari, Firefox) count as a computer at home.
+ * Whether a silent background trailer may play here. Never with "data saver" on, on mobile data
+ * or with reduced motion. Computers (a mouse and a wide screen) play it unless the browser says
+ * it's not on Wi-Fi or cable; browsers that don't say (Safari, Firefox) count as a computer at
+ * home. Phones only when the browser confirms Wi-Fi (Chrome on Android); an iPhone can't tell, so
+ * it never plays there.
  */
 export function canPlayBackdropTrailer(): boolean {
   if (typeof window === "undefined") return false;
-  if (!window.matchMedia("(min-width: 768px) and (pointer: fine)").matches) return false;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   const connection = (navigator as Navigator & { connection?: NetworkInfo }).connection;
   if (connection?.saveData) return false;
-  if (connection?.type && !["wifi", "ethernet"].includes(connection.type)) return false;
   if (connection?.effectiveType && connection.effectiveType !== "4g") return false;
-  return true;
+  const computer = window.matchMedia("(min-width: 768px) and (pointer: fine)").matches;
+  if (computer) return !connection?.type || ["wifi", "ethernet"].includes(connection.type);
+  return connection?.type === "wifi";
 }
 
 /**
@@ -32,17 +57,31 @@ export function canPlayBackdropTrailer(): boolean {
  * off screen or the tab is hidden, and can be turned off in Settings. The video streams from
  * YouTube to the browser: the server isn't involved.
  */
+type VideoElement = HTMLElement & {
+  play?: () => Promise<void>;
+  pause?: () => void;
+  muted?: boolean;
+};
+
 export function BackdropTrailer({
   videoKey,
+  muted = true,
   onPlayingChange,
 }: {
   videoKey: string;
+  /** Sound off (default) or on, from the sound button. */
+  muted?: boolean;
   onPlayingChange?: (playing: boolean) => void;
 }) {
   const enabled = useAtomValue(backdropTrailerAtom);
   const [mounted, setMounted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<VideoElement | null>(null);
+
+  useEffect(() => {
+    if (videoRef.current) videoRef.current.muted = muted;
+  }, [muted, playing]);
 
   // Start after a short wait, only where it's allowed
   useEffect(() => {
@@ -59,7 +98,7 @@ export function BackdropTrailer({
   useEffect(() => {
     const box = boxRef.current;
     if (!mounted || !box) return;
-    let video: (HTMLElement & { play?: () => Promise<void>; pause?: () => void }) | null = null;
+    let video: VideoElement | null = null;
     let onScreen = true;
     const sync = () => {
       if (!video) return;
@@ -72,6 +111,7 @@ export function BackdropTrailer({
     const find = window.setInterval(() => {
       video = box.querySelector("youtube-video");
       if (!video) return;
+      videoRef.current = video;
       window.clearInterval(find);
       video.addEventListener("playing", onPlaying);
       video.addEventListener("pause", onStopped);
@@ -121,6 +161,132 @@ export function BackdropTrailer({
           />
         </Suspense>
       </div>
+    </div>
+  );
+}
+
+/**
+ * Buttons over the playing trailer: heart and "more" at the top right, sound at the bottom
+ * right. They fade out in cinema mode after a moment (the trailer stays clean) and come back when
+ * the mouse moves.
+ */
+export function TrailerControls({
+  title,
+  videoKey,
+  muted,
+  onToggleMuted,
+  visible,
+}: {
+  title: ResolvedTitle;
+  videoKey: string;
+  muted: boolean;
+  onToggleMuted: () => void;
+  visible: boolean;
+}) {
+  const { t } = useLingui();
+  const { isFavorite } = useTitleUserInfo();
+  const { handleFavorite } = useTitleActions();
+  const [fullTrailer, setFullTrailer] = useState(false);
+
+  async function share() {
+    const url = window.location.href.split("?")[0] ?? window.location.href;
+    try {
+      if (navigator.share) await navigator.share({ title: title.title, url });
+      else {
+        await navigator.clipboard.writeText(url);
+        toast.success(t`Link copied`);
+      }
+    } catch {
+      // Closing the share sheet isn't an error
+    }
+  }
+
+  const round =
+    "flex size-11 items-center justify-center rounded-full bg-black/45 text-white ring-1 ring-white/15 backdrop-blur-md transition-colors hover:bg-black/65";
+  // Clicks on the buttons shouldn't also switch cinema mode
+  const stop = (e: React.SyntheticEvent) => e.stopPropagation();
+
+  return (
+    <div
+      className={`pointer-events-none absolute inset-0 z-20 transition-opacity duration-500 ${
+        visible ? "opacity-100" : "opacity-0"
+      }`}
+    >
+      <div
+        className="pointer-events-auto absolute end-4 top-4 flex gap-2.5 md:end-6 md:top-5"
+        onClick={stop}
+        onKeyDown={stop}
+      >
+        <button
+          type="button"
+          onClick={handleFavorite}
+          aria-pressed={isFavorite}
+          aria-label={isFavorite ? t`Remove from favorites` : t`Add to favorites`}
+          className={round}
+        >
+          {isFavorite ? (
+            <IconHeartFilled aria-hidden={true} className="size-5 text-rose-400" />
+          ) : (
+            <IconHeart aria-hidden={true} className="size-5" />
+          )}
+        </button>
+        <DropdownMenu modal={false}>
+          <DropdownMenuTrigger
+            render={<button type="button" aria-label={t`More options`} className={round} />}
+          >
+            <IconDots aria-hidden={true} className="size-5" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" sideOffset={8} className="w-60 p-1.5">
+            <DropdownMenuItem onClick={share} className="flex h-11 items-center gap-3 px-3">
+              <IconShare aria-hidden={true} className="text-primary size-4.5" />
+              {t`Share`}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => setFullTrailer(true)}
+              className="flex h-11 items-center gap-3 px-3"
+            >
+              <IconPlayerPlay aria-hidden={true} className="text-primary size-4.5" />
+              {t`Watch trailer with sound`}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() =>
+                window.open(
+                  `https://www.themoviedb.org/${title.type}/${title.tmdbId}`,
+                  "_blank",
+                  "noopener",
+                )
+              }
+              className="flex h-11 items-center gap-3 px-3"
+            >
+              <IconExternalLink aria-hidden={true} className="text-primary size-4.5" />
+              {t`Open in TMDB`}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+      <button
+        type="button"
+        onClick={(e) => {
+          stop(e);
+          onToggleMuted();
+        }}
+        aria-pressed={!muted}
+        aria-label={muted ? t`Turn sound on` : t`Turn sound off`}
+        className={`${round} pointer-events-auto absolute end-4 bottom-40 md:end-6 md:bottom-56`}
+      >
+        {muted ? (
+          <IconVolumeOff aria-hidden={true} className="size-5" />
+        ) : (
+          <IconVolume aria-hidden={true} className="size-5" />
+        )}
+      </button>
+      <span onClick={stop} onKeyDown={stop} className="pointer-events-auto">
+        <VideoDialog
+          videoKey={fullTrailer ? videoKey : null}
+          title={t`Trailer`}
+          onClose={() => setFullTrailer(false)}
+        />
+      </span>
     </div>
   );
 }
