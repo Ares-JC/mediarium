@@ -75,24 +75,36 @@ export function TitleHero({
   // CC button: starts with the automatic choice, then whatever the user picks
   const [captions, setCaptions] = useState<string | null>(subtitles);
 
-  // Computers: the poster grows to the height of the details, so its top lines up with the
-  // title and its bottom with the tab buttons (only re-measured when the details change size)
+  // Computers: the poster's top lines up with the title and its bottom with the tab buttons.
+  // The poster grows with the details (2:3, 200–300 px wide); when the details are shorter than
+  // the smallest poster, a gap above the tabs brings them down to its bottom edge. Only
+  // re-measured when the details change size.
   const detailsRef = useRef<HTMLDivElement>(null);
-  const [posterHeight, setPosterHeight] = useState<number | null>(null);
+  const spacerRef = useRef(0);
+  const [posterWidth, setPosterWidth] = useState<number | null>(null);
+  const [tabsGap, setTabsGap] = useState(0);
   useEffect(() => {
     const el = detailsRef.current;
     if (!el) return;
     const wide = window.matchMedia("(min-width: 768px)");
     const observer = new ResizeObserver(([entry]) => {
-      setPosterHeight(wide.matches ? Math.round(entry.contentRect.height) : null);
+      if (!wide.matches) {
+        spacerRef.current = 0;
+        setPosterWidth(null);
+        setTabsGap(0);
+        return;
+      }
+      // The details without the gap we added ourselves (so it can't feed back)
+      const base = Math.round(entry.contentRect.height) - spacerRef.current;
+      const width = Math.min(300, Math.max(200, Math.round((base * 2) / 3)));
+      const gap = Math.max(0, Math.round(width * 1.5) - base);
+      spacerRef.current = gap;
+      setPosterWidth(width);
+      setTabsGap(gap);
     });
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-  // 2:3 poster, between 200 and 300 px wide
-  const posterWidth = posterHeight
-    ? Math.min(300, Math.max(200, Math.round((posterHeight * 2) / 3)))
-    : null;
 
   return (
     <>
@@ -370,7 +382,14 @@ export function TitleHero({
 
           {children && <div className="order-3 md:order-none">{children}</div>}
 
-          {tabs && <div className="order-4 md:order-none md:mt-auto">{tabs}</div>}
+          {tabs && (
+            <div
+              className="order-4 md:order-none"
+              style={tabsGap > 0 ? { marginTop: tabsGap } : undefined}
+            >
+              {tabs}
+            </div>
+          )}
         </div>
       </div>
     </>

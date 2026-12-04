@@ -117,7 +117,7 @@ function TabButtons({
   const { active, second, saga, select, seasonCount, episodeCount } = state;
   if (!second) return null;
   const buttonClass = (isActive: boolean) =>
-    `flex ${size === "nav" ? "h-8 px-2.5 text-[0.8125rem]" : "h-10 px-3 text-sm"} flex-1 items-center justify-center gap-2 rounded-lg font-semibold whitespace-nowrap transition-colors focus-visible:ring-primary/50 focus-visible:ring-2 focus-visible:outline-none ${
+    `flex ${size === "nav" ? "h-8 px-2.5 text-[0.8125rem]" : "h-[30px] px-3 text-sm"} flex-1 items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap transition-colors focus-visible:ring-primary/50 focus-visible:ring-2 focus-visible:outline-none ${
       isActive
         ? "bg-primary text-primary-foreground shadow-primary/30 shadow-[0_4px_14px_-6px]"
         : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
@@ -127,7 +127,7 @@ function TabButtons({
     <div
       role="tablist"
       aria-label={t`Sections`}
-      className={`border-border/60 bg-card/70 flex gap-1 rounded-xl border p-1 ${
+      className={`border-border/60 bg-card/70 flex gap-0.5 rounded-lg border p-0.5 ${
         size === "nav" ? "w-auto" : "w-full sm:max-w-lg"
       }`}
     >

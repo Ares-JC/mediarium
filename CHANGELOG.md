@@ -2,6 +2,22 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.11 — 2026-12-04
+
+Cabecera de la ficha alineada.
+
+### Qué cambia
+
+- **Resumen | Episodios / Saga** tienen ahora la **misma altura** que los botones de arriba (En la lista, Marcar como visto, ❤️).
+- **Siempre al borde del póster:** cuando los datos son cortos (por ejemplo una película que todavía no se estrena, sin "Dónde ver"), los botones bajan hasta quedar alineados con el borde de abajo del póster, en vez de quedarse arriba.
+
+### Detalles técnicos
+
+- `TitleHero`: se mide la altura de los datos sin el espacio agregado y se calcula el ancho del póster (200–300 px, 2:3) y el espacio sobre las pestañas para que su borde inferior coincida con el del póster, sin bucles de medida.
+- Pestañas de 36 px en total (`h-[30px]` + `p-0.5` + borde).
+- Prueba de `youtube-trailer` corregida (choque de nombres con la tabla `titles`).
+- Versión 1.7.11.
+
 ## 1.7.10 — 2026-12-04
 
 La clave de YouTube se pone desde Ajustes.
