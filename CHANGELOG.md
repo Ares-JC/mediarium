@@ -9,7 +9,7 @@ Primera versión de Mediarium. Parte de una copia de Sofa (de Jake Jarvis, licen
 ### Nuevo nombre y licencias
 
 - El proyecto se llama **Mediarium**: nombre, pestaña del navegador, ícono de la pantalla de inicio y textos de la app.
-- **Logo nuevo:** una repisa con tres "libros"; el primero lleva un ▶ de video. Es provisional.
+- **Logo nuevo:** una "M" hecha de cinta de película, de morado a naranja. Se usa como ícono de la pestaña, de la pantalla de inicio del iPhone y Android, y en la barra de la app. El póster y el ícono originales están en `branding/`.
 - Licencia **AGPL-3.0**. El código heredado de Sofa conserva su licencia MIT (`LICENSE-SOFA-MIT` y `NOTICE`).
 - Ya no se usa el nombre ni el logo de Sofa.
 

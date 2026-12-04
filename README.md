@@ -1,7 +1,8 @@
 <p align="center">
-  <img width="72" height="72" alt="Mediarium" src="apps/web/public/icon.svg" /><br />
-  <strong>Mediarium</strong> — Rastreador autoalojado de series, películas y anime
+  <img alt="Mediarium — Discover · Collect · Enjoy" src="branding/mediarium-poster.png" width="720" />
 </p>
+
+<p align="center"><strong>Mediarium</strong> — Rastreador autoalojado de series, películas y anime</p>
 
 <p align="center">
   <a href="LICENSE"><img alt="Licencia AGPL-3.0" src="https://img.shields.io/badge/licencia-AGPL--3.0-e8a87c" /></a>
@@ -105,7 +106,7 @@ Mediarium busca actualizaciones en las [versiones de este repositorio](https://g
 
 ## Hoja de ruta
 
-1. ✅ Hacerlo nuestro: nombre, logo, licencias, documentación
+1. ✅ Hacerlo nuestro: nombre, logo, licencias, documentación (logo y póster en [`branding/`](branding))
 2. Biblioteca separada por tipo, selector, buscador general y puntajes
 3. Manga y manhwa (AniList o MangaDex)
 4. Libros (Open Library o Hardcover), en relación con BookOrbit
