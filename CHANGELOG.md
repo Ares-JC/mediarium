@@ -2,6 +2,27 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.2.0 — 2026-12-04
+
+Inicio más limpio, una página de perfil propia y el Top 10 con números grandes.
+
+### Qué cambia
+
+- **Top 10 de hoy en Inicio:** dos filas nuevas, **Top 10 películas de hoy** y **Top 10 series de hoy**, con el número de cada puesto en grande y en el degradado morado → naranja del logo, detrás del póster. Por ahora es el Top mundial de TMDB. En la 1.3 será el de tu país.
+- **Perfil:** página nueva con tu foto, tu nombre y tus números (películas del mes, episodios de la semana, títulos en la biblioteca y completados). Esos cuadros **ya no salen en Inicio**. Desde el Perfil se llega a **Historial** y **Ajustes**.
+- **En el celular:** la última pestaña de abajo ahora es **Perfil** (antes Ajustes). Arriba, la barra de búsqueda que ocupaba todo el ancho pasa a ser una **lupa** a la derecha que abre el buscador. Tu foto, junto a la lupa, también abre el Perfil.
+- **En la computadora:** el menú de tu foto suma **Perfil**, encima de Ajustes. La barra de búsqueda de arriba sigue igual.
+- Si TMDB no responde, Inicio carga igual. Solo no aparece el Top 10.
+
+### Detalles técnicos
+
+- Ruta nueva `/profile` (`apps/web/src/routes/_app/profile.tsx`) con `StatsSection`; `routeTree.gen.ts` actualizado.
+- `TopTenSection` (`apps/web/src/components/dashboard/top-ten-section.tsx`): usa `discover.trending` (película o serie, página 1, primeros 10). Inicio lo precarga con `prefetchQuery`, que no bloquea ni rompe la página.
+- Inicio deja de pedir las estadísticas (3 consultas menos al abrirlo).
+- `nav-bar.tsx`: lupa redonda de 40 px en el celular (`aria-label` "Buscar"), pestaña Perfil (se mantiene encendida dentro de Ajustes) y entrada Perfil en el menú de la cuenta.
+- Textos nuevos traducidos al español: "Perfil", "Top 10 películas de hoy", "Top 10 series de hoy".
+- Versión 1.2.0.
+
 ## 1.1.0 — 2026-12-04
 
 Primera parte de la identidad propia: el mismo diseño de siempre, con los colores y las letras de Mediarium. Nada cambia de lugar.

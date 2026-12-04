@@ -18,6 +18,7 @@ import { Route as AppExploreRouteImport } from './routes/_app/explore'
 import { Route as AppHistoryRouteImport } from './routes/_app/history'
 import { Route as AppLibraryRouteImport } from './routes/_app/library'
 import { Route as AppOnboardingRouteImport } from './routes/_app/onboarding'
+import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AppSettingsRouteImport } from './routes/_app/settings'
 import { Route as AppUpcomingRouteImport } from './routes/_app/upcoming'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
@@ -68,6 +69,11 @@ const AppOnboardingRoute = AppOnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => AppRoute,
 } as any)
+const AppProfileRoute = AppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSettingsRoute = AppSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -107,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/history': typeof AppHistoryRoute
   '/library': typeof AppLibraryRoute
   '/onboarding': typeof AppOnboardingRoute
+  '/profile': typeof AppProfileRoute
   '/settings': typeof AppSettingsRoute
   '/upcoming': typeof AppUpcomingRoute
   '/login': typeof AuthLoginRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByTo {
   '/history': typeof AppHistoryRoute
   '/library': typeof AppLibraryRoute
   '/onboarding': typeof AppOnboardingRoute
+  '/profile': typeof AppProfileRoute
   '/settings': typeof AppSettingsRoute
   '/upcoming': typeof AppUpcomingRoute
   '/login': typeof AuthLoginRoute
@@ -140,6 +148,7 @@ export interface FileRoutesById {
   '/_app/history': typeof AppHistoryRoute
   '/_app/library': typeof AppLibraryRoute
   '/_app/onboarding': typeof AppOnboardingRoute
+  '/_app/profile': typeof AppProfileRoute
   '/_app/settings': typeof AppSettingsRoute
   '/_app/upcoming': typeof AppUpcomingRoute
   '/_auth/login': typeof AuthLoginRoute
@@ -157,6 +166,7 @@ export interface FileRouteTypes {
     | '/history'
     | '/library'
     | '/onboarding'
+    | '/profile'
     | '/settings'
     | '/upcoming'
     | '/login'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/history'
     | '/library'
     | '/onboarding'
+    | '/profile'
     | '/settings'
     | '/upcoming'
     | '/login'
@@ -189,6 +200,7 @@ export interface FileRouteTypes {
     | '/_app/history'
     | '/_app/library'
     | '/_app/onboarding'
+    | '/_app/profile'
     | '/_app/settings'
     | '/_app/upcoming'
     | '/_auth/login'
@@ -269,6 +281,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppOnboardingRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/profile': {
+      id: '/_app/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AppProfileRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/settings': {
       id: '/_app/settings'
       path: '/settings'
@@ -320,6 +339,7 @@ interface AppRouteChildren {
   AppHistoryRoute: typeof AppHistoryRoute
   AppLibraryRoute: typeof AppLibraryRoute
   AppOnboardingRoute: typeof AppOnboardingRoute
+  AppProfileRoute: typeof AppProfileRoute
   AppSettingsRoute: typeof AppSettingsRoute
   AppUpcomingRoute: typeof AppUpcomingRoute
   AppPeopleIdRoute: typeof AppPeopleIdRoute
@@ -332,6 +352,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppHistoryRoute: AppHistoryRoute,
   AppLibraryRoute: AppLibraryRoute,
   AppOnboardingRoute: AppOnboardingRoute,
+  AppProfileRoute: AppProfileRoute,
   AppSettingsRoute: AppSettingsRoute,
   AppUpcomingRoute: AppUpcomingRoute,
   AppPeopleIdRoute: AppPeopleIdRoute,

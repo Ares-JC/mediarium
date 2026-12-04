@@ -4651,3 +4651,15 @@ msgstr "¿Marcar como visto?"
 #: apps/web/src
 msgid "{showName} · S{quickWatchSeason} E{quickWatchEpisode}. It will leave this list."
 msgstr "{showName} · T{quickWatchSeason} E{quickWatchEpisode}. Saldrá de esta lista."
+
+#: apps/web/src/components/nav-bar.tsx
+msgid "Profile"
+msgstr "Perfil"
+
+#: apps/web/src/components/dashboard/top-ten-section.tsx
+msgid "Top 10 movies today"
+msgstr "Top 10 películas de hoy"
+
+#: apps/web/src/components/dashboard/top-ten-section.tsx
+msgid "Top 10 series today"
+msgstr "Top 10 series de hoy"

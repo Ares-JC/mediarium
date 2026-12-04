@@ -4,9 +4,8 @@ import { ContinueWatchingSectionSkeleton } from "@/components/dashboard/continue
 import { ContinueWatchingSection } from "@/components/dashboard/continue-watching-section";
 import { LibrarySection } from "@/components/dashboard/library-section";
 import { RecommendationsSection } from "@/components/dashboard/recommendations-section";
-import { StatsSectionSkeleton } from "@/components/dashboard/stats-display";
-import { StatsSection } from "@/components/dashboard/stats-section";
 import { TitleGridSectionSkeleton } from "@/components/dashboard/title-grid";
+import { TopTenSection } from "@/components/dashboard/top-ten-section";
 import { UpcomingSection } from "@/components/dashboard/upcoming-section";
 import { WelcomeHeader } from "@/components/dashboard/welcome-header";
 import { RouteError } from "@/components/route-error";
@@ -16,14 +15,14 @@ import { orpc } from "@/lib/orpc/client";
 export const Route = createFileRoute("/_app/dashboard")({
   staleTime: 30_000,
   loader: async ({ context }) => {
+    // Top 10 comes from TMDB: start it, but never let it hold up or break the page
+    void context.queryClient.prefetchQuery(
+      orpc.discover.trending.queryOptions({ input: { type: "movie", page: 1 } }),
+    );
+    void context.queryClient.prefetchQuery(
+      orpc.discover.trending.queryOptions({ input: { type: "tv", page: 1 } }),
+    );
     await Promise.all([
-      context.queryClient.ensureQueryData(
-        orpc.tracking.stats.queryOptions({ input: { type: "movie", period: "this_month" } }),
-      ),
-      context.queryClient.ensureQueryData(
-        orpc.tracking.stats.queryOptions({ input: { type: "episode", period: "this_week" } }),
-      ),
-      context.queryClient.ensureQueryData(orpc.library.stats.queryOptions()),
       context.queryClient.ensureQueryData(orpc.library.continueWatching.queryOptions()),
       context.queryClient.ensureQueryData(orpc.discover.recommendations.queryOptions()),
       context.queryClient.ensureQueryData(
@@ -47,7 +46,6 @@ function DashboardSkeleton() {
         <Skeleton className="h-8 w-64" />
         <Skeleton className="mt-2 h-4 w-48" />
       </div>
-      <StatsSectionSkeleton />
       <ContinueWatchingSectionSkeleton />
       <TitleGridSectionSkeleton />
       <TitleGridSectionSkeleton />
@@ -60,8 +58,9 @@ function DashboardPage() {
   return (
     <div className="space-y-6">
       <WelcomeHeader name={session.user.name} />
-      <StatsSection />
       <ContinueWatchingSection />
+      <TopTenSection type="movie" />
+      <TopTenSection type="tv" />
       <UpcomingSection />
       <LibrarySection />
       <RecommendationsSection />

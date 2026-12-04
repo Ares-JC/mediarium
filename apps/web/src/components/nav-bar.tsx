@@ -8,6 +8,7 @@ import {
   IconLogout,
   IconSearch,
   IconSettings,
+  IconUser,
 } from "@tabler/icons-react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useSetAtom } from "jotai";
@@ -48,7 +49,9 @@ function isLinkActive(pathname: string, href: string) {
   return (
     pathname === href ||
     pathname.startsWith(`${href}/`) ||
-    (href === "/dashboard" && pathname === "/")
+    (href === "/dashboard" && pathname === "/") ||
+    // Settings opens from the profile, so the Profile tab stays lit there
+    (href === "/profile" && (pathname === "/settings" || pathname.startsWith("/settings/")))
   );
 }
 
@@ -204,14 +207,14 @@ export function NavBar({
         </div>
 
         <div className="flex flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-1">
-          {/* Mobile search trigger */}
+          {/* Mobile search: a magnifier on the right that opens the search */}
           <button
             type="button"
             onClick={() => setCommandPaletteOpen(true)}
-            className="border-border/50 bg-card/50 text-muted-foreground hover:border-primary/20 hover:bg-card flex flex-1 items-center gap-2 rounded-lg border px-3 py-1.5 text-sm transition-colors sm:hidden"
+            aria-label={t`Search`}
+            className="border-border/50 bg-card/50 text-foreground hover:border-primary/30 hover:bg-card flex size-10 items-center justify-center rounded-full border transition-colors sm:hidden"
           >
-            <IconSearch aria-hidden={true} className="size-3.5" />
-            <span>{t`Search…`}</span>
+            <IconSearch aria-hidden={true} className="size-5" />
           </button>
           {/* Desktop search trigger pill */}
           <button
@@ -262,6 +265,13 @@ export function NavBar({
               </div>
               <DropdownMenuSeparator />
               <DropdownMenuItem
+                render={<Link to="/profile" />}
+                className="min-h-10 cursor-pointer gap-3 px-2.5 text-sm"
+              >
+                <IconUser className="size-4" />
+                <Trans>Profile</Trans>
+              </DropdownMenuItem>
+              <DropdownMenuItem
                 render={<Link to="/settings" />}
                 className="min-h-10 cursor-pointer gap-3 px-2.5 text-sm"
               >
@@ -283,13 +293,13 @@ export function NavBar({
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          {/* Mobile: simple avatar link to settings */}
+          {/* Mobile: avatar opens the profile */}
           <Link
-            to="/settings"
+            to="/profile"
             className="hover:ring-primary/40 rounded-full ring-2 ring-transparent transition-all sm:hidden"
-            aria-label={t`Settings`}
+            aria-label={t`Profile`}
           >
-            <Avatar size="sm">
+            <Avatar>
               <AvatarImage src={userImage} alt={userName} />
               <AvatarFallback className="bg-primary/10 font-display text-primary text-[0.6875rem]">
                 {initial}
@@ -311,7 +321,7 @@ export function MobileTabBar() {
     { href: "/library", label: t`Library`, icon: IconBooks },
     { href: "/explore", label: t`Explore`, icon: IconCompass },
     { href: "/upcoming", label: t`Upcoming`, icon: IconCalendarEvent },
-    { href: "/settings", label: t`Settings`, icon: IconSettings },
+    { href: "/profile", label: t`Profile`, icon: IconUser },
   ] as const;
 
   const activeIndex = mobileTabs.findIndex((tab) => isLinkActive(pathname, tab.href));
