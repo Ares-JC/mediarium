@@ -5283,3 +5283,23 @@ msgstr "Palabra clave"
 #: apps/web/src/routes/_app/keywords.$id.tsx
 msgid "No titles with this keyword yet."
 msgstr "Todavía no hay títulos con esta palabra clave."
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Reveal titles"
+msgstr "Mostrar títulos"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Hide titles"
+msgstr "Ocultar títulos"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Episode {epNum}"
+msgstr "Episodio {epNum}"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Season {n} premieres {date}"
+msgstr "La temporada {n} se estrena el {date}"
+
+#: apps/web/src/components/titles/title-overview.tsx
+msgid "Next episode {date}"
+msgstr "Próximo episodio: {date}"

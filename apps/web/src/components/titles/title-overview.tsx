@@ -7,6 +7,8 @@ import {
   IconChevronLeft,
   IconChevronRight,
   IconExternalLink,
+  IconEye,
+  IconEyeOff,
   IconHash,
   IconPhoto,
   IconPlayerPlayFilled,
@@ -15,11 +17,13 @@ import {
   IconVideo,
 } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
+import { useAtom } from "jotai";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode, useMemo, useState } from "react";
 
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { revealEpisodeTitlesAtom } from "@/lib/atoms/spoilers";
 import { episodeProgress, type EpisodeRef, findAiringEpisodes, findNextEpisode } from "@/lib/next-episode";
 import { orpc } from "@/lib/orpc/client";
 import type { CastMember, ResolvedTitle } from "@mediarium/api/schemas";
@@ -59,14 +63,18 @@ export function TitleOverview({
   title,
   cast,
   openTab,
+  about,
 }: {
   title: ResolvedTitle;
   cast: CastMember[];
   openTab?: (tab: TitleTab) => void;
+  /** Tagline, synopsis and where to watch: the summary at the top. */
+  about?: ReactNode;
 }) {
   const { data: extras } = useTitleExtras(title.id);
   return (
     <div className="space-y-12">
+      {about && <div className="max-w-4xl space-y-4">{about}</div>}
       {title.type === "tv" ? <ShowSpotlight openTab={openTab} /> : <MovieSpotlight />}
       <div className="space-y-6">
         <TitleCast cast={cast} titleType={title.type} />
@@ -112,6 +120,7 @@ function ShowSpotlight({ openTab }: { openTab?: (tab: TitleTab) => void }) {
   const next = useMemo(() => findNextEpisode(seasons, watched), [seasons, watched]);
   const { latest, upcoming } = useMemo(() => findAiringEpisodes(seasons), [seasons]);
   const progress = useMemo(() => episodeProgress(seasons, watched), [seasons, watched]);
+  const [reveal, setReveal] = useAtom(revealEpisodeTitlesAtom);
   if (seasons.length === 0) return null;
 
   // The latest episode isn't repeated when it's the one you're up to
@@ -119,13 +128,30 @@ function ShowSpotlight({ openTab }: { openTab?: (tab: TitleTab) => void }) {
   const percent = progress.aired > 0 ? (progress.watched / progress.aired) * 100 : 0;
 
   return (
-    <section className="grid gap-3 lg:grid-cols-[1.3fr_1fr]">
+    <section className="space-y-3">
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={() => setReveal(!reveal)}
+          aria-pressed={reveal}
+          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-xs"
+        >
+          {reveal ? (
+            <IconEyeOff aria-hidden={true} className="size-4" />
+          ) : (
+            <IconEye aria-hidden={true} className="size-4" />
+          )}
+          {reveal ? t`Hide titles` : t`Reveal titles`}
+        </button>
+      </div>
+      <div className="grid gap-3 lg:grid-cols-[1.3fr_1fr]">
       <div className="grid gap-3 sm:grid-cols-2">
         {next ? (
           <EpisodeCard
             ref_={next}
             label={progress.watched > 0 ? t`Up next for you` : t`Start here`}
             accent={true}
+            hideName={!reveal}
             onClick={openTab ? () => openTab("episodes") : undefined}
           />
         ) : progress.watched > 0 && progress.watched >= progress.aired ? (
@@ -139,9 +165,18 @@ function ShowSpotlight({ openTab }: { openTab?: (tab: TitleTab) => void }) {
           </div>
         ) : null}
         {upcoming ? (
-          <EpisodeCard ref_={upcoming} label={t`Next to air`} upcoming={true} />
+          <EpisodeCard
+            ref_={upcoming}
+            label={t`Next to air`}
+            upcoming={true}
+            hideName={!reveal && !watched.has(upcoming.episode.id)}
+          />
         ) : showLatest && latest ? (
-          <EpisodeCard ref_={latest} label={t`Latest episode`} />
+          <EpisodeCard
+            ref_={latest}
+            label={t`Latest episode`}
+            hideName={!reveal && !watched.has(latest.episode.id)}
+          />
         ) : null}
       </div>
 
@@ -172,8 +207,29 @@ function ShowSpotlight({ openTab }: { openTab?: (tab: TitleTab) => void }) {
             {lastWatchedAt ? ` · ${t`last watched ${formatShortDate(lastWatchedAt)}`}` : ""}
           </p>
         )}
+        {upcoming?.episode.airDate && <NextAirDate ref_={upcoming} />}
+      </div>
       </div>
     </section>
+  );
+}
+
+/** "Season 24 premieres Jan 5 · in 32 days" (or "Next episode…"), in green. */
+function NextAirDate({ ref_: { season, episode, premiere } }: { ref_: EpisodeRef }) {
+  const { t } = useLingui();
+  const date = formatShortDate(episode.airDate ?? "");
+  const n = season.seasonNumber;
+  const days = Math.ceil(
+    (new Date(`${episode.airDate}T00:00:00`).getTime() - Date.now()) / 86_400_000,
+  );
+  return (
+    <p className="text-status-completed flex items-center gap-1.5 text-sm font-medium">
+      <IconCalendarEvent aria-hidden={true} className="size-4 shrink-0" />
+      <span>
+        {premiere ? t`Season ${n} premieres ${date}` : t`Next episode ${date}`}
+        {days > 0 && ` · ${plural(days, { one: "in # day", other: "in # days" })}`}
+      </span>
+    </p>
   );
 }
 
@@ -182,18 +238,22 @@ function EpisodeCard({
   label,
   accent = false,
   upcoming = false,
+  hideName = false,
   onClick,
 }: {
   ref_: EpisodeRef;
   label: string;
   accent?: boolean;
   upcoming?: boolean;
+  /** Not watched yet: show "Episode 25" instead of its name (no spoilers). */
+  hideName?: boolean;
   onClick?: () => void;
 }) {
   const { t } = useLingui();
   const days = episode.airDate
     ? Math.ceil((new Date(`${episode.airDate}T00:00:00`).getTime() - Date.now()) / 86_400_000)
     : null;
+  const episodeNumber = episode.episodeNumber;
   const code = `S${String(season.seasonNumber).padStart(2, "0")} · E${String(episode.episodeNumber).padStart(2, "0")}`;
   const tag = finale ? t`Season finale` : premiere ? t`Season premiere` : null;
 
@@ -228,7 +288,9 @@ function EpisodeCard({
         </div>
       </div>
       <div className="space-y-1 p-3.5">
-        <p className="truncate font-medium">{episode.name ?? t`Untitled`}</p>
+        <p className={`truncate font-medium ${hideName ? "text-muted-foreground" : ""}`}>
+          {hideName ? t`Episode ${episodeNumber}` : (episode.name ?? t`Untitled`)}
+        </p>
         <p className="text-muted-foreground text-xs">
           <span className="font-mono">{code}</span>
           {episode.runtimeMinutes ? ` · ${episode.runtimeMinutes} min` : ""}

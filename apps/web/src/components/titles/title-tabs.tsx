@@ -79,7 +79,7 @@ export function TitleTabs({
         <div
           role="tablist"
           aria-label={t`Sections`}
-          className="border-border/60 bg-card/70 flex w-full gap-1 rounded-xl border p-1 sm:max-w-md"
+          className="border-border/60 bg-card/70 flex w-full gap-1 rounded-xl border p-1 sm:max-w-lg"
         >
           <button
             type="button"
@@ -102,7 +102,7 @@ export function TitleTabs({
               <>
                 <IconListDetails aria-hidden={true} className="size-4" />
                 {t`Episodes`}
-                <span className="font-mono text-xs font-medium tabular-nums opacity-75">
+                <span className="hidden font-mono text-xs font-medium whitespace-nowrap tabular-nums opacity-75 min-[400px]:inline">
                   {t`${seasonCount} S · ${episodeCount} EP`}
                 </span>
               </>

@@ -1,3 +1,4 @@
+import { ExpandableText } from "@/components/expandable-text";
 import { getThemeCssProperties } from "@/lib/theme";
 import type { AvailabilityOffer, CastMember, ResolvedTitle, Season } from "@mediarium/api/schemas";
 
@@ -44,20 +45,33 @@ export function TitleDetailContent({
         titleName={title.title}
         seasons={seasons}
       >
+        {/* The header keeps the essentials (poster, title, buttons); the synopsis and where to
+            watch open the Overview tab, like a summary */}
         <TitleHero
           title={title}
           trailerVideoKey={title.trailerVideoKey}
           actions={<TitleActions />}
-          tagline={<TitleTagline titleId={title.id} />}
-        >
-          <TitleAvailability availability={availability} />
-        </TitleHero>
+          hideSynopsis={true}
+        />
 
         <TitleTabs
           tab={tab}
           onTabChange={onTabChange}
           anime={isAnimeTitle(title)}
-          overview={(openTab) => <TitleOverview title={title} cast={cast} openTab={openTab} />}
+          overview={(openTab) => (
+            <TitleOverview
+              title={title}
+              cast={cast}
+              openTab={openTab}
+              about={
+                <>
+                  <TitleTagline titleId={title.id} />
+                  {title.overview && <ExpandableText text={title.overview} />}
+                  <TitleAvailability availability={availability} />
+                </>
+              }
+            />
+          )}
         />
 
         {shortcuts && <TitleKeyboardShortcuts />}

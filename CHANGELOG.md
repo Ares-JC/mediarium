@@ -2,6 +2,25 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.1 — 2026-12-04
+
+Ajustes a la ficha: sin spoilers, el resumen dentro de Resumen y la fecha del próximo estreno.
+
+### Qué cambia
+
+- **Sin spoilers:** los episodios que todavía no viste ya no muestran su nombre ni su sinopsis. En su lugar dice **Episodio 25**, en Resumen (Te toca, Último episodio, Próximo estreno) y en la lista de Episodios. Los que ya viste se muestran completos.
+  - Botón **Mostrar títulos** (ojo) en Resumen y en Episodios para verlos si quieres. Se recuerda en ese navegador, y **Ocultar títulos** los vuelve a esconder.
+- **La cabecera queda solo con lo esencial:** póster, título, datos (año, géneros, nota) y los botones (estado, ❤️, estrellas). La **frase en dorado, la sinopsis y "Dónde ver"** pasan a ser lo primero de **Resumen**, como en las apps de series. Debajo sigue lo demás (Te toca, reparto, galería…).
+- **Próximo estreno en verde:** debajo de tu progreso (por ejemplo 1158 / 1179) aparece, si ya tiene fecha, **"La temporada 24 se estrena el 5 ene · en 32 días"** o **"Próximo episodio: 12 dic · en 8 días"**.
+- **Botón Episodios:** "23 T · 1179 EP" ya no se parte en dos líneas; la barra es un poco más ancha y, en celulares muy angostos, esa cuenta se oculta.
+
+### Detalles técnicos
+
+- `revealEpisodeTitlesAtom` (jotai con `localStorage`, `lib/atoms/spoilers.ts`), compartido por `TitleOverview` y `TitleSeasons`; los nombres ocultos tampoco van en el texto alternativo de las imágenes.
+- `TitleHero` acepta `hideSynopsis`; `TitleOverview` acepta `about` (frase, sinopsis y `TitleAvailability`).
+- `NextAirDate` en la tarjeta de progreso.
+- Versión 1.7.1.
+
 ## 1.7.0 — 2026-12-04
 
 **Resumen completo:** la pestaña Resumen de cada ficha ahora trae todo lo importante del título, en el celular y en la computadora.

@@ -6,11 +6,13 @@ import {
   IconChevronDown,
   IconDeviceTvOld,
   IconDots,
+  IconEye,
+  IconEyeOff,
   IconListNumbers,
   IconRotate,
   IconSearch,
 } from "@tabler/icons-react";
-import { useSetAtom } from "jotai";
+import { useAtom, useSetAtom } from "jotai";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -33,6 +35,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { commandPaletteOpenAtom, commandPaletteQueryAtom } from "@/lib/atoms/command-palette";
+import { revealEpisodeTitlesAtom } from "@/lib/atoms/spoilers";
 import { findNextEpisode } from "@/lib/next-episode";
 import type { Season } from "@mediarium/api/schemas";
 import { formatShortDate } from "@mediarium/i18n/format";
@@ -144,6 +147,8 @@ export function TitleSeasons({
   const [orderOpen, setOrderOpen] = useState(false);
   const [confirm, setConfirm] = useState<SeasonConfirm>(null);
   const showMenu = canChangeOrder || userStatus !== "completed";
+  // Names and synopses of episodes not watched yet stay hidden unless revealed (no spoilers)
+  const [reveal, setReveal] = useAtom(revealEpisodeTitlesAtom);
 
   /** The next episode to watch (see findNextEpisode); its season opens on its own. */
   const nextEpisode = useMemo(() => {
@@ -231,6 +236,17 @@ export function TitleSeasons({
           </span>
         </div>
         <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={() => setReveal(!reveal)}
+            aria-pressed={reveal}
+            aria-label={reveal ? t`Hide titles` : t`Reveal titles`}
+            title={reveal ? t`Hide titles` : t`Reveal titles`}
+            className={reveal ? "text-primary border-primary/40" : ""}
+          >
+            {reveal ? <IconEyeOff aria-hidden={true} /> : <IconEye aria-hidden={true} />}
+          </Button>
           <Button
             variant="outline"
             size="icon"
@@ -439,7 +455,7 @@ export function TitleSeasons({
                             <div className="bg-muted relative mx-3 mt-3 aspect-video overflow-hidden rounded-xl sm:hidden">
                               <img
                                 src={stillPath}
-                                alt={ep.name ?? ""}
+                                alt={isWatched || reveal ? (ep.name ?? "") : ""}
                                 width={600}
                                 height={338}
                                 loading="lazy"
@@ -496,7 +512,7 @@ export function TitleSeasons({
                               <div className="bg-muted relative hidden h-[4.5rem] w-32 shrink-0 overflow-hidden rounded-lg sm:block">
                                 <img
                                   src={stillPath}
-                                  alt={ep.name ?? ""}
+                                  alt={isWatched || reveal ? (ep.name ?? "") : ""}
                                   width={300}
                                   height={169}
                                   loading="lazy"
@@ -520,8 +536,12 @@ export function TitleSeasons({
                                     className="me-2 align-middle text-xs"
                                   />
                                 )}
-                                <span className="font-medium">
-                                  {ep.name ?? <Trans>Untitled</Trans>}
+                                <span
+                                  className={`font-medium ${!isWatched && !reveal ? "text-muted-foreground" : ""}`}
+                                >
+                                  {!isWatched && !reveal
+                                    ? t`Episode ${epNum}`
+                                    : (ep.name ?? <Trans>Untitled</Trans>)}
                                 </span>
                               </p>
                               <p className="text-muted-foreground mt-0.5 text-sm">
@@ -538,7 +558,7 @@ export function TitleSeasons({
                                 {ep.airDate && ep.runtimeMinutes ? " · " : ""}
                                 {ep.runtimeMinutes ? `${ep.runtimeMinutes}m` : ""}
                               </p>
-                              {ep.overview && (
+                              {ep.overview && (isWatched || reveal) && (
                                 <p className="text-muted-foreground/70 mt-1 line-clamp-2 text-sm leading-relaxed">
                                   {ep.overview}
                                 </p>

@@ -25,6 +25,7 @@ export function TitleHero({
   trailerVideoKey,
   actions,
   tagline,
+  hideSynopsis = false,
   children,
 }: {
   title: ResolvedTitle;
@@ -32,6 +33,8 @@ export function TitleHero({
   actions: ReactNode;
   /** A line above the synopsis (the title's tagline). */
   tagline?: ReactNode;
+  /** Leave the synopsis out of the header (it's shown in the Overview tab instead). */
+  hideSynopsis?: boolean;
   children?: ReactNode;
 }) {
   const { t } = useLingui();
@@ -247,7 +250,7 @@ export function TitleHero({
             </div>
           </div>
 
-          {(title.overview || tagline) && (
+          {!hideSynopsis && (title.overview || tagline) && (
             <div className="order-2 space-y-2 md:order-none">
               {tagline}
               {title.overview && <ExpandableText text={title.overview} />}
