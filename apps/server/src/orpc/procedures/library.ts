@@ -1,5 +1,6 @@
 import { getContinueWatchingFeed, getUserStats, getUpcomingFeed } from "@mediarium/core/discovery";
 import { getFilteredLibraryFeed, getLibraryGenresList } from "@mediarium/core/library";
+import { getProfileOverview } from "@mediarium/core/profile";
 import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import { os } from "../context";
@@ -50,6 +51,16 @@ export const genres = os.library.genres.use(authed).handler(({ context }) => {
 export const stats = os.library.stats.use(authed).handler(({ context }) => {
   const userStats = getUserStats(context.user.id);
   return { size: userStats.librarySize, completed: userStats.completed };
+});
+
+export const profile = os.library.profile.use(authed).handler(({ context }) => {
+  const overview = getProfileOverview(context.user.id);
+  return {
+    ...overview,
+    cover: overview.cover
+      ? { ...overview.cover, backdropPath: tmdbImageUrl(overview.cover.backdropPath, "backdrops") }
+      : null,
+  };
 });
 
 export const continueWatching = os.library.continueWatching.use(authed).handler(({ context }) => {

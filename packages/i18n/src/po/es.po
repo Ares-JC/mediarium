@@ -4667,3 +4667,83 @@ msgstr "Top 10 series de hoy"
 #: apps/web/src/components/dashboard/continue-watching-card.tsx
 msgid "Hold to mark S{quickWatchSeason} E{quickWatchEpisode} as watched"
 msgstr "Mantén presionado para marcar T{quickWatchSeason} E{quickWatchEpisode} como visto"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Newcomer"
+msgstr "Novato"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Viewer"
+msgstr "Espectador"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Fan"
+msgstr "Aficionado"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Film buff"
+msgstr "Cinéfilo"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Binge-watcher"
+msgstr "Maratonista"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Expert"
+msgstr "Experto"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Legend"
+msgstr "Leyenda"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Immortal"
+msgstr "Inmortal"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "watched"
+msgstr "vistas"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "days in a row"
+msgstr "días seguidos"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Best: {0}"
+msgstr "Récord: {0}"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "completed"
+msgstr "completados"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "{toNext} h to the next level"
+msgstr "Faltan {toNext} h para el siguiente nivel"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "{months} mo {0} d"
+msgstr "{months} m {0} d"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "{days} d {0} h"
+msgstr "{days} d {0} h"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "{totalHours} h {0} min"
+msgstr "{totalHours} h {0} min"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Watch time"
+msgstr "Tiempo visto"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Statistics"
+msgstr "Estadísticas"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "My watchlist"
+msgstr "Mi lista de pendientes"
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Add to watchlist"
+msgstr "Añadir a pendientes"

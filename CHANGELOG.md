@@ -2,6 +2,37 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.3.0 — 2026-12-04
+
+El Perfil completo, al estilo de las apps de seguimiento, con datos reales de tu Mediarium.
+
+### Qué cambia
+
+- **Engranaje de Ajustes ⚙️** en la barra de arriba, junto a la búsqueda: en la computadora al lado de "Buscar…" y en el celular al lado de la lupa. También está arriba a la derecha de la portada del Perfil.
+- **Perfil nuevo:**
+  - **Portada** con el fondo de la serie de la que más episodios has visto, que se funde con la página.
+  - **Foto, nombre y @usuario** (la parte de tu correo antes de la @).
+  - **Nivel de espectador** según tus horas vistas, con un medidor en degradado morado → naranja que se llena hacia el siguiente nivel: 1 Novato (0 h), 2 Espectador (10 h), 3 Aficionado (50 h), 4 Cinéfilo (150 h), 5 Maratonista (400 h), 6 Experto (800 h), 7 Leyenda (1500 h), 8 Inmortal (3000 h). Al pasar el mouse dice cuántas horas faltan.
+  - **Números rápidos:** horas vistas, **días seguidos** viendo algo (con tu récord) y títulos completados.
+  - **Estadísticas:** series, películas y episodios vistos, y **tiempo visto** total (p. ej. "2 m 5 d"). "Ver todo" abre el Historial.
+  - **Actividad reciente:** los cuadros con gráfico que antes estaban en Inicio.
+  - **Mi lista de pendientes:** lo que tienes por ver, lo último que agregaste primero, con un recuadro "+ Añadir a pendientes" que lleva a Explorar.
+- "Perfil" también en el título de la pestaña del navegador.
+- Sin seguidores ni comentarios: no aplican a un servidor propio.
+
+### Detalles técnicos
+
+- Nuevo `library.profile` (`GET /library/profile`), que sale solo de datos locales:
+  - películas y episodios distintos vistos,
+  - series con al menos un episodio visto,
+  - minutos vistos (las películas con su duración; los episodios con la suya, o la típica de la serie si falta; las repeticiones suman),
+  - racha actual y récord de días seguidos (la racha de hoy no se corta hasta que termina el día),
+  - nivel,
+  - portada.
+- `packages/db/src/queries/profile.ts` y `packages/core/src/profile.ts` (`levelForHours`, `computeStreaks`, `getProfileOverview`), con pruebas en `packages/core/test/profile.test.ts`: niveles, rachas (incluido el cambio de mes y de año) y totales.
+- Textos nuevos traducidos al español (niveles, estadísticas, pendientes).
+- Versión 1.3.0.
+
 ## 1.2.1 — 2026-12-04
 
 Ajustes de diseño sobre la 1.2.

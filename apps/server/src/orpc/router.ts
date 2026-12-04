@@ -32,6 +32,7 @@ export const implementedRouter = {
     list: library.list,
     genres: library.genres,
     stats: library.stats,
+    profile: library.profile,
     continueWatching: library.continueWatching,
     upcoming: library.upcoming,
   },

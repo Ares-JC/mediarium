@@ -776,6 +776,35 @@ export const LibraryStatsOutput = z
   })
   .meta({ description: "Aggregate library statistics" });
 
+export const ProfileOverviewOutput = z
+  .object({
+    moviesWatched: z.number().describe("Distinct movies watched, all time"),
+    episodesWatched: z.number().describe("Distinct episodes watched, all time"),
+    seriesWatched: z.number().describe("Distinct series with at least one episode watched"),
+    minutesWatched: z.number().describe("Total watch time in minutes (rewatches count)"),
+    currentStreakDays: z
+      .number()
+      .describe("Consecutive days with something watched, up to today or yesterday"),
+    longestStreakDays: z.number().describe("Longest run of consecutive days with something watched"),
+    level: z
+      .object({
+        level: z.number().describe("1-based level, from hours watched"),
+        fromHours: z.number().describe("Hours where this level starts"),
+        nextHours: z.number().nullable().describe("Hours where the next level starts; null at the top"),
+      })
+      .describe("Viewer level from hours watched"),
+    cover: z
+      .object({
+        titleId: z.string().describe("Title ID of the most-watched series"),
+        title: z.string().describe("Its display title"),
+        backdropPath: z.string().nullable().describe("Backdrop image URL"),
+        backdropThumbHash: z.string().nullable().describe("ThumbHash blur placeholder"),
+      })
+      .nullable()
+      .describe("Cover art for the profile: the most-watched series"),
+  })
+  .meta({ description: "The user's all-time watching summary for the profile page" });
+
 export const ContinueWatchingOutput = z
   .object({
     items: z.array(
@@ -1497,6 +1526,7 @@ export type CastMember = z.infer<typeof CastMemberSchema>;
 export type ColorPalette = z.infer<typeof ColorPaletteSchema>;
 export type CronJobName = z.infer<typeof cronJobName>;
 export type LibraryStats = z.infer<typeof LibraryStatsOutput>;
+export type ProfileOverview = z.infer<typeof ProfileOverviewOutput>;
 export type Episode = z.infer<typeof EpisodeSchema>;
 export type HistoryBucket = z.infer<typeof HistoryBucketSchema>;
 export type PersonCredit = z.infer<typeof PersonCreditSchema>;

@@ -227,6 +227,17 @@ export function NavBar({
             <span>{t`Search…`}</span>
             <Kbd className="ms-2.5">⌘ K</Kbd>
           </button>
+          {/* Settings, right next to search (phone and computer) */}
+          <Link
+            to="/settings"
+            aria-label={t`Settings`}
+            aria-current={pathname.startsWith("/settings") ? "page" : undefined}
+            className={`border-border/50 bg-card/50 hover:border-primary/30 hover:bg-card flex size-10 items-center justify-center rounded-full border transition-colors sm:ms-1 sm:size-9 sm:rounded-lg ${
+              pathname.startsWith("/settings") ? "text-primary" : "text-foreground sm:text-muted-foreground"
+            }`}
+          >
+            <IconSettings aria-hidden={true} className="size-5 sm:size-4" />
+          </Link>
           <Separator
             orientation="vertical"
             className="bg-border/50 mx-1.5 my-auto hidden h-6 sm:block"

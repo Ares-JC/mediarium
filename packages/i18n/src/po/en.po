@@ -4667,3 +4667,83 @@ msgstr ""
 #: apps/web/src/components/dashboard/continue-watching-card.tsx
 msgid "Hold to mark S{quickWatchSeason} E{quickWatchEpisode} as watched"
 msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Newcomer"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Viewer"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Fan"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Film buff"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Binge-watcher"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Expert"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Legend"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Immortal"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "watched"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "days in a row"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Best: {0}"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "completed"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "{toNext} h to the next level"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "{months} mo {0} d"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "{days} d {0} h"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "{totalHours} h {0} min"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Watch time"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Statistics"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "My watchlist"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Add to watchlist"
+msgstr ""

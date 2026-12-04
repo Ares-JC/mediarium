@@ -38,6 +38,7 @@ import {
   PersonDetailOutput,
   PlatformsListOutput,
   PopularOutput,
+  ProfileOverviewOutput,
   ProviderParam,
   PublicInfoOutput,
   PurgeImageCacheOutput,
@@ -356,6 +357,19 @@ export const contract = {
         }),
       )
       .output(LibraryStatsOutput),
+    profile: oc
+      .meta(
+        openapi({
+          method: "GET",
+          path: "/library/profile",
+          tags: ["Library"],
+          summary: "Get the profile summary",
+          description:
+            "Fetch the user's all-time watching summary: movies, episodes and series watched, watch time, day streaks, viewer level and a cover image.",
+          successDescription: "Profile summary",
+        }),
+      )
+      .output(ProfileOverviewOutput),
     continueWatching: oc
       .meta(
         openapi({
