@@ -4,7 +4,6 @@ import { IconFlame } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Navigate } from "@tanstack/react-router";
 
-import { ContinueWatchingSection } from "@/components/dashboard/continue-watching-section";
 import { TopTenSection } from "@/components/dashboard/top-ten-section";
 import { ComingSoon } from "@/components/discover/coming-soon";
 import { DiscoverPills } from "@/components/discover/discover-pills";
@@ -59,7 +58,6 @@ function DiscoverPage() {
 function MediaDiscover({ kind }: { kind: MediaKind }) {
   return (
     <div className="space-y-10">
-      <ContinueWatchingSection kind={kind} />
       <TopTenSection type={kind} />
       <NewReleasesRow kind={kind} />
       <MostAnticipatedRow kind={kind} />

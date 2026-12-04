@@ -5143,3 +5143,7 @@ msgstr ""
 #: apps/web/src/components/following/following-lists.tsx
 msgid "Nothing here yet."
 msgstr ""
+
+#: apps/web/src/components/discover/nav-kind-pill.tsx
+msgid "Content type: {0}"
+msgstr ""

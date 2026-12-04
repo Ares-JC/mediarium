@@ -181,7 +181,7 @@ function GlobalError() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
         </button>
         <a
-          href="/discover"
+          href="/following"
           className="border-border hover:border-primary/40 hover:bg-primary/5 inline-flex h-10 items-center justify-center rounded-lg border px-5 text-sm font-medium transition-colors"
         >
           <Trans>Dashboard</Trans>

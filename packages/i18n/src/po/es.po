@@ -5143,3 +5143,7 @@ msgstr "Nada en tu biblioteca coincide con “{search}”."
 #: apps/web/src/components/following/following-lists.tsx
 msgid "Nothing here yet."
 msgstr "Todavía no hay nada aquí."
+
+#: apps/web/src/components/discover/nav-kind-pill.tsx
+msgid "Content type: {0}"
+msgstr "Tipo de contenido: {0}"

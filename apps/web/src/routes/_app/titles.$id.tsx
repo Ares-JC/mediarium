@@ -107,7 +107,7 @@ function TitleErrorComponent() {
         <Trans>Something went wrong while loading this title. Please try again.</Trans>
       </p>
       <Link
-        to="/discover"
+        to="/following"
         className="border-border hover:border-primary/40 hover:bg-primary/5 inline-flex h-10 items-center justify-center rounded-lg border px-5 text-sm font-medium transition-colors"
       >
         <Trans>Dashboard</Trans>
@@ -153,7 +153,7 @@ function TitleNotFound() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
         </Link>
         <Link
-          to="/discover"
+          to="/following"
           className="border-border hover:border-primary/40 hover:bg-primary/5 inline-flex h-10 items-center justify-center rounded-lg border px-5 text-sm font-medium transition-colors"
         >
           <Trans>Dashboard</Trans>

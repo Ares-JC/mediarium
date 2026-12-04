@@ -3,7 +3,7 @@
   "name": "Mediarium",
   "short_name": "Mediarium",
   "description": "Track your movies, series and anime on your own server.",
-  "start_url": "/discover",
+  "start_url": "/following",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0D0B14",

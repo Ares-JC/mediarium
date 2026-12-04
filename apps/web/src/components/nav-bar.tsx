@@ -12,6 +12,7 @@ import { motion } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 
 import { BackButton } from "@/components/back-button";
+import { NavKindPill } from "@/components/discover/nav-kind-pill";
 import { MediariumMark } from "@/components/mediarium-mark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -34,9 +35,10 @@ function isLinkActive(pathname: string, href: string) {
   return (
     pathname === href ||
     pathname.startsWith(`${href}/`) ||
-    (href === "/discover" && (pathname === "/" || pathname.startsWith("/explore"))) ||
-    // The full library and the upcoming list open from Following
-    (href === "/following" && (pathname === "/library" || pathname === "/upcoming")) ||
+    (href === "/discover" && pathname.startsWith("/explore")) ||
+    // Following is home; the full library and the upcoming list open from it
+    (href === "/following" &&
+      (pathname === "/" || pathname === "/library" || pathname === "/upcoming")) ||
     // Settings and history open from the profile, so the Profile tab stays lit there
     (href === "/profile" &&
       (pathname === "/settings" ||
@@ -123,8 +125,8 @@ export function NavBar({
   const setCommandPaletteOpen = useSetAtom(commandPaletteOpenAtom);
 
   const navLinks = [
-    { href: "/discover", label: t`Discover`, icon: IconCompass },
     { href: "/following", label: t`Following`, icon: IconPlayerPlay },
+    { href: "/discover", label: t`Discover`, icon: IconCompass },
     { href: "/profile", label: t`Profile`, icon: IconUser },
   ] as const;
 
@@ -159,7 +161,7 @@ export function NavBar({
             />
           )}
           <Link
-            to="/discover"
+            to="/following"
             aria-label="Mediarium"
             className="text-primary hover:text-highlight shrink-0 transition-colors"
           >
@@ -200,6 +202,8 @@ export function NavBar({
               />
             )}
           </nav>
+          {/* The page's type pills, once they scroll out of view */}
+          <NavKindPill />
         </div>
 
         <div className="flex flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-1">
@@ -257,8 +261,8 @@ export function MobileTabBar() {
 
   // Search is a button (it opens the search window), the others are pages
   const mobileTabs = [
-    { href: "/discover", label: t`Discover`, icon: IconCompass },
     { href: "/following", label: t`Following`, icon: IconPlayerPlay },
+    { href: "/discover", label: t`Discover`, icon: IconCompass },
     { href: null, label: t`Search`, icon: IconSearch },
     { href: "/profile", label: t`Profile`, icon: IconUser },
   ] as const;

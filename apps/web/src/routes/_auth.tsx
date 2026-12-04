@@ -5,7 +5,7 @@ import { authClient } from "@/lib/auth/client";
 export const Route = createFileRoute("/_auth")({
   beforeLoad: async () => {
     const { data: session } = await authClient.getSession();
-    if (session) throw redirect({ to: "/discover" });
+    if (session) throw redirect({ to: "/following" });
   },
   component: AuthLayout,
 });

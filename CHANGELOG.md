@@ -2,6 +2,27 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.6.3 — 2026-12-04
+
+**Siguiendo es ahora el inicio**, y las píldoras de tipo se guardan en la barra de arriba al bajar.
+
+### Qué cambia
+
+- **Siguiendo es la página principal:** al abrir Mediarium, al iniciar sesión, al tocar el logo **M** y al usar el atajo `G H`, llegas a Siguiendo. El menú queda **Siguiendo · Descubrir · Perfil** (y en el celular, Siguiendo · Descubrir · Buscar · Perfil). La app instalada también abre en Siguiendo.
+- **Descubrir ya no muestra "Continuar viendo":** eso es lo tuyo y ya está en Siguiendo. Descubrir queda solo para encontrar cosas nuevas (Top 10, novedades, más esperadas y populares).
+- **Píldoras en la barra de arriba:** en Descubrir y en Siguiendo, al bajar la página y dejar de ver las píldoras (Películas, Series, Anime…), aparece en la barra de arriba una **píldora pequeña con el tipo activo** (por ejemplo **Películas ▾**), con una animación suave.
+  - Al pasar el mouse por encima (o al tocarla en el celular) se abre un menú con **Películas, Series, Anime, Libros, Juegos, Cómics y Manga** (los que vienen con "Pronto").
+  - Al elegir uno, cambia de tipo y vuelve arriba de la página.
+  - Al subir y volver a ver las píldoras, la pequeña se va de la barra.
+  - No usa memoria ni procesador mientras bajas: el navegador avisa solo cuando las píldoras salen o entran en pantalla.
+
+### Detalles técnicos
+
+- Inicio: `/`, `/dashboard`, inicio de sesión, onboarding, errores, el botón Atrás sin historial y la paleta de comandos llevan a `/following`. `manifest.webmanifest` abre en `/following`.
+- `DiscoverPills` observa su propia fila con `IntersectionObserver` y publica `{ page, kind }` en `kindPillAtom` (jotai); `NavKindPill` (en `NavBar`) la muestra con transición CSS y un `DropdownMenu` que abre al pasar el mouse (`openOnHover`).
+- `useKindPills` y `rememberKind` compartidos entre las píldoras y el menú de la barra.
+- Versión 1.6.3.
+
 ## 1.6.2 — 2026-12-04
 
 Más arreglos pequeños en Siguiendo, la ficha y las pantallas grandes.

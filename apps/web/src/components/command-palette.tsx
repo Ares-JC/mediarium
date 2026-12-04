@@ -136,7 +136,7 @@ export function CommandPalette() {
   useHotkeySequence(
     ["G", "H"],
     () => {
-      void navigate({ to: "/discover" });
+      void navigate({ to: "/following" });
     },
     { enabled, timeout: 500 },
   );
@@ -381,7 +381,7 @@ export function CommandPalette() {
                     <CommandItem
                       onSelect={() => {
                         setCommandPaletteOpen(false);
-                        void navigate({ to: "/discover" });
+                        void navigate({ to: "/following" });
                       }}
                     >
                       <IconHome aria-hidden={true} className="size-3.5" />
