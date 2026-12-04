@@ -9,7 +9,7 @@ import {
   IconRefresh,
   IconStarFilled,
 } from "@tabler/icons-react";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { ExpandableText } from "@/components/expandable-text";
 import { TmdbLogo } from "@/components/tmdb-logo";
@@ -17,6 +17,7 @@ import { splitTitle } from "@/lib/split-title";
 import { thumbHashToUrl } from "@/lib/thumbhash";
 import type { ColorPalette, ResolvedTitle } from "@mediarium/api/schemas";
 
+import { BackdropTrailer } from "./backdrop-trailer";
 import { GenreCollapse } from "./genre-collapse";
 import { TrailerDialog } from "./trailer-dialog";
 
@@ -44,13 +45,34 @@ export function TitleHero({
   const dateStr = title.releaseDate ?? title.firstAirDate;
   const year = dateStr?.slice(0, 4);
   const palette = title.colorPalette;
+  // While the background trailer plays, hovering it fades the details so it can be seen whole
+  const [trailerPlaying, setTrailerPlaying] = useState(false);
+
+  // Computers: the poster grows to the height of the details, so its top lines up with the
+  // title and its bottom with the tab buttons (only re-measured when the details change size)
+  const detailsRef = useRef<HTMLDivElement>(null);
+  const [posterHeight, setPosterHeight] = useState<number | null>(null);
+  useEffect(() => {
+    const el = detailsRef.current;
+    if (!el) return;
+    const wide = window.matchMedia("(min-width: 768px)");
+    const observer = new ResizeObserver(([entry]) => {
+      setPosterHeight(wide.matches ? Math.round(entry.contentRect.height) : null);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  // 2:3 poster, between 200 and 300 px wide
+  const posterWidth = posterHeight
+    ? Math.min(300, Math.max(200, Math.round((posterHeight * 2) / 3)))
+    : null;
 
   return (
     <>
       {/* Backdrop hero */}
       {title.backdropPath && (
         <div
-          className="relative -mt-6 mr-[calc(-50vw+50%)] ml-[calc(-50vw+50%)] h-80 overflow-hidden md:h-[28rem]"
+          className="peer/backdrop relative -mt-6 mr-[calc(-50vw+50%)] ml-[calc(-50vw+50%)] h-80 overflow-hidden md:h-[28rem]"
           style={
             title.backdropThumbHash
               ? {
@@ -67,6 +89,9 @@ export function TitleHero({
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
           />
+          {trailerVideoKey && (
+            <BackdropTrailer videoKey={trailerVideoKey} onPlayingChange={setTrailerPlaying} />
+          )}
           <div className="from-background via-background/70 to-background/30 absolute inset-0 bg-gradient-to-t" />
           <div className="from-background/90 via-background/40 absolute inset-0 bg-gradient-to-r to-transparent" />
           <div className="from-background/50 absolute inset-0 bg-gradient-to-b via-transparent to-transparent" />
@@ -94,7 +119,7 @@ export function TitleHero({
             }}
           />
           {trailerVideoKey && (
-            <div className="absolute inset-0 z-10 flex items-center justify-center md:mb-12">
+            <div className="absolute inset-0 z-10 flex items-center justify-center md:mb-28">
               <TrailerDialog videoKey={trailerVideoKey} variant="backdrop" />
             </div>
           )}
@@ -108,7 +133,9 @@ export function TitleHero({
           buttons, then the synopsis (like the mobile app). Desktop: poster on the left, details
           on the right. */}
       <div
-        className={`flex flex-col gap-5 md:flex-row md:gap-8 ${title.backdropPath ? "relative z-10 -mt-36 md:-mt-32" : ""}`}
+        className={`flex flex-col gap-5 transition-opacity duration-500 md:flex-row md:gap-8 ${
+          title.backdropPath ? "relative z-10 -mt-36 md:-mt-48" : ""
+        } ${trailerPlaying ? "md:peer-hover/backdrop:opacity-15" : ""}`}
       >
         <div className="flex items-end gap-4 md:block md:shrink-0 md:self-start">
           {title.posterPath && (
@@ -134,7 +161,12 @@ export function TitleHero({
                   height={330}
                   loading="eager"
                   decoding="async"
-                  className="aspect-[2/3] w-[112px] object-cover md:w-[220px]"
+                  className="aspect-[2/3] w-[112px] object-cover md:w-[var(--poster-w,220px)]"
+                  style={
+                    posterWidth
+                      ? ({ "--poster-w": `${posterWidth}px` } as React.CSSProperties)
+                      : undefined
+                  }
                 />
               </div>
             </div>
@@ -196,7 +228,7 @@ export function TitleHero({
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col gap-5">
+        <div ref={detailsRef} className="flex flex-1 flex-col gap-5 md:self-start">
           <div className="hidden md:block">
             <div className="space-y-1.5">
               <TitleHeading title={title.title} englishTitle={title.titleEn} />

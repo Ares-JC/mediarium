@@ -7,7 +7,7 @@ import {
   IconUser,
 } from "@tabler/icons-react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { useSetAtom } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 import { motion } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 
@@ -17,6 +17,7 @@ import { MediariumMark } from "@/components/mediarium-mark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { commandPaletteOpenAtom } from "@/lib/atoms/command-palette";
+import { navTitleTabsAtom } from "@/lib/atoms/title-tabs";
 
 /** Horizontal inset (px) of the desktop indicator; 0 = the highlight covers the whole link. */
 const DESKTOP_INDICATOR_INSET = 0;
@@ -125,6 +126,10 @@ export function NavBar({
             ? "profile"
             : null;
   const setCommandPaletteOpen = useSetAtom(commandPaletteOpenAtom);
+  // A title page scrolled past its Overview | Episodes buttons: they move up here, and the links
+  // and Back fold into icons to make room
+  const titleTabs = useAtomValue(navTitleTabsAtom);
+  const compact = titleTabs != null;
 
   const navLinks = [
     { href: "/following", label: t`Following`, icon: IconPlayerPlay },
@@ -152,7 +157,8 @@ export function NavBar({
           {backTarget && (
             <BackButton
               compact={true}
-              className="-ms-1 h-9 px-2.5 sm:ps-3 sm:pe-4"
+              iconOnly={compact}
+              className={`-ms-1 h-9 px-2.5 ${compact ? "" : "sm:ps-3 sm:pe-4"}`}
               {...(backTarget === "explore"
                 ? { label: t`Discover`, to: "/discover" as const }
                 : backTarget === "following"
@@ -165,7 +171,7 @@ export function NavBar({
           <Link
             to="/following"
             aria-label="Mediarium"
-            className="text-primary hover:text-highlight shrink-0 transition-colors"
+            className={`text-primary hover:text-highlight shrink-0 transition-colors ${compact ? "hidden sm:block" : ""}`}
           >
             <MediariumMark className="size-7" />
           </Link>
@@ -184,14 +190,21 @@ export function NavBar({
                   }}
                   to={link.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`focus-visible:ring-primary/40 relative z-10 inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-sm lg:px-3.5 lg:text-[0.9375rem] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none ${
+                  aria-label={compact ? link.label : undefined}
+                  title={compact ? link.label : undefined}
+                  className={`focus-visible:ring-primary/40 relative z-10 inline-flex h-9 items-center gap-2 rounded-lg text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none ${
+                    compact ? "px-2.5" : "px-2.5 lg:px-3.5 lg:text-[0.9375rem]"
+                  } ${
                     isActive
                       ? "text-primary"
                       : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                   }`}
                 >
-                  <link.icon aria-hidden={true} className="hidden size-4 lg:block" />
-                  {link.label}
+                  <link.icon
+                    aria-hidden={true}
+                    className={compact ? "size-[1.125rem]" : "hidden size-4 lg:block"}
+                  />
+                  {!compact && link.label}
                 </Link>
               );
             })}
@@ -206,6 +219,12 @@ export function NavBar({
           </nav>
           {/* The page's type pills, once they scroll out of view */}
           <NavKindPill />
+          {/* A title's Overview | Episodes, once they scroll out of view */}
+          {titleTabs && (
+            <div className="animate-in fade-in slide-in-from-top-2 duration-300">
+              {titleTabs.render()}
+            </div>
+          )}
         </div>
 
         <div className="flex flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-1">

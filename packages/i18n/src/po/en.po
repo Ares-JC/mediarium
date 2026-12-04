@@ -5315,3 +5315,11 @@ msgstr ""
 #: apps/web/src/components/titles/title-overview.tsx
 msgid "Next episode: date to be announced"
 msgstr ""
+
+#: apps/web/src/components/settings/backdrop-trailer-section.tsx
+msgid "Background trailer"
+msgstr ""
+
+#: apps/web/src/components/settings/backdrop-trailer-section.tsx
+msgid "Plays the trailer without sound behind a title's header. Only on computers connected to Wi-Fi or cable, never on mobile data or with data saver on. This browser only."
+msgstr ""

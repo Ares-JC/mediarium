@@ -2,6 +2,30 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.3 — 2026-12-04
+
+La ficha se ve más de cine: tráiler de fondo, póster a la medida y los botones en la barra de arriba.
+
+### Qué cambia
+
+- **Póster a la medida (computadora):** el póster crece para que su borde de arriba quede a la altura del título y el de abajo a la altura de los botones **Resumen | Episodios**. Ya no queda la raya cortando los botones.
+- **Botones en la barra de arriba al bajar:** al bajar la página, Resumen | Episodios suben a la barra de arriba, al lado de Siguiendo, Descubrir y Perfil. Para hacer espacio, esos enlaces quedan **solo con su ícono**, y **Volver** queda solo con la flecha. Al volver arriba todo regresa como estaba. Se quita la barra que bajaba y se quedaba fija.
+- **Tráiler de fondo:** en la computadora, a los 2–3 segundos de abrir una ficha, el tráiler se reproduce **sin sonido** detrás de la cabecera, en lugar de la imagen fija. Aparece con un fundido suave.
+  - **Solo con wifi o cable.** Nunca con datos móviles ni con el "ahorro de datos" activado, y nunca en el celular.
+  - Al **pasar el mouse por el tráiler**, el título, el póster y los datos se vuelven casi transparentes para verlo entero. Al quitar el mouse vuelven.
+  - Se **pausa** si bajas y deja de verse, o si cambias de pestaña, y sigue al volver.
+  - El botón ▶ del centro sigue abriendo el tráiler completo con sonido.
+  - **Ajustes → Tráiler de fondo** para apagarlo (solo en ese navegador).
+  - Al NAS no le pesa: el video llega directo de YouTube al navegador.
+- **Más arriba:** el título y el póster suben un poco, para no dejar tanto espacio vacío arriba.
+
+### Detalles técnicos
+
+- `BackdropTrailer` (`components/titles/backdrop-trailer.tsx`): `youtube-video-element` en silencio y en bucle, cargado tras 2,5 s; `canPlayBackdropTrailer` revisa pantalla ancha con mouse, `prefers-reduced-motion` y la Network Information API (`saveData`, `type` wifi/ethernet, `effectiveType` 4g); pausa por `IntersectionObserver` y `visibilitychange`. Ajuste `backdropTrailerAtom` y `BackdropTrailerSection`.
+- `TitleHero`: póster con ancho calculado desde la altura de los datos (`ResizeObserver`, 200–300 px) y `peer-hover` para el fundido.
+- `TitleTabBar` publica sus botones en `navTitleTabsAtom`; `NavBar` los muestra y pliega enlaces y Volver (`BackButton iconOnly`).
+- Versión 1.7.3.
+
 ## 1.7.2 — 2026-12-04
 
 La cabecera de la ficha queda más ordenada.

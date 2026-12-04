@@ -15,12 +15,15 @@ export function BackButton({
   label,
   to,
   compact = false,
+  iconOnly = false,
 }: {
   className?: string;
   label?: string;
   to?: "/discover" | "/following" | "/profile";
   /** In the top bar: only the arrow on phones. */
   compact?: boolean;
+  /** Only the arrow, on every screen (the top bar is making room). */
+  iconOnly?: boolean;
 }) {
   const { t } = useLingui();
   const router = useRouter();
@@ -42,7 +45,9 @@ export function BackButton({
       )}
     >
       <IconArrowLeft aria-hidden={true} className="size-4" />
-      <span className={compact ? "hidden sm:inline" : undefined}>{label ?? t`Back`}</span>
+      <span className={iconOnly ? "sr-only" : compact ? "hidden sm:inline" : undefined}>
+        {label ?? t`Back`}
+      </span>
     </Button>
   );
 }

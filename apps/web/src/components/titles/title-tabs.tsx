@@ -1,7 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import { IconInfoCircle, IconListDetails } from "@tabler/icons-react";
+import { useSetAtom } from "jotai";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+
+import { navTitleTabsAtom } from "@/lib/atoms/title-tabs";
 
 import { CollectionPanel, CollectionTabLabel, useCollection } from "./title-collection";
 import { useTitleContext } from "./title-context";
@@ -70,55 +72,52 @@ export function useTitleTabs({
 export type TitleTabsState = ReturnType<typeof useTitleTabs>;
 
 /**
- * The tab buttons, in the header. Once they scroll away, a copy floats under the top bar (shown
- * by an IntersectionObserver and a CSS transition: no work while scrolling).
+ * The tab buttons, in the header. Once they scroll away they move up into the top bar (which
+ * folds its links into icons), shown by an IntersectionObserver: no work while scrolling.
  */
 export function TitleTabBar({ state }: { state: TitleTabsState }) {
-  const [floating, setFloating] = useState(false);
+  const [inNav, setInNav] = useState(false);
+  const setNavTabs = useSetAtom(navTitleTabsAtom);
   const { barRef, second } = state;
 
   useEffect(() => {
     const el = barRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setFloating(!entry.isIntersecting && entry.boundingClientRect.top < 80),
+      ([entry]) => setInNav(!entry.isIntersecting && entry.boundingClientRect.top < 80),
       { rootMargin: "-56px 0px 0px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, [barRef, second]);
 
+  // Keep the top bar's copy in step with the open tab
+  useEffect(() => {
+    setNavTabs(inNav && second ? { render: () => <TabButtons state={state} size="nav" /> } : null);
+  }, [inNav, second, state, setNavTabs]);
+  useEffect(() => () => setNavTabs(null), [setNavTabs]);
+
   if (!second) return null;
   return (
-    <>
-      <div ref={barRef}>
-        <TabButtons state={state} />
-      </div>
-      {createPortal(
-      <div
-        aria-hidden={!floating}
-        className={`fixed inset-x-0 top-[calc(3.5rem+env(safe-area-inset-top))] z-40 transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none ${
-          floating ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"
-        }`}
-      >
-        <div className="bg-background/85 border-border/40 border-b backdrop-blur-xl">
-          <div className="mx-auto max-w-6xl px-4 py-2 sm:px-6 xl:max-w-7xl 2xl:max-w-[110rem]">
-            <TabButtons state={state} tabbable={floating} />
-          </div>
-        </div>
-      </div>,
-        document.body,
-      )}
-    </>
+    <div ref={barRef}>
+      <TabButtons state={state} />
+    </div>
   );
 }
 
-function TabButtons({ state, tabbable = true }: { state: TitleTabsState; tabbable?: boolean }) {
+function TabButtons({
+  state,
+  size = "header",
+}: {
+  state: TitleTabsState;
+  /** "nav": smaller, for the top bar. */
+  size?: "header" | "nav";
+}) {
   const { t } = useLingui();
   const { active, second, saga, select, seasonCount, episodeCount } = state;
   if (!second) return null;
   const buttonClass = (isActive: boolean) =>
-    `flex h-10 flex-1 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:ring-primary/50 focus-visible:ring-2 focus-visible:outline-none ${
+    `flex ${size === "nav" ? "h-8 px-2.5 text-[0.8125rem]" : "h-10 px-3 text-sm"} flex-1 items-center justify-center gap-2 rounded-lg font-semibold whitespace-nowrap transition-colors focus-visible:ring-primary/50 focus-visible:ring-2 focus-visible:outline-none ${
       isActive
         ? "bg-primary text-primary-foreground shadow-primary/30 shadow-[0_4px_14px_-6px]"
         : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
@@ -128,12 +127,13 @@ function TabButtons({ state, tabbable = true }: { state: TitleTabsState; tabbabl
     <div
       role="tablist"
       aria-label={t`Sections`}
-      className="border-border/60 bg-card/70 flex w-full gap-1 rounded-xl border p-1 sm:max-w-lg"
+      className={`border-border/60 bg-card/70 flex gap-1 rounded-xl border p-1 ${
+        size === "nav" ? "w-auto" : "w-full sm:max-w-lg"
+      }`}
     >
       <button
         type="button"
         role="tab"
-        tabIndex={tabbable ? 0 : -1}
         aria-selected={active === "overview"}
         onClick={() => select("overview")}
         className={buttonClass(active === "overview")}
@@ -144,7 +144,6 @@ function TabButtons({ state, tabbable = true }: { state: TitleTabsState; tabbabl
       <button
         type="button"
         role="tab"
-        tabIndex={tabbable ? 0 : -1}
         aria-selected={active === second}
         onClick={() => select(second)}
         className={buttonClass(active === second)}
@@ -153,7 +152,11 @@ function TabButtons({ state, tabbable = true }: { state: TitleTabsState; tabbabl
           <>
             <IconListDetails aria-hidden={true} className="size-4" />
             {t`Episodes`}
-            <span className="hidden font-mono text-xs font-medium tabular-nums opacity-75 min-[400px]:inline">
+            <span
+              className={`hidden font-mono text-xs font-medium tabular-nums opacity-75 ${
+                size === "nav" ? "lg:inline" : "min-[400px]:inline"
+              }`}
+            >
               {t`${seasonCount} S · ${episodeCount} EP`}
             </span>
           </>
@@ -181,7 +184,7 @@ export function TitleTabPanels({
     <div
       ref={panelRef}
       role="tabpanel"
-      className="scroll-mt-[calc(3.5rem+4.5rem+env(safe-area-inset-top))] space-y-6"
+      className="scroll-mt-[calc(4.5rem+env(safe-area-inset-top))] space-y-6"
     >
       {active === "overview" && overview(select)}
       {active === "episodes" && <TitleSeasons anime={anime} />}

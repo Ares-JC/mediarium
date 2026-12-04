@@ -12,6 +12,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { RouteError } from "@/components/route-error";
 import { AccountSection } from "@/components/settings/account-section";
+import { BackdropTrailerSection } from "@/components/settings/backdrop-trailer-section";
 import { BackupRestoreSection } from "@/components/settings/backup-restore-section";
 import { BackupScheduleSection } from "@/components/settings/backup-schedule-section";
 import { BackupSection } from "@/components/settings/backup-section";
@@ -104,6 +105,7 @@ function SettingsPage() {
           <StreamingServicesSection />
           <LanguageSection />
           <TextSizeSection />
+          <BackdropTrailerSection />
         </div>
       </div>
 
