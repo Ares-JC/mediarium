@@ -14,7 +14,6 @@ bun run test             # Run tests
 bun run generate:openapi # Regenerate OpenAPI spec + docs API pages (run after contract/schema changes)
 bun run i18n:extract     # Run LingUI's string extraction
 bun run i18n:claude      # Prompt Claude Code to fill in untranslated strings
-bun run changeset        # Add a changeset describing a user-facing change (see Releases)
 
 # Database commands (run from packages/db/)
 cd packages/db && bun run db:push       # Push schema changes to SQLite database
@@ -36,14 +35,16 @@ bun run check-types
 bun run test
 ```
 
-If the change is user-facing, it also needs a changeset — see [Releases](#releases).
+If the change is user-facing, it also needs an entry in `CHANGELOG.md` — see [Releases](#releases).
 
 ## Architecture
 
-**Mediarium** is a self-hosted movie & TV tracking app built as a Turborepo monorepo.
+**Mediarium** is a self-hosted movie, TV and anime tracking app built as a Turborepo monorepo. It started as a fork of Sofa by Jake Jarvis (MIT); Mediarium itself is AGPL-3.0 (see `NOTICE`). Never use Sofa's name or logo in the app.
+
+The owner is a beginner who writes in Spanish: user-facing docs (README, CHANGELOG) are in Spanish, and Latin American Spanish (es-419, then es-MX) comes before Spain's Spanish for titles, texts and languages.
 
 ```
-couch-potato/
+mediarium/
 ├── apps/
 │   ├── native/        # @mediarium/native — Expo 55 React Native app (Expo Router, UniWind)
 │   ├── public-api/    # @mediarium/public-api — Hono microservice on Vercel (version check, telemetry)
@@ -59,7 +60,7 @@ couch-potato/
 │   ├── logger/        # @mediarium/logger — Pino-based structured logging (JIT)
 │   ├── test/          # @mediarium/test — Vitest setup + in-memory DB test helpers
 │   └── tmdb/          # @mediarium/tmdb — TMDB API client + image URL helper (JIT)
-├── .changeset/        # Changesets config + pending changesets (see Releases)
+├── CHANGELOG.md       # Release notes in Spanish, written by hand (see Releases)
 ├── .oxlintrc.json
 ├── .oxfmtrc.json
 ├── Dockerfile
@@ -89,7 +90,7 @@ All shared packages are JIT (raw TypeScript exports, no build step).
 - **Testing**: Vitest (unit tests on Node.js, browser component tests via Playwright)
 - **Linting**: Oxlint + Oxfmt (2-space indent, organized imports, Tailwind class sorting)
 - **External API**: TMDB (The Movie Database)
-- **Translation**: LingUI + Crowdin
+- **Translation**: LingUI
 
 ### Package imports
 
@@ -121,7 +122,7 @@ Cross-package imports:
 
 **Database IDs** — All app tables use UUIDv7 text PKs via `Bun.randomUUIDv7()`.
 
-**i18n (LingUI)** — All user-facing strings are wrapped with LingUI macros. The `@mediarium/i18n` shared package holds the i18n singleton, locale metadata, and `Intl`-based format utilities. Config lives at the repo root (`lingui.config.ts`). PO catalogs and compiled TS files live in `packages/i18n/src/po/`. Crowdin syncs via `crowdin.yml` with `languages_mapping` to map regional codes (es-ES→es, pt-PT→pt).
+**i18n (LingUI)** — All user-facing strings are wrapped with LingUI macros. The `@mediarium/i18n` shared package holds the i18n singleton, locale metadata, and `Intl`-based format utilities. Config lives at the repo root (`lingui.config.ts`). PO catalogs and compiled TS files live in `packages/i18n/src/po/`.
 
 - **JSX text** → `<Trans>` from `@lingui/react/macro`
 - **Strings in hooks/components** → `const { t } = useLingui()` from `@lingui/react/macro`, then `` t`string` ``
@@ -141,7 +142,8 @@ Optional:
 
 - `DATA_DIR` — Root for DB + cache (default `./data`). `DATABASE_URL` and `CACHE_DIR` derived from it but overridable.
 - `TMDB_API_BASE_URL`, `TMDB_IMAGE_BASE_URL` — Override TMDB endpoints.
-- `PUBLIC_API_URL` — Base URL for centralized public API (default: `https://public-api.sofa.watch`). Used for update checks and OAuth import proxy.
+- `PUBLIC_API_URL` — Optional public API (the `apps/public-api` service). When unset, update checks read the latest release of `Ares-JC/mediarium` on GitHub, telemetry is never sent, and the Trakt/Simkl import sign-in falls back to Sofa's hosted public API.
+- `TRUSTED_ORIGINS` — Extra addresses allowed to sign in (comma-separated), e.g. the Tailscale and LAN addresses.
 - `IMAGE_CACHE_ENABLED` — Default `true`. Set `false` for direct TMDB CDN URLs.
 - `LOG_LEVEL` — `error`/`warn`/`info`/`debug` (default: `info`).
 - OIDC: `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_ISSUER_URL`, `OIDC_PROVIDER_NAME`, `OIDC_AUTO_REGISTER`, `DISABLE_PASSWORD_LOGIN`.
@@ -161,24 +163,12 @@ Single container, single process. Hono serves API + SPA on port 3000. API routes
 
 ### Releases
 
-Versions and changelogs are managed with [Changesets](https://changesets.dev). **Every PR with a user-facing change needs a changeset**: a Markdown file in `.changeset/` naming the affected packages and their semver bump. Run `bun run changeset`, or write one by hand with any unique filename:
+Versions and release notes are kept by hand (no Changesets):
 
-```md
----
-"@mediarium/web": minor
----
-
-Add a "Rewatch" button to title pages
-```
-
-- **The summary is user-facing** — it lands verbatim in `CHANGELOG.md` and the GitHub release notes, so write it for people running Mediarium. Skip the changeset for changes users won't notice (refactors, tests, CI, internal docs).
-- **Server release** — `@mediarium/server`, `@mediarium/web`, and every `packages/*` library are a fixed group sharing one version: the Docker image tag and the `vX.Y.Z` GitHub release. Name the packages you changed; any bump moves the whole group.
-- **`@mediarium/native`** is left out of Changesets (`ignore` in the config): its version is the App Store / Play Store version, bumped by hand for store submissions. Never name it in a changeset — Changesets rejects a changeset that mixes it with other packages and silently skips one that names only it.
-- **`@mediarium/public-api`** is versioned on its own and deploys continuously; a changeset is optional.
-- **Bump types** — `patch` for fixes, `minor` for features and for breaking changes while on 0.x. Never use `major` unless asked: it would release 1.0.0.
-
-`.github/workflows/release.yml` automates the rest. While changesets are pending, it keeps a "chore(release): version packages" PR up to date (`bun run version-packages` bumps versions, writes changelogs, and syncs `bun.lock` and the OpenAPI spec version). Merging that PR makes `bun run release` tag `vX.Y.Z`, publish the GitHub release, and dispatch the Docker workflow for the tag. Mobile builds still go through the EAS workflows.
+- **`CHANGELOG.md`** (repo root, in Spanish) gets an entry for every user-facing change: plain-language bullets for the owner first, then a "Detalles técnicos" list. Newest version on top, with its date.
+- **Version** — `@mediarium/server`, `@mediarium/web`, `@mediarium/public-api` and every `packages/*` library share one version (semver). Bump them together in their `package.json` files, the matching `"version"` lines in `bun.lock`, and the `APP_VERSION` default in the `Dockerfile`. Tag the release `vX.Y.Z` and publish it on GitHub: update checks read the latest GitHub release.
+- **`@mediarium/native`** keeps its own version, bumped by hand when the mobile apps are built.
 
 ## Browser Automation
 
-Use `agent-browser` for web automation (`agent-browser --help` for all commands). Auth credentials: `demo@sofa.watch` / `password`.
+Use `agent-browser` for web automation (`agent-browser --help` for all commands). Create a local account on first run (the first account is the admin).

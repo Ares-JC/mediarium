@@ -1,145 +1,120 @@
 <p align="center">
-  <a href="https://sofa.watch"><img width="72" height="72" alt="Sofa" src="https://sofa.watch/icon.svg" /></a><br />
-  <a href="https://sofa.watch"><strong>Sofa</strong></a> — Self-hosted movie & TV tracker
+  <img width="72" height="72" alt="Mediarium" src="apps/web/public/icon.svg" /><br />
+  <strong>Mediarium</strong> — Rastreador autoalojado de series, películas y anime
 </p>
-<p align="center">
-  <a href="LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/jakejarvis/sofa" /></a>
-  <a href="https://github.com/jakejarvis/sofa/actions/workflows/docker.yml"><img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/jakejarvis/sofa/docker.yml" /></a>
-  <a href="https://github.com/jakejarvis/sofa/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/jakejarvis/sofa" /></a>
-  <a href="https://github.com/jakejarvis/sofa"><img alt="GitHub top language" src="https://img.shields.io/github/languages/top/jakejarvis/sofa" /></a>
-  <a href="https://codecov.io/gh/jakejarvis/sofa"><img alt="Codecov" src="https://img.shields.io/codecov/c/github/jakejarvis/sofa?token=KJIUQAG94F" /></a>
-  <a href="https://crowdin.com/project/sofa"><img alt="Crowdin" src="https://badges.crowdin.net/sofa/localized.svg" /></a>
-</p>
-<p align="center">
-  <a href="https://apps.apple.com/us/app/sofa-tv-movie-tracker/id6760432427"><img alt="App Store" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" height="40" width="120" /></a>
-  <a href="https://play.google.com/store/apps/details?id=com.jakejarvis.sofa"><img alt="GetItOnGooglePlay_Badge_Web_color_English" src="https://github.com/user-attachments/assets/f04efab4-a129-4392-be95-90c97372231f" height="40" width="135" /></a>
-</p>
-
-[Sofa](https://sofa.watch) is a self-hosted movie and TV tracker for nerds. Track what you've watched, discover what's next, and plug your data into your existing home media stack. All without anything leaving your homelab. 🍿
-
-![Title page screenshot](screenshot.png)
-
-## What it does
-
-- Track episode-level progress for TV series and pick shows back up from a dedicated "Continue Watching" view
-- Mark movies as watched to discover more like them
-- Rate titles, browse cast and crew, and get recommendations based on what you are already tracking
-- Search TMDB and explore trending movies and shows without leaving your own instance
-- Show streaming availability from TMDB's US provider data
-- Automatically log completed watches from Plex, Jellyfin, or Emby webhooks
-- Import existing watch history, ratings, and watchlists from Trakt, Simkl, or Letterboxd
-- Expose your watchlist as import lists for Sonarr and Radarr
-- Runs on SQLite with local image caching, built-in backups, and no external database requirement
-- Supports local accounts or OIDC SSO for private instances
-
-> [!NOTE]
-> Sofa is extremely US-centric right now, in terms of streaming providers, content rating systems, etc. Contributions to address this are more than welcome!
-
-## Quick start
-
-### Self-hosted
-
-A minimal [`docker-compose.yml`](./docker-compose.yml) is provided in this repo. For most setups, the shortest path is:
-
-1. Copy the example environment file:
-
-```bash
-cp .env.example .env
-```
-
-2. Fill in the required values:
-
-```env
-TMDB_API_READ_ACCESS_TOKEN=your_tmdb_read_access_token
-BETTER_AUTH_SECRET=generate_a_long_random_secret
-BETTER_AUTH_URL=http://localhost:3000
-```
-
-3. Start the container:
-
-```bash
-docker compose up -d
-```
-
-4. Open `http://localhost:3000` and create the first account. The first account becomes the admin automatically, and registration closes after that by default.
-
-> The included Compose file uses `ghcr.io/jakejarvis/sofa:edge`. If you prefer to pin releases, switch to a published version tag like `ghcr.io/jakejarvis/sofa:<version>` or use the matching `jakejarvis/sofa:<version>` image on Docker Hub. Multi-arch images are published for `linux/amd64` and `linux/arm64`.
-
-### Cloud
-
-If you prefer to deploy Sofa to the cloud, there are several great options. All you'll need is the ability to run Docker containers and mount some form of persistent storage volume to `/data` within the container.
 
 <p align="center">
-  <a href="https://railway.com/deploy/sofa"><img alt="Deploy on Railway" src="https://railway.com/button.svg" /></a>
+  <a href="LICENSE"><img alt="Licencia AGPL-3.0" src="https://img.shields.io/badge/licencia-AGPL--3.0-e8a87c" /></a>
+  <a href="CHANGELOG.md"><img alt="Versión" src="https://img.shields.io/badge/versión-1.0.0-e8a87c" /></a>
 </p>
 
-## Required setup
+**Mediarium** es un rastreador autoalojado para llevar la cuenta de todo lo que ves: series, películas y anime, y más adelante manga, libros y videojuegos. Corre en tu propio servidor (por ejemplo un NAS), se conecta a Plex, Jellyfin, Sonarr y Radarr, y tus datos no salen de tu casa.
 
-### TMDB
+Está pensado en **español latino** primero: títulos, géneros y servicios de streaming de Latinoamérica.
 
-Sofa uses [TMDB](https://www.themoviedb.org/) for metadata, posters, cast, recommendations, and streaming availability. You need a TMDB API Read Access Token before the app can do anything useful.
+## Qué hace
 
-Create one here:
+**Seguimiento**
 
-- [TMDB signup](https://www.themoviedb.org/signup)
-- [API settings](https://www.themoviedb.org/settings/api)
+- Progreso episodio por episodio y una vista de "Seguir viendo"
+- Marca películas, temporadas o series enteras como vistas; puntúa títulos
+- Historial en forma de línea de tiempo, con fechas editables
+- Registro automático desde **Plex, Jellyfin y Emby** (webhooks), solo de tu usuario
+- Desmarcar y volver a marcar recupera el registro original de Plex/Jellyfin (fecha y origen)
 
-> [!TIP]
-> We want the **API Read Access Token**, not the shorter API key.
+**Anime y temporadas**
 
-### Auth secret
+- Temporadas como en **TheTVDB** a través de tu Sonarr (incluido un Sonarr solo de anime)
+- Especiales, extras (EX / SP) y números absolutos (#20) en el anime
+- Grupos de episodios de TMDB y orden de temporadas ↑↓
 
-`BETTER_AUTH_SECRET` should be a long random string. To generate one:
+**Títulos en tu idioma**
 
-```bash
-npx @better-auth/cli@latest secret
-# or
-openssl rand -base64 32
-```
+- Español latino primero; España solo si el latino es una copia del inglés; si no, inglés
+- Títulos largos partidos en saga (pequeña, dorada) y nombre (grande), p. ej. *Harry Potter* / *El cáliz de fuego*
+- Ventana de colección para ver y marcar una saga completa
 
-### Public URL
+**Descubrir**
 
-Set `BETTER_AUTH_URL` to the real external URL of your instance. This especially matters for login flows and OIDC callbacks behind a reverse proxy (like nginx or Traefik).
+- Explorar con listas completas: tendencias, populares y mejor valoradas, para películas, series y anime
+- Recomendaciones que se pueden ordenar, ocultar lo ya visto y mostrar más
+- **Dónde ver** en tu país (Perú por defecto), con enlaces directos a cada servicio (JustWatch)
+- Próximamente: marca un episodio ya estrenado (con confirmación) y desaparece de la lista
 
-## Configuration
+**Tu servidor**
 
-| Variable                     | Required | Notes                                                                                           |
-| ---------------------------- | -------- | ----------------------------------------------------------------------------------------------- |
-| `TMDB_API_READ_ACCESS_TOKEN` | Yes      | TMDB metadata and discovery                                                                     |
-| `BETTER_AUTH_SECRET`         | Yes      | Session and auth secret                                                                         |
-| `BETTER_AUTH_URL`            | Yes      | Public base URL of the app                                                                      |
-| `DATA_DIR`                   | No       | Root data directory. Defaults to `/data` in the container                                       |
-| `IMAGE_CACHE_ENABLED`        | No       | Defaults to enabled. Set to `false` to use TMDB images directly instead of caching them locally |
-| `LOG_LEVEL`                  | No       | `error`, `warn`, `info`, or `debug`                                                             |
-| `OIDC_CLIENT_ID`             | No       | Enable OIDC when set with the matching secret and issuer                                        |
-| `OIDC_CLIENT_SECRET`         | No       | OIDC client secret                                                                              |
-| `OIDC_ISSUER_URL`            | No       | OIDC issuer URL                                                                                 |
-| `OIDC_PROVIDER_NAME`         | No       | Login button label. Defaults to `SSO`                                                           |
-| `OIDC_AUTO_REGISTER`         | No       | Defaults to `true`                                                                              |
-| `DISABLE_PASSWORD_LOGIN`     | No       | Set to `true` to hide email/password login when OIDC is configured                              |
+- SQLite, caché local de imágenes y copias de seguridad automáticas, sin base de datos externa
+- Lista de seguimiento como lista de importación para **Sonarr** y **Radarr**
+- Importa historial de Trakt, Simkl, Letterboxd o una exportación de Mediarium/Sofa
+- Cuentas locales u OIDC (SSO)
+- Se instala en la pantalla de inicio del iPhone como app a pantalla completa; tamaño de texto ajustable
 
-See [`.env.example`](./.env.example) for the full list.
+## Instalación (Docker)
 
-## Integrations
+Mediarium se construye desde este código. Necesitas Docker con Compose.
 
-Sofa ships with two kinds of integrations (for now): incoming watch activity and outgoing import lists.
+1. Descarga el código y entra a la carpeta:
 
-### Incoming watch activity
+   ```bash
+   git clone https://github.com/Ares-JC/mediarium.git
+   cd mediarium
+   ```
 
-- Plex: logs completed watches through a webhook URL generated in Sofa. Requires an active [Plex Pass](https://www.plex.tv/plex-pass/) license.
-- Jellyfin: works through the Jellyfin Webhook plugin.
-- Emby: logs completed watches through webhooks. Requires Emby Server 4.7.9+ and an [Emby Premiere](https://emby.media/premiere.html) subscription.
+2. Crea el archivo de configuración y complétalo (ver [Configuración](#configuración)):
 
-These integrations are user-specific, so each user can connect their own media server account and watch history.
+   ```bash
+   cp .env.example .env
+   ```
 
-### Outgoing import lists
+3. Construye e inicia:
 
-- Sonarr: expose your Sofa TV watchlist as a custom import list
-- Radarr: expose your Sofa movie watchlist as a custom import list
+   ```bash
+   docker compose up -d --build
+   ```
 
-## Development
+4. Abre `http://localhost:3000` y crea la primera cuenta. La primera cuenta es la de administrador.
 
-For local development:
+Los datos (base de datos, imágenes y copias de seguridad) quedan en `/data` dentro del contenedor. Monta ahí una carpeta o un volumen para no perderlos.
+
+### Pasar tus datos desde Sofa
+
+Mediarium usa la misma base de datos que Sofa. Con el contenedor de Mediarium detenido, copia el archivo `sqlite.db` de la carpeta de datos de Sofa a la de Mediarium y vuelve a iniciarlo. Al arrancar, Mediarium hace una copia de seguridad y aplica sus cambios a la base. Las copias de seguridad antiguas (`sofa-*.db`) se siguen reconociendo.
+
+## Configuración
+
+| Variable                     | Obligatoria | Para qué sirve                                                                       |
+| ---------------------------- | ----------- | ------------------------------------------------------------------------------------ |
+| `TMDB_API_READ_ACCESS_TOKEN` | Sí          | Datos de TMDB (pósteres, repartos, recomendaciones). Usa el *API Read Access Token* |
+| `BETTER_AUTH_SECRET`         | Sí          | Clave larga y al azar para las sesiones (`openssl rand -base64 32`)                  |
+| `BETTER_AUTH_URL`            | Sí          | Dirección con la que abres Mediarium (p. ej. `http://192.168.1.10:7341`)             |
+| `TRUSTED_ORIGINS`            | No          | Otras direcciones desde las que entras (p. ej. la de Tailscale), separadas por comas |
+| `DATA_DIR`                   | No          | Carpeta de datos. En Docker es `/data`                                               |
+| `IMAGE_CACHE_ENABLED`        | No          | `false` para usar las imágenes de TMDB sin guardarlas                                |
+| `LOG_LEVEL`                  | No          | `error`, `warn`, `info` o `debug`                                                    |
+| `OIDC_*`                     | No          | Inicio de sesión con SSO (ver `.env.example`)                                        |
+
+La lista completa está en [`.env.example`](./.env.example).
+
+Mediarium busca actualizaciones en las [versiones de este repositorio](https://github.com/Ares-JC/mediarium/releases) (se puede apagar en Ajustes). No envía estadísticas a ningún lado.
+
+## Integraciones
+
+- **Plex** (con Plex Pass), **Jellyfin** (plugin Webhook) y **Emby**: registran lo que terminas de ver. Cada usuario conecta su propia cuenta y elige qué usuarios del servidor cuentan.
+- **Sonarr**: ordena las temporadas como TheTVDB y expone tu lista de series como lista de importación.
+- **Radarr**: expone tu lista de películas como lista de importación.
+
+## Hoja de ruta
+
+1. ✅ Hacerlo nuestro: nombre, logo, licencias, documentación
+2. Biblioteca separada por tipo, selector, buscador general y puntajes
+3. Manga y manhwa (AniList o MangaDex)
+4. Libros (Open Library o Hardcover), en relación con BookOrbit
+5. Videojuegos (IGDB)
+6. Apps para Android e iOS
+
+Los cambios de cada versión están en el [CHANGELOG](CHANGELOG.md).
+
+## Desarrollo
 
 ```bash
 bun install
@@ -147,20 +122,15 @@ cp .env.example .env
 bun run dev
 ```
 
-Useful commands:
+Antes de subir cambios: `bun run lint`, `bun run format:check`, `bun run check-types` y `bun run test`.
 
-- `bun run test`
-- `bun run lint`
-- `bun run format`
-- `bun run check-types`
-- `bun run changeset` (describe a user-facing change for the next release's changelog)
-- `cd packages/db && bun run db:generate`
-- `cd packages/db && bun run db:migrate`
+## Créditos y licencia
 
-## TMDB notice
+Mediarium nació como una versión modificada de [Sofa](https://github.com/jakejarvis/sofa), de Jake Jarvis, publicado con licencia MIT. Gracias a Jake y a quienes contribuyeron a Sofa. Mediarium no está afiliado a Sofa ni respaldado por su autor.
 
-This product uses the TMDB API but is not endorsed or certified by TMDB.
+- Mediarium se publica con la licencia **GNU AGPL-3.0** ([LICENSE](LICENSE)).
+- El código heredado de Sofa conserva su licencia MIT ([LICENSE-SOFA-MIT](LICENSE-SOFA-MIT)); ver [NOTICE](NOTICE).
 
-## License
+Este producto usa la API de TMDB, pero no está respaldado ni certificado por TMDB.
 
-[MIT](LICENSE)
+<a href="https://www.themoviedb.org/"><img alt="TMDB" src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" height="16" /></a>
