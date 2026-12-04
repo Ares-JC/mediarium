@@ -5123,3 +5123,23 @@ msgstr ""
 #: apps/web/src/components/install-app-card.tsx
 msgid "Install app"
 msgstr ""
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "Your library"
+msgstr ""
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "More filters"
+msgstr ""
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "Search your library…"
+msgstr ""
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "Nothing in your library matches “{search}”."
+msgstr ""
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "Nothing here yet."
+msgstr ""

@@ -947,6 +947,10 @@ export const LibraryListInput = z
       .boolean()
       .optional()
       .describe("Only show titles available on the user's streaming services"),
+    anime: z
+      .boolean()
+      .optional()
+      .describe("true: only anime (Japanese animation); false: everything but anime"),
     sortBy: z
       .enum([
         "title",

@@ -1,5 +1,7 @@
+import { eq } from "drizzle-orm";
 import { beforeAll, beforeEach, describe, expect, test } from "vitest";
 
+import { genres, titleGenres, titles } from "@mediarium/db/schema";
 import {
   clearAllTables,
   insertEpisodeWatch,
@@ -8,6 +10,7 @@ import {
   insertTitle,
   insertTvShow,
   insertUser,
+  testDb,
 } from "@mediarium/test/db";
 
 import { getFilteredLibraryFeed, getLibraryGenresList } from "../src/library";
@@ -181,5 +184,25 @@ describe("getLibraryGenresList", () => {
     insertUser();
     const genres = getLibraryGenresList("user-1");
     expect(genres).toEqual([]);
+  });
+});
+
+describe("getFilteredLibraryFeed anime filter", () => {
+  test("anime: true keeps only Japanese animation, false leaves it out", () => {
+    insertUser();
+    insertTvShow("anime-1", 101);
+    insertTvShow("show-1", 102);
+    testDb.update(titles).set({ originalLanguage: "ja" }).where(eq(titles.id, "anime-1")).run();
+    testDb.insert(genres).values({ id: 16, name: "Animation" }).onConflictDoNothing().run();
+    testDb.insert(titleGenres).values({ titleId: "anime-1", genreId: 16 }).run();
+    insertStatus("user-1", "anime-1", "watchlist");
+    insertStatus("user-1", "show-1", "watchlist");
+
+    const ids = (anime: boolean) =>
+      getFilteredLibraryFeed("user-1", { ...defaultFilters, type: "tv", anime }).items.map(
+        (i) => i.titleId,
+      );
+    expect(ids(true)).toEqual(["anime-1"]);
+    expect(ids(false)).toEqual(["show-1"]);
   });
 });

@@ -2,6 +2,28 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.6.1 — 2026-12-04
+
+Tres mejoras pequeñas.
+
+### Qué cambia
+
+- **Ficha de una serie:** si estás abajo en Episodios y tocas **Resumen**, la página sube hasta arriba del todo (portada, título y botones), y ya no se queda en el reparto. Al tocar Episodios o Saga sigue empezando justo debajo de los botones.
+- **Siguiendo ya no queda vacío:** debajo de "Viendo ahora" (o de "Por ver" en Películas) aparece **Tu biblioteca** de ese tipo, directo en la página, con:
+  - un buscador,
+  - botones para filtrar: **Todas, Viendo, Al día, Terminadas y En la lista** (en Películas: **Vistas** y **Todas**),
+  - el número de títulos, y lo último que viste primero,
+  - Series y Anime van separados también aquí.
+  - "Más filtros" abre la Biblioteca completa (géneros, años, puntajes…). Se quita la tarjeta "Toda tu biblioteca, con filtros".
+- **Top 10:** al pasar el mouse por una portada, su número grande se vuelve casi transparente y baja un poco, para ver la portada entera. Al quitar el mouse vuelve.
+
+### Detalles técnicos
+
+- `library.list` acepta `anime` (`true`: solo anime; `false`: sin anime), con la misma regla que el resto de la app (idioma japonés y género Animación). Prueba nueva en `packages/core/test/library.test.ts`.
+- `FollowingLibrary` en `components/following/following-lists.tsx`; `TitleTabs` sube al inicio con `window.scrollTo` al volver a Resumen.
+- Top 10: `group-hover` y `group-focus-within` en el número (`opacity` y `translate`, 300 ms).
+- Versión 1.6.1.
+
 ## 1.6.0 — 2026-12-04
 
 **Favoritos**, **Tu año en Mediarium**, Mediarium como app en el celular y la portada del proyecto en inglés.

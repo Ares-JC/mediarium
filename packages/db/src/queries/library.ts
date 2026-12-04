@@ -98,6 +98,8 @@ export interface LibraryFilters {
   yearMax?: number;
   contentRating?: string;
   onMyServices?: boolean;
+  /** true: only anime (Japanese animation); false: leave anime out. */
+  anime?: boolean;
   sortBy: string;
   sortDirection: "asc" | "desc";
   page: number;
@@ -122,6 +124,11 @@ export function getFilteredLibrary(userId: string, filters: LibraryFilters) {
 
   if (filters.type) {
     conditions.push(eq(titles.type, filters.type));
+  }
+
+  if (filters.anime !== undefined) {
+    const isAnime = sql`(coalesce(${titles.originalLanguage}, '') = 'ja' AND EXISTS (SELECT 1 FROM ${titleGenres} WHERE ${titleGenres.titleId} = ${titles.id} AND ${titleGenres.genreId} = 16))`;
+    conditions.push(filters.anime ? isAnime : sql`NOT ${isAnime}`);
   }
 
   if (filters.genreId) {

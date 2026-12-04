@@ -56,11 +56,12 @@ export function TitleTabs({
     if (next === active) return;
     if (onTabChange) onTabChange(next);
     else setLocalTab(next);
-    // Scrolled past the buttons: bring the start of the new tab into view
     const anchor = anchorRef.current;
-    if (anchor && anchor.getBoundingClientRect().top < 0) {
-      anchor.scrollIntoView({ block: "start" });
-    }
+    if (!anchor || anchor.getBoundingClientRect().top >= 0) return;
+    // Scrolled past the buttons. Overview goes back to the top of the page (poster, title,
+    // buttons); Episodes and Saga start right under the buttons.
+    if (next === "overview") window.scrollTo({ top: 0, behavior: "smooth" });
+    else anchor.scrollIntoView({ block: "start" });
   }
 
   const buttonClass = (isActive: boolean) =>

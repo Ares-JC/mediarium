@@ -1,17 +1,17 @@
 import { msg } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import {
-  IconArrowRight,
-  IconCalendarEvent,
-  IconListCheck,
-  IconPlayerPlay,
-} from "@tabler/icons-react";
+import { IconCalendarEvent, IconListCheck, IconPlayerPlay } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, Navigate, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Navigate, useNavigate } from "@tanstack/react-router";
 
 import { ComingSoon } from "@/components/discover/coming-soon";
 import { DiscoverPills } from "@/components/discover/discover-pills";
-import { ComingUp, MoviesToWatch, WatchingNow } from "@/components/following/following-lists";
+import {
+  ComingUp,
+  FollowingLibrary,
+  MoviesToWatch,
+  WatchingNow,
+} from "@/components/following/following-lists";
 import { RouteError } from "@/components/route-error";
 import {
   type DiscoverKind,
@@ -137,15 +137,8 @@ function FollowingKind({ kind, view }: { kind: MediaKind; view: FollowingView })
         )}
       </div>
 
-      {/* Everything else you track (finished, paused…) with filters */}
-      <Link
-        to="/library"
-        search={kind === "movie" ? { type: "movie" } : { type: "tv" }}
-        className="border-border/60 hover:border-primary/40 hover:bg-card/50 text-muted-foreground hover:text-foreground flex items-center justify-between gap-3 rounded-2xl border px-5 py-4 text-sm transition-colors"
-      >
-        <Trans>Your whole library, with filters</Trans>
-        <IconArrowRight aria-hidden={true} className="size-4 rtl:rotate-180" />
-      </Link>
+      {/* Everything of this type you track, right here (search and status chips) */}
+      {view === "now" && <FollowingLibrary key={kind} kind={kind} />}
     </div>
   );
 }

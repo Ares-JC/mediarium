@@ -70,7 +70,7 @@ export function TopTenSection({ type }: { type: MediaKind }) {
             return (
               <li
                 key={item.id}
-                className={`animate-stagger-item relative shrink-0 ${
+                className={`group/rank animate-stagger-item relative shrink-0 ${
                   // Room on the left for the half of the number outside the poster
                   wide ? "ps-[4.25rem] sm:ps-20 lg:ps-[5.75rem]" : "ps-10 sm:ps-12 lg:ps-[3.25rem]"
                 }`}
@@ -124,7 +124,8 @@ function RankNumber({ rank }: { rank: number }) {
     <svg
       aria-hidden={true}
       viewBox={`0 0 ${width} 112`}
-      className="pointer-events-none absolute start-0 bottom-[4.5rem] z-20 h-[6.5rem] w-auto drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)] select-none sm:h-[7.75rem] lg:h-[8.5rem]"
+      // Fades almost away while the poster is hovered (or focused), so the cover shows whole
+      className="pointer-events-none absolute start-0 bottom-[4.5rem] z-20 h-[6.5rem] w-auto drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)] transition-[opacity,translate] duration-300 ease-out select-none group-focus-within/rank:translate-y-1 group-focus-within/rank:opacity-20 group-hover/rank:translate-y-1 group-hover/rank:opacity-20 sm:h-[7.75rem] lg:h-[8.5rem]"
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">

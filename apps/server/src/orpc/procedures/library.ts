@@ -25,6 +25,7 @@ export const list = os.library.list.use(authed).handler(({ input, context }) => 
     yearMax: input.yearMax,
     contentRating: input.contentRating,
     onMyServices: input.onMyServices,
+    anime: input.anime,
     sortBy: input.sortBy,
     sortDirection: input.sortDirection,
     page: input.page,
