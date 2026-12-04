@@ -4,8 +4,10 @@ import {
   getUserStats,
   getUpcomingFeed,
 } from "@mediarium/core/discovery";
+import { getFavorites } from "@mediarium/core/favorites";
 import { getFilteredLibraryFeed, getLibraryGenresList } from "@mediarium/core/library";
 import { getProfileOverview } from "@mediarium/core/profile";
+import { getYearReview } from "@mediarium/core/year-review";
 import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import { os } from "../context";
@@ -65,6 +67,29 @@ export const profile = os.library.profile.use(authed).handler(({ context }) => {
     cover: overview.cover
       ? { ...overview.cover, backdropPath: tmdbImageUrl(overview.cover.backdropPath, "backdrops") }
       : null,
+  };
+});
+
+export const favorites = os.library.favorites.use(authed).handler(({ context }) => ({
+  items: getFavorites(context.user.id).map((item) => ({
+    ...item,
+    posterPath: tmdbImageUrl(item.posterPath, "posters"),
+    favoritedAt: item.favoritedAt.toISOString(),
+  })),
+}));
+
+export const yearReview = os.library.yearReview.use(authed).handler(({ input, context }) => {
+  const review = getYearReview(context.user.id, input.year);
+  const images = <T extends { posterPath: string | null; backdropPath: string | null }>(t: T) => ({
+    ...t,
+    posterPath: tmdbImageUrl(t.posterPath, "posters"),
+    backdropPath: tmdbImageUrl(t.backdropPath, "backdrops"),
+  });
+  return {
+    ...review,
+    topSeries: review.topSeries.map(images),
+    topMovies: review.topMovies.map(images),
+    firstWatch: review.firstWatch ? images(review.firstWatch) : null,
   };
 });
 

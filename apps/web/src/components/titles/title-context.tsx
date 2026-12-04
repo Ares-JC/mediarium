@@ -36,6 +36,7 @@ export function useTitleUserInfo() {
   return {
     userStatus: data?.status ?? null,
     userRating: data?.rating ?? 0,
+    isFavorite: data?.favorite ?? false,
     episodeWatches: data?.episodeWatches ?? [],
   };
 }

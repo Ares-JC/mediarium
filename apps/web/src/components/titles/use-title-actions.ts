@@ -13,6 +13,7 @@ import { useTitleContext } from "./title-context";
 type UserInfo = {
   status: "in_watchlist" | "watching" | "caught_up" | "completed" | null;
   rating: number | null;
+  favorite?: boolean;
   episodeWatches: string[];
 };
 
@@ -144,6 +145,27 @@ export function useTitleActions() {
     },
     [getUserInfo, setUserInfo, queryClient, userInfoKey, titleId, updateRating, t],
   );
+
+  const { mutateAsync: updateFavorite } = useMutation(
+    orpc.tracking.favorite.mutationOptions({
+      onSettled: () =>
+        void queryClient.invalidateQueries({ queryKey: orpc.library.favorites.queryKey() }),
+    }),
+  );
+
+  /** The heart: add to or remove from favorites, at once on screen. */
+  const handleFavorite = useCallback(async () => {
+    await queryClient.cancelQueries({ queryKey: userInfoKey });
+    const wasFavorite = getUserInfo().favorite ?? false;
+    setUserInfo((old) => ({ ...old, favorite: !wasFavorite }));
+    try {
+      await updateFavorite({ id: titleId, favorite: !wasFavorite });
+      toast.success(wasFavorite ? t`Removed from favorites` : t`Added to favorites`);
+    } catch {
+      setUserInfo((old) => ({ ...old, favorite: wasFavorite }));
+      toast.error(t`Failed to update favorites`);
+    }
+  }, [getUserInfo, setUserInfo, queryClient, userInfoKey, titleId, updateFavorite, t]);
 
   const handleWatchMovie = useCallback(async () => {
     await queryClient.cancelQueries({ queryKey: userInfoKey });
@@ -387,6 +409,7 @@ export function useTitleActions() {
   return {
     handleStatusChange,
     handleRating,
+    handleFavorite,
     handleWatchMovie,
     handleUnwatchMovie,
     handleWatchEpisode,

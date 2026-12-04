@@ -65,6 +65,19 @@ export const UpdateRatingInput = z
   })
   .meta({ description: "Set or clear a star rating for a title" });
 
+export const UpdateFavoriteInput = z
+  .object({
+    id: z.string().min(1).describe("Title ID"),
+    favorite: z.boolean().describe("true to add to favorites, false to remove"),
+  })
+  .meta({ description: "Mark or unmark a title as a favorite" });
+
+export const YearParam = z
+  .object({
+    year: z.coerce.number().int().min(1900).max(2100).describe("Calendar year (local time)"),
+  })
+  .meta({ description: "A calendar year" });
+
 export const WatchScope = z
   .enum(["movie", "episode", "season", "series"])
   .describe("What the IDs refer to: movie title, episode, season, or entire TV series");
@@ -720,6 +733,7 @@ export const UserInfoOutput = z
       .nullable()
       .describe("User's display status, or null if not in library"),
     rating: z.number().nullable().describe("User's star rating (0-5), or null if unrated"),
+    favorite: z.boolean().describe("Whether the user marked the title as a favorite"),
     episodeWatches: z.array(z.string()).describe("IDs of episodes the user has watched"),
   })
   .meta({
@@ -804,6 +818,65 @@ export const ProfileOverviewOutput = z
       .describe("Cover art for the profile: the most-watched series"),
   })
   .meta({ description: "The user's all-time watching summary for the profile page" });
+
+export const FavoritesOutput = z
+  .object({
+    items: z.array(
+      z
+        .object({
+          id: z.string().describe("Title ID"),
+          type: mediaType,
+          title: z.string().describe("Display title"),
+          posterPath: z.string().nullable().describe("Poster image URL"),
+          posterThumbHash: z.string().nullable().describe("ThumbHash blur placeholder"),
+          releaseDate: z.string().nullable().describe("Release date (ISO 8601)"),
+          firstAirDate: z.string().nullable().describe("First air date (ISO 8601)"),
+          voteAverage: z.number().nullable().describe("Average rating (0-10)"),
+          favoritedAt: z.string().describe("When it was marked favorite (ISO 8601)"),
+        })
+        .meta({ description: "A favorite title" }),
+    ),
+  })
+  .meta({ description: "The user's favorite titles, newest first" });
+
+const YearReviewTitleSchema = z.object({
+  titleId: z.string().describe("Title ID"),
+  title: z.string().describe("Display title"),
+  posterPath: z.string().nullable().describe("Poster image URL"),
+  backdropPath: z.string().nullable().describe("Backdrop image URL"),
+});
+
+export const YearReviewOutput = z
+  .object({
+    year: z.number().describe("The year summarized"),
+    years: z.array(z.number()).describe("Years with something watched, newest first"),
+    minutesWatched: z.number().describe("Watch time in minutes (rewatches count)"),
+    moviesWatched: z.number().describe("Different movies watched"),
+    episodesWatched: z.number().describe("Episode watches"),
+    seriesWatched: z.number().describe("Different series with an episode watched"),
+    daysWatched: z.number().describe("Days with at least one watch"),
+    longestStreakDays: z.number().describe("Longest run of consecutive days with a watch"),
+    monthMinutes: z.array(z.number()).describe("Minutes per month, January first"),
+    busiestMonth: z.number().nullable().describe("1-12, the month with the most watch time"),
+    favoriteWeekday: z.number().nullable().describe("0 (Sunday) to 6, the busiest weekday"),
+    topSeries: z.array(
+      YearReviewTitleSchema.extend({
+        episodes: z.number().describe("Episodes watched this year"),
+        minutes: z.number().describe("Minutes watched this year"),
+      }),
+    ),
+    topMovies: z.array(
+      YearReviewTitleSchema.extend({
+        rating: z.number().nullable().describe("User's stars, if rated"),
+        watches: z.number().describe("Times watched this year"),
+      }),
+    ),
+    topGenres: z.array(z.object({ name: z.string(), watches: z.number() })),
+    firstWatch: YearReviewTitleSchema.extend({ date: z.string().describe("YYYY-MM-DD") })
+      .nullable()
+      .describe("The first thing watched in the year"),
+  })
+  .meta({ description: "A summary of everything watched in one year" });
 
 export const ContinueWatchingOutput = z
   .object({
@@ -1542,5 +1615,7 @@ export type TimePeriod = z.infer<typeof WatchHistoryInput>["period"];
 export type ImportJob = z.infer<typeof ImportJobSchema>;
 export type NormalizedImport = z.infer<typeof NormalizedImportSchema>;
 export type UpcomingItem = z.infer<typeof UpcomingItemSchema>;
+export type YearReview = z.infer<typeof YearReviewOutput>;
+export type FavoriteItem = z.infer<typeof FavoritesOutput>["items"][number];
 export type AdminSettings = z.infer<typeof AdminSettingsOutput>;
 export type WatchScopeType = z.infer<typeof WatchScope>;

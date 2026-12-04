@@ -4,6 +4,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { orpc, queryClient } from "@/lib/orpc/client";
+import "@/lib/install-prompt";
 import { applyTextSize } from "@/lib/text-size";
 
 import { routeTree } from "./routeTree.gen";

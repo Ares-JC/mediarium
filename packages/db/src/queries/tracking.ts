@@ -9,6 +9,7 @@ import {
   seasons,
   titles,
   userEpisodeWatches,
+  userFavorites,
   userMovieWatches,
   userRatings,
   userTitleStatus,
@@ -286,6 +287,12 @@ export function getUserTitleInfo(userId: string, titleId: string) {
     .where(and(eq(userRatings.userId, userId), eq(userRatings.titleId, titleId)))
     .get();
 
+  const favoriteRow = db
+    .select({ titleId: userFavorites.titleId })
+    .from(userFavorites)
+    .where(and(eq(userFavorites.userId, userId), eq(userFavorites.titleId, titleId)))
+    .get();
+
   const watchedEpisodeIds = db
     .selectDistinct({ episodeId: userEpisodeWatches.episodeId })
     .from(userEpisodeWatches)
@@ -298,6 +305,7 @@ export function getUserTitleInfo(userId: string, titleId: string) {
   return {
     status: statusRow?.status ?? null,
     rating: ratingRow?.ratingStars ?? null,
+    favorite: favoriteRow != null,
     episodeWatches: watchedEpisodeIds,
   };
 }

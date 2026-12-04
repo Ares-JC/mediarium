@@ -2,120 +2,130 @@
   <img alt="Mediarium — Discover · Collect · Enjoy" src="branding/mediarium-poster.png" width="720" />
 </p>
 
-<p align="center"><strong>Mediarium</strong> — Rastreador autoalojado de series, películas y anime</p>
+<p align="center"><strong>Mediarium</strong> — Self-hosted tracker for series, movies and anime</p>
+
+<p align="center"><strong>English</strong> · <a href="README.es.md">Español</a></p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="Licencia AGPL-3.0" src="https://img.shields.io/badge/licencia-AGPL--3.0-8f6cff" /></a>
-  <a href="CHANGELOG.md"><img alt="Versión" src="https://img.shields.io/badge/versión-1.5.0-8f6cff" /></a>
+  <a href="LICENSE"><img alt="License AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-8f6cff" /></a>
+  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-1.6.0-8f6cff" /></a>
 </p>
 
-**Mediarium** es un rastreador autoalojado para llevar la cuenta de todo lo que ves: series, películas y anime, y más adelante manga, libros y videojuegos. Corre en tu propio servidor (por ejemplo un NAS), se conecta a Plex, Jellyfin, Sonarr y Radarr, y tus datos no salen de tu casa.
+**Mediarium** is a self-hosted tracker for everything you watch: series, movies and anime, and later manga, books and video games. It runs on your own server (a NAS, for example), connects to Plex, Jellyfin, Sonarr and Radarr, and your data never leaves your home.
 
-Está pensado en **español latino** primero: títulos, géneros y servicios de streaming de Latinoamérica.
+The app is available in English and Spanish, with **Latin American Spanish** first-class: titles, genres and streaming services from Latin America.
 
-## Qué hace
+## Features
 
-**Seguimiento**
+**Discover and Following**
 
-- Progreso episodio por episodio y una vista de "Seguir viendo"
-- Marca películas, temporadas o series enteras como vistas; puntúa títulos
-- Historial en forma de línea de tiempo, con fechas editables
-- Registro automático desde **Plex, Jellyfin y Emby** (webhooks), solo de tu usuario
-- Desmarcar y volver a marcar recupera el registro original de Plex/Jellyfin (fecha y origen)
+- **Discover**: what's new and trending, with pills per content type (Movies, Shows, Anime; Books, Games, Comics and Manga coming soon): a Top 10 of released titles, new releases, most anticipated, and popular by genre
+- **Following**: your own stuff. Shows and anime you're watching with their next episode, upcoming episodes by day, movies to watch and upcoming releases from your list
+- Title pages with **Overview | Episodes** (opens right at your next episode) or **Overview | Saga** for movies in a saga
+- **Favorites** ❤️ and **Your year in Mediarium**: hours, series of the year, movies, genres, busiest month and streaks
+- A profile with a viewer level, day streaks and statistics
 
-**Anime y temporadas**
+**Tracking**
 
-- Temporadas como en **TheTVDB** a través de tu Sonarr (incluido un Sonarr solo de anime)
-- Especiales, extras (EX / SP) y números absolutos (#20) en el anime
-- Grupos de episodios de TMDB y orden de temporadas ↑↓
+- Episode-by-episode progress and a "Continue watching" row
+- Mark movies, seasons or whole series as watched; rate titles
+- History as a timeline, with editable dates
+- Automatic logging from **Plex, Jellyfin and Emby** (webhooks), only for your own user
+- Unmarking and marking again restores the original Plex/Jellyfin record (date and source)
 
-**Títulos en tu idioma**
+**Anime and seasons**
 
-- Español latino primero; España solo si el latino es una copia del inglés; si no, inglés
-- Títulos largos partidos en saga (pequeña, dorada) y nombre (grande), p. ej. *Harry Potter* / *El cáliz de fuego*
-- Ventana de colección para ver y marcar una saga completa
+- Seasons as on **TheTVDB**, through your Sonarr (an anime-only Sonarr works too)
+- Specials, extras (EX / SP) and absolute numbers (#20) for anime
+- TMDB episode groups and season order ↑↓
 
-**Descubrir**
+**Titles in your language**
 
-- Explorar con listas completas: tendencias, populares y mejor valoradas, para películas, series y anime
-- Recomendaciones que se pueden ordenar, ocultar lo ya visto y mostrar más
-- **Dónde ver** en tu país (Perú por defecto), con enlaces directos a cada servicio (JustWatch)
-- Próximamente: marca un episodio ya estrenado (con confirmación) y desaparece de la lista
+- Latin American Spanish first; Spain's Spanish only when the Latin American one just copies English; otherwise English
+- Long titles split into saga (small, gold) and name (large), e.g. *Harry Potter* / *The Goblet of Fire*
+- A Saga tab to see and mark a whole saga, with a trophy when it's complete
 
-**Tu servidor**
+**Recommendations and where to watch**
 
-- SQLite, caché local de imágenes y copias de seguridad automáticas, sin base de datos externa
-- Lista de seguimiento como lista de importación para **Sonarr** y **Radarr**
-- Importa historial de Trakt, Simkl, Letterboxd o una exportación de Mediarium/Sofa
-- Cuentas locales u OIDC (SSO)
-- Se instala en la pantalla de inicio del iPhone como app a pantalla completa; tamaño de texto ajustable
+- Full lists of trending, popular and top-rated movies, series and anime
+- Recommendations you can sort, hide what you've seen, and expand
+- **Where to watch** in your country, with direct links to each service (JustWatch)
 
-## Instalación (Docker)
+**Your server**
 
-Mediarium se construye desde este código. Necesitas Docker con Compose.
+- SQLite, a local image cache and automatic backups, no external database
+- Your watchlist as an import list for **Sonarr** and **Radarr**
+- Import history from Trakt, Simkl, Letterboxd or a Mediarium/Sofa export
+- Local accounts or OIDC (SSO)
+- Installs as a full-screen app on iPhone and Android (Android needs https); adjustable text size
 
-1. Descarga el código y entra a la carpeta:
+## Installation (Docker)
+
+Mediarium is built from this source code. You need Docker with Compose.
+
+1. Get the code and enter the folder:
 
    ```bash
    git clone https://github.com/Ares-JC/mediarium.git
    cd mediarium
    ```
 
-2. Crea el archivo de configuración y complétalo (ver [Configuración](#configuración)):
+2. Create the configuration file and fill it in (see [Configuration](#configuration)):
 
    ```bash
    cp .env.example .env
    ```
 
-3. Construye e inicia:
+3. Build and start:
 
    ```bash
    docker compose up -d --build
    ```
 
-4. Abre `http://localhost:3000` y crea la primera cuenta. La primera cuenta es la de administrador.
+4. Open `http://localhost:3000` and create the first account. The first account is the administrator.
 
-Los datos (base de datos, imágenes y copias de seguridad) quedan en `/data` dentro del contenedor. Monta ahí una carpeta o un volumen para no perderlos.
+Data (database, images and backups) lives in `/data` inside the container. Mount a folder or a volume there so you don't lose it.
 
-### Pasar tus datos desde Sofa
+### Moving your data from Sofa
 
-Mediarium usa la misma base de datos que Sofa. Con el contenedor de Mediarium detenido, copia el archivo `sqlite.db` de la carpeta de datos de Sofa a la de Mediarium y vuelve a iniciarlo. Al arrancar, Mediarium hace una copia de seguridad y aplica sus cambios a la base. Las copias de seguridad antiguas (`sofa-*.db`) se siguen reconociendo.
+Mediarium uses the same database as Sofa. With the Mediarium container stopped, copy the `sqlite.db` file from Sofa's data folder to Mediarium's and start it again. On startup Mediarium makes a backup and applies its changes to the database. Old backups (`sofa-*.db`) are still recognized.
 
-## Configuración
+## Configuration
 
-| Variable                     | Obligatoria | Para qué sirve                                                                       |
-| ---------------------------- | ----------- | ------------------------------------------------------------------------------------ |
-| `TMDB_API_READ_ACCESS_TOKEN` | Sí          | Datos de TMDB (pósteres, repartos, recomendaciones). Usa el *API Read Access Token* |
-| `BETTER_AUTH_SECRET`         | Sí          | Clave larga y al azar para las sesiones (`openssl rand -base64 32`)                  |
-| `BETTER_AUTH_URL`            | Sí          | Dirección con la que abres Mediarium (p. ej. `http://192.168.1.10:7341`)             |
-| `TRUSTED_ORIGINS`            | No          | Otras direcciones desde las que entras (p. ej. la de Tailscale), separadas por comas |
-| `DATA_DIR`                   | No          | Carpeta de datos. En Docker es `/data`                                               |
-| `IMAGE_CACHE_ENABLED`        | No          | `false` para usar las imágenes de TMDB sin guardarlas                                |
-| `LOG_LEVEL`                  | No          | `error`, `warn`, `info` o `debug`                                                    |
-| `OIDC_*`                     | No          | Inicio de sesión con SSO (ver `.env.example`)                                        |
+| Variable                     | Required | What it's for                                                                    |
+| ---------------------------- | -------- | -------------------------------------------------------------------------------- |
+| `TMDB_API_READ_ACCESS_TOKEN` | Yes      | TMDB data (posters, cast, recommendations). Use the *API Read Access Token*      |
+| `BETTER_AUTH_SECRET`         | Yes      | A long random key for sessions (`openssl rand -base64 32`)                       |
+| `BETTER_AUTH_URL`            | Yes      | The address you open Mediarium with (e.g. `http://192.168.1.10:7341`)            |
+| `TRUSTED_ORIGINS`            | No       | Other addresses you sign in from (e.g. Tailscale), comma-separated               |
+| `DATA_DIR`                   | No       | Data folder. In Docker it's `/data`                                              |
+| `IMAGE_CACHE_ENABLED`        | No       | `false` to use TMDB images without storing them                                  |
+| `LOG_LEVEL`                  | No       | `error`, `warn`, `info` or `debug`                                               |
+| `OIDC_*`                     | No       | Single sign-on (see `.env.example`)                                              |
 
-La lista completa está en [`.env.example`](./.env.example).
+The full list is in [`.env.example`](./.env.example).
 
-Mediarium busca actualizaciones en las [versiones de este repositorio](https://github.com/Ares-JC/mediarium/releases) (se puede apagar en Ajustes). No envía estadísticas a ningún lado.
+Mediarium checks for updates in [this repository's releases](https://github.com/Ares-JC/mediarium/releases) (you can turn it off in Settings). It doesn't send statistics anywhere.
 
-## Integraciones
+## Integrations
 
-- **Plex** (con Plex Pass), **Jellyfin** (plugin Webhook) y **Emby**: registran lo que terminas de ver. Cada usuario conecta su propia cuenta y elige qué usuarios del servidor cuentan.
-- **Sonarr**: ordena las temporadas como TheTVDB y expone tu lista de series como lista de importación.
-- **Radarr**: expone tu lista de películas como lista de importación.
+- **Plex** (with Plex Pass), **Jellyfin** (Webhook plugin) and **Emby**: log what you finish watching. Each user connects their own account and chooses which server users count.
+- **Sonarr**: orders seasons like TheTVDB and exposes your series list as an import list.
+- **Radarr**: exposes your movie list as an import list.
 
-## Hoja de ruta
+## Roadmap
 
-1. ✅ Hacerlo nuestro: nombre, logo, licencias, documentación (logo y póster en [`branding/`](branding))
-2. Biblioteca separada por tipo, selector, buscador general y puntajes
-3. Manga y manhwa (AniList o MangaDex)
-4. Libros (Open Library o Hardcover), en relación con BookOrbit
-5. Videojuegos (IGDB)
-6. Apps para Android e iOS
+1. ✅ Make it our own: name, logo, licenses, documentation (logo and poster in [`branding/`](branding))
+2. ✅ Discover and Following by type, Favorites, Your year, profile with levels
+   - Next: new-episode alerts, per-user region and custom lists
+3. Manga and manhwa (AniList or MangaDex)
+4. Books (Open Library or Hardcover), connected to BookOrbit
+5. Video games (IGDB)
+6. Android and iOS apps
 
-Los cambios de cada versión están en el [CHANGELOG](CHANGELOG.md).
+Each version's changes are in the [CHANGELOG](CHANGELOG.md) (in Spanish).
 
-## Desarrollo
+## Development
 
 ```bash
 bun install
@@ -123,15 +133,15 @@ cp .env.example .env
 bun run dev
 ```
 
-Antes de subir cambios: `bun run lint`, `bun run format:check`, `bun run check-types` y `bun run test`.
+Before pushing changes: `bun run lint`, `bun run format:check`, `bun run check-types` and `bun run test`.
 
-## Créditos y licencia
+## Credits and license
 
-Mediarium nació como una versión modificada de [Sofa](https://github.com/jakejarvis/sofa), de Jake Jarvis, publicado con licencia MIT. Gracias a Jake y a quienes contribuyeron a Sofa. Mediarium no está afiliado a Sofa ni respaldado por su autor.
+Mediarium started as a modified version of [Sofa](https://github.com/jakejarvis/sofa) by Jake Jarvis, released under the MIT license. Thanks to Jake and everyone who contributed to Sofa. Mediarium is not affiliated with or endorsed by Sofa or its author.
 
-- Mediarium se publica con la licencia **GNU AGPL-3.0** ([LICENSE](LICENSE)).
-- El código heredado de Sofa conserva su licencia MIT ([LICENSE-SOFA-MIT](LICENSE-SOFA-MIT)); ver [NOTICE](NOTICE).
+- Mediarium is released under the **GNU AGPL-3.0** license ([LICENSE](LICENSE)).
+- Code inherited from Sofa keeps its MIT license ([LICENSE-SOFA-MIT](LICENSE-SOFA-MIT)); see [NOTICE](NOTICE).
 
-Este producto usa la API de TMDB, pero no está respaldado ni certificado por TMDB.
+This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 <a href="https://www.themoviedb.org/"><img alt="TMDB" src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" height="16" /></a>

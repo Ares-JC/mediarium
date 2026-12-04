@@ -21,6 +21,7 @@ import { Route as AppOnboardingRouteImport } from './routes/_app/onboarding'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AppDiscoverRouteImport } from './routes/_app/discover'
 import { Route as AppFollowingRouteImport } from './routes/_app/following'
+import { Route as AppYearRouteImport } from './routes/_app/year'
 import { Route as AppSettingsRouteImport } from './routes/_app/settings'
 import { Route as AppUpcomingRouteImport } from './routes/_app/upcoming'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
@@ -86,6 +87,11 @@ const AppFollowingRoute = AppFollowingRouteImport.update({
   path: '/following',
   getParentRoute: () => AppRoute,
 } as any)
+const AppYearRoute = AppYearRouteImport.update({
+  id: '/year',
+  path: '/year',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSettingsRoute = AppSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AppProfileRoute
   '/discover': typeof AppDiscoverRoute
   '/following': typeof AppFollowingRoute
+  '/year': typeof AppYearRoute
   '/settings': typeof AppSettingsRoute
   '/upcoming': typeof AppUpcomingRoute
   '/login': typeof AuthLoginRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/profile': typeof AppProfileRoute
   '/discover': typeof AppDiscoverRoute
   '/following': typeof AppFollowingRoute
+  '/year': typeof AppYearRoute
   '/settings': typeof AppSettingsRoute
   '/upcoming': typeof AppUpcomingRoute
   '/login': typeof AuthLoginRoute
@@ -167,6 +175,7 @@ export interface FileRoutesById {
   '/_app/profile': typeof AppProfileRoute
   '/_app/discover': typeof AppDiscoverRoute
   '/_app/following': typeof AppFollowingRoute
+  '/_app/year': typeof AppYearRoute
   '/_app/settings': typeof AppSettingsRoute
   '/_app/upcoming': typeof AppUpcomingRoute
   '/_auth/login': typeof AuthLoginRoute
@@ -187,6 +196,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/discover'
     | '/following'
+    | '/year'
     | '/settings'
     | '/upcoming'
     | '/login'
@@ -205,6 +215,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/discover'
     | '/following'
+    | '/year'
     | '/settings'
     | '/upcoming'
     | '/login'
@@ -225,6 +236,7 @@ export interface FileRouteTypes {
     | '/_app/profile'
     | '/_app/discover'
     | '/_app/following'
+    | '/_app/year'
     | '/_app/settings'
     | '/_app/upcoming'
     | '/_auth/login'
@@ -326,6 +338,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppFollowingRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/year': {
+      id: '/_app/year'
+      path: '/year'
+      fullPath: '/year'
+      preLoaderRoute: typeof AppYearRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/settings': {
       id: '/_app/settings'
       path: '/settings'
@@ -380,6 +399,7 @@ interface AppRouteChildren {
   AppProfileRoute: typeof AppProfileRoute
   AppDiscoverRoute: typeof AppDiscoverRoute
   AppFollowingRoute: typeof AppFollowingRoute
+  AppYearRoute: typeof AppYearRoute
   AppSettingsRoute: typeof AppSettingsRoute
   AppUpcomingRoute: typeof AppUpcomingRoute
   AppPeopleIdRoute: typeof AppPeopleIdRoute
@@ -395,6 +415,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppProfileRoute: AppProfileRoute,
   AppDiscoverRoute: AppDiscoverRoute,
   AppFollowingRoute: AppFollowingRoute,
+  AppYearRoute: AppYearRoute,
   AppSettingsRoute: AppSettingsRoute,
   AppUpcomingRoute: AppUpcomingRoute,
   AppPeopleIdRoute: AppPeopleIdRoute,

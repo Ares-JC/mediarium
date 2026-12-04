@@ -2,6 +2,37 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.6.0 — 2026-12-04
+
+**Favoritos**, **Tu año en Mediarium**, Mediarium como app en el celular y la portada del proyecto en inglés.
+
+### Qué cambia
+
+- **Favoritos ❤️:** en cada ficha, junto a las estrellas, hay un corazón. Al tocarlo, el título va a tus favoritos y aparece en una fila nueva **Favoritos** en tu Perfil (lo último que marcaste, primero). Tocarlo otra vez lo quita.
+- **Tu año en Mediarium:** una página con el resumen de todo lo que viste en el año. Se abre desde la tarjeta morada y naranja **"Tu 2026 en Mediarium"** de tu Perfil (en enero muestra el año anterior). Incluye:
+  - **Horas vistas** en grande, cuántos días completos son, y tus series, episodios, películas y tu mejor racha del año.
+  - **Mes a mes:** barras con las horas de cada mes, con tu mes con más horas en naranja.
+  - **Serie del año** en grande, con su imagen, y las 4 siguientes.
+  - **Tus películas del año:** primero las que mejor puntuaste.
+  - **Tus géneros** (sin contar "Animación", que no dice mucho de tus gustos).
+  - Datos curiosos: días en que viste algo, tu día favorito de la semana y lo primero que viste en el año.
+  - Botones con los otros años que tienen algo visto, y **Compartir mi año**, que comparte un resumen en texto o lo copia.
+  - Todo se calcula en tu servidor con tus datos, sin consultas externas.
+- **Usa Mediarium como una app:** al final de tu Perfil hay una tarjeta que te explica cómo ponerlo en la pantalla de inicio, según tu teléfono:
+  - **iPhone:** en Safari, Compartir y luego "Agregar a inicio".
+  - **Android y computadora:** botón **Instalar app**. Ese botón solo aparece si abres Mediarium con **https** (tu dominio). Con `http://qnap:7341` el navegador solo crea un acceso directo.
+  - Instalada, se abre a pantalla completa con su propio ícono, y al mantener presionado el ícono tienes accesos directos a Siguiendo y Descubrir. La tarjeta se puede cerrar con ×.
+- **Portada del proyecto en inglés:** `README.md` ahora está en inglés, para que más gente lo encuentre y lo entienda, con un enlace a la versión en español (`README.es.md`). Las dos están al día con Descubrir, Siguiendo, Favoritos y Tu año.
+
+### Detalles técnicos
+
+- Base de datos: tabla nueva `userFavorites` (usuario, título, fecha), migración `20261204120000_user_favorites`. Se aplica sola al iniciar, después de la copia de seguridad automática.
+- API: `tracking.favorite` (`PUT /tracking/titles/{id}/favorite`), `library.favorites` (`GET /library/favorites`) y `library.yearReview` (`GET /library/year/{year}`). `tracking.userInfo` ahora incluye `favorite`.
+- Core: `favorites.ts` y `year-review.ts` (las vistas del año, en hora local, se agrupan en un solo paso; los títulos se leen una sola vez). Pruebas nuevas en `packages/core/test/year-review.test.ts`.
+- Web: ruta `/year?year=2026` (`routes/_app/year.tsx`); `InstallAppCard` y `lib/install-prompt.ts` (guarda el aviso `beforeinstallprompt` desde que abre la página); `manifest.webmanifest` con `id`, descripción, íconos "any" y "maskable", y accesos directos.
+- Textos nuevos traducidos al español.
+- Versión 1.6.0.
+
 ## 1.5.0 — 2026-12-04
 
 **Siguiendo** llega al lado de Descubrir, y la ficha de cada serie se ordena en dos botones: **Resumen** y **Episodios**.

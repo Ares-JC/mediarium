@@ -4971,3 +4971,155 @@ msgstr ""
 #: apps/web/src/components/following/following-lists.tsx
 msgid "No new episodes in the next 90 days for what you follow."
 msgstr ""
+
+#: apps/web/src/components/titles/title-actions.tsx
+msgid "Add to favorites"
+msgstr ""
+
+#: apps/web/src/components/titles/title-actions.tsx
+msgid "Remove from favorites"
+msgstr ""
+
+#: apps/web/src/components/titles/use-title-actions.ts
+msgid "Added to favorites"
+msgstr ""
+
+#: apps/web/src/components/titles/use-title-actions.ts
+msgid "Removed from favorites"
+msgstr ""
+
+#: apps/web/src/components/titles/use-title-actions.ts
+msgid "Failed to update favorites"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Favorites"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Your {year} in Mediarium"
+msgstr ""
+
+#: apps/web/src/routes/_app/profile.tsx
+msgid "Your hours, your top series and movies, your favorite genres."
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "Your year"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "Your year in Mediarium"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "Nothing watched in {year} yet. Mark what you watch and come back."
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "My {0} in Mediarium"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "{0} hours watched"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "{0} episodes · {1} movies"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "Series of the year: {0}"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "Summary copied"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "{hours, plural, one {hour watched} other {hours watched}}"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "{fullDays, plural, one {That's # full day in front of the screen} other {That's # full days in front of the screen}}"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "Best streak (days)"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "Days with something watched"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "Your favorite day"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "First of the year ({0})"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "Share my year"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "Your biggest month was {0}"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "Month by month"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "Series of the year"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "episodes"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "ep"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "Your movies of the year"
+msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgid "Your genres"
+msgstr ""
+
+#: apps/web/src/components/install-app-card.tsx
+msgid "Mediarium is on your home screen"
+msgstr ""
+
+#: apps/web/src/components/install-app-card.tsx
+msgid "Use Mediarium like an app"
+msgstr ""
+
+#: apps/web/src/components/install-app-card.tsx
+msgid "Install it: it gets its own icon and opens full screen, without the browser bar."
+msgstr ""
+
+#: apps/web/src/components/install-app-card.tsx
+msgid "In Safari, tap Share"
+msgstr ""
+
+#: apps/web/src/components/install-app-card.tsx
+msgid "and then “Add to Home Screen”."
+msgstr ""
+
+#: apps/web/src/components/install-app-card.tsx
+msgid "To install it, open Mediarium with its https address (your domain). Over http the browser only adds a shortcut."
+msgstr ""
+
+#: apps/web/src/components/install-app-card.tsx
+msgid "In your browser's menu (⋮), choose “Install app” or “Add to Home screen”."
+msgstr ""
+
+#: apps/web/src/components/install-app-card.tsx
+msgid "Install app"
+msgstr ""

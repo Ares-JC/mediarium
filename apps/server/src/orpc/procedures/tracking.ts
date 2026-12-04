@@ -3,6 +3,7 @@ import { ORPCError } from "@orpc/server";
 import { AppErrorCode } from "@mediarium/api/errors";
 import type { WatchScopeType } from "@mediarium/api/schemas";
 import { getWatchCount, getWatchHistory } from "@mediarium/core/discovery";
+import { setTitleFavorite } from "@mediarium/core/favorites";
 import { episodeIdsForGroupSeason, getOrFetchTitleByTmdbId } from "@mediarium/core/metadata";
 import {
   getDisplayStatusesByTitleIds,
@@ -138,6 +139,10 @@ export const updateStatus = os.tracking.updateStatus
 
 export const rate = os.tracking.rate.use(authed).handler(({ input, context }) => {
   rateTitleStars(context.user.id, input.id, input.stars);
+});
+
+export const favorite = os.tracking.favorite.use(authed).handler(({ input, context }) => {
+  setTitleFavorite(context.user.id, input.id, input.favorite);
 });
 
 export const userInfo = os.tracking.userInfo.use(authed).handler(({ input, context }) => {

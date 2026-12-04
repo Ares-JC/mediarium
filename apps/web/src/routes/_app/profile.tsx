@@ -1,6 +1,7 @@
 import { msg } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import {
+  IconArrowRight,
   IconBookmark,
   IconCalendarCheck,
   IconChartBar,
@@ -8,10 +9,12 @@ import {
   IconClock,
   IconDeviceTv,
   IconFlame,
+  IconHeart,
   IconMovie,
   IconPlayerPlay,
   IconPlus,
   IconSettings,
+  IconSparkles,
 } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -19,6 +22,7 @@ import { useId } from "react";
 
 import { StatsSectionSkeleton } from "@/components/dashboard/stats-display";
 import { StatsSection } from "@/components/dashboard/stats-section";
+import { InstallAppCard } from "@/components/install-app-card";
 import { RouteError } from "@/components/route-error";
 import { TitleCard } from "@/components/title-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -47,6 +51,7 @@ export const Route = createFileRoute("/_app/profile")({
     void context.queryClient.prefetchQuery(
       orpc.library.list.queryOptions({ input: WATCHLIST_INPUT }),
     );
+    void context.queryClient.prefetchQuery(orpc.library.favorites.queryOptions());
     await Promise.all([
       context.queryClient.ensureQueryData(orpc.library.profile.queryOptions()),
       context.queryClient.ensureQueryData(orpc.library.stats.queryOptions()),
@@ -173,7 +178,11 @@ function ProfilePage() {
         </div>
       )}
 
+      <YearBanner />
+
       {overview && <StatisticsCards overview={overview} />}
+
+      <FavoritesRow />
 
       <section className="space-y-4">
         <h2 className="font-display flex items-center gap-2 text-2xl tracking-tight">
@@ -184,6 +193,8 @@ function ProfilePage() {
       </section>
 
       <WatchlistRow />
+
+      <InstallAppCard />
     </div>
   );
 }
@@ -378,6 +389,79 @@ function WatchlistRow() {
               </span>
             </Link>
           )}
+        </div>
+      </ScrollArea>
+    </section>
+  );
+}
+
+/** The year being summed up: this one, or last year during January. */
+function reviewYear(today = new Date()) {
+  return today.getMonth() === 0 ? today.getFullYear() - 1 : today.getFullYear();
+}
+
+/** Door to "Your year in Mediarium", in the brand gradient. */
+function YearBanner() {
+  const year = reviewYear();
+  return (
+    <Link
+      to="/year"
+      search={{ year }}
+      className="group from-primary/30 via-primary/10 to-highlight/25 border-primary/30 hover:border-primary/60 relative flex items-center gap-4 overflow-hidden rounded-2xl border bg-gradient-to-r px-5 py-4 transition-colors"
+    >
+      <span className="bg-primary/20 text-primary flex size-11 shrink-0 items-center justify-center rounded-full">
+        <IconSparkles aria-hidden={true} className="size-5.5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="font-display block text-lg leading-tight tracking-tight sm:text-xl">
+          <Trans>Your {year} in Mediarium</Trans>
+        </span>
+        <span className="text-muted-foreground block text-sm">
+          <Trans>Your hours, your top series and movies, your favorite genres.</Trans>
+        </span>
+      </span>
+      <IconArrowRight
+        aria-hidden={true}
+        className="text-primary size-5 shrink-0 transition-transform group-hover:translate-x-1 rtl:rotate-180"
+      />
+    </Link>
+  );
+}
+
+/** Titles marked with the heart, newest first. Hidden until there is one. */
+function FavoritesRow() {
+  const { data } = useQuery(orpc.library.favorites.queryOptions());
+  const items = data?.items ?? [];
+  if (items.length === 0) return null;
+
+  return (
+    <section className="space-y-4">
+      <h2 className="font-display flex items-center gap-2 text-2xl tracking-tight">
+        <IconHeart aria-hidden={true} className="size-5 text-rose-400" />
+        <Trans>Favorites</Trans>
+        <span className="font-mono text-sm font-medium text-rose-300/80 tabular-nums">
+          {items.length}
+        </span>
+      </h2>
+      <ScrollArea scrollFade hideScrollbar className="-mx-6 sm:-mx-2">
+        <div className="flex gap-4 px-6 py-2 sm:px-2">
+          {items.map((item, i) => (
+            <div
+              key={item.id}
+              className="animate-stagger-item w-[150px] shrink-0 sm:w-[180px] lg:w-[200px]"
+              style={{ "--stagger-index": i } as React.CSSProperties}
+            >
+              <TitleCard
+                id={item.id}
+                type={item.type}
+                title={item.title}
+                posterPath={item.posterPath}
+                posterThumbHash={item.posterThumbHash}
+                releaseDate={item.releaseDate ?? item.firstAirDate}
+                voteAverage={item.voteAverage}
+              />
+            </div>
+          ))}
         </div>
       </ScrollArea>
     </section>

@@ -1,6 +1,6 @@
 {
   "name": "@mediarium/core",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -25,7 +25,9 @@
     "./metadata-language": "./src/metadata-language.ts",
     "./person": "./src/person.ts",
     "./platforms": "./src/platforms.ts",
+    "./favorites": "./src/favorites.ts",
     "./profile": "./src/profile.ts",
+    "./year-review": "./src/year-review.ts",
     "./providers": "./src/providers.ts",
     "./settings": "./src/settings.ts",
     "./sonarr": "./src/sonarr.ts",

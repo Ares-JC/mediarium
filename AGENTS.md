@@ -41,7 +41,7 @@ If the change is user-facing, it also needs an entry in `CHANGELOG.md` — see [
 
 **Mediarium** is a self-hosted movie, TV and anime tracking app built as a Turborepo monorepo. It started as a fork of Sofa by Jake Jarvis (MIT); Mediarium itself is AGPL-3.0 (see `NOTICE`). Never use Sofa's name or logo in the app.
 
-The owner is a beginner who writes in Spanish: user-facing docs (README, CHANGELOG) are in Spanish, and Latin American Spanish (es-419, then es-MX) comes before Spain's Spanish for titles, texts and languages.
+The owner is a beginner who writes in Spanish. `README.md` is in English (for reach) with a Spanish copy in `README.es.md`: keep both in step. The CHANGELOG is in Spanish. App strings are written in English and translated (Latin American Spanish, es-419 then es-MX, comes before Spain's Spanish for titles, texts and languages).
 
 ```
 mediarium/

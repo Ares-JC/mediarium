@@ -17,6 +17,7 @@ import {
   DiscoverOutput,
   DiscoverRecommendationsOutput,
   EpisodeOrdersOutput,
+  FavoritesOutput,
   FilenameParam,
   GenresOutput,
   IdParam,
@@ -63,6 +64,7 @@ import {
   UnwatchInput,
   UpcomingInput,
   UpcomingOutput,
+  UpdateFavoriteInput,
   UpdateNameInput,
   UpdateRatingInput,
   UpdateScheduleInput,
@@ -77,6 +79,8 @@ import {
   WatchHistoryListOutput,
   WatchHistoryOutput,
   WatchInput,
+  YearParam,
+  YearReviewOutput,
 } from "./schemas";
 
 const tmdbNotConfiguredError = {
@@ -232,6 +236,18 @@ export const contract = {
       )
       .input(UpdateRatingInput)
       .output(z.void()),
+    favorite: oc
+      .meta(
+        openapi({
+          method: "PUT",
+          path: "/tracking/titles/{id}/favorite",
+          tags: ["Tracking"],
+          summary: "Favorite a title",
+          description: "Add a title to the user's favorites, or remove it with favorite: false.",
+        }),
+      )
+      .input(UpdateFavoriteInput)
+      .output(z.void()),
     userInfo: oc
       .meta(
         openapi({
@@ -370,6 +386,32 @@ export const contract = {
         }),
       )
       .output(ProfileOverviewOutput),
+    favorites: oc
+      .meta(
+        openapi({
+          method: "GET",
+          path: "/library/favorites",
+          tags: ["Library"],
+          summary: "List favorite titles",
+          description: "Fetch the titles the user marked as favorites, newest first.",
+          successDescription: "Favorite titles",
+        }),
+      )
+      .output(FavoritesOutput),
+    yearReview: oc
+      .meta(
+        openapi({
+          method: "GET",
+          path: "/library/year/{year}",
+          tags: ["Library"],
+          summary: "Get a year in review",
+          description:
+            "Summarize everything the user watched in one calendar year: watch time, top series, movies and genres, months and streaks.",
+          successDescription: "Year in review",
+        }),
+      )
+      .input(YearParam)
+      .output(YearReviewOutput),
     continueWatching: oc
       .meta(
         openapi({

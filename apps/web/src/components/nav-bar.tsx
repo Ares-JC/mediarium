@@ -39,7 +39,10 @@ function isLinkActive(pathname: string, href: string) {
     (href === "/following" && (pathname === "/library" || pathname === "/upcoming")) ||
     // Settings and history open from the profile, so the Profile tab stays lit there
     (href === "/profile" &&
-      (pathname === "/settings" || pathname.startsWith("/settings/") || pathname === "/history"))
+      (pathname === "/settings" ||
+        pathname.startsWith("/settings/") ||
+        pathname === "/history" ||
+        pathname === "/year"))
   );
 }
 
@@ -114,7 +117,7 @@ export function NavBar({
         ? "explore"
         : pathname === "/library" || pathname === "/upcoming"
           ? "following"
-          : pathname === "/history"
+          : pathname === "/history" || pathname === "/year"
             ? "profile"
             : null;
   const setCommandPaletteOpen = useSetAtom(commandPaletteOpenAtom);

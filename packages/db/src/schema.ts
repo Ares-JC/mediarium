@@ -297,6 +297,21 @@ export const userRatings = sqliteTable(
   (table) => [uniqueIndex("userRatings_userId_titleId").on(table.userId, table.titleId)],
 );
 
+/** Titles the user marked as favorite (the heart on a title page), shown on the profile. */
+export const userFavorites = sqliteTable(
+  "userFavorites",
+  {
+    userId: text("userId")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    titleId: text("titleId")
+      .notNull()
+      .references(() => titles.id, { onDelete: "cascade" }),
+    favoritedAt: int("favoritedAt", { mode: "timestamp" }).notNull(),
+  },
+  (table) => [uniqueIndex("userFavorites_userId_titleId").on(table.userId, table.titleId)],
+);
+
 // ─── Platforms & Availability ────────────────────────────────────────
 
 export const platforms = sqliteTable("platforms", {
