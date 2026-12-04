@@ -2,6 +2,17 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.3.2 — 2026-12-04
+
+### Qué cambia
+
+- **Cerrar sesión** está ahora **arriba en Ajustes**, a la derecha del título, y es lo primero que ves al entrar. Sale del recuadro de la cuenta, donde estaba escondido entre otras opciones.
+
+### Detalles técnicos
+
+- `settings-shell.tsx`: botón "Cerrar sesión" en el encabezado; `account-section.tsx` ya no lo tiene.
+- Versión 1.3.2.
+
 ## 1.3.1 — 2026-12-04
 
 Barra superior más limpia en la computadora.

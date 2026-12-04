@@ -7,13 +7,12 @@ import {
   IconCloudDownload,
   IconCloudUpload,
   IconLockPassword,
-  IconLogout,
   IconPencil,
   IconTrash,
   IconX,
 } from "@tabler/icons-react";
 import { useMutation } from "@tanstack/react-query";
-import { useNavigate, useRouter } from "@tanstack/react-router";
+import { useRouter } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -45,8 +44,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useResetUserState } from "@/hooks/use-reset-user-state";
-import { authClient, signOut } from "@/lib/auth/client";
+import { authClient } from "@/lib/auth/client";
 import { getAuthErrorMessage, getErrorMessage } from "@/lib/error-messages";
 import { useAppForm } from "@/lib/form";
 import { formatFieldErrors } from "@/lib/form/fields";
@@ -66,8 +64,6 @@ export function AccountSection({
   };
 }) {
   const { t } = useLingui();
-  const navigate = useNavigate();
-  const resetUserState = useResetUserState();
   const router = useRouter();
   const [avatarUrl, setAvatarUrl] = useState(user.image);
   const [isHovered, setIsHovered] = useState(false);
@@ -323,17 +319,6 @@ export function AccountSection({
 
         <div className="flex flex-col items-end gap-2 sm:flex-row sm:items-center">
           <ChangePasswordDialog />
-          <Button
-            variant="destructive"
-            onClick={async () => {
-              await signOut();
-              await navigate({ to: "/" });
-              resetUserState();
-            }}
-          >
-            <IconLogout aria-hidden={true} />
-            <Trans>Sign out</Trans>
-          </Button>
         </div>
       </CardContent>
 
