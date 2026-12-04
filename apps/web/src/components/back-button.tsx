@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 /**
  * Go back to wherever the user came from (search, a list, another title). When the page was
  * opened directly (a link or a new tab), there is nothing to go back to, so go home instead.
- * With `to`, it always goes to that page instead (e.g. "Explore" from one of its lists).
+ * With `to`, it always goes to that page instead (e.g. Descubrir from one of its "See all" lists).
  */
 export function BackButton({
   className,
@@ -18,7 +18,7 @@ export function BackButton({
 }: {
   className?: string;
   label?: string;
-  to?: "/explore";
+  to?: "/discover";
   /** In the top bar: only the arrow on phones. */
   compact?: boolean;
 }) {
