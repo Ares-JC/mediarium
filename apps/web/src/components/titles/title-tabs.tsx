@@ -184,7 +184,10 @@ export function TitleTabPanels({
     <div
       ref={panelRef}
       role="tabpanel"
-      className="scroll-mt-[calc(4.5rem+env(safe-area-inset-top))] space-y-6"
+      // At least a screen tall: switching to a short tab (Saga) while scrolled down keeps the
+      // page where it is (its start under the top bar, the buttons still up there) instead of
+      // jumping back to the header because the page got shorter
+      className="min-h-[calc(100dvh-5rem)] scroll-mt-[calc(4.5rem+env(safe-area-inset-top))] space-y-6"
     >
       {active === "overview" && overview(select)}
       {active === "episodes" && <TitleSeasons anime={anime} />}

@@ -2,6 +2,17 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.12 — 2026-12-04
+
+### Qué cambia
+
+- **Cambiar de pestaña sin saltos:** si bajaste en la ficha (con Resumen | Saga arriba, en la barra) y tocas **Saga** o **Episodios**, la página se queda en su lugar: la lista empieza justo debajo de la barra y los botones siguen arriba. Antes, como la Saga es más corta que el Resumen, la página "rebotaba" hacia la cabecera.
+
+### Detalles técnicos
+
+- `TitleTabPanels` con alto mínimo de una pantalla (`min-h-[calc(100dvh-5rem)]`), para que el navegador no recorte el desplazamiento al pasar a una pestaña más corta.
+- Versión 1.7.12.
+
 ## 1.7.11 — 2026-12-04
 
 Cabecera de la ficha alineada.
