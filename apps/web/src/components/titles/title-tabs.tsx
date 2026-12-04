@@ -1,0 +1,121 @@
+import { useLingui } from "@lingui/react/macro";
+import { IconInfoCircle, IconListDetails } from "@tabler/icons-react";
+import { type ReactNode, useRef, useState } from "react";
+
+import { CollectionPanel, CollectionTabLabel, useCollection } from "./title-collection";
+import { useTitleContext } from "./title-context";
+import { TitleSeasons } from "./title-seasons";
+
+export type TitleTab = "overview" | "episodes" | "saga";
+
+export function parseTitleTab(value: unknown): TitleTab | undefined {
+  return value === "overview" || value === "episodes" || value === "saga" ? value : undefined;
+}
+
+/** Extra season holding episodes an alternative ordering skipped (named by the server). */
+const OTHER_EPISODES = "Other episodes";
+
+/**
+ * The two buttons under the title's header: Overview | Episodes for shows, Overview | Saga for
+ * movies that belong to a saga. They stick under the top bar while scrolling. Titles with nothing
+ * but an overview show it without buttons.
+ */
+export function TitleTabs({
+  tab: requested,
+  onTabChange,
+  anime,
+  overview,
+}: {
+  tab?: TitleTab;
+  onTabChange?: (tab: TitleTab) => void;
+  anime: boolean;
+  overview: ReactNode;
+}) {
+  const { t } = useLingui();
+  const { titleType, seasons } = useTitleContext();
+  const saga = useCollection();
+  const anchorRef = useRef<HTMLDivElement>(null);
+  // Opened straight on Episodes (from Following or Continue watching): jump to the next episode
+  const [focusNext] = useState(requested === "episodes");
+  const [localTab, setLocalTab] = useState<TitleTab | undefined>(requested);
+  const wanted = onTabChange ? requested : localTab;
+
+  const hasEpisodes = titleType === "tv" && seasons.length > 0;
+  const second: TitleTab | null = hasEpisodes ? "episodes" : saga ? "saga" : null;
+  const active: TitleTab = wanted && wanted === second ? wanted : "overview";
+
+  if (!second) return <div className="space-y-6">{overview}</div>;
+
+  const regular = seasons.filter(
+    (season) => season.seasonNumber !== 0 && season.name !== OTHER_EPISODES,
+  );
+  const seasonCount = regular.length;
+  const episodeCount = regular.reduce((sum, season) => sum + season.episodes.length, 0);
+
+  function select(next: TitleTab) {
+    if (next === active) return;
+    if (onTabChange) onTabChange(next);
+    else setLocalTab(next);
+    // Scrolled past the buttons: bring the start of the new tab into view
+    const anchor = anchorRef.current;
+    if (anchor && anchor.getBoundingClientRect().top < 0) {
+      anchor.scrollIntoView({ block: "start" });
+    }
+  }
+
+  const buttonClass = (isActive: boolean) =>
+    `flex h-12 flex-1 items-center justify-center gap-2 rounded-xl px-3 text-[0.9375rem] font-semibold transition-colors focus-visible:ring-primary/50 focus-visible:ring-2 focus-visible:outline-none ${
+      isActive
+        ? "bg-primary text-primary-foreground shadow-primary/30 shadow-[0_6px_20px_-8px]"
+        : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+    }`;
+
+  return (
+    <div className="space-y-6">
+      <div ref={anchorRef} className="scroll-mt-[calc(3.5rem+env(safe-area-inset-top))]" />
+      <div className="bg-background/85 sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-30 -mx-4 px-4 py-2 backdrop-blur-xl sm:-mx-6 sm:px-6">
+        <div
+          role="tablist"
+          aria-label={t`Sections`}
+          className="border-border/60 bg-card/70 mx-auto flex max-w-2xl gap-1 rounded-2xl border p-1"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={active === "overview"}
+            onClick={() => select("overview")}
+            className={buttonClass(active === "overview")}
+          >
+            <IconInfoCircle aria-hidden={true} className="size-4.5" />
+            {t`Overview`}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={active === second}
+            onClick={() => select(second)}
+            className={buttonClass(active === second)}
+          >
+            {second === "episodes" ? (
+              <>
+                <IconListDetails aria-hidden={true} className="size-4.5" />
+                {t`Episodes`}
+                <span className="font-mono text-xs font-medium tabular-nums opacity-75">
+                  {t`${seasonCount} S · ${episodeCount} EP`}
+                </span>
+              </>
+            ) : (
+              saga && <CollectionTabLabel state={saga} />
+            )}
+          </button>
+        </div>
+      </div>
+
+      <div role="tabpanel" className="space-y-6">
+        {active === "overview" && overview}
+        {active === "episodes" && <TitleSeasons anime={anime} focusNext={focusNext} />}
+        {active === "saga" && saga && <CollectionPanel state={saga} />}
+      </div>
+    </div>
+  );
+}

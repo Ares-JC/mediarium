@@ -8,7 +8,7 @@ import { TitleHero } from "./title-hero";
 import { TitleKeyboardShortcuts } from "./title-keyboard-shortcuts";
 import { TitleProvider } from "./title-provider";
 import { TitleRecommendations } from "./title-recommendations";
-import { TitleSeasons } from "./title-seasons";
+import { type TitleTab, TitleTabs } from "./title-tabs";
 import { TitleTheme } from "./title-theme";
 
 export interface TitleDetailData {
@@ -18,13 +18,18 @@ export interface TitleDetailData {
   cast: CastMember[];
 }
 
-/** A title's page body; used by the /titles/$id route and by the phone sheet. */
+/** A title's page body; used by the /titles/$id route. */
 export function TitleDetailContent({
   data,
+  tab,
+  onTabChange,
   shortcuts = true,
 }: {
   data: TitleDetailData;
-  /** Keyboard shortcuts (Escape goes back etc.); off inside the sheet, which handles its own. */
+  /** Open tab (from the address); unset opens Overview. */
+  tab?: TitleTab;
+  onTabChange?: (tab: TitleTab) => void;
+  /** Keyboard shortcuts (Escape goes back etc.). */
   shortcuts?: boolean;
 }) {
   const { title, seasons, availability, cast } = data;
@@ -44,14 +49,20 @@ export function TitleDetailContent({
           <TitleAvailability availability={availability} />
         </TitleHero>
 
-        {title.type === "tv" && seasons.length > 0 && <TitleSeasons anime={isAnimeTitle(title)} />}
-
-        <TitleCast cast={cast} titleType={title.type} />
+        <TitleTabs
+          tab={tab}
+          onTabChange={onTabChange}
+          anime={isAnimeTitle(title)}
+          overview={
+            <>
+              <TitleCast cast={cast} titleType={title.type} />
+              <TitleRecommendations titleId={title.id} />
+            </>
+          }
+        />
 
         {shortcuts && <TitleKeyboardShortcuts />}
       </TitleProvider>
-
-      <TitleRecommendations titleId={title.id} />
     </div>
   );
 }

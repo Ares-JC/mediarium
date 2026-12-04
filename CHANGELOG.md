@@ -2,6 +2,35 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.5.0 — 2026-12-04
+
+**Siguiendo** llega al lado de Descubrir, y la ficha de cada serie se ordena en dos botones: **Resumen** y **Episodios**.
+
+### Qué cambia
+
+- **Menú más corto:** Descubrir · Siguiendo · Perfil en la computadora (con la lupa y el engranaje a la derecha), y **Descubrir · Siguiendo · Buscar · Perfil** en la barra de abajo del celular.
+  - Biblioteca, Próximamente e Historial ya no tienen botón propio: Biblioteca y Próximamente están dentro de Siguiendo, e Historial dentro de Perfil. Siguen funcionando y tienen botón Atrás.
+- **Siguiendo** es tu lugar: Descubrir sirve para encontrar cosas nuevas, y Siguiendo para lo que ya ves. Usa las mismas píldoras (Películas, Series, Anime y, muy pronto, Libros, Juegos, Cómics y Manga) y recuerda la última que usaste.
+  - **Series y Anime:** dos botones, **Viendo ahora** (cada serie en una fila ancha con la imagen del siguiente episodio, "S01 E02 · nombre", una barra de avance con 1/24 y el ✓ de mantener presionado) y **Próximos episodios** (lo que se estrena de lo que sigues, por día, para los próximos 90 días). Anime y Series van separados.
+  - **Películas:** **Por ver** (las que dejaste a medias en Plex/Jellyfin y luego tu lista, solo las ya estrenadas) y **Próximos estrenos** (las de tu lista que todavía no salen).
+  - Abajo hay un acceso a **toda tu biblioteca con filtros**, para lo terminado o en pausa.
+- **Ficha de una serie:** debajo de la portada hay dos botones grandes, **Resumen** (reparto y recomendaciones) y **Episodios · 3 T · 24 EP**. Al bajar se quedan pegados arriba.
+  - Si entras desde Siguiendo, Continuar viendo o Próximos, la ficha se abre directo en **Episodios**, con la temporada abierta y **bajando sola hasta el episodio que te toca**, que se ilumina unos segundos.
+  - Al entrar en Episodios desde Resumen, la temporada del siguiente episodio ya está abierta.
+- **Ficha de una película con saga** (El Señor de los Anillos, Avengers…): los botones son **Resumen** y **Saga 2/3**. En Saga ves todas las películas en orden, numeradas, con su ✓ para marcarlas, la barra de avance y "Marcar todas como vistas". Al completar la saga, el botón muestra un trofeo dorado y dice **¡Saga completa!**. Esto reemplaza la ventanita del botón "Colección".
+- Los textos nuevos están en inglés y en español latino, como el resto de la app.
+
+### Detalles técnicos
+
+- Ruta nueva `/following?type=…&view=next` (`routes/_app/following.tsx`), con `WatchingNow`, `MoviesToWatch` y `ComingUp` (`components/following/following-lists.tsx`) y la fila `WatchingRow`. `routeTree.gen.ts` actualizado.
+- `DiscoverPills` sirve para las dos páginas (`page="discover" | "following"`), y cada una guarda su última píldora (`createKindStore` en `lib/discover-kinds.ts`).
+- `library.upcoming` ahora dice si cada título es anime (`isAnime`), igual que `library.continueWatching`.
+- Ficha: `TitleTabs` (`components/titles/title-tabs.tsx`) con `?tab=episodes|saga` en la dirección; `TitleSeasons` abre la temporada del siguiente episodio y, con `focusNext`, baja hasta él y lo resalta.
+- `title-collection.tsx`: el diálogo pasa a ser `useCollection`, `CollectionTabLabel` y `CollectionPanel`.
+- Las tarjetas de Continuar viendo y Próximos abren las series con `?tab=episodes`.
+- Barra de abajo del celular: Buscar es un botón que abre la búsqueda; la lupa de arriba en el celular se quita porque ya está abajo.
+- Versión 1.5.0.
+
 ## 1.4.0 — 2026-12-04
 
 **Descubrir** reemplaza a Inicio y Explorar: un solo lugar para todo lo nuevo, separado por tipo de contenido.

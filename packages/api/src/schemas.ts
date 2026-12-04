@@ -972,6 +972,7 @@ export const UpcomingItemSchema = z
     titleId: z.string().describe("Internal title ID"),
     titleName: z.string().describe("Display title"),
     titleType: z.enum(["movie", "tv"]).describe("Media type"),
+    isAnime: z.boolean().describe("Japanese animation (Japanese-language, Animation genre)"),
     posterPath: z.string().nullable().describe("Poster image path"),
     posterThumbHash: z.string().nullable().describe("ThumbHash blur placeholder"),
     backdropPath: z.string().nullable().describe("Backdrop image path"),

@@ -18,7 +18,7 @@ export function BackButton({
 }: {
   className?: string;
   label?: string;
-  to?: "/discover";
+  to?: "/discover" | "/following" | "/profile";
   /** In the top bar: only the arrow on phones. */
   compact?: boolean;
 }) {

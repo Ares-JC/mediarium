@@ -89,6 +89,7 @@ export function UpcomingRow({ item }: { item: UpcomingItem }) {
       <Link
         to="/titles/$id"
         params={{ id: item.titleId }}
+        search={item.titleType === "tv" ? { tab: "episodes" } : {}}
         className={`group bg-card/40 hover:bg-card/60 hover:shadow-primary/5 hover:ring-primary/25 relative flex items-center gap-5 overflow-hidden rounded-2xl py-3.5 ps-3.5 ring-1 ring-white/[0.06] transition-[background,box-shadow,ring-color] duration-200 hover:shadow-lg ${quickWatchEpisodeId ? "pe-14" : "pe-4"}`}
       >
         {/* The show's backdrop, faded in behind the card */}

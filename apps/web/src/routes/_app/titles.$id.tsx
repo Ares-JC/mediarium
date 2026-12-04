@@ -1,12 +1,18 @@
 import { Trans } from "@lingui/react/macro";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 
 import { TitleDetailContent } from "@/components/titles/title-detail-content";
+import { parseTitleTab, type TitleTab } from "@/components/titles/title-tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getAppErrorCode } from "@/lib/error-messages";
 import { orpc } from "@/lib/orpc/client";
 
 export const Route = createFileRoute("/_app/titles/$id")({
+  // ?tab=episodes opens the episode list (from Following); ?tab=saga a movie's saga
+  validateSearch: (search: Record<string, unknown>): { tab?: TitleTab } => {
+    const tab = parseTitleTab(search.tab);
+    return tab && tab !== "overview" ? { tab } : {};
+  },
   staleTime: 60_000,
   loader: async ({ params, context }) => {
     try {
@@ -42,7 +48,21 @@ export const Route = createFileRoute("/_app/titles/$id")({
 
 function TitleDetailPage() {
   const data = Route.useLoaderData();
-  return <TitleDetailContent data={data} />;
+  const { tab } = Route.useSearch();
+  const navigate = useNavigate({ from: Route.fullPath });
+  return (
+    <TitleDetailContent
+      data={data}
+      tab={tab}
+      onTabChange={(next) =>
+        void navigate({
+          search: next === "overview" ? {} : { tab: next },
+          replace: true,
+          resetScroll: false,
+        })
+      }
+    />
+  );
 }
 
 function TitleDetailLoading() {

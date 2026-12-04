@@ -64,6 +64,7 @@ export function ContinueWatchingCard({ item }: { item: ContinueWatchingItemProps
       <Link
         to="/titles/$id"
         params={{ id: item.title.id }}
+        search={isMovie ? {} : { tab: "episodes" }}
         className="group bg-card/50 relative block w-full overflow-hidden rounded-xl ring-1 ring-white/[0.06] transition-shadow hover:shadow-lg hover:shadow-black/25"
       >
         <div

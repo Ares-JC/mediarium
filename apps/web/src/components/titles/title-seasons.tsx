@@ -12,7 +12,7 @@ import {
 } from "@tabler/icons-react";
 import { useSetAtom } from "jotai";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   AlertDialog,
@@ -75,10 +75,13 @@ type SeasonConfirm = { season: Season; action: "watch" | "unwatch" } | null;
 export function TitleSeasons({
   seasons: streamedSeasons,
   anime = false,
+  focusNext = false,
 }: {
   seasons?: Season[];
   /** Anime are known by their running number (#20), however short. */
   anime?: boolean;
+  /** Scroll to the next episode to watch and light it up (opened from Following). */
+  focusNext?: boolean;
 } = {}) {
   const { t } = useLingui();
   const { seasons, setSeasons, watchingEp } = useTitleContext();
@@ -140,6 +143,40 @@ export function TitleSeasons({
   const [orderOpen, setOrderOpen] = useState(false);
   const [confirm, setConfirm] = useState<SeasonConfirm>(null);
   const showMenu = canChangeOrder || userStatus !== "completed";
+
+  /**
+   * The next episode to watch: the first unwatched one that already aired, in story order
+   * (specials and extras aside). Its season opens on its own.
+   */
+  const nextEpisode = useMemo(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    for (const season of seasons) {
+      if (season.seasonNumber === 0 || season.name === OTHER_EPISODES) continue;
+      for (const ep of season.episodes) {
+        if (watchedSet.has(ep.id)) continue;
+        if (ep.airDate && ep.airDate > today) return null;
+        return { seasonId: season.id, episodeId: ep.id };
+      }
+    }
+    return null;
+  }, [seasons, watchedSet]);
+  const [highlightId, setHighlightId] = useState<string | null>(null);
+  const autoOpened = useRef(false);
+  useEffect(() => {
+    if (autoOpened.current || !nextEpisode) return;
+    autoOpened.current = true;
+    setOpenSeason(nextEpisode.seasonId);
+    if (!focusNext) return;
+    setHighlightId(nextEpisode.episodeId);
+    // Wait for the season to unfold, then bring the episode to the middle of the screen
+    // (no cleanup: these run once, and must survive the list re-rendering meanwhile)
+    window.setTimeout(() => {
+      document
+        .getElementById(`episode-${nextEpisode.episodeId}`)
+        ?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }, 350);
+    window.setTimeout(() => setHighlightId(null), 4000);
+  }, [nextEpisode, focusNext]);
 
   // Display order (per browser): first season at the top (specials and extras before season 1),
   // or the newest season at the top. Episodes follow the same direction.
@@ -402,7 +439,10 @@ export function TitleSeasons({
                       return (
                         <div
                           key={ep.id}
-                          className="border-border/60 sm:border-border/30 border-b last:border-b-0"
+                          id={`episode-${ep.id}`}
+                          className={`border-border/60 sm:border-border/30 scroll-mt-32 border-b transition-colors duration-700 last:border-b-0 ${
+                            highlightId === ep.id ? "bg-primary/15" : ""
+                          }`}
                         >
                           {/* Mobile: still banner above episode info */}
                           {stillPath && (

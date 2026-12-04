@@ -111,9 +111,11 @@ export const upcoming = os.library.upcoming.use(authed).handler(({ input, contex
     statusFilter: input.statusFilter,
     direction: input.direction,
   });
+  const anime = getAnimeTitleIdSet([...new Set(result.items.map((item) => item.titleId))]);
   return {
     items: result.items.map((item) => ({
       ...item,
+      isAnime: anime.has(item.titleId),
       posterPath: tmdbImageUrl(item.posterPath, "posters"),
       backdropPath: tmdbImageUrl(item.backdropPath, "backdrops"),
       streamingProvider: item.streamingProvider

@@ -4899,3 +4899,75 @@ msgstr ""
 #: apps/web/src/components/discover/discover-pills.tsx
 msgid "Not here yet"
 msgstr ""
+
+#: apps/web/src/components/titles/title-tabs.tsx
+msgid "Overview"
+msgstr ""
+
+#: apps/web/src/components/titles/title-tabs.tsx
+msgid "{seasonCount} S · {episodeCount} EP"
+msgstr ""
+
+#: apps/web/src/components/titles/title-tabs.tsx
+msgid "Sections"
+msgstr ""
+
+#: apps/web/src/components/titles/title-collection.tsx
+msgid "Saga"
+msgstr ""
+
+#: apps/web/src/routes/_app/following.tsx
+msgid "Following"
+msgstr ""
+
+#: apps/web/src/routes/_app/following.tsx
+msgid "To watch"
+msgstr ""
+
+#: apps/web/src/routes/_app/following.tsx
+msgid "Upcoming releases"
+msgstr ""
+
+#: apps/web/src/routes/_app/following.tsx
+msgid "Watching now"
+msgstr ""
+
+#: apps/web/src/routes/_app/following.tsx
+msgid "Next episodes"
+msgstr ""
+
+#: apps/web/src/routes/_app/following.tsx
+msgid "Your whole library, with filters"
+msgstr ""
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "Find something in Discover"
+msgstr ""
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "You're not watching any anime right now."
+msgstr ""
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "You're not watching any series right now."
+msgstr ""
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "No movies waiting. Add some to your list from Discover."
+msgstr ""
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "Halfway through"
+msgstr ""
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "On your list"
+msgstr ""
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "None of the movies on your list come out in the next 90 days."
+msgstr ""
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "No new episodes in the next 90 days for what you follow."
+msgstr ""

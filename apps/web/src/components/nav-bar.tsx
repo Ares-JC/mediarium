@@ -1,9 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import {
-  IconBooks,
-  IconCalendarEvent,
   IconCompass,
-  IconHistory,
+  IconPlayerPlay,
   IconSearch,
   IconSettings,
   IconUser,
@@ -37,8 +35,11 @@ function isLinkActive(pathname: string, href: string) {
     pathname === href ||
     pathname.startsWith(`${href}/`) ||
     (href === "/discover" && (pathname === "/" || pathname.startsWith("/explore"))) ||
-    // Settings opens from the profile, so the Profile tab stays lit there
-    (href === "/profile" && (pathname === "/settings" || pathname.startsWith("/settings/")))
+    // The full library and the upcoming list open from Following
+    (href === "/following" && (pathname === "/library" || pathname === "/upcoming")) ||
+    // Settings and history open from the profile, so the Profile tab stays lit there
+    (href === "/profile" &&
+      (pathname === "/settings" || pathname.startsWith("/settings/") || pathname === "/history"))
   );
 }
 
@@ -111,14 +112,16 @@ export function NavBar({
       ? "back"
       : pathname === "/explore" && (search as { list?: string }).list
         ? "explore"
-        : null;
+        : pathname === "/library" || pathname === "/upcoming"
+          ? "following"
+          : pathname === "/history"
+            ? "profile"
+            : null;
   const setCommandPaletteOpen = useSetAtom(commandPaletteOpenAtom);
 
   const navLinks = [
     { href: "/discover", label: t`Discover`, icon: IconCompass },
-    { href: "/library", label: t`Library`, icon: IconBooks },
-    { href: "/upcoming", label: t`Upcoming`, icon: IconCalendarEvent },
-    { href: "/history", label: t`History`, icon: IconHistory },
+    { href: "/following", label: t`Following`, icon: IconPlayerPlay },
     { href: "/profile", label: t`Profile`, icon: IconUser },
   ] as const;
 
@@ -143,7 +146,13 @@ export function NavBar({
             <BackButton
               compact={true}
               className="-ms-1 h-9 px-2.5 sm:ps-3 sm:pe-4"
-              {...(backTarget === "explore" ? { label: t`Discover`, to: "/discover" as const } : {})}
+              {...(backTarget === "explore"
+                ? { label: t`Discover`, to: "/discover" as const }
+                : backTarget === "following"
+                  ? { label: t`Following`, to: "/following" as const }
+                  : backTarget === "profile"
+                    ? { label: t`Profile`, to: "/profile" as const }
+                    : {})}
             />
           )}
           <Link
@@ -191,15 +200,6 @@ export function NavBar({
         </div>
 
         <div className="flex flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-1">
-          {/* Mobile search: a magnifier on the right that opens the search */}
-          <button
-            type="button"
-            onClick={() => setCommandPaletteOpen(true)}
-            aria-label={t`Search`}
-            className="border-border/50 bg-card/50 text-foreground hover:border-primary/30 hover:bg-card flex size-10 items-center justify-center rounded-full border transition-colors sm:hidden"
-          >
-            <IconSearch aria-hidden={true} className="size-5" />
-          </button>
           {/* Desktop search: just the magnifier (⌘K still opens it) */}
           <Tooltip>
             <TooltipTrigger
@@ -250,16 +250,19 @@ export function NavBar({
 export function MobileTabBar() {
   const { t } = useLingui();
   const { pathname } = useLocation();
+  const setCommandPaletteOpen = useSetAtom(commandPaletteOpenAtom);
 
+  // Search is a button (it opens the search window), the others are pages
   const mobileTabs = [
     { href: "/discover", label: t`Discover`, icon: IconCompass },
-    { href: "/library", label: t`Library`, icon: IconBooks },
-    { href: "/upcoming", label: t`Upcoming`, icon: IconCalendarEvent },
-    { href: "/history", label: t`History`, icon: IconHistory },
+    { href: "/following", label: t`Following`, icon: IconPlayerPlay },
+    { href: null, label: t`Search`, icon: IconSearch },
     { href: "/profile", label: t`Profile`, icon: IconUser },
   ] as const;
 
-  const activeIndex = mobileTabs.findIndex((tab) => isLinkActive(pathname, tab.href));
+  const activeIndex = mobileTabs.findIndex(
+    (tab) => tab.href != null && isLinkActive(pathname, tab.href),
+  );
   const containerRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const { value: indicatorLeft, instant: mobileInstant } = useActiveIndicator(
@@ -277,6 +280,21 @@ export function MobileTabBar() {
       <div ref={containerRef} className="relative flex h-14 items-stretch">
         {mobileTabs.map((tab, i) => {
           const Icon = tab.icon;
+          if (tab.href == null) {
+            return (
+              <button
+                key="search"
+                type="button"
+                onClick={() => setCommandPaletteOpen(true)}
+                className="focus-visible:text-foreground relative flex flex-1 flex-col items-center justify-center gap-0.5 focus-visible:outline-none"
+              >
+                <Icon aria-hidden={true} className="text-muted-foreground size-5" />
+                <span className="text-muted-foreground text-[0.6875rem] font-medium">
+                  {tab.label}
+                </span>
+              </button>
+            );
+          }
           const isActive = isLinkActive(pathname, tab.href);
           return (
             <Link

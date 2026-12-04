@@ -4214,7 +4214,7 @@ msgstr "Volver"
 
 #: apps/web/src/components/titles/title-collection.tsx
 msgid "Collection complete!"
-msgstr "¡Colección completa!"
+msgstr "¡Saga completa!"
 
 #: apps/web/src/components/titles/title-collection.tsx
 msgid "{upcomingCount} coming soon"
@@ -4899,3 +4899,75 @@ msgstr "Series"
 #: apps/web/src/components/discover/discover-pills.tsx
 msgid "Not here yet"
 msgstr "Muy pronto"
+
+#: apps/web/src/components/titles/title-tabs.tsx
+msgid "Overview"
+msgstr "Resumen"
+
+#: apps/web/src/components/titles/title-tabs.tsx
+msgid "{seasonCount} S · {episodeCount} EP"
+msgstr "{seasonCount} T · {episodeCount} EP"
+
+#: apps/web/src/components/titles/title-tabs.tsx
+msgid "Sections"
+msgstr "Secciones"
+
+#: apps/web/src/components/titles/title-collection.tsx
+msgid "Saga"
+msgstr "Saga"
+
+#: apps/web/src/routes/_app/following.tsx
+msgid "Following"
+msgstr "Siguiendo"
+
+#: apps/web/src/routes/_app/following.tsx
+msgid "To watch"
+msgstr "Por ver"
+
+#: apps/web/src/routes/_app/following.tsx
+msgid "Upcoming releases"
+msgstr "Próximos estrenos"
+
+#: apps/web/src/routes/_app/following.tsx
+msgid "Watching now"
+msgstr "Viendo ahora"
+
+#: apps/web/src/routes/_app/following.tsx
+msgid "Next episodes"
+msgstr "Próximos episodios"
+
+#: apps/web/src/routes/_app/following.tsx
+msgid "Your whole library, with filters"
+msgstr "Toda tu biblioteca, con filtros"
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "Find something in Discover"
+msgstr "Busca algo en Descubrir"
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "You're not watching any anime right now."
+msgstr "No estás viendo ningún anime ahora."
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "You're not watching any series right now."
+msgstr "No estás viendo ninguna serie ahora."
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "No movies waiting. Add some to your list from Discover."
+msgstr "No tienes películas pendientes. Agrega algunas a tu lista desde Descubrir."
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "Halfway through"
+msgstr "A medio ver"
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "On your list"
+msgstr "En tu lista"
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "None of the movies on your list come out in the next 90 days."
+msgstr "Ninguna película de tu lista se estrena en los próximos 90 días."
+
+#: apps/web/src/components/following/following-lists.tsx
+msgid "No new episodes in the next 90 days for what you follow."
+msgstr "No hay episodios nuevos en los próximos 90 días de lo que sigues."

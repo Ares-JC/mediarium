@@ -10,16 +10,27 @@ import {
 } from "@tabler/icons-react";
 import { Link } from "@tanstack/react-router";
 
-import { type DiscoverKind, isMediaKind, setLastDiscoverKind } from "@/lib/discover-kinds";
+import {
+  type DiscoverKind,
+  isMediaKind,
+  setLastDiscoverKind,
+  setLastFollowingKind,
+} from "@/lib/discover-kinds";
 
 type IconType = React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
 
 /**
- * The content-type selector at the top of Descubrir. The active pill is violet with its name;
+ * The content-type selector at the top of Descubrir and Siguiendo (each remembers its own). The active pill is violet with its name;
  * on phones the others show only their icon (the names come back on wider screens). Types not
  * built yet carry a small "Soon" tag on computers.
  */
-export function DiscoverPills({ active }: { active: DiscoverKind }) {
+export function DiscoverPills({
+  active,
+  page = "discover",
+}: {
+  active: DiscoverKind;
+  page?: "discover" | "following";
+}) {
   const { t } = useLingui();
   const pills: { kind: DiscoverKind; label: string; icon: IconType }[] = [
     { kind: "movie", label: t`Movies`, icon: IconMovie },
@@ -39,22 +50,20 @@ export function DiscoverPills({ active }: { active: DiscoverKind }) {
       {pills.map(({ kind, label, icon: Icon }) => {
         const isActive = kind === active;
         const soon = !isMediaKind(kind);
-        return (
-          <Link
-            key={kind}
-            to="/discover"
-            search={{ type: kind }}
-            onClick={() => setLastDiscoverKind(kind)}
-            aria-label={label}
-            aria-current={isActive ? "page" : undefined}
-            className={`flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border text-[0.9375rem] transition-colors ${
-              isActive
-                ? "border-primary bg-primary text-primary-foreground px-4 font-semibold"
-                : `border-border hover:border-primary/40 hover:text-foreground min-w-12 px-3 sm:px-4 ${
-                    soon ? "text-muted-foreground/80" : "text-secondary-foreground"
-                  }`
-            }`}
-          >
+        const linkProps = {
+          onClick: () => (page === "discover" ? setLastDiscoverKind : setLastFollowingKind)(kind),
+          "aria-label": label,
+          "aria-current": isActive ? ("page" as const) : undefined,
+          className: `flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border text-[0.9375rem] transition-colors ${
+            isActive
+              ? "border-primary bg-primary text-primary-foreground px-4 font-semibold"
+              : `border-border hover:border-primary/40 hover:text-foreground min-w-12 px-3 sm:px-4 ${
+                  soon ? "text-muted-foreground/80" : "text-secondary-foreground"
+                }`
+          }`,
+        };
+        const content = (
+          <>
             <Icon aria-hidden={true} className="size-5 shrink-0" />
             <span className={isActive ? "" : "hidden sm:inline"}>{label}</span>
             {soon && !isActive && (
@@ -62,6 +71,15 @@ export function DiscoverPills({ active }: { active: DiscoverKind }) {
                 {t`Soon`}
               </span>
             )}
+          </>
+        );
+        return page === "discover" ? (
+          <Link key={kind} to="/discover" search={{ type: kind }} {...linkProps}>
+            {content}
+          </Link>
+        ) : (
+          <Link key={kind} to="/following" search={{ type: kind }} {...linkProps}>
+            {content}
           </Link>
         );
       })}
