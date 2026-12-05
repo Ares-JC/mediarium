@@ -45,6 +45,7 @@ import {
   getTvSeasonDetails,
   getVideos,
 } from "@mediarium/tmdb/client";
+import { titleHasGenre } from "@mediarium/db/queries/title-ratings";
 import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import { refreshAvailability } from "./availability";
@@ -496,6 +497,9 @@ export async function refreshTvChildren(
   }
 }
 
+/** TMDB's Animation genre. */
+const ANIMATION_GENRE_ID = 16;
+
 export async function refreshRecommendations(titleId: string) {
   const title = getTitleById(titleId);
   if (!title) return;
@@ -509,8 +513,16 @@ export async function refreshRecommendations(titleId: string) {
   ]);
   markEnrichmentChecked(titleId, "recommendations");
 
-  const recsResults = recs.results ?? [];
-  const similarResults = similar.results ?? [];
+  // An animated title (anime, cartoons) only recommends animated ones; live action is left out
+  // unless TMDB has no animated suggestion at all
+  const animated = titleHasGenre(titleId, ANIMATION_GENRE_ID);
+  const keepAnimated = <T extends { genre_ids?: number[] }>(list: T[]): T[] => {
+    if (!animated) return list;
+    const only = list.filter((r) => r.genre_ids?.includes(ANIMATION_GENRE_ID));
+    return only.length > 0 ? only : list;
+  };
+  const recsResults = keepAnimated(recs.results ?? []);
+  const similarResults = keepAnimated(similar.results ?? []);
 
   log.debug(
     `Fetched ${recsResults.length} recommendations and ${similarResults.length} similar for title ${titleId}`,
