@@ -5443,3 +5443,8 @@ msgstr ""
 #: apps/web/src/components/explore/explore-list-page.tsx
 msgid "The anime everyone is watching now: new popular shows on air this season."
 msgstr ""
+
+#: apps/web/src/routes/_app/year.tsx
+msgctxt "count of TV series"
+msgid "Series"
+msgstr "Series"

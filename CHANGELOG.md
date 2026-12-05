@@ -2,6 +2,21 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.15 — 2026-12-04
+
+Portada del proyecto con capturas reales y un arreglo en "Tu año".
+
+### Qué cambia
+
+- **"Tu año en Mediarium":** el contador de series decía "37 Serie" en singular. Ahora dice **"37 Series"**.
+- **Portada en GitHub (README):** la galería ahora muestra Siguiendo en grande y, debajo, la ficha de una película con el tráiler de fondo, el Resumen de una serie, Episodios, Tu año, Descubrir y la Saga. En inglés y en español.
+
+### Detalles técnicos
+
+- `year.tsx`: la etiqueta del contador usa `t({ message: "Series", context: "count of TV series" })`, para que no comparta traducción con la etiqueta "Serie" de las tarjetas. Entradas nuevas con `msgctxt` en `en.po` y `es.po`.
+- Capturas nuevas en `branding/screenshots/` (JPEG comprimido): `following.jpg`, `movie-trailer.jpg`, `series-overview.jpg`, `episodes.jpg`, `year-review.jpg`.
+- `README.md` y `README.es.md`: galería con una imagen principal y tres filas de dos.
+
 ## 1.7.14 — 2026-12-04
 
 Top 10 de anime con lo de ahora, y el número del Top 10 se esconde detrás del póster.

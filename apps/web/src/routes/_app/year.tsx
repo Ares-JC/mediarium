@@ -174,7 +174,11 @@ function YearContent({ review }: { review: YearReview }) {
           </p>
         )}
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <MiniStat icon={IconDeviceTv} value={review.seriesWatched} label={t`Series`} />
+          <MiniStat
+            icon={IconDeviceTv}
+            value={review.seriesWatched}
+            label={t({ message: "Series", context: "count of TV series" })}
+          />
           <MiniStat icon={IconSparkles} value={review.episodesWatched} label={t`Episodes`} />
           <MiniStat icon={IconMovie} value={review.moviesWatched} label={t`Movies`} />
           <MiniStat icon={IconFlame} value={review.longestStreakDays} label={t`Best streak (days)`} />

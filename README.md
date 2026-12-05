@@ -44,7 +44,28 @@ It's built for people who want the polish of a streaming app without handing the
 
 ## 📸 Screenshots
 
+<p align="center">
+  <img alt="Following: continue watching and upcoming episodes" src="branding/screenshots/following.jpg" width="100%" />
+  <br /><sub><b>Following</b> — your home page: continue watching, upcoming episodes and your library</sub>
+</p>
+
 <table>
+  <tr>
+    <td width="50%"><img alt="A film page with the trailer playing in the background" src="branding/screenshots/movie-trailer.jpg" /></td>
+    <td width="50%"><img alt="A series Overview tab with where to start and progress" src="branding/screenshots/series-overview.jpg" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Film page</b> — the trailer plays behind the details, Netflix style</sub></td>
+    <td align="center"><sub><b>Overview</b> — where to start, the latest episode and your progress, without spoilers</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img alt="The Episodes tab of a series" src="branding/screenshots/episodes.jpg" /></td>
+    <td width="50%"><img alt="Year in review with hours watched and the busiest month" src="branding/screenshots/year-review.jpg" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Episodes</b> — every season, with compact rows and episode titles hidden</sub></td>
+    <td align="center"><sub><b>Your year</b> — hours, series, episodes, films and your best streak</sub></td>
+  </tr>
   <tr>
     <td width="50%"><img alt="Discover: Top 10 anime" src="branding/screenshots/discover-top10.jpg" /></td>
     <td width="50%"><img alt="A film saga with watched marks and a trophy" src="branding/screenshots/saga.jpg" /></td>

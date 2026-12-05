@@ -44,7 +44,28 @@ Está hecho para quien quiere lo bonito de una app de streaming sin entregarle s
 
 ## 📸 Capturas
 
+<p align="center">
+  <img alt="Siguiendo: continuar viendo y próximos episodios" src="branding/screenshots/following.jpg" width="100%" />
+  <br /><sub><b>Siguiendo</b> — tu página de inicio: continuar viendo, próximos episodios y tu biblioteca</sub>
+</p>
+
 <table>
+  <tr>
+    <td width="50%"><img alt="Ficha de una película con el tráiler de fondo" src="branding/screenshots/movie-trailer.jpg" /></td>
+    <td width="50%"><img alt="Pestaña Resumen de una serie con por dónde empezar y el progreso" src="branding/screenshots/series-overview.jpg" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Ficha</b> — el tráiler se reproduce detrás de los datos, estilo Netflix</sub></td>
+    <td align="center"><sub><b>Resumen</b> — por dónde empezar, el último episodio y tu progreso, sin spoilers</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img alt="Pestaña Episodios de una serie" src="branding/screenshots/episodes.jpg" /></td>
+    <td width="50%"><img alt="Tu año con horas vistas y el mes con más horas" src="branding/screenshots/year-review.jpg" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Episodios</b> — todas las temporadas, filas compactas y títulos ocultos</sub></td>
+    <td align="center"><sub><b>Tu año</b> — horas, series, episodios, películas y tu mejor racha</sub></td>
+  </tr>
   <tr>
     <td width="50%"><img alt="Descubrir: Top 10 de anime" src="branding/screenshots/discover-top10.jpg" /></td>
     <td width="50%"><img alt="Una saga de películas con sus marcas de visto y trofeo" src="branding/screenshots/saga.jpg" /></td>
