@@ -31,6 +31,7 @@ import {
   upsertSeasonReturning,
 } from "@mediarium/db/queries/metadata";
 import { getTitleById } from "@mediarium/db/queries/title";
+import { titleHasGenre } from "@mediarium/db/queries/title-ratings";
 import { getUserPlatformIds } from "@mediarium/db/queries/user-platforms";
 import type { titles } from "@mediarium/db/schema";
 import { createLogger } from "@mediarium/logger";
@@ -45,7 +46,6 @@ import {
   getTvSeasonDetails,
   getVideos,
 } from "@mediarium/tmdb/client";
-import { titleHasGenre } from "@mediarium/db/queries/title-ratings";
 import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import { refreshAvailability } from "./availability";
