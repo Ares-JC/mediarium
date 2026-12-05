@@ -11,6 +11,7 @@ export function MediariumMark({ className }: { className?: string }) {
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       className={className ?? "size-6"}
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an inline drawing, labelled as one picture
       role="img"
       aria-label="Mediarium"
     >

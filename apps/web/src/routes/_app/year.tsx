@@ -130,16 +130,25 @@ function EmptyYear({ year }: { year: number }) {
 
 function YearContent({ review }: { review: YearReview }) {
   const { t } = useLingui();
+  const firstOfYearLabel = (date: string) => {
+    const when = formatDate(date, { year: undefined, month: "short" });
+    return t`First of the year (${when})`;
+  };
   const hours = Math.round(review.minutesWatched / 60);
   const fullDays = Math.floor(review.minutesWatched / 60 / 24);
   const topSeries = review.topSeries[0];
 
   async function share() {
+    const year = review.year;
+    const hoursText = formatNumber(hours);
+    const episodes = formatNumber(review.episodesWatched);
+    const movies = formatNumber(review.moviesWatched);
+    const seriesName = topSeries?.title ?? "";
     const lines = [
-      t`My ${review.year} in Mediarium`,
-      t`${formatNumber(hours)} hours watched`,
-      t`${formatNumber(review.episodesWatched)} episodes · ${formatNumber(review.moviesWatched)} movies`,
-      ...(topSeries ? [t`Series of the year: ${topSeries.title}`] : []),
+      t`My ${year} in Mediarium`,
+      t`${hoursText} hours watched`,
+      t`${episodes} episodes · ${movies} movies`,
+      ...(topSeries ? [t`Series of the year: ${seriesName}`] : []),
     ];
     const text = lines.join("\n");
     try {
@@ -202,7 +211,7 @@ function YearContent({ review }: { review: YearReview }) {
         )}
         {review.firstWatch && (
           <Fact
-            label={t`First of the year (${formatDate(review.firstWatch.date, { year: undefined, month: "short" })})`}
+            label={firstOfYearLabel(review.firstWatch.date)}
             value={review.firstWatch.title}
             to={review.firstWatch.titleId}
           />
@@ -247,11 +256,12 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 function MonthsChart({ review }: { review: YearReview }) {
   const max = Math.max(1, ...review.monthMinutes);
   const busiest = review.busiestMonth;
+  const busiestName = busiest ? monthName(busiest - 1) : "";
   return (
     <section className="space-y-5">
       <SectionTitle>
         {busiest ? (
-          <Trans>Your biggest month was {monthName(busiest - 1)}</Trans>
+          <Trans>Your biggest month was {busiestName}</Trans>
         ) : (
           <Trans>Month by month</Trans>
         )}

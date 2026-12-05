@@ -12,6 +12,7 @@ import { ANIME_GENRE_ID } from "@/lib/explore-lists";
 import { EXPLORE_STALE_MS } from "@/lib/explore-prefs";
 import { orpc } from "@/lib/orpc/client";
 import { thumbHashToUrl } from "@/lib/thumbhash";
+import { currentYear, nowMs } from "@/lib/clock";
 import { i18n } from "@mediarium/i18n";
 
 const DAY_MS = 86_400_000;
@@ -19,7 +20,7 @@ const DAY_MS = 86_400_000;
 /** "What's new" for a type: recent releases with enough votes to be real, newest first. */
 export function NewReleasesRow({ kind }: { kind: MediaKind }) {
   const { t } = useLingui();
-  const year = new Date().getFullYear();
+  const year = currentYear();
   const { data } = useQuery({
     ...orpc.discover.browse.queryOptions({
       input: {
@@ -87,7 +88,7 @@ export function MostAnticipatedRow({ kind }: { kind: MediaKind }) {
   }, [trending?.items, popular?.items, kind]);
 
   if (items.length === 0) return null;
-  const now = Date.now();
+  const now = nowMs();
 
   return (
     <section className="space-y-4">
@@ -119,7 +120,7 @@ export function MostAnticipatedRow({ kind }: { kind: MediaKind }) {
                       {new Intl.DateTimeFormat(i18n.locale, { month: "short" }).format(when).replace(".", "")}
                     </span>
                     <span className="text-foreground text-xl leading-tight font-semibold">
-                      {when.getFullYear() === new Date().getFullYear() ? d : when.getFullYear()}
+                      {when.getFullYear() === currentYear() ? d : when.getFullYear()}
                     </span>
                   </div>
                   <div className="min-w-0 flex-1">

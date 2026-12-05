@@ -4061,8 +4061,8 @@ msgid "Only the checked accounts are logged. Uncheck all to log everyone."
 msgstr "Solo se registran las cuentas marcadas. Desmarca todas para registrar a todos."
 
 #: apps/web/src/components/settings/integration-activity.tsx
-msgid "Only logging the user named “{0}”. It switches to their account automatically the next time they finish something."
-msgstr "Solo se registra al usuario llamado “{0}”. Pasará a su cuenta automáticamente la próxima vez que termine algo."
+msgid "Only logging the user named “{serverUsername}”. It switches to their account automatically the next time they finish something."
+msgstr "Solo se registra al usuario llamado “{serverUsername}”. Pasará a su cuenta automáticamente la próxima vez que termine algo."
 
 #: apps/web/src/components/settings/integration-activity.tsx
 msgid "Logging everyone on the server. Check accounts to only log theirs."
@@ -4221,8 +4221,8 @@ msgid "{upcomingCount} coming soon"
 msgstr "{upcomingCount} por estrenar"
 
 #: apps/web/src/components/titles/title-collection.tsx
-msgid "Release: {0}"
-msgstr "Estreno: {0}"
+msgid "Release: {day}"
+msgstr "Estreno: {day}"
 
 #: apps/web/src/components/command-palette.tsx
 msgid "Clear search"
@@ -4377,16 +4377,16 @@ msgid "Cours (broadcast blocks)"
 msgstr "Cours (bloques de emisión)"
 
 #: apps/web/src/components/titles/season-order-menu.tsx
-msgid "Based on {0}"
-msgstr "Basado en {0}"
+msgid "Based on {basedOn}"
+msgstr "Basado en {basedOn}"
 
 #: apps/web/src/components/titles/title-seasons.tsx
 msgid "Season {n} · {arc}"
 msgstr "Temporada {n} · {arc}"
 
 #: apps/web/src/components/settings/sonarr-section.tsx
-msgid "Connected to Sonarr {0}"
-msgstr "Conectado a Sonarr {0}"
+msgid "Connected to Sonarr {version}"
+msgstr "Conectado a Sonarr {version}"
 
 #: apps/web/src/components/settings/sonarr-section.tsx
 msgid "Couldn't connect"
@@ -4577,8 +4577,8 @@ msgid "Find movie"
 msgstr "Buscar película"
 
 #: apps/web/src/components/titles/title-seasons.tsx
-msgid "{0} only on TVDB"
-msgstr "{0} solo en TVDB"
+msgid "{count} only on TVDB"
+msgstr "{count} solo en TVDB"
 
 #: apps/web/src/components/titles/title-recommendations.tsx
 msgid "Most relevant"
@@ -4709,8 +4709,8 @@ msgid "days in a row"
 msgstr "días seguidos"
 
 #: apps/web/src/routes/_app/profile.tsx
-msgid "Best: {0}"
-msgstr "Récord: {0}"
+msgid "Best: {longestStreak}"
+msgstr "Récord: {longestStreak}"
 
 #: apps/web/src/routes/_app/profile.tsx
 msgid "completed"
@@ -4721,16 +4721,16 @@ msgid "{toNext} h to the next level"
 msgstr "Faltan {toNext} h para el siguiente nivel"
 
 #: apps/web/src/routes/_app/profile.tsx
-msgid "{months} mo {0} d"
-msgstr "{months} m {0} d"
+msgid "{months} mo {restDays} d"
+msgstr "{months} m {restDays} d"
 
 #: apps/web/src/routes/_app/profile.tsx
-msgid "{days} d {0} h"
-msgstr "{days} d {0} h"
+msgid "{days} d {restHours} h"
+msgstr "{days} d {restHours} h"
 
 #: apps/web/src/routes/_app/profile.tsx
-msgid "{totalHours} h {0} min"
-msgstr "{totalHours} h {0} min"
+msgid "{totalHours} h {restMinutes} min"
+msgstr "{totalHours} h {restMinutes} min"
 
 #: apps/web/src/routes/_app/profile.tsx
 msgid "Watch time"
@@ -5017,20 +5017,20 @@ msgid "Nothing watched in {year} yet. Mark what you watch and come back."
 msgstr "Todavía no hay nada visto en {year}. Marca lo que ves y vuelve."
 
 #: apps/web/src/routes/_app/year.tsx
-msgid "My {0} in Mediarium"
-msgstr "Mi {0} en Mediarium"
+msgid "My {year} in Mediarium"
+msgstr "Mi {year} en Mediarium"
 
 #: apps/web/src/routes/_app/year.tsx
-msgid "{0} hours watched"
-msgstr "{0} horas vistas"
+msgid "{hoursText} hours watched"
+msgstr "{hoursText} horas vistas"
 
 #: apps/web/src/routes/_app/year.tsx
-msgid "{0} episodes · {1} movies"
-msgstr "{0} episodios · {1} películas"
+msgid "{episodes} episodes · {movies} movies"
+msgstr "{episodes} episodios · {movies} películas"
 
 #: apps/web/src/routes/_app/year.tsx
-msgid "Series of the year: {0}"
-msgstr "Serie del año: {0}"
+msgid "Series of the year: {seriesName}"
+msgstr "Serie del año: {seriesName}"
 
 #: apps/web/src/routes/_app/year.tsx
 msgid "Summary copied"
@@ -5057,16 +5057,16 @@ msgid "Your favorite day"
 msgstr "Tu día favorito"
 
 #: apps/web/src/routes/_app/year.tsx
-msgid "First of the year ({0})"
-msgstr "Lo primero del año ({0})"
+msgid "First of the year ({when})"
+msgstr "Lo primero del año ({when})"
 
 #: apps/web/src/routes/_app/year.tsx
 msgid "Share my year"
 msgstr "Compartir mi año"
 
 #: apps/web/src/routes/_app/year.tsx
-msgid "Your biggest month was {0}"
-msgstr "Tu mes con más horas fue {0}"
+msgid "Your biggest month was {busiestName}"
+msgstr "Tu mes con más horas fue {busiestName}"
 
 #: apps/web/src/routes/_app/year.tsx
 msgid "Month by month"
@@ -5145,8 +5145,8 @@ msgid "Nothing here yet."
 msgstr "Todavía no hay nada aquí."
 
 #: apps/web/src/components/discover/nav-kind-pill.tsx
-msgid "Content type: {0}"
-msgstr "Tipo de contenido: {0}"
+msgid "Content type: {activeLabel}"
+msgstr "Tipo de contenido: {activeLabel}"
 
 #: apps/web/src/components/titles/title-overview.tsx
 msgid "{h} h {m} min"
@@ -5185,20 +5185,20 @@ msgid "Latest episode"
 msgstr "Último episodio"
 
 #: apps/web/src/components/titles/title-overview.tsx
-msgid "About {0} left to catch up"
-msgstr "Te faltan unas {0} para ponerte al día"
+msgid "About {timeLeft} left to catch up"
+msgstr "Te faltan unas {timeLeft} para ponerte al día"
 
 #: apps/web/src/components/titles/title-overview.tsx
 msgid "{0, plural, one {# episode out} other {# episodes out}}"
 msgstr "{0, plural, one {# episodio emitido} other {# episodios emitidos}}"
 
 #: apps/web/src/components/titles/title-overview.tsx
-msgid "Started {0}"
-msgstr "Empezaste el {0}"
+msgid "Started {startedOn}"
+msgstr "Empezaste el {startedOn}"
 
 #: apps/web/src/components/titles/title-overview.tsx
-msgid "last watched {0}"
-msgstr "último visto el {0}"
+msgid "last watched {lastWatchedOn}"
+msgstr "último visto el {lastWatchedOn}"
 
 #: apps/web/src/components/titles/title-overview.tsx
 msgid "Season finale"
@@ -5233,8 +5233,8 @@ msgid "Gallery"
 msgstr "Galería"
 
 #: apps/web/src/components/titles/title-overview.tsx
-msgid "Picture {0} of {1}"
-msgstr "Imagen {0} de {1}"
+msgid "Picture {n} of {total}"
+msgstr "Imagen {n} de {total}"
 
 #: apps/web/src/components/titles/title-overview.tsx
 msgid "Videos"
@@ -5395,14 +5395,6 @@ msgstr "Tráileres latinos (YouTube)"
 #: apps/web/src/components/settings/youtube-key-section.tsx
 msgid "Optional. When TMDB has no Latin American dub, Mediarium looks for it once per title in the official Latin channels on YouTube. Each server uses its own free key."
 msgstr "Opcional. Cuando TMDB no tiene el doblaje latino, Mediarium lo busca una vez por título en los canales oficiales latinos de YouTube. Cada servidor usa su propia clave gratuita."
-
-#: apps/web/src/components/settings/youtube-key-section.tsx
-msgid "Key set in the server's environment (••••{0})"
-msgstr "Clave puesta en el entorno del servidor (••••{0})"
-
-#: apps/web/src/components/settings/youtube-key-section.tsx
-msgid "Key saved (••••{0})"
-msgstr "Clave guardada (••••{0})"
 
 #: apps/web/src/components/settings/youtube-key-section.tsx
 msgid "Paste a new key to replace it"

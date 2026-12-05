@@ -1,20 +1,9 @@
-import { useLingui } from "@lingui/react/macro";
-import { IconDeviceTv, IconFlame, IconMovie, IconSparkles } from "@tabler/icons-react";
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Navigate } from "@tanstack/react-router";
-import { useMemo } from "react";
 
-import { DiscoverSection } from "@/components/explore/discover-section";
 import { ExploreListPage } from "@/components/explore/explore-list-page";
-import { FilterableTitleRow } from "@/components/explore/filterable-title-row";
-import { HeroBanner } from "@/components/explore/hero-banner";
-import { TitleRow } from "@/components/explore/title-row";
 import { RouteError } from "@/components/route-error";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Switch } from "@/components/ui/switch";
-import { EXPLORE_STALE_MS, setHideInLibrary, uniqueTitles, useHideInLibrary } from "@/lib/explore-prefs";
-import { ANIME_GENRE_ID, type ExploreList, parseExploreList } from "@/lib/explore-lists";
-import { orpc } from "@/lib/orpc/client";
+import { type ExploreList, parseExploreList } from "@/lib/explore-lists";
 
 export const Route = createFileRoute("/_app/explore")({
   // ?list=trending|movies|tv|anime opens that list on its own page ("See all")
@@ -52,160 +41,8 @@ function ExploreSkeletons() {
   );
 }
 
-function mergeMaps<T>(...maps: (Record<string, T> | undefined)[]): Record<string, T> {
-  return Object.assign({}, ...maps.filter(Boolean));
-}
-
 function ExplorePage() {
   const { list } = Route.useSearch();
   // The rows now live in Descubrir; Explore only serves the full "See all" lists
   return list ? <ExploreListPage list={list} /> : <Navigate to="/discover" replace />;
-}
-
-const ANIME_INPUT = {
-  type: "tv" as const,
-  genreId: ANIME_GENRE_ID,
-  language: "ja",
-  sortBy: "popularity.desc" as const,
-};
-
-function ExploreHome() {
-  const { t } = useLingui();
-  const {
-    data: trendingData,
-    isPending: trendingPending,
-    fetchNextPage: fetchNextTrending,
-    hasNextPage: hasNextTrending,
-    isFetchingNextPage: isFetchingNextTrending,
-    isFetchNextPageError: isTrendingNextPageError,
-  } = useInfiniteQuery(
-    orpc.discover.trending.infiniteOptions({
-      input: (pageParam: number) => ({ type: "all" as const, page: pageParam }),
-      initialPageParam: 1,
-      getNextPageParam: (lastPage) =>
-        lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
-      staleTime: EXPLORE_STALE_MS,
-    }),
-  );
-
-  const { data: popularMoviesData, isPending: moviesPending } = useQuery(
-    orpc.discover.popular.queryOptions({ input: { type: "movie" } }),
-  );
-  const { data: popularTvData, isPending: tvPending } = useQuery(
-    orpc.discover.popular.queryOptions({ input: { type: "tv" } }),
-  );
-  const { data: popularAnimeData } = useQuery({
-    ...orpc.discover.browse.queryOptions({ input: ANIME_INPUT }),
-    staleTime: EXPLORE_STALE_MS,
-  });
-  const { data: movieGenreData } = useQuery(
-    orpc.discover.genres.queryOptions({ input: { type: "movie" } }),
-  );
-  const { data: tvGenreData } = useQuery(
-    orpc.discover.genres.queryOptions({ input: { type: "tv" } }),
-  );
-
-  const isPending = trendingPending || moviesPending || tvPending;
-  const hideInLibrary = useHideInLibrary();
-
-  const trendingItems = useMemo(
-    () => uniqueTitles(trendingData?.pages.flatMap((p) => p.items) ?? []),
-    [trendingData?.pages],
-  );
-
-  const hero = trendingData?.pages[0]?.hero ?? null;
-
-  if (isPending) return <ExploreSkeletons />;
-
-  // Merge user statuses and episode progress from all responses
-  const userStatuses = mergeMaps(
-    ...(trendingData?.pages.map((p) => p.userStatuses) ?? []),
-    popularMoviesData?.userStatuses,
-    popularTvData?.userStatuses,
-    popularAnimeData?.userStatuses,
-  );
-  const episodeProgress = mergeMaps(
-    ...(trendingData?.pages.map((p) => p.episodeProgress) ?? []),
-    popularMoviesData?.episodeProgress,
-    popularTvData?.episodeProgress,
-    popularAnimeData?.episodeProgress,
-  );
-
-  return (
-    <div className="space-y-6">
-      {hero && (
-        <HeroBanner
-          id={hero.id}
-          type={hero.type}
-          title={hero.title}
-          overview={hero.overview}
-          backdropPath={hero.backdropPath}
-          voteAverage={hero.voteAverage}
-        />
-      )}
-
-      <label className="flex w-fit cursor-pointer items-center gap-2">
-        <Switch
-          size="sm"
-          checked={hideInLibrary}
-          onCheckedChange={(checked) => setHideInLibrary(checked)}
-        />
-        <span className="text-muted-foreground text-xs">{t`Hide titles in my library`}</span>
-      </label>
-
-      <div>
-        <TitleRow
-          heading={t`Trending Today`}
-          icon={<IconFlame aria-hidden={true} className="text-primary size-5" />}
-          list="trending"
-          items={trendingItems}
-          userStatuses={userStatuses}
-          episodeProgress={episodeProgress}
-          onEndReached={fetchNextTrending}
-          hasNextPage={hasNextTrending}
-          isFetchingNextPage={isFetchingNextTrending}
-          isFetchNextPageError={isTrendingNextPageError}
-        />
-      </div>
-
-      <FilterableTitleRow
-        heading={t`Popular Movies`}
-        icon={<IconMovie aria-hidden={true} className="text-primary size-5" />}
-        list="movies"
-        mediaType="movie"
-        defaultItems={(popularMoviesData?.items ?? []).slice(0, 20)}
-        genres={movieGenreData?.genres ?? []}
-        userStatuses={userStatuses}
-        episodeProgress={episodeProgress}
-      />
-
-      <FilterableTitleRow
-        heading={t`Popular TV Shows`}
-        icon={<IconDeviceTv aria-hidden={true} className="text-primary size-5" />}
-        list="tv"
-        excludeAnime={true}
-        mediaType="tv"
-        defaultItems={(popularTvData?.items ?? []).slice(0, 20)}
-        genres={tvGenreData?.genres ?? []}
-        userStatuses={userStatuses}
-        episodeProgress={episodeProgress}
-      />
-
-      {(popularAnimeData?.items.length ?? 0) > 0 && (
-        <FilterableTitleRow
-          heading={t`Popular Anime`}
-          icon={<IconSparkles aria-hidden={true} className="text-primary size-5" />}
-          list="anime"
-          mediaType="tv"
-          anime={true}
-          defaultItems={uniqueTitles(popularAnimeData?.items ?? []).slice(0, 20)}
-          genres={tvGenreData?.genres ?? []}
-          userStatuses={userStatuses}
-          episodeProgress={episodeProgress}
-        />
-      )}
-
-      <DiscoverSection />
-    </div>
-  );
 }

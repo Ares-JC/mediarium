@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { IconCircleCheck, IconCircleX, IconLoader, IconPlugConnected } from "@tabler/icons-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -23,9 +23,12 @@ export function SonarrSection() {
   const [apiKey, setApiKey] = useState("");
   const [result, setResult] = useState<{ ok: boolean; message: string } | null>(null);
 
-  useEffect(() => {
+  // The saved address fills the field when it arrives
+  const [seenData, setSeenData] = useState(data);
+  if (data !== seenData) {
+    setSeenData(data);
     if (data) setUrl(data.url ?? "");
-  }, [data]);
+  }
 
   /** The server's reasons are in English; show the known ones in the app's language. */
   const errorMessage = (error?: string) => {
@@ -38,12 +41,14 @@ export function SonarrSection() {
 
   const test = useMutation(
     orpc.admin.sonarr.test.mutationOptions({
-      onSuccess: (res) =>
+      onSuccess: (res) => {
+        const version = res.version ?? "";
         setResult(
           res.ok
-            ? { ok: true, message: t`Connected to Sonarr ${res.version ?? ""}` }
+            ? { ok: true, message: t`Connected to Sonarr ${version}` }
             : { ok: false, message: errorMessage(res.error) },
-        ),
+        );
+      },
       onError: () => setResult({ ok: false, message: t`Couldn't connect` }),
     }),
   );

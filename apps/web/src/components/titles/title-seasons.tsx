@@ -42,6 +42,7 @@ import { revealEpisodeTitlesAtom } from "@/lib/atoms/spoilers";
 import { findAiringEpisodes, findNextEpisode } from "@/lib/next-episode";
 import { orpc } from "@/lib/orpc/client";
 import { invalidateTrackingQueries } from "@/lib/orpc/invalidate";
+import { todayIso } from "@/lib/clock";
 import type { Season } from "@mediarium/api/schemas";
 import { formatShortDate } from "@mediarium/i18n/format";
 
@@ -100,6 +101,7 @@ export function TitleSeasons({
 } = {}) {
   const picker = layout === "picker";
   const { t } = useLingui();
+  const tvdbOnlyLabel = (count: number) => t`${count} only on TVDB`;
   const { titleId, seasons, setSeasons, watchingEp } = useTitleContext();
   const queryClient = useQueryClient();
 
@@ -114,7 +116,8 @@ export function TitleSeasons({
    */
   function seasonName(season: Season) {
     const name = season.name?.trim();
-    if (!name) return t`Season ${season.seasonNumber}`;
+    const seasonNumber = season.seasonNumber;
+    if (!name) return t`Season ${seasonNumber}`;
     // "Season 1", "Season 1 - Romance Dawn", "Season 7: Alabasta"…
     const numbered = /^(?:season|series|part|temporada)\s*(\d+)\s*(?:[-–—:|·]\s*(.+))?$/i.exec(
       name,
@@ -212,22 +215,27 @@ export function TitleSeasons({
     return ref ? { seasonId: ref.season.id, episodeId: ref.episode.id } : null;
   }, [nextEpisode, seasons]);
   const [highlightId, setHighlightId] = useState<string | null>(null);
-  const autoOpened = useRef(false);
-  useEffect(() => {
-    if (autoOpened.current || !focusTarget) return;
-    autoOpened.current = true;
+  // Once: open the season you're on (and light up the episode)…
+  const [autoOpened, setAutoOpened] = useState(false);
+  if (!autoOpened && focusTarget) {
+    setAutoOpened(true);
     setOpenSeason(focusTarget.seasonId);
-    if (!focusNext) return;
-    setHighlightId(focusTarget.episodeId);
-    // Wait for the season to unfold, then bring the episode to the middle of the screen
-    // (no cleanup: these run once, and must survive the list re-rendering meanwhile)
+    if (focusNext) setHighlightId(focusTarget.episodeId);
+  }
+  // …then wait for the season to unfold and bring the episode to the middle of the screen
+  // (no cleanup: these run once, and must survive the list re-rendering meanwhile)
+  const scrolledTo = useRef(false);
+  useEffect(() => {
+    if (scrolledTo.current || !highlightId) return;
+    scrolledTo.current = true;
+    const episodeId = highlightId;
     window.setTimeout(() => {
       document
-        .getElementById(`episode-${focusTarget.episodeId}`)
+        .getElementById(`episode-${episodeId}`)
         ?.scrollIntoView({ block: "center", behavior: "smooth" });
     }, 350);
     window.setTimeout(() => setHighlightId(null), 4000);
-  }, [focusTarget, focusNext]);
+  }, [highlightId]);
 
   // Display order (per browser): first season at the top (specials and extras before season 1),
   // or the newest season at the top. Episodes follow the same direction.
@@ -309,7 +317,7 @@ export function TitleSeasons({
 
   /** Aired episodes of a season not watched yet. */
   function airedLeft(season: Season) {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = todayIso();
     return season.episodes.filter(
       (ep) => !watchedSet.has(ep.id) && ep.airDate != null && ep.airDate <= today,
     ).length;
@@ -640,7 +648,7 @@ export function TitleSeasons({
                         {season.tvdbOnly?.length ? (
                           <span className="text-muted-foreground">
                             {" · "}
-                            {t`${season.tvdbOnly.length} only on TVDB`}
+                            {tvdbOnlyLabel(season.tvdbOnly.length)}
                           </span>
                         ) : null}
                       </span>
@@ -896,33 +904,6 @@ export function TitleSeasons({
         })}
       </div>
     </div>
-  );
-}
-
-/**
- * Episode number as a pill, easy to spot: outlined in the title's colour, and a bright green
- * with a check once the episode is watched (stays bright even when the episode is dimmed).
- */
-function EpisodeBadge({
-  number,
-  watched,
-  className = "",
-}: {
-  number: number;
-  watched: boolean;
-  className?: string;
-}) {
-  return (
-    <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono font-semibold tracking-wide tabular-nums shadow-md backdrop-blur-md ${
-        watched
-          ? "border-status-completed/70 text-status-completed bg-black/70 shadow-status-completed/20"
-          : "border-primary/70 text-foreground bg-black/60"
-      } ${className}`}
-    >
-      {watched && <IconCheck aria-hidden={true} className="size-3.5" stroke={3} />}
-      E{String(number).padStart(2, "0")}
-    </span>
   );
 }
 

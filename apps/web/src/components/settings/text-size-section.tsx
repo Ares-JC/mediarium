@@ -40,6 +40,7 @@ export function TextSizeSection() {
               <button
                 key={option.value}
                 type="button"
+                // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a styled choice in a radiogroup; arrow keys and aria-checked are handled
                 role="radio"
                 aria-checked={selected}
                 onClick={() => {

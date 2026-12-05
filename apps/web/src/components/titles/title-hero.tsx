@@ -78,9 +78,8 @@ export function TitleHero({
   useEffect(() => () => {
     if (hideTimer.current) window.clearTimeout(hideTimer.current);
   }, []);
-  useEffect(() => {
-    if (!trailerPlaying) setCinema(false);
-  }, [trailerPlaying]);
+  // Cinema mode ends with the trailer
+  if (!trailerPlaying && cinema) setCinema(false);
   const dim = cinema ? "opacity-25" : "opacity-100";
 
   // Computers: the poster's top lines up with the title and its bottom with the tab buttons.
@@ -118,6 +117,7 @@ export function TitleHero({
     <>
       {/* Backdrop hero */}
       {title.backdropPath && (
+        // oxlint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a mouse shortcut for cinema mode; the trailer controls do the same with the keyboard
         <div
           onClick={
             trailerPlaying

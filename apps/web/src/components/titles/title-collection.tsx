@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { orpc } from "@/lib/orpc/client";
 import { invalidateTrackingQueries, patchExploreStatus } from "@/lib/orpc/invalidate";
+import { todayIso } from "@/lib/clock";
 import { formatShortDate } from "@mediarium/i18n/format";
 
 import { useTitleContext } from "./title-context";
@@ -45,7 +46,7 @@ export function useCollection() {
   if (titleType !== "movie" || !data?.collection || data.items.length < 2) return null;
   const { collection, items, userStatuses } = data;
   const movies = items.filter((item) => item.id);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayIso();
   /** Unreleased movies can't be marked watched yet. */
   const isReleased = (date: string | null) => date != null && date <= today;
 
@@ -116,6 +117,10 @@ export function CollectionPanel({
   bare?: boolean;
 }) {
   const { t } = useLingui();
+  const releaseLabel = (date: string) => {
+    const day = formatShortDate(date);
+    return t`Release: ${day}`;
+  };
   const { titleId } = useTitleContext();
   const {
     collection,
@@ -221,7 +226,7 @@ export function CollectionPanel({
                     {isReleased(item.releaseDate)
                       ? year
                       : item.releaseDate
-                        ? t`Release: ${formatShortDate(item.releaseDate)}`
+                        ? releaseLabel(item.releaseDate)
                         : t`Coming soon`}
                     {current ? ` · ${t`This movie`}` : ""}
                   </p>

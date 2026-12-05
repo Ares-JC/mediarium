@@ -27,6 +27,7 @@ export function AccountFilter({
   onChange: (accounts: Account[] | null) => void;
 }) {
   const allowed = connection.allowedAccounts ?? [];
+  const serverUsername = connection.serverUsername;
   const allowedIds = new Set(allowed.map((a) => a.id));
 
   // Seen accounts first (most recent), then any picked account that hasn't played lately.
@@ -82,7 +83,7 @@ export function AccountFilter({
           <Trans>Only the checked accounts are logged. Uncheck all to log everyone.</Trans>
         ) : connection.serverUsername ? (
           <Trans>
-            Only logging the user named “{connection.serverUsername}”. It switches to their account
+            Only logging the user named “{serverUsername}”. It switches to their account
             automatically the next time they finish something.
           </Trans>
         ) : (

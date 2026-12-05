@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { getErrorMessage } from "@/lib/error-messages";
 import { orpc } from "@/lib/orpc/client";
 import { invalidateTrackingQueries } from "@/lib/orpc/invalidate";
+import { currentDate } from "@/lib/clock";
 
 /**
  * A sheet that slides up from the bottom on phones (a centered window on computers), the page
@@ -129,7 +130,7 @@ export function WatchDateSheet({
     }
   }
 
-  const now = new Date();
+  const now = currentDate();
   const yesterday = new Date(now);
   yesterday.setDate(now.getDate() - 1);
   const lastWeek = new Date(now.getTime() - 7 * 86_400_000);

@@ -32,6 +32,7 @@ export function NavKindPill() {
   if (!shown) return null;
 
   const active = pills.find((p) => p.kind === shown.kind) ?? pills[0];
+  const activeLabel = active.label;
   const ActiveIcon = active.icon;
 
   return (
@@ -48,10 +49,11 @@ export function NavKindPill() {
           openOnHover={true}
           delay={80}
           disabled={!visible}
-          aria-label={t`Content type: ${active.label}`}
+          aria-label={t`Content type: ${activeLabel}`}
           render={
             <button
               type="button"
+              aria-label={t`Content type: ${activeLabel}`}
               tabIndex={visible ? 0 : -1}
               className="bg-primary text-primary-foreground shadow-primary/30 flex h-9 items-center gap-1.5 rounded-full ps-3 pe-2.5 text-sm font-semibold shadow-[0_4px_14px_-6px] transition-colors hover:brightness-110"
             />

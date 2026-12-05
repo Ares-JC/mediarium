@@ -24,6 +24,7 @@ import {
   withoutLibraryTitles,
 } from "@/lib/explore-prefs";
 import { orpc } from "@/lib/orpc/client";
+import { currentYear } from "@/lib/clock";
 
 interface Page {
   items: {
@@ -120,7 +121,7 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
               sortBy: mode === "top" ? ("vote_average.desc" as const) : ("popularity.desc" as const),
               // "Trending" anime: new popular ones on air right now (not the long-running classics)
               ...(mode === "trending"
-                ? { airingNow: true, yearMin: new Date().getFullYear() - 5 }
+                ? { airingNow: true, yearMin: currentYear() - 5 }
                 : {}),
               page,
             }
@@ -139,7 +140,7 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
         : mode === "popular"
           ? popularQuery
           : trendingQuery;
-  const pages: Page[] = (query.data?.pages ?? []) as Page[];
+  const pages = useMemo(() => (query.data?.pages ?? []) as Page[], [query.data]);
   const { fetchNextPage, hasNextPage, isFetchingNextPage, isFetchNextPageError, isPending } = query;
 
   const modeLabels: Record<ListMode, string> = {

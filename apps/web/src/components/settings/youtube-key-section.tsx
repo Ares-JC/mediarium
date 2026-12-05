@@ -62,6 +62,7 @@ export function YoutubeKeySection() {
     );
   }
   const status = data?.youtube;
+  const last4 = status?.last4 ?? "";
 
   return (
     <CardContent className="space-y-3">
@@ -86,8 +87,8 @@ export function YoutubeKeySection() {
         <p className="text-status-completed flex items-center gap-2 text-sm">
           <IconCircleCheck aria-hidden={true} className="size-4" />
           {status.source === "env"
-            ? t`Key set in the server's environment (••••${status.last4 ?? ""})`
-            : t`Key saved (••••${status.last4 ?? ""})`}
+            ? t`Key set in the server's environment (••••${last4})`
+            : t`Key saved (••••${last4})`}
         </p>
       )}
 

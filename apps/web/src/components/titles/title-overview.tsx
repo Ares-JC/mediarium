@@ -23,6 +23,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { revealEpisodeTitlesAtom } from "@/lib/atoms/spoilers";
 import { episodeProgress, type EpisodeRef, findAiringEpisodes, findNextEpisode } from "@/lib/next-episode";
 import { orpc } from "@/lib/orpc/client";
+import { nowMs } from "@/lib/clock";
 import type { CastMember, ResolvedTitle } from "@mediarium/api/schemas";
 import { formatDate, formatNumber, formatShortDate } from "@mediarium/i18n/format";
 
@@ -125,10 +126,13 @@ function ShowSpotlight({
   const { seasons } = useTitleContext();
   const { episodeWatches, firstWatchedAt, lastWatchedAt } = useTitleUserInfo();
   const hoursMinutes = useHoursMinutes();
+  const startedOn = firstWatchedAt ? formatShortDate(firstWatchedAt) : "";
+  const lastWatchedOn = lastWatchedAt ? formatShortDate(lastWatchedAt) : "";
   const watched = useMemo(() => new Set(episodeWatches), [episodeWatches]);
   const next = useMemo(() => findNextEpisode(seasons, watched), [seasons, watched]);
   const { latest, upcoming } = useMemo(() => findAiringEpisodes(seasons), [seasons]);
   const progress = useMemo(() => episodeProgress(seasons, watched), [seasons, watched]);
+  const timeLeft = hoursMinutes(progress.minutesLeft);
   const [reveal, setReveal] = useAtom(revealEpisodeTitlesAtom);
   if (seasons.length === 0) return null;
 
@@ -212,13 +216,13 @@ function ShowSpotlight({
         </div>
         <p className="text-muted-foreground text-sm">
           {progress.minutesLeft > 0 && progress.watched > 0
-            ? t`About ${hoursMinutes(progress.minutesLeft)} left to catch up`
+            ? t`About ${timeLeft} left to catch up`
             : plural(progress.aired, { one: "# episode out", other: "# episodes out" })}
         </p>
         {firstWatchedAt && (
           <p className="text-muted-foreground/80 text-xs">
-            {t`Started ${formatShortDate(firstWatchedAt)}`}
-            {lastWatchedAt ? ` · ${t`last watched ${formatShortDate(lastWatchedAt)}`}` : ""}
+            {t`Started ${startedOn}`}
+            {lastWatchedOn ? ` · ${t`last watched ${lastWatchedOn}`}` : ""}
           </p>
         )}
         {upcoming?.episode.airDate ? (
@@ -246,7 +250,7 @@ function NextAirDate({ ref_: { season, episode, premiere } }: { ref_: EpisodeRef
   const date = formatShortDate(episode.airDate ?? "");
   const n = season.seasonNumber;
   const days = Math.ceil(
-    (new Date(`${episode.airDate}T00:00:00`).getTime() - Date.now()) / 86_400_000,
+    (new Date(`${episode.airDate}T00:00:00`).getTime() - nowMs()) / 86_400_000,
   );
   return (
     <p className="text-status-completed flex items-center gap-1.5 text-sm font-medium">
@@ -277,7 +281,7 @@ function EpisodeCard({
 }) {
   const { t } = useLingui();
   const days = episode.airDate
-    ? Math.ceil((new Date(`${episode.airDate}T00:00:00`).getTime() - Date.now()) / 86_400_000)
+    ? Math.ceil((new Date(`${episode.airDate}T00:00:00`).getTime() - nowMs()) / 86_400_000)
     : null;
   const episodeNumber = episode.episodeNumber;
   const code = `S${String(season.seasonNumber).padStart(2, "0")} · E${String(episode.episodeNumber).padStart(2, "0")}`;
@@ -447,6 +451,11 @@ function People({
 
 function Gallery({ images }: { images: { url: string; width: number; height: number }[] }) {
   const { t } = useLingui();
+  const pictureLabel = (index: number) => {
+    const n = index + 1;
+    const total = images.length;
+    return t`Picture ${n} of ${total}`;
+  };
   const [open, setOpen] = useState<number | null>(null);
   const go = (step: number) =>
     setOpen((i) => (i == null ? i : (i + step + images.length) % images.length));
@@ -463,7 +472,7 @@ function Gallery({ images }: { images: { url: string; width: number; height: num
               key={img.url}
               type="button"
               onClick={() => setOpen(i)}
-              aria-label={t`Picture ${i + 1} of ${images.length}`}
+              aria-label={pictureLabel(i)}
               className="bg-muted aspect-video w-64 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/[0.06] sm:w-80"
             >
               <img

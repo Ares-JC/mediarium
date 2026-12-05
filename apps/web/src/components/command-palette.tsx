@@ -112,12 +112,15 @@ export function CommandPalette() {
   // Start every search fresh, however the palette was opened (shortcut, nav button, …), unless
   // it was opened to look something up (then start with that text)
   const [initialQuery, setInitialQuery] = useAtom(commandPaletteQueryAtom);
+  const [wasOpen, setWasOpen] = useState(false);
+  if (commandPaletteOpen !== wasOpen) {
+    setWasOpen(commandPaletteOpen);
+    if (commandPaletteOpen) setQuery(initialQuery);
+  }
+  // The text it was opened with is used once
   useEffect(() => {
-    if (!commandPaletteOpen) return;
-    setQuery(initialQuery);
-    if (initialQuery) setInitialQuery("");
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the palette opens
-  }, [commandPaletteOpen]);
+    if (commandPaletteOpen && initialQuery) setInitialQuery("");
+  }, [commandPaletteOpen, initialQuery, setInitialQuery]);
 
   const handleOpenChange = useCallback(
     (open: boolean | ((prev: boolean) => boolean)) => {

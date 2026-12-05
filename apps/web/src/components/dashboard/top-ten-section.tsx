@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { type MediaKind, todayIso } from "@/lib/discover-kinds";
 import { ANIME_GENRE_ID } from "@/lib/explore-lists";
 import { orpc } from "@/lib/orpc/client";
+import { currentYear } from "@/lib/clock";
 
 /** How many titles a Top row shows. */
 const TOP_COUNT = 10;
@@ -38,7 +39,7 @@ export function TopTenSection({ type }: { type: MediaKind }) {
         genreId: ANIME_GENRE_ID,
         anime: true,
         airingNow: true,
-        yearMin: new Date().getFullYear() - 5,
+        yearMin: currentYear() - 5,
         sortBy: "popularity.desc",
       },
     }),

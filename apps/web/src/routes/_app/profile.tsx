@@ -101,6 +101,7 @@ function ProfilePage() {
   const handle = email?.split("@")[0];
 
   const hours = Math.floor((overview?.minutesWatched ?? 0) / 60);
+  const longestStreak = overview?.longestStreakDays ?? 0;
   const coverUrl = overview?.cover?.backdropPath ?? null;
   const coverPlaceholder = thumbHashToUrl(overview?.cover?.backdropThumbHash);
 
@@ -168,7 +169,7 @@ function ProfilePage() {
             icon={IconFlame}
             value={formatNumber(overview.currentStreakDays)}
             label={<Trans>days in a row</Trans>}
-            hint={t`Best: ${overview.longestStreakDays}`}
+            hint={t`Best: ${longestStreak}`}
           />
           <QuickNumber
             icon={IconCircleCheck}
@@ -280,9 +281,12 @@ function useWatchTime(minutes: number) {
   const totalHours = Math.floor(minutes / 60);
   const days = Math.floor(totalHours / 24);
   const months = Math.floor(days / 30);
-  if (months > 0) return t`${months} mo ${days % 30} d`;
-  if (days > 0) return t`${days} d ${totalHours % 24} h`;
-  return t`${totalHours} h ${Math.floor(minutes % 60)} min`;
+  const restDays = days % 30;
+  const restHours = totalHours % 24;
+  const restMinutes = Math.floor(minutes % 60);
+  if (months > 0) return t`${months} mo ${restDays} d`;
+  if (days > 0) return t`${days} d ${restHours} h`;
+  return t`${totalHours} h ${restMinutes} min`;
 }
 
 function StatisticsCards({ overview }: { overview: ProfileOverview }) {

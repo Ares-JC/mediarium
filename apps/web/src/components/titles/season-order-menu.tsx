@@ -38,6 +38,7 @@ export function SeasonOrderDialog({
   onOpenChange: (open: boolean) => void;
 }) {
   const { t } = useLingui();
+  const basedOnLabel = (basedOn: string) => t`Based on ${basedOn}`;
   const { titleId, setSeasons } = useTitleContext();
   const queryClient = useQueryClient();
 
@@ -154,6 +155,7 @@ export function SeasonOrderDialog({
                 <button
                   key={option.id}
                   type="button"
+                  // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a styled choice in a radiogroup; arrow keys and aria-checked are handled
                   role="radio"
                   aria-checked={selected}
                   disabled={saving}
@@ -172,7 +174,7 @@ export function SeasonOrderDialog({
                       <span className="font-medium">{option.name}</span>
                       <SourceChip label={option.source} />
                       {option.basedOn && (
-                        <SourceChip label={t`Based on ${option.basedOn}`} subtle={true} />
+                        <SourceChip label={basedOnLabel(option.basedOn)} subtle={true} />
                       )}
                     </span>
                     {option.kind && (
