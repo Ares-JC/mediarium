@@ -148,8 +148,14 @@ export function NavBar(_props: {
   return (
     // Liquid glass: a floating capsule over the page, which shows through it blurred, with a thin
     // light along its top edge
-    <header className="pointer-events-none sticky top-0 z-50 pt-[calc(env(safe-area-inset-top)+0.5rem)] sm:pt-3">
-      <div className="mx-auto max-w-6xl pr-[max(0.5rem,env(safe-area-inset-right))] pl-[max(0.5rem,env(safe-area-inset-left))] sm:pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1rem,env(safe-area-inset-left))] xl:max-w-7xl 2xl:max-w-[110rem]">
+    <header className="pointer-events-none sticky top-0 z-50 pt-[calc(env(safe-area-inset-top)+0.5rem)] sm:pt-2.5">
+      {/* A base under the capsule: solid at the very top, fading out below it, so pictures
+          scrolling up don't show cut off above the bar and it doesn't look like it's floating */}
+      <div
+        aria-hidden={true}
+        className="from-background via-background/85 absolute inset-x-0 top-0 h-[calc(100%+0.75rem)] bg-gradient-to-b to-transparent backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_60%,transparent)]"
+      />
+      <div className="relative pr-[max(0.5rem,env(safe-area-inset-right))] pl-[max(0.5rem,env(safe-area-inset-left))] sm:pr-[max(0.75rem,env(safe-area-inset-right))] sm:pl-[max(0.75rem,env(safe-area-inset-left))]">
       <div className="bg-background/55 pointer-events-auto relative flex h-14 items-center justify-between gap-5 rounded-2xl px-2.5 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.09),inset_0_-1px_0_0_rgb(255_255_255/0.03),0_10px_30px_-12px_rgb(0_0_0/0.7)] ring-1 ring-white/10 backdrop-blur-2xl backdrop-saturate-150 before:pointer-events-none before:absolute before:inset-0 before:rounded-2xl before:bg-gradient-to-b before:from-white/[0.07] before:to-transparent before:to-60% sm:gap-0 sm:px-3">
         <div className="flex items-center gap-3 sm:gap-6">
           {/* Detail pages: "Back" lives in the top bar, so it's always in view */}

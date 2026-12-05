@@ -2,6 +2,19 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.27 — 2026-12-05
+
+La barra de arriba de vidrio, más ancha y asentada.
+
+### Qué cambia
+
+- **Más ancha:** la cápsula de la barra de arriba ocupa casi todo el ancho de la ventana, con un margen chico a los lados.
+- **Ya no "flota" sobre el contenido cortado:** el espacio de arriba de la cápsula tiene ahora una base oscura (sólida arriba y que se desvanece hacia abajo, con un leve difuminado). Las portadas e imágenes que suben al bajar por la página ya no se ven cortadas por encima de la barra.
+
+### Detalles técnicos
+
+- `nav-bar.tsx`: capa de fondo `from-background via-background/85 to-transparent` con `backdrop-blur-md` y máscara en degradado detrás de la cápsula; la cápsula ya no usa el ancho máximo del contenido. Esqueleto de `_app.tsx` acorde.
+
 ## 1.7.26 — 2026-12-05
 
 Barra de abajo del celular de vidrio líquido.

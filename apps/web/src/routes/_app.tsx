@@ -69,8 +69,8 @@ function AppLayout() {
 function AppShellSkeleton() {
   return (
     <div className="min-h-screen">
-      <div className="sticky top-0 z-50 px-2 pt-2 sm:px-4 sm:pt-3">
-        <div className="bg-background/55 mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl px-3 ring-1 ring-white/10 backdrop-blur-2xl xl:max-w-7xl 2xl:max-w-[110rem]">
+      <div className="bg-background sticky top-0 z-50 px-2 pt-2 sm:px-3 sm:pt-2.5">
+        <div className="bg-background/55 flex h-14 items-center justify-between rounded-2xl px-3 ring-1 ring-white/10 backdrop-blur-2xl">
           <Skeleton className="size-7 rounded" />
           <Skeleton className="h-8 w-32 rounded-lg" />
           <Skeleton className="size-8 rounded-full" />
