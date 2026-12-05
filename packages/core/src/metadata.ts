@@ -1218,6 +1218,8 @@ export async function getOrFetchTitle(
   seasons: Season[];
   episodeOrder: { id: string; name: string } | null;
   availability: AvailabilityOffer[];
+  /** The country the "Where to watch" list is for. */
+  availabilityRegion: string;
   cast: CastMember[];
 } | null> {
   let title = getTitleById(id);
