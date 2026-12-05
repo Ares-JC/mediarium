@@ -14,7 +14,6 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { BackButton } from "@/components/back-button";
 import { NavKindPill } from "@/components/discover/nav-kind-pill";
 import { MediariumMark } from "@/components/mediarium-mark";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { commandPaletteOpenAtom } from "@/lib/atoms/command-palette";
 import { navTitleTabsAtom } from "@/lib/atoms/title-tabs";
@@ -102,10 +101,8 @@ function useActiveIndicator<T>(
   return state;
 }
 
-export function NavBar({
-  userName,
-  userImage,
-}: {
+// The user's name and picture used to show as an avatar on phones; Profile is in the bottom bar
+export function NavBar(_props: {
   userName: string;
   userEmail: string;
   userImage?: string;
@@ -137,7 +134,6 @@ export function NavBar({
     { href: "/profile", label: t`Profile`, icon: IconUser },
   ] as const;
 
-  const initial = userName?.charAt(0).toUpperCase() ?? "?";
 
   const activeIndex = navLinks.findIndex((link) => isLinkActive(pathname, link.href));
   const navRef = useRef<HTMLElement>(null);
@@ -171,9 +167,10 @@ export function NavBar({
           <Link
             to="/following"
             aria-label="Mediarium"
-            className={`text-primary hover:text-highlight shrink-0 transition-colors ${compact ? "hidden sm:block" : ""}`}
+            className="text-primary hover:text-highlight shrink-0 transition-colors"
           >
-            <MediariumMark className="size-7" />
+            {/* Always there, also on phones; a bit smaller when a title's tabs share the bar */}
+            <MediariumMark className={compact ? "size-6 sm:size-7" : "size-7"} />
           </Link>
           <nav
             ref={navRef}
@@ -232,7 +229,8 @@ export function NavBar({
         )}
 
         <div className="flex flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-1">
-          {/* Desktop search: just the magnifier (⌘K still opens it) */}
+          {/* Search: just the magnifier (⌘K still opens it). On phones it steps aside when a
+              title's tabs need the room (the bottom bar has Search too) */}
           <Tooltip>
             <TooltipTrigger
               render={
@@ -241,11 +239,13 @@ export function NavBar({
                   onClick={() => setCommandPaletteOpen(true)}
                   aria-label={t`Search`}
                   aria-keyshortcuts="Meta+K"
-                  className="border-border/50 bg-card/50 text-muted-foreground hover:border-primary/30 hover:bg-card hover:text-foreground hidden size-9 items-center justify-center rounded-lg border transition-colors sm:flex"
+                  className={`border-border/50 bg-card/50 text-muted-foreground hover:border-primary/30 hover:bg-card hover:text-foreground size-10 items-center justify-center rounded-full border transition-colors sm:flex sm:size-9 sm:rounded-lg ${
+                    compact ? "hidden" : "flex"
+                  }`}
                 />
               }
             >
-              <IconSearch aria-hidden={true} className="size-4" />
+              <IconSearch aria-hidden={true} className="size-5 sm:size-4" />
             </TooltipTrigger>
             <TooltipContent side="bottom">{t`Search`} · ⌘K</TooltipContent>
           </Tooltip>
@@ -259,19 +259,6 @@ export function NavBar({
             }`}
           >
             <IconSettings aria-hidden={true} className="size-5 sm:size-4" />
-          </Link>
-          {/* Mobile: avatar opens the profile */}
-          <Link
-            to="/profile"
-            className="hover:ring-primary/40 rounded-full ring-2 ring-transparent transition-all sm:hidden"
-            aria-label={t`Profile`}
-          >
-            <Avatar>
-              <AvatarImage src={userImage} alt={userName} />
-              <AvatarFallback className="bg-primary/10 font-display text-primary text-[0.6875rem]">
-                {initial}
-              </AvatarFallback>
-            </Avatar>
           </Link>
         </div>
       </div>

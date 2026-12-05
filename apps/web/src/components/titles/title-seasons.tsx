@@ -523,14 +523,14 @@ export function TitleSeasons({
                                 <EpisodeBadge
                                   number={ep.episodeNumber}
                                   watched={isWatched}
-                                  className="absolute start-1.5 bottom-1.5 px-2 text-[0.6875rem]"
+                                  className="absolute end-1.5 bottom-1.5 px-2 text-[0.6875rem] sm:start-1.5 sm:end-auto"
                                 />
                                 <button
                                   type="button"
                                   aria-label={checkLabel}
                                   onClick={toggleWatched}
                                   disabled={watchingEp === ep.id}
-                                  className={`absolute end-1 top-1 flex size-7 items-center justify-center rounded-lg border-2 backdrop-blur-sm transition-all sm:hidden ${
+                                  className={`absolute start-1.5 top-1.5 flex size-7 items-center justify-center rounded-lg border-2 backdrop-blur-sm transition-all sm:hidden ${
                                     isWatched
                                       ? "border-primary bg-primary text-primary-foreground"
                                       : "border-white/70 bg-black/40"
@@ -559,30 +559,6 @@ export function TitleSeasons({
                                       : t`Episode ${epNum}`}
                                   </span>
                                 </p>
-                                {(canReveal || revealedOne) && !isWatched && !reveal && (
-                                  <button
-                                    type="button"
-                                    onClick={() => toggleRevealed(ep.id)}
-                                    aria-pressed={revealedOne}
-                                    aria-label={
-                                      revealedOne
-                                        ? t`Hide this episode's title and synopsis`
-                                        : t`Show this episode's title and synopsis`
-                                    }
-                                    title={
-                                      revealedOne
-                                        ? t`Hide this episode's title and synopsis`
-                                        : t`Show this episode's title and synopsis`
-                                    }
-                                    className="text-muted-foreground/60 hover:text-foreground -my-0.5 shrink-0 rounded-md p-1 transition-colors"
-                                  >
-                                    {revealedOne ? (
-                                      <IconEyeOff aria-hidden={true} className="size-3.5" />
-                                    ) : (
-                                      <IconEye aria-hidden={true} className="size-3.5" />
-                                    )}
-                                  </button>
-                                )}
                               </div>
                               <p className="text-muted-foreground mt-0.5 text-sm">
                                 {/* Long shows (anime…): the running number, e.g. #1180 */}
@@ -604,15 +580,52 @@ export function TitleSeasons({
                                 </p>
                               )}
                             </div>
-                            <LogWatchDialog
-                              kind="episode"
-                              id={ep.id}
-                              episodeLabel={episodeLabel(
-                                season.seasonNumber,
-                                ep.episodeNumber,
-                                ep.name,
+                            {/* Log a watch on a date, and this episode's own spoiler eye: the
+                                same size, stacked on phones and side by side on computers */}
+                            <div className="-me-1.5 flex shrink-0 flex-col items-center gap-0.5 sm:flex-row sm:gap-1">
+                              <LogWatchDialog
+                                kind="episode"
+                                id={ep.id}
+                                episodeLabel={episodeLabel(
+                                  season.seasonNumber,
+                                  ep.episodeNumber,
+                                  ep.name,
+                                )}
+                              />
+                              {canReveal || revealedOne ? (
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="icon"
+                                  onClick={() => toggleRevealed(ep.id)}
+                                  aria-pressed={revealedOne}
+                                  aria-label={
+                                    revealedOne
+                                      ? t`Hide this episode's title and synopsis`
+                                      : t`Show this episode's title and synopsis`
+                                  }
+                                  title={
+                                    revealedOne
+                                      ? t`Hide this episode's title and synopsis`
+                                      : t`Show this episode's title and synopsis`
+                                  }
+                                  className={`shrink-0 transition-colors ${
+                                    revealedOne
+                                      ? "bg-primary/15 text-primary hover:bg-primary/20 hover:text-primary"
+                                      : "text-muted-foreground hover:bg-primary/10 hover:text-primary"
+                                  }`}
+                                >
+                                  {revealedOne ? (
+                                    <IconEyeOff aria-hidden={true} className="size-4" />
+                                  ) : (
+                                    <IconEye aria-hidden={true} className="size-4" />
+                                  )}
+                                </Button>
+                              ) : (
+                                // Keeps the calendars of every row lined up
+                                <span aria-hidden={true} className="hidden size-9 sm:block" />
                               )}
-                            />
+                            </div>
                           </div>
                         </div>
                       );

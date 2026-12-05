@@ -131,7 +131,7 @@ export function LogWatchDialog({
                 variant="ghost"
                 size="icon"
                 aria-label={episodeButtonLabel}
-                className="text-muted-foreground hover:text-foreground shrink-0"
+                className="text-muted-foreground hover:bg-primary/10 hover:text-primary shrink-0 transition-colors"
                 onClick={() => handleOpenChange(true)}
               />
             }

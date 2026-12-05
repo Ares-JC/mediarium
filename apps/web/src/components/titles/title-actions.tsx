@@ -15,7 +15,7 @@ import { TitleInfoButton } from "./title-info-dialog";
 import { useTitleActions } from "./use-title-actions";
 
 /**
- * The row of buttons under the title: status, watched (movies), the saga (movies in one),
+ * The row of buttons under the title: status, watched (movies), Saga or Episodes,
  * then round buttons for logging a watch on a date, the heart and the technical sheet, and the
  * stars.
  */
@@ -24,7 +24,7 @@ export function TitleActions({
   saga,
 }: {
   title: ResolvedTitle;
-  /** The Saga button, for movies in a saga. */
+  /** The Saga button (movies in a saga) or the Episodes button (shows). */
   saga?: ReactNode;
 }) {
   const { titleType, titleId } = useTitleContext();

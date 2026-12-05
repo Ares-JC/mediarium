@@ -9,6 +9,7 @@ import { TitleKeyboardShortcuts } from "./title-keyboard-shortcuts";
 import { TitleOverview, TitleTagline } from "./title-overview";
 import { TitleProvider } from "./title-provider";
 import {
+  EpisodesActionButton,
   SagaActionButton,
   type TitleTab,
   TitleTabBar,
@@ -82,12 +83,18 @@ function TitleBody({
         actions={
           <TitleActions
             title={title}
-            saga={tabs.second === "saga" ? <SagaActionButton state={tabs} /> : undefined}
+            saga={
+              tabs.second === "saga" ? (
+                <SagaActionButton state={tabs} />
+              ) : tabs.second === "episodes" ? (
+                <EpisodesActionButton state={tabs} />
+              ) : undefined
+            }
           />
         }
         hideSynopsis={true}
         tabs={<TitleTabBar state={tabs} />}
-        headerTabs={tabs.second === "episodes"}
+
       >
         <TitleAvailability availability={availability} />
       </TitleHero>

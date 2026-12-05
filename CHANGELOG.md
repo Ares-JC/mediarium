@@ -2,6 +2,32 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.21 — 2026-12-05
+
+Series y animes con la misma cabecera que las películas, episodios mejor ordenados en el celular y la barra de arriba del celular con el logo.
+
+### Qué cambia
+
+- **Cabecera de series y animes igual que la de películas:**
+  - Desaparece la barra grande **Resumen | Episodios** de la cabecera.
+  - El botón **Episodios (23 T · 1179 EP)** sube a la fila de **Viendo · ♥ · ⓘ**. Al pulsarlo se abre la lista de episodios (el botón queda iluminado) y, pulsado otra vez, vuelve al Resumen.
+  - **"Dónde ver" baja al borde inferior del póster**, como en las películas.
+  - Al bajar por la página, **Resumen | Episodios** siguen apareciendo arriba, en la barra de navegación.
+- **Lista de episodios:**
+  - En el celular, el **cuadrito de visto va en la esquina superior izquierda** de la miniatura y la píldora **E25 en la esquina inferior derecha**, así no se tapan.
+  - El **ojo de cada episodio pasa a la derecha, junto al calendario**, del mismo tamaño y alineados (uno sobre otro en el celular, uno al lado del otro en la computadora).
+  - Ojo y calendario **se iluminan con el color de la ficha** al pasar el mouse, y el ojo queda iluminado mientras ese episodio está a la vista.
+- **Barra de arriba en el celular:**
+  - Ahora muestra el **logo M** (también al bajar en una ficha, un poco más chico) y la **lupa de búsqueda**.
+  - Se quitó la letra de tu perfil ("J"): Perfil ya está en la barra de abajo.
+  - Al bajar en una ficha queda: ← · M · Resumen | Episodios · ⚙.
+
+### Detalles técnicos
+
+- `title-tabs.tsx`: `TitleTabBar` ya no pinta pestañas en la cabecera (solo el marcador para la barra de arriba y la ventana de Saga); nuevo `EpisodesActionButton`. `title-detail-content.tsx` lo pasa a `TitleActions`; `TitleHero` alinea "Dónde ver" con el póster en todos los casos.
+- `title-seasons.tsx`: botón de visto `start-1.5 top-1.5` y píldora `end-1.5` en celular; ojo por episodio como `Button` fantasma junto a `LogWatchDialog`, con `hover:text-primary` y estado activo `bg-primary/15`, y un hueco del mismo tamaño cuando no hay ojo.
+- `nav-bar.tsx`: logo siempre visible (`size-6` en modo compacto en celular), lupa visible en celular salvo en modo compacto, sin avatar móvil.
+
 ## 1.7.20 — 2026-12-05
 
 Ficha técnica en una ventana, la cabecera de las películas reordenada, íconos de Rotten Tomatoes al estilo Plex y el póster en español de vuelta.

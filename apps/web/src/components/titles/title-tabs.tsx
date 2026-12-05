@@ -123,19 +123,40 @@ export function TitleTabBar({ state }: { state: TitleTabsState }) {
   useEffect(() => () => setNavTabs(null), [setNavTabs]);
 
   if (!second) return null;
-  // Movies: no tabs in the header (Saga is a button in the actions row); an empty marker tells
-  // when the header has scrolled away, to show Overview | Saga up in the top bar
-  if (second === "saga") {
-    return (
-      <div ref={barRef} aria-hidden={true} className="h-px">
-        <SagaDialog state={state} />
-      </div>
-    );
-  }
+  // No tabs in the header: Episodes / Saga are buttons in the actions row. An empty marker tells
+  // when the header has scrolled away, to show Overview | Episodes (or Saga) up in the top bar.
   return (
-    <div ref={barRef}>
-      <TabButtons state={state} />
+    <div ref={barRef} aria-hidden={true} className="h-px">
+      {second === "saga" && <SagaDialog state={state} />}
     </div>
+  );
+}
+
+/**
+ * The Episodes button in a show's actions row: seasons and episodes at a glance. It opens the
+ * episode list (lit while open); pressed again it goes back to the overview.
+ */
+export function EpisodesActionButton({ state }: { state: TitleTabsState }) {
+  const { t } = useLingui();
+  const { active, select, seasonCount, episodeCount } = state;
+  const open = active === "episodes";
+  return (
+    <button
+      type="button"
+      onClick={() => select(open ? "overview" : "episodes")}
+      aria-pressed={open}
+      className={`flex h-9 items-center gap-2 rounded-lg border px-3.5 text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] active:scale-[0.97] ${
+        open
+          ? "border-primary bg-primary text-primary-foreground shadow-primary/30 shadow-[0_4px_14px_-6px]"
+          : "border-border/60 hover:border-primary/50 hover:bg-accent/60"
+      }`}
+    >
+      <IconListDetails aria-hidden={true} className="size-4" />
+      {t`Episodes`}
+      <span className="font-mono text-xs font-medium tabular-nums opacity-75">
+        {t`${seasonCount} S · ${episodeCount} EP`}
+      </span>
+    </button>
   );
 }
 
