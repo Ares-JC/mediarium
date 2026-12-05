@@ -134,7 +134,6 @@ export function NavBar(_props: {
     { href: "/profile", label: t`Profile`, icon: IconUser },
   ] as const;
 
-
   const activeIndex = navLinks.findIndex((link) => isLinkActive(pathname, link.href));
   const navRef = useRef<HTMLElement>(null);
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -153,124 +152,126 @@ export function NavBar(_props: {
           scrolling up don't show cut off above the bar and it doesn't look like it's floating */}
       <div
         aria-hidden={true}
-        className="from-background via-background/85 absolute inset-x-0 top-0 h-[calc(100%+0.75rem)] bg-gradient-to-b to-transparent backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_60%,transparent)]"
+        className="from-background via-background/85 absolute inset-x-0 top-0 h-[calc(100%+0.75rem)] bg-gradient-to-b to-transparent [mask-image:linear-gradient(to_bottom,black_60%,transparent)] backdrop-blur-md"
       />
       <div className="relative pr-[max(0.5rem,env(safe-area-inset-right))] pl-[max(0.5rem,env(safe-area-inset-left))] sm:pr-[max(0.75rem,env(safe-area-inset-right))] sm:pl-[max(0.75rem,env(safe-area-inset-left))]">
-      <div className="bg-background/55 pointer-events-auto relative flex h-14 items-center justify-between gap-5 rounded-2xl px-2.5 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.09),inset_0_-1px_0_0_rgb(255_255_255/0.03),0_10px_30px_-12px_rgb(0_0_0/0.7)] ring-1 ring-white/10 backdrop-blur-2xl backdrop-saturate-150 before:pointer-events-none before:absolute before:inset-0 before:rounded-2xl before:bg-gradient-to-b before:from-white/[0.07] before:to-transparent before:to-60% sm:gap-0 sm:px-3">
-        <div className="flex items-center gap-3 sm:gap-6">
-          {/* Detail pages: "Back" lives in the top bar, so it's always in view */}
-          {backTarget && (
-            <BackButton
-              compact={true}
-              iconOnly={compact}
-              className={`-ms-1 h-9 px-2.5 ${compact ? "" : "sm:ps-3 sm:pe-4"}`}
-              {...(backTarget === "explore"
-                ? { label: t`Discover`, to: "/discover" as const }
-                : backTarget === "following"
-                  ? { label: t`Following`, to: "/following" as const }
-                  : backTarget === "profile"
-                    ? { label: t`Profile`, to: "/profile" as const }
-                    : {})}
-            />
-          )}
-          <Link
-            to="/following"
-            aria-label="Mediarium"
-            className="text-primary hover:text-highlight shrink-0 transition-colors"
-          >
-            {/* Always there, also on phones; a bit smaller when a title's tabs share the bar */}
-            <MediariumMark className={compact ? "size-6 sm:size-7" : "size-7"} />
-          </Link>
-          <nav
-            ref={navRef}
-            aria-label={t`Primary`}
-            className="relative hidden items-center gap-1 sm:flex"
-          >
-            {navLinks.map((link, i) => {
-              const isActive = isLinkActive(pathname, link.href);
-              return (
-                <Link
-                  key={link.href}
-                  ref={(el) => {
-                    linkRefs.current[i] = el;
-                  }}
-                  to={link.href}
-                  aria-current={isActive ? "page" : undefined}
-                  aria-label={compact ? link.label : undefined}
-                  title={compact ? link.label : undefined}
-                  className={`focus-visible:ring-primary/40 relative z-10 inline-flex h-9 items-center gap-2 rounded-lg text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none ${
-                    compact ? "px-2.5" : "px-2.5 lg:px-3.5 lg:text-[0.9375rem]"
-                  } ${
-                    isActive
-                      ? "text-primary"
-                      : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
-                  }`}
-                >
-                  <link.icon
-                    aria-hidden={true}
-                    className={compact ? "size-[1.125rem]" : "hidden size-4 lg:block"}
-                  />
-                  {!compact && link.label}
-                </Link>
-              );
-            })}
-            {indicator && (
-              <motion.div
-                className="border-primary/40 bg-primary/10 absolute inset-y-0 rounded-lg border shadow-[0_0_14px_-4px] shadow-primary/40"
-                initial={false}
-                animate={{ left: indicator.left, width: indicator.width }}
-                transition={desktopInstant ? { duration: 0 } : springTransition}
+        <div className="bg-background/55 pointer-events-auto relative flex h-14 items-center justify-between gap-5 rounded-2xl px-2.5 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.09),inset_0_-1px_0_0_rgb(255_255_255/0.03),0_10px_30px_-12px_rgb(0_0_0/0.7)] ring-1 ring-white/10 backdrop-blur-2xl backdrop-saturate-150 before:pointer-events-none before:absolute before:inset-0 before:rounded-2xl before:bg-gradient-to-b before:from-white/[0.07] before:to-transparent before:to-60% sm:gap-0 sm:px-3">
+          <div className="flex items-center gap-3 sm:gap-6">
+            {/* Detail pages: "Back" lives in the top bar, so it's always in view */}
+            {backTarget && (
+              <BackButton
+                compact={true}
+                iconOnly={compact}
+                className={`-ms-1 h-9 px-2.5 ${compact ? "" : "sm:ps-3 sm:pe-4"}`}
+                {...(backTarget === "explore"
+                  ? { label: t`Discover`, to: "/discover" as const }
+                  : backTarget === "following"
+                    ? { label: t`Following`, to: "/following" as const }
+                    : backTarget === "profile"
+                      ? { label: t`Profile`, to: "/profile" as const }
+                      : {})}
               />
             )}
-          </nav>
-          {/* The page's type pills, once they scroll out of view */}
-          <NavKindPill />
-        </div>
-
-        {/* A title's Overview | Episodes, once they scroll out of view: centered in the bar,
-            leaving Back on the left and settings/profile on the right */}
-        {titleTabs && (
-          <div className="absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
-            <div className="animate-in fade-in slide-in-from-top-2 duration-300">
-              {titleTabs.render()}
-            </div>
-          </div>
-        )}
-
-        <div className="flex flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-1">
-          {/* Search: just the magnifier (⌘K still opens it). On phones it steps aside when a
-              title's tabs need the room (the bottom bar has Search too) */}
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <button
-                  type="button"
-                  onClick={() => setCommandPaletteOpen(true)}
-                  aria-label={t`Search`}
-                  aria-keyshortcuts="Meta+K"
-                  className={`border-border/50 bg-card/50 text-muted-foreground hover:border-primary/30 hover:bg-card hover:text-foreground size-10 items-center justify-center rounded-full border transition-colors sm:flex sm:size-9 sm:rounded-lg ${
-                    compact ? "hidden" : "flex"
-                  }`}
-                />
-              }
+            <Link
+              to="/following"
+              aria-label="Mediarium"
+              className="text-primary hover:text-highlight shrink-0 transition-colors"
             >
-              <IconSearch aria-hidden={true} className="size-5 sm:size-4" />
-            </TooltipTrigger>
-            <TooltipContent side="bottom">{t`Search`} · ⌘K</TooltipContent>
-          </Tooltip>
-          {/* Settings, right next to search (phone and computer) */}
-          <Link
-            to="/settings"
-            aria-label={t`Settings`}
-            aria-current={pathname.startsWith("/settings") ? "page" : undefined}
-            className={`border-border/50 bg-card/50 hover:border-primary/30 hover:bg-card flex size-10 items-center justify-center rounded-full border transition-colors sm:ms-1 sm:size-9 sm:rounded-lg ${
-              pathname.startsWith("/settings") ? "text-primary" : "text-foreground sm:text-muted-foreground"
-            }`}
-          >
-            <IconSettings aria-hidden={true} className="size-5 sm:size-4" />
-          </Link>
+              {/* Always there, also on phones; a bit smaller when a title's tabs share the bar */}
+              <MediariumMark className={compact ? "size-6 sm:size-7" : "size-7"} />
+            </Link>
+            <nav
+              ref={navRef}
+              aria-label={t`Primary`}
+              className="relative hidden items-center gap-1 sm:flex"
+            >
+              {navLinks.map((link, i) => {
+                const isActive = isLinkActive(pathname, link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    ref={(el) => {
+                      linkRefs.current[i] = el;
+                    }}
+                    to={link.href}
+                    aria-current={isActive ? "page" : undefined}
+                    aria-label={compact ? link.label : undefined}
+                    title={compact ? link.label : undefined}
+                    className={`focus-visible:ring-primary/40 relative z-10 inline-flex h-9 items-center gap-2 rounded-lg text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none ${
+                      compact ? "px-2.5" : "px-2.5 lg:px-3.5 lg:text-[0.9375rem]"
+                    } ${
+                      isActive
+                        ? "text-primary"
+                        : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+                    }`}
+                  >
+                    <link.icon
+                      aria-hidden={true}
+                      className={compact ? "size-[1.125rem]" : "hidden size-4 lg:block"}
+                    />
+                    {!compact && link.label}
+                  </Link>
+                );
+              })}
+              {indicator && (
+                <motion.div
+                  className="border-primary/40 bg-primary/10 shadow-primary/40 absolute inset-y-0 rounded-lg border shadow-[0_0_14px_-4px]"
+                  initial={false}
+                  animate={{ left: indicator.left, width: indicator.width }}
+                  transition={desktopInstant ? { duration: 0 } : springTransition}
+                />
+              )}
+            </nav>
+            {/* The page's type pills, once they scroll out of view */}
+            <NavKindPill />
+          </div>
+
+          {/* A title's Overview | Episodes, once they scroll out of view: centered in the bar,
+            leaving Back on the left and settings/profile on the right */}
+          {titleTabs && (
+            <div className="absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
+              <div className="animate-in fade-in slide-in-from-top-2 duration-300">
+                {titleTabs.render()}
+              </div>
+            </div>
+          )}
+
+          <div className="flex flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-1">
+            {/* Search: just the magnifier (⌘K still opens it). On phones it steps aside when a
+              title's tabs need the room (the bottom bar has Search too) */}
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <button
+                    type="button"
+                    onClick={() => setCommandPaletteOpen(true)}
+                    aria-label={t`Search`}
+                    aria-keyshortcuts="Meta+K"
+                    className={`border-border/50 bg-card/50 text-muted-foreground hover:border-primary/30 hover:bg-card hover:text-foreground size-10 items-center justify-center rounded-full border transition-colors sm:flex sm:size-9 sm:rounded-lg ${
+                      compact ? "hidden" : "flex"
+                    }`}
+                  />
+                }
+              >
+                <IconSearch aria-hidden={true} className="size-5 sm:size-4" />
+              </TooltipTrigger>
+              <TooltipContent side="bottom">{t`Search`} · ⌘K</TooltipContent>
+            </Tooltip>
+            {/* Settings, right next to search (phone and computer) */}
+            <Link
+              to="/settings"
+              aria-label={t`Settings`}
+              aria-current={pathname.startsWith("/settings") ? "page" : undefined}
+              className={`border-border/50 bg-card/50 hover:border-primary/30 hover:bg-card flex size-10 items-center justify-center rounded-full border transition-colors sm:ms-1 sm:size-9 sm:rounded-lg ${
+                pathname.startsWith("/settings")
+                  ? "text-primary"
+                  : "text-foreground sm:text-muted-foreground"
+              }`}
+            >
+              <IconSettings aria-hidden={true} className="size-5 sm:size-4" />
+            </Link>
+          </div>
         </div>
-      </div>
       </div>
     </header>
   );

@@ -12,13 +12,13 @@ import { Link } from "@tanstack/react-router";
 import { useSetAtom } from "jotai";
 import { useEffect, useRef } from "react";
 
+import { kindPillAtom } from "@/lib/atoms/kind-pill";
 import {
   type DiscoverKind,
   isMediaKind,
   setLastDiscoverKind,
   setLastFollowingKind,
 } from "@/lib/discover-kinds";
-import { kindPillAtom } from "@/lib/atoms/kind-pill";
 
 type IconType = React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
 
@@ -80,7 +80,7 @@ export function DiscoverPills({
     <nav
       ref={navRef}
       aria-label={t`Content type`}
-      className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+      className="-mx-6 flex [scrollbar-width:none] gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
     >
       {pills.map(({ kind, label, icon: Icon }) => {
         const isActive = kind === active;

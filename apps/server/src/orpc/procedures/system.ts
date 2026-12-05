@@ -1,4 +1,8 @@
-import { getOidcProviderName, isOidcConfigured, isPasswordLoginDisabled } from "@mediarium/auth/config";
+import {
+  getOidcProviderName,
+  isOidcConfigured,
+  isPasswordLoginDisabled,
+} from "@mediarium/auth/config";
 import { getInstanceId, getUserCount, isRegistrationOpen } from "@mediarium/core/settings";
 import { isTmdbConfigured } from "@mediarium/tmdb/config";
 import { tmdbImageUrl } from "@mediarium/tmdb/image";

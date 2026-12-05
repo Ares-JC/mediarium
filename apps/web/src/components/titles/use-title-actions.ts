@@ -18,7 +18,6 @@ type UserInfo = {
   episodeLog?: { episodeId: string; count: number; lastWatchId: string; lastWatchedAt: string }[];
 };
 
-
 /**
  * Seasons from an alternative episode order (see SeasonOrderMenu) only exist for display, so
  * mark their episodes individually instead of by season ID.

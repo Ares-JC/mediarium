@@ -275,8 +275,17 @@ describe("ensureBrowseTitlesExist", () => {
   });
 
   test("gives the stored name of fully fetched titles, so lists match their pages", () => {
-    insertTitle({ id: "fetched-1", tmdbId: 100, type: "movie", title: "Atrapada en las vacaciones" });
-    testDb.update(titles).set({ lastFetchedAt: new Date() }).where(eq(titles.id, "fetched-1")).run();
+    insertTitle({
+      id: "fetched-1",
+      tmdbId: 100,
+      type: "movie",
+      title: "Atrapada en las vacaciones",
+    });
+    testDb
+      .update(titles)
+      .set({ lastFetchedAt: new Date() })
+      .where(eq(titles.id, "fetched-1"))
+      .run();
     insertTitle({ id: "shell-1", tmdbId: 200, type: "movie", title: "Shell" });
 
     const result = ensureBrowseTitlesExist([
@@ -331,8 +340,22 @@ describe("applyEpisodeGroup", () => {
       id: "g1",
       name: "Seasons",
       seasons: [
-        { name: "Part 2", order: 2, episodes: [[1, 3], [1, 4]] },
-        { name: "Part 1", order: 1, episodes: [[1, 1], [1, 2]] },
+        {
+          name: "Part 2",
+          order: 2,
+          episodes: [
+            [1, 3],
+            [1, 4],
+          ],
+        },
+        {
+          name: "Part 1",
+          order: 1,
+          episodes: [
+            [1, 1],
+            [1, 2],
+          ],
+        },
       ],
     });
     expect(result.map((s) => s.name)).toEqual(["Part 1", "Part 2"]);
@@ -347,7 +370,16 @@ describe("applyEpisodeGroup", () => {
     const result = applyEpisodeGroup("t1", tmdbSeasons, {
       id: "g1",
       name: "Seasons",
-      seasons: [{ name: "Part 1", order: 1, episodes: [[1, 1], [1, 2]] }],
+      seasons: [
+        {
+          name: "Part 1",
+          order: 1,
+          episodes: [
+            [1, 1],
+            [1, 2],
+          ],
+        },
+      ],
     });
     expect(result).toHaveLength(1);
     expect(result[0].episodes.map((e) => [e.id, e.episodeNumber])).toEqual([
@@ -367,7 +399,14 @@ describe("applyEpisodeGroup", () => {
         id: "g1",
         name: "Seasons",
         seasons: [
-          { name: "Part 1", order: 1, episodes: [[1, 1], [1, 3]] },
+          {
+            name: "Part 1",
+            order: 1,
+            episodes: [
+              [1, 1],
+              [1, 3],
+            ],
+          },
           { name: "Part 2", order: 2, episodes: [[1, 4]] },
         ],
       },

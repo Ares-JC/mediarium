@@ -164,7 +164,12 @@ export async function findLatamTrailer(opts: {
 }): Promise<{ key: string; subtitled: boolean } | null> {
   const apiKey = getYoutubeApiKey();
   if (!apiKey) return null;
-  const query = [opts.title, opts.year, "tráiler oficial español latino", opts.type === "tv" ? "serie" : ""]
+  const query = [
+    opts.title,
+    opts.year,
+    "tráiler oficial español latino",
+    opts.type === "tv" ? "serie" : "",
+  ]
     .filter(Boolean)
     .join(" ");
   const params = new URLSearchParams({

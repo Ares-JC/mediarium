@@ -97,7 +97,6 @@ function TitleBody({
         }
         hideSynopsis={true}
         tabs={<TitleTabBar state={tabs} anime={isAnimeTitle(title)} />}
-
       >
         <TitleAvailability
           availability={availability}

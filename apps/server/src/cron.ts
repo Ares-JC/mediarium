@@ -35,7 +35,10 @@ import {
 } from "@mediarium/core/metadata";
 import { getSetting } from "@mediarium/core/settings";
 import { performTelemetryReport } from "@mediarium/core/telemetry";
-import { generateTitleBackdropThumbHash, generateTitlePosterThumbHash } from "@mediarium/core/thumbhash";
+import {
+  generateTitleBackdropThumbHash,
+  generateTitlePosterThumbHash,
+} from "@mediarium/core/thumbhash";
 import { performUpdateCheck } from "@mediarium/core/update-check";
 import { createLogger } from "@mediarium/logger";
 import { getTvDetails } from "@mediarium/tmdb/client";

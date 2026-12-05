@@ -134,7 +134,7 @@ export function TitleTabBar({ state, anime = false }: { state: TitleTabsState; a
   // No tabs in the header: Episodes / Saga are buttons in the actions row. An empty marker tells
   // when the header has scrolled away, to show Overview | Episodes (or Saga) up in the top bar.
   return (
-    <div ref={barRef} aria-hidden={true} className="h-px -mb-px">
+    <div ref={barRef} aria-hidden={true} className="-mb-px h-px">
       {second === "saga" && <SagaDialog state={state} />}
       {second === "episodes" && <EpisodesDialog state={state} anime={anime} />}
     </div>
@@ -185,7 +185,7 @@ function EpisodesDialog({ state, anime }: { state: TitleTabsState; anime: boolea
   return (
     <Dialog open={episodesOpen} onOpenChange={setEpisodesOpen}>
       <DialogContent className="sheet-mobile flex h-[calc(100dvh-2.5rem)] flex-col gap-0 overflow-hidden p-0 max-sm:top-auto max-sm:bottom-0 max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-b-none sm:h-[calc(100dvh-3rem)] sm:max-w-[min(calc(100%-3rem),70rem)]">
-        <div className="border-border/50 shrink-0 border-b px-5 pt-5 pb-3 pe-14">
+        <div className="border-border/50 shrink-0 border-b px-5 pe-14 pt-5 pb-3">
           <p className="text-muted-foreground text-[0.6875rem] font-semibold tracking-wider uppercase">
             {t`Episodes`}
           </p>

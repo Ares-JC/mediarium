@@ -81,9 +81,7 @@ startJobs();
 // Old 1280 px episode pictures are deleted once, in the background, to come back smaller
 void shrinkCachedStillsOnce().catch((err) => log.warn("Failed to shrink cached stills:", err));
 // IMDb scores (official file, weekly): fetched in the background when missing or old
-void refreshImdbRatingsIfStale().catch((err) =>
-  log.warn("Failed to refresh IMDb ratings:", err),
-);
+void refreshImdbRatingsIfStale().catch((err) => log.warn("Failed to refresh IMDb ratings:", err));
 
 // ─── App ──────────────────────────────────────────────────────
 

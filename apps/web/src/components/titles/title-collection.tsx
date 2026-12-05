@@ -7,9 +7,9 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { todayIso } from "@/lib/clock";
 import { orpc } from "@/lib/orpc/client";
 import { invalidateTrackingQueries, patchExploreStatus } from "@/lib/orpc/invalidate";
-import { todayIso } from "@/lib/clock";
 import { formatShortDate } from "@mediarium/i18n/format";
 
 import { useTitleContext } from "./title-context";
@@ -139,7 +139,9 @@ export function CollectionPanel({
 
   return (
     <section
-      className={bare ? "bg-card/40" : "border-border/50 bg-card/40 overflow-hidden rounded-2xl border"}
+      className={
+        bare ? "bg-card/40" : "border-border/50 bg-card/40 overflow-hidden rounded-2xl border"
+      }
     >
       <div className="relative overflow-hidden px-5 pt-8 pb-5 sm:px-7">
         {collection.backdropPath && (

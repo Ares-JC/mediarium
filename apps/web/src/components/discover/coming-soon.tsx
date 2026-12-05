@@ -18,7 +18,12 @@ export function ComingSoon({ kind }: { kind: SoonKind }) {
   const { t } = useLingui();
   const info: Record<
     SoonKind,
-    { title: string; pitch: string; points: string[]; icon: React.ComponentType<{ className?: string }> }
+    {
+      title: string;
+      pitch: string;
+      points: string[];
+      icon: React.ComponentType<{ className?: string }>;
+    }
   > = {
     books: {
       title: t`Books in Mediarium`,
@@ -33,19 +38,31 @@ export function ComingSoon({ kind }: { kind: SoonKind }) {
     games: {
       title: t`Games in Mediarium`,
       pitch: t`Keep a log of what you play, what you finished and what's waiting in your backlog.`,
-      points: [t`Playing, finished and backlog`, t`Hours played and platforms`, t`New releases and ratings`],
+      points: [
+        t`Playing, finished and backlog`,
+        t`Hours played and platforms`,
+        t`New releases and ratings`,
+      ],
       icon: IconDeviceGamepad2,
     },
     comics: {
       title: t`Comics in Mediarium`,
       pitch: t`Follow your comic series issue by issue, with reading order and new issues.`,
-      points: [t`Issue-by-issue progress`, t`Reading order for events and crossovers`, t`New issues of what you follow`],
+      points: [
+        t`Issue-by-issue progress`,
+        t`Reading order for events and crossovers`,
+        t`New issues of what you follow`,
+      ],
       icon: IconBolt,
     },
     manga: {
       title: t`Manga in Mediarium`,
       pitch: t`Manga and manhwa with chapters and volumes, linked to the anime you already watch.`,
-      points: [t`Progress by chapter and by volume`, t`Manga and manhwa`, t`Linked to its anime adaptation`],
+      points: [
+        t`Progress by chapter and by volume`,
+        t`Manga and manhwa`,
+        t`Linked to its anime adaptation`,
+      ],
       icon: IconBook,
     },
   };

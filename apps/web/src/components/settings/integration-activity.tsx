@@ -53,8 +53,7 @@ export function AccountFilter({
       {accounts.length === 0 ? (
         <p className="text-muted-foreground text-xs">
           <Trans>
-            Finish watching something on {label} and its accounts will show up here to choose
-            from.
+            Finish watching something on {label} and its accounts will show up here to choose from.
           </Trans>
         </p>
       ) : (

@@ -15,7 +15,12 @@ import {
 } from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
-import { EXPLORE_STALE_MS, uniqueTitles, useHideInLibrary, withoutLibraryTitles } from "@/lib/explore-prefs";
+import {
+  EXPLORE_STALE_MS,
+  uniqueTitles,
+  useHideInLibrary,
+  withoutLibraryTitles,
+} from "@/lib/explore-prefs";
 import { useGenreName } from "@/lib/genres";
 import { orpc } from "@/lib/orpc/client";
 
@@ -117,13 +122,12 @@ export function DiscoverSection() {
       string,
       { watched: number; total: number }
     >;
-    return uniqueTitles(pages.flatMap((p) => p.items))
-      .map((item) =>
-        Object.assign({}, item, {
-          userStatus: statuses[item.id] ?? null,
-          episodeProgress: progress[item.id] ?? null,
-        }),
-      );
+    return uniqueTitles(pages.flatMap((p) => p.items)).map((item) =>
+      Object.assign({}, item, {
+        userStatus: statuses[item.id] ?? null,
+        episodeProgress: progress[item.id] ?? null,
+      }),
+    );
   }, [data?.pages]);
   const hideInLibrary = useHideInLibrary();
   const visibleItems = withoutLibraryTitles(items, hideInLibrary, (item) => item.userStatus);

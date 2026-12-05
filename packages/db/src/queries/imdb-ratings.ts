@@ -18,7 +18,9 @@ export function replaceImdbRatings(rows: { imdbId: string; rating: number; votes
   db.transaction((tx) => {
     tx.delete(imdbRatings).where(isNotNull(imdbRatings.imdbId)).run();
     for (let i = 0; i < rows.length; i += BATCH) {
-      tx.insert(imdbRatings).values(rows.slice(i, i + BATCH)).run();
+      tx.insert(imdbRatings)
+        .values(rows.slice(i, i + BATCH))
+        .run();
     }
   });
 }

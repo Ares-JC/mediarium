@@ -184,7 +184,7 @@ function ProgressBar({ watched, total }: { watched: number; total: number }) {
         render={<div />}
       >
         <div
-          className="from-primary to-highlight h-full rounded-e-full bg-gradient-to-r shadow-[0_0_8px] shadow-primary/70 transition-[width] duration-500 ease-out"
+          className="from-primary to-highlight shadow-primary/70 h-full rounded-e-full bg-gradient-to-r shadow-[0_0_8px] transition-[width] duration-500 ease-out"
           style={{ width: `${pct}%` }}
         />
       </TooltipTrigger>
@@ -224,7 +224,7 @@ function CardInner({
       <div
         // A fine but visible frame; on hover it lights up in the page's color with a soft glow
         // (no lift: rows that scroll sideways would cut the top edge off)
-        className="bg-card relative aspect-[2/3] overflow-hidden rounded-2xl transition-shadow duration-300 ease-out group-hover:shadow-[0_14px_34px_-14px] group-hover:shadow-primary/60"
+        className="bg-card group-hover:shadow-primary/60 relative aspect-[2/3] overflow-hidden rounded-2xl transition-shadow duration-300 ease-out group-hover:shadow-[0_14px_34px_-14px]"
         style={
           placeholderUrl
             ? {
@@ -271,8 +271,8 @@ function CardInner({
               <span
                 className={`block size-2.5 rounded-full ring-2 ring-black/40 ${
                   userStatus === "completed"
-                    ? "bg-status-completed shadow-[0_0_8px] shadow-status-completed/80"
-                    : "bg-status-watching shadow-[0_0_8px] shadow-status-watching/80"
+                    ? "bg-status-completed shadow-status-completed/80 shadow-[0_0_8px]"
+                    : "bg-status-watching shadow-status-watching/80 shadow-[0_0_8px]"
                 }`}
               />
             </TooltipTrigger>
@@ -292,7 +292,7 @@ function CardInner({
             never cut it */}
         <div
           aria-hidden={true}
-          className={`pointer-events-none absolute inset-0 z-[6] rounded-2xl ring-[1.5px] ring-inset transition-[box-shadow,ring-color] duration-300 group-hover:ring-2 group-hover:ring-primary/80 ${
+          className={`group-hover:ring-primary/80 pointer-events-none absolute inset-0 z-[6] rounded-2xl ring-[1.5px] transition-[box-shadow,ring-color] duration-300 ring-inset group-hover:ring-2 ${
             userStatus ? "ring-primary/35" : "ring-white/[0.14]"
           }`}
         />

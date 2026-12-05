@@ -194,7 +194,7 @@ export function FollowingLibrary({ kind }: { kind: MediaKind }) {
         hideCount={true}
       />
 
-      <div className="-mx-6 flex gap-2 overflow-x-auto px-6 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
+      <div className="-mx-6 flex [scrollbar-width:none] gap-2 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
         {chips.map((c) => (
           <button
             key={c.id}

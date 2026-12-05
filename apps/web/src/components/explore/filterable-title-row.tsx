@@ -8,7 +8,12 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
 import { ANIME_GENRE_ID as ANIMATION_GENRE_ID, type ExploreList } from "@/lib/explore-lists";
-import { EXPLORE_STALE_MS, uniqueTitles, useHideInLibrary, withoutLibraryTitles } from "@/lib/explore-prefs";
+import {
+  EXPLORE_STALE_MS,
+  uniqueTitles,
+  useHideInLibrary,
+  withoutLibraryTitles,
+} from "@/lib/explore-prefs";
 import { useGenreName } from "@/lib/genres";
 import { orpc } from "@/lib/orpc/client";
 
@@ -141,21 +146,23 @@ export function FilterableTitleRow({
       {/* Genre chips */}
       <ScrollArea scrollFade hideScrollbar>
         <div className="flex gap-2">
-          {(anime ? genres.filter((genre) => genre.id !== ANIMATION_GENRE_ID) : genres).map((genre) => (
-            <Button
-              key={genre.id}
-              variant={selectedGenre === genre.id ? "default" : "outline"}
-              size="sm"
-              onClick={() => toggleGenre(genre.id)}
-              className={`shrink-0 rounded-full ${
-                selectedGenre === genre.id
-                  ? "border-primary bg-primary/10 text-primary hover:bg-primary/20"
-                  : "border-border/50 bg-card/50 text-muted-foreground hover:border-primary/20 hover:text-foreground"
-              }`}
-            >
-              {genreName(genre)}
-            </Button>
-          ))}
+          {(anime ? genres.filter((genre) => genre.id !== ANIMATION_GENRE_ID) : genres).map(
+            (genre) => (
+              <Button
+                key={genre.id}
+                variant={selectedGenre === genre.id ? "default" : "outline"}
+                size="sm"
+                onClick={() => toggleGenre(genre.id)}
+                className={`shrink-0 rounded-full ${
+                  selectedGenre === genre.id
+                    ? "border-primary bg-primary/10 text-primary hover:bg-primary/20"
+                    : "border-border/50 bg-card/50 text-muted-foreground hover:border-primary/20 hover:text-foreground"
+                }`}
+              >
+                {genreName(genre)}
+              </Button>
+            ),
+          )}
         </div>
       </ScrollArea>
 

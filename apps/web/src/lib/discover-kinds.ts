@@ -1,7 +1,15 @@
 import { useSyncExternalStore } from "react";
 
 /** What Descubrir can show. Books, games, comics and manga are designed but not built yet. */
-export const DISCOVER_KINDS = ["movie", "tv", "anime", "books", "games", "comics", "manga"] as const;
+export const DISCOVER_KINDS = [
+  "movie",
+  "tv",
+  "anime",
+  "books",
+  "games",
+  "comics",
+  "manga",
+] as const;
 export type DiscoverKind = (typeof DISCOVER_KINDS)[number];
 export type MediaKind = "movie" | "tv" | "anime";
 

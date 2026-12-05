@@ -86,11 +86,15 @@ function PopularByGenre({ kind }: { kind: MediaKind }) {
   const items = (data?.items ?? []).filter((item) => (kind === "tv" ? !item.isAnime : true));
   if (items.length === 0) return null;
   // Animation is implied for anime; offer the other genres to combine with it
-  const genres = (genreData?.genres ?? []).filter((g) => kind !== "anime" || g.id !== ANIME_GENRE_ID);
+  const genres = (genreData?.genres ?? []).filter(
+    (g) => kind !== "anime" || g.id !== ANIME_GENRE_ID,
+  );
 
   return (
     <FilterableTitleRow
-      heading={kind === "movie" ? t`Popular movies` : kind === "tv" ? t`Popular series` : t`Popular anime`}
+      heading={
+        kind === "movie" ? t`Popular movies` : kind === "tv" ? t`Popular series` : t`Popular anime`
+      }
       icon={<IconFlame aria-hidden={true} className="text-primary size-5" />}
       list={kind === "movie" ? "movies" : kind === "tv" ? "tv" : "anime"}
       mediaType={type}

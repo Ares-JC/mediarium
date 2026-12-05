@@ -7,10 +7,10 @@ import { RowHeading } from "@/components/explore/row-heading";
 import { TitleCard } from "@/components/title-card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
+import { currentYear } from "@/lib/clock";
 import { type MediaKind, todayIso } from "@/lib/discover-kinds";
 import { ANIME_GENRE_ID } from "@/lib/explore-lists";
 import { orpc } from "@/lib/orpc/client";
-import { currentYear } from "@/lib/clock";
 
 /** How many titles a Top row shows. */
 const TOP_COUNT = 10;

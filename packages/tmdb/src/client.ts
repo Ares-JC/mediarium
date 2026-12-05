@@ -247,16 +247,14 @@ function pickTitle(
   const list = translations?.translations ?? [];
   const english = list
     .find((t) => t.iso_639_1 === "en" && t.iso_3166_1 === "US")
-    ?.data?.[field]
-    ?.trim()
+    ?.data?.[field]?.trim()
     .toLowerCase();
   const candidates: string[] = [];
   for (const tag of [metadataLanguage, ...LANGUAGE_FALLBACKS[metadataLanguage]]) {
     const [lang, region] = tag.split("-");
     const value = list
       .find((t) => t.iso_639_1 === lang && t.iso_3166_1 === region)
-      ?.data?.[field]
-      ?.trim();
+      ?.data?.[field]?.trim();
     if (value) candidates.push(value);
   }
   return (
@@ -280,7 +278,11 @@ export function applyDetailFallback<T extends { overview?: string | null; transl
   const result: Record<string, unknown> = { ...data };
   // The official English title, kept apart (long titles are split with it: franchise + subtitle)
   // TMDB leaves it empty for films made in English: then it's the original title
-  const original = (data as { original_language?: string; original_title?: string; original_name?: string });
+  const original = data as {
+    original_language?: string;
+    original_title?: string;
+    original_name?: string;
+  };
   result.english_title =
     translations?.translations
       ?.find((t) => t.iso_639_1 === "en" && t.iso_3166_1 === "US")
@@ -766,7 +768,10 @@ export interface TmdbTitleExtras {
   type?: string | null;
   homepage?: string | null;
   release_dates?: {
-    results?: { iso_3166_1?: string; release_dates?: { certification?: string; type?: number }[] }[];
+    results?: {
+      iso_3166_1?: string;
+      release_dates?: { certification?: string; type?: number }[];
+    }[];
   };
   content_ratings?: { results?: { iso_3166_1?: string; rating?: string }[] };
   created_by?: { id: number; name?: string; profile_path?: string | null }[];

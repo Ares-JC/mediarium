@@ -76,7 +76,7 @@ export function ContinueWatchingCard({ item }: { item: ContinueWatchingItemProps
         to="/titles/$id"
         params={{ id: item.title.id }}
         search={isMovie ? {} : { tab: "episodes" }}
-        className="group bg-muted relative block aspect-[16/10] w-full overflow-hidden rounded-2xl ring-[1.5px] ring-white/10 transition-[box-shadow,ring-color] duration-300 hover:shadow-[0_16px_36px_-14px] hover:shadow-primary/50 hover:ring-primary/60"
+        className="group bg-muted hover:shadow-primary/50 hover:ring-primary/60 relative block aspect-[16/10] w-full overflow-hidden rounded-2xl ring-[1.5px] ring-white/10 transition-[box-shadow,ring-color] duration-300 hover:shadow-[0_16px_36px_-14px]"
         style={(() => {
           const hash = item.nextEpisode?.stillThumbHash ?? item.title.backdropThumbHash;
           const url = thumbHashToUrl(hash);
@@ -166,7 +166,7 @@ export function ContinueWatchingCard({ item }: { item: ContinueWatchingItemProps
         {playback && progress > 0 && (
           <div className="absolute inset-x-0 bottom-0 h-1 bg-black/40">
             <div
-              className="from-primary to-highlight h-full rounded-e-full bg-gradient-to-r shadow-[0_0_8px] shadow-primary/70"
+              className="from-primary to-highlight shadow-primary/70 h-full rounded-e-full bg-gradient-to-r shadow-[0_0_8px]"
               style={{ width: `${progress}%` }}
             />
           </div>

@@ -263,9 +263,7 @@ function SystemStatusCard({
               <span className="text-destructive text-xs">
                 <Trans>Unreachable</Trans>
               </span>
-              {tmdb.error && (
-                <span className="text-muted-foreground/50 text-xs">{tmdb.error}</span>
-              )}
+              {tmdb.error && <span className="text-muted-foreground/50 text-xs">{tmdb.error}</span>}
             </>
           )}
         </div>

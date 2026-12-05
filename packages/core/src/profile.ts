@@ -1,5 +1,9 @@
 import { localDateString } from "@mediarium/config";
-import { getMostWatchedSeries, getProfileTotals, getWatchDays } from "@mediarium/db/queries/profile";
+import {
+  getMostWatchedSeries,
+  getProfileTotals,
+  getWatchDays,
+} from "@mediarium/db/queries/profile";
 
 /** Hours watched needed to reach each level (level 1 starts at 0). */
 export const LEVEL_HOURS = [0, 10, 50, 150, 400, 800, 1500, 3000] as const;

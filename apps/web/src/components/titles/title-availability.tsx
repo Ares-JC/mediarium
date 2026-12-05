@@ -49,7 +49,9 @@ function ProviderBadge({
             className="h-full w-full object-cover"
           />
         ) : (
-          <span className="text-muted-foreground text-[0.5625rem] font-medium">{name.slice(0, 2)}</span>
+          <span className="text-muted-foreground text-[0.5625rem] font-medium">
+            {name.slice(0, 2)}
+          </span>
         )}
       </TooltipTrigger>
       <TooltipContent className="bg-popover text-popover-foreground px-2 py-1 text-[0.6875rem] font-medium shadow-md [&>:last-child]:hidden">
@@ -132,11 +134,11 @@ function OffersByType({
   // Subscription, then free, then buy or rent, with a thin line between groups
   const order = ["stream", "free", "purchase"];
   const groups = Object.entries(byType).sort(
-    ([a], [b]) => (order.indexOf(a) + 10) % 10 - ((order.indexOf(b) + 10) % 10),
+    ([a], [b]) => ((order.indexOf(a) + 10) % 10) - ((order.indexOf(b) + 10) % 10),
   );
 
   return (
-    <div className="flex flex-wrap gap-x-4 gap-y-3 [&>*+*]:border-s [&>*+*]:border-border/40 [&>*+*]:ps-4">
+    <div className="[&>*+*]:border-border/40 flex flex-wrap gap-x-4 gap-y-3 [&>*+*]:border-s [&>*+*]:ps-4">
       {groups.map(([type, typeOffers]) => {
         const visible = typeOffers.slice(0, MAX_VISIBLE);
         const overflow = typeOffers.slice(MAX_VISIBLE);
@@ -247,7 +249,7 @@ function CountriesList({ titleId }: { titleId: string }) {
   };
   return (
     <>
-      <div className="border-border/50 border-b px-5 pt-5 pb-3 pe-12">
+      <div className="border-border/50 border-b px-5 pe-12 pt-5 pb-3">
         <DialogTitle className="text-lg">{t`Where to watch in other countries`}</DialogTitle>
         {!isPending && (
           <p className="text-muted-foreground mt-0.5 text-sm">
@@ -275,7 +277,12 @@ function CountriesList({ titleId }: { titleId: string }) {
                       }`}
                     >
                       {p.logoPath ? (
-                        <img src={p.logoPath} alt={p.name} loading="lazy" className="size-full object-cover" />
+                        <img
+                          src={p.logoPath}
+                          alt={p.name}
+                          loading="lazy"
+                          className="size-full object-cover"
+                        />
                       ) : (
                         <span className="text-muted-foreground flex size-full items-center justify-center text-[0.5rem]">
                           {p.name.slice(0, 2)}

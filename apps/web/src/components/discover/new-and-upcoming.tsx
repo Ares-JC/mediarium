@@ -7,12 +7,12 @@ import { useMemo } from "react";
 import { RowHeading } from "@/components/explore/row-heading";
 import { TitleRow } from "@/components/explore/title-row";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { currentYear, nowMs } from "@/lib/clock";
 import { type MediaKind, todayIso } from "@/lib/discover-kinds";
 import { ANIME_GENRE_ID } from "@/lib/explore-lists";
 import { EXPLORE_STALE_MS } from "@/lib/explore-prefs";
 import { orpc } from "@/lib/orpc/client";
 import { thumbHashToUrl } from "@/lib/thumbhash";
-import { currentYear, nowMs } from "@/lib/clock";
 import { i18n } from "@mediarium/i18n";
 
 const DAY_MS = 86_400_000;
@@ -83,7 +83,9 @@ export function MostAnticipatedRow({ kind }: { kind: MediaKind }) {
         return true;
       })
       .sort((a, b) =>
-        (a.releaseDate ?? a.firstAirDate ?? "").localeCompare(b.releaseDate ?? b.firstAirDate ?? ""),
+        (a.releaseDate ?? a.firstAirDate ?? "").localeCompare(
+          b.releaseDate ?? b.firstAirDate ?? "",
+        ),
       );
   }, [trending?.items, popular?.items, kind]);
 
@@ -117,7 +119,9 @@ export function MostAnticipatedRow({ kind }: { kind: MediaKind }) {
                 >
                   <div className="bg-primary/15 text-primary flex h-16 w-14 shrink-0 flex-col items-center justify-center rounded-xl font-mono">
                     <span className="text-[0.625rem] font-semibold tracking-wider uppercase">
-                      {new Intl.DateTimeFormat(i18n.locale, { month: "short" }).format(when).replace(".", "")}
+                      {new Intl.DateTimeFormat(i18n.locale, { month: "short" })
+                        .format(when)
+                        .replace(".", "")}
                     </span>
                     <span className="text-foreground text-xl leading-tight font-semibold">
                       {when.getFullYear() === currentYear() ? d : when.getFullYear()}
@@ -138,7 +142,12 @@ export function MostAnticipatedRow({ kind }: { kind: MediaKind }) {
                     }
                   >
                     {item.posterPath && (
-                      <img src={item.posterPath} alt="" className="size-full object-cover" loading="lazy" />
+                      <img
+                        src={item.posterPath}
+                        alt=""
+                        className="size-full object-cover"
+                        loading="lazy"
+                      />
                     )}
                   </div>
                 </Link>

@@ -158,9 +158,7 @@ export function pickAnilistScore(media: AnilistMedia[], year: number | null): nu
   const match =
     year == null
       ? candidates[0]
-      : candidates.find(
-          (m) => m.startDate?.year != null && Math.abs(m.startDate.year - year) <= 1,
-        );
+      : candidates.find((m) => m.startDate?.year != null && Math.abs(m.startDate.year - year) <= 1);
   return match?.averageScore ?? null;
 }
 
@@ -190,9 +188,7 @@ async function fetchAnilistScore(search: string, year: number | null): Promise<n
 }
 
 function isAnimeTitle(title: { id: string; originalLanguage: string | null }): boolean {
-  return (
-    title.originalLanguage === "ja" && titleHasGenre(title.id, ANIMATION_GENRE_ID)
-  );
+  return title.originalLanguage === "ja" && titleHasGenre(title.id, ANIMATION_GENRE_ID);
 }
 
 /** The IMDb score from IMDb's own ratings file, when the title is in it (no request). */

@@ -222,8 +222,8 @@ export const INTEGRATION_CONFIGS: IntegrationConfig[] = [
         </li>
         <li>
           <Trans>
-            Titles on your Mediarium watchlist will be automatically added for download when Sonarr polls
-            this list (every 6 hours by default)
+            Titles on your Mediarium watchlist will be automatically added for download when Sonarr
+            polls this list (every 6 hours by default)
           </Trans>
         </li>
       </>
@@ -259,8 +259,8 @@ export const INTEGRATION_CONFIGS: IntegrationConfig[] = [
         </li>
         <li>
           <Trans>
-            Titles on your Mediarium watchlist will be automatically added for download when Radarr polls
-            this list (every 12 hours by default)
+            Titles on your Mediarium watchlist will be automatically added for download when Radarr
+            polls this list (every 12 hours by default)
           </Trans>
         </li>
       </>

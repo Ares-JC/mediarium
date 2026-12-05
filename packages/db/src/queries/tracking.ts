@@ -248,29 +248,31 @@ export function getUserStatusesByTitleIds(userId: string, titleIds: string[]) {
 export function getEpisodeProgressByTitleIds(userId: string, titleIds: string[]) {
   if (titleIds.length === 0) return [];
   const today = localDateString();
-  return db
-    .select({
-      titleId: titles.id,
-      totalEpisodes:
-        sql<number>`count(distinct case when ${episodes.airDate} IS NOT NULL AND ${episodes.airDate} <= ${today} then ${episodes.id} end)`.as(
-          "totalEpisodes",
-        ),
-      watchedEpisodes:
-        sql<number>`count(distinct case when ${userEpisodeWatches.id} is not null AND ${episodes.airDate} IS NOT NULL AND ${episodes.airDate} <= ${today} then ${episodes.id} end)`.as(
-          "watchedEpisodes",
-        ),
-    })
-    .from(titles)
-    .innerJoin(seasons, eq(seasons.titleId, titles.id))
-    .innerJoin(episodes, eq(episodes.seasonId, seasons.id))
-    .leftJoin(
-      userEpisodeWatches,
-      and(eq(userEpisodeWatches.episodeId, episodes.id), eq(userEpisodeWatches.userId, userId)),
-    )
-    // Specials (season 0) don't count toward progress
-    .where(and(inArray(titles.id, titleIds), eq(titles.type, "tv"), ne(seasons.seasonNumber, 0)))
-    .groupBy(titles.id)
-    .all();
+  return (
+    db
+      .select({
+        titleId: titles.id,
+        totalEpisodes:
+          sql<number>`count(distinct case when ${episodes.airDate} IS NOT NULL AND ${episodes.airDate} <= ${today} then ${episodes.id} end)`.as(
+            "totalEpisodes",
+          ),
+        watchedEpisodes:
+          sql<number>`count(distinct case when ${userEpisodeWatches.id} is not null AND ${episodes.airDate} IS NOT NULL AND ${episodes.airDate} <= ${today} then ${episodes.id} end)`.as(
+            "watchedEpisodes",
+          ),
+      })
+      .from(titles)
+      .innerJoin(seasons, eq(seasons.titleId, titles.id))
+      .innerJoin(episodes, eq(episodes.seasonId, seasons.id))
+      .leftJoin(
+        userEpisodeWatches,
+        and(eq(userEpisodeWatches.episodeId, episodes.id), eq(userEpisodeWatches.userId, userId)),
+      )
+      // Specials (season 0) don't count toward progress
+      .where(and(inArray(titles.id, titleIds), eq(titles.type, "tv"), ne(seasons.seasonNumber, 0)))
+      .groupBy(titles.id)
+      .all()
+  );
 }
 
 export function getUserTitleInfo(userId: string, titleId: string) {

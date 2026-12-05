@@ -2,9 +2,9 @@ import { msg } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { createFileRoute, Navigate } from "@tanstack/react-router";
 
+import { ContinueWatchingSection } from "@/components/dashboard/continue-watching-section";
 import { ComingSoon } from "@/components/discover/coming-soon";
 import { DiscoverPills } from "@/components/discover/discover-pills";
-import { ContinueWatchingSection } from "@/components/dashboard/continue-watching-section";
 import { ComingUpPreview, FollowingLibrary } from "@/components/following/following-lists";
 import { RouteError } from "@/components/route-error";
 import {
@@ -45,11 +45,7 @@ function FollowingPage() {
         </h1>
         <DiscoverPills active={type} page="following" />
       </div>
-      {isMediaKind(type) ? (
-        <FollowingKind key={type} kind={type} />
-      ) : (
-        <ComingSoon kind={type} />
-      )}
+      {isMediaKind(type) ? <FollowingKind key={type} kind={type} /> : <ComingSoon kind={type} />}
     </div>
   );
 }

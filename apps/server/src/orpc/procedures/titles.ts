@@ -1,6 +1,7 @@
 import { ORPCError } from "@orpc/server";
 
 import { AppErrorCode } from "@mediarium/api/errors";
+import { getAvailabilityCountries } from "@mediarium/core/availability";
 import { getTitleCollection } from "@mediarium/core/browse";
 import { getRecommendationsForTitle } from "@mediarium/core/discovery";
 import {
@@ -9,7 +10,6 @@ import {
   listEpisodeGroups,
   setEpisodeGroup,
 } from "@mediarium/core/metadata";
-import { getAvailabilityCountries } from "@mediarium/core/availability";
 import { getTitleRatings } from "@mediarium/core/ratings";
 import { getTitleExtras } from "@mediarium/core/title-extras";
 import { getDisplayStatusesByTitleIds } from "@mediarium/core/tracking";

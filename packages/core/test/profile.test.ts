@@ -78,11 +78,7 @@ describe("getProfileOverview", () => {
     testDb.update(titles).set({ runtimeMinutes: 120 }).where(eq(titles.id, "m1")).run();
     const { episodeIds } = insertTvShow("tv-1", 2, 1, 3);
     testDb.update(episodes).set({ runtimeMinutes: 24 }).run();
-    testDb
-      .update(titles)
-      .set({ backdropPath: "/show.jpg" })
-      .where(eq(titles.id, "tv-1"))
-      .run();
+    testDb.update(titles).set({ backdropPath: "/show.jpg" }).where(eq(titles.id, "tv-1")).run();
 
     insertMovieWatch("user-1", "m1");
     insertMovieWatch("user-1", "m1");

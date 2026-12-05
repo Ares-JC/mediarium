@@ -48,7 +48,8 @@ export function TitleRecommendations({ titleId }: { titleId: string }) {
     let list = data.recommendations;
     // "Hide what I've seen": leave out anything already completed
     if (hideSeen) list = list.filter((r) => data.userStatuses[r.id] !== "completed");
-    if (sortBy === "rating") list = list.toSorted((a, b) => (b.voteAverage ?? 0) - (a.voteAverage ?? 0));
+    if (sortBy === "rating")
+      list = list.toSorted((a, b) => (b.voteAverage ?? 0) - (a.voteAverage ?? 0));
     if (sortBy === "newest") list = list.toSorted((a, b) => year(b).localeCompare(year(a)));
     return list;
   }, [data, sortBy, hideSeen]);
@@ -120,7 +121,12 @@ export function TitleRecommendations({ titleId }: { titleId: string }) {
 
       {(hiddenCount > 0 || (expanded && items.length > INITIAL_COUNT)) && (
         <div className="flex justify-center">
-          <Button variant="outline" size="lg" className="px-6" onClick={() => setExpanded((v) => !v)}>
+          <Button
+            variant="outline"
+            size="lg"
+            className="px-6"
+            onClick={() => setExpanded((v) => !v)}
+          >
             {expanded ? (
               <>
                 <IconChevronUp aria-hidden={true} />

@@ -74,8 +74,8 @@ export function MdblistKeySection() {
           </CardTitle>
           <CardDescription>
             <Trans>
-              Optional. IMDb and AniList scores already show without anything to set up. With a
-              free MDBList key, every title also shows Rotten Tomatoes (critics and audience) and
+              Optional. IMDb and AniList scores already show without anything to set up. With a free
+              MDBList key, every title also shows Rotten Tomatoes (critics and audience) and
               Metacritic. Each title is looked up at most once a week; the free key allows 1,000
               lookups a day.
             </Trans>
@@ -105,7 +105,9 @@ export function MdblistKeySection() {
           spellCheck={false}
           value={key}
           onChange={(e) => setKey(e.target.value)}
-          placeholder={status?.configured ? t`Paste a new key to replace it` : t`Paste your MDBList key`}
+          placeholder={
+            status?.configured ? t`Paste a new key to replace it` : t`Paste your MDBList key`
+          }
           aria-label={t`MDBList key`}
           className="sm:flex-1"
         />

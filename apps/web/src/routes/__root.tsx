@@ -9,8 +9,8 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { Provider as StoreProvider } from "jotai";
 import { MotionConfig } from "motion/react";
 
-import { NavigationProgress } from "@/components/navigation-progress";
 import { MediariumLogo } from "@/components/mediarium-logo";
+import { NavigationProgress } from "@/components/navigation-progress";
 import { DirectionProvider } from "@/components/ui/direction";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";

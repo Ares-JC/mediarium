@@ -48,7 +48,11 @@ export function SeasonOrderDialog({
     staleTime: 5 * 60_000,
   });
 
-  const { mutate, isPending: saving, variables } = useMutation(
+  const {
+    mutate,
+    isPending: saving,
+    variables,
+  } = useMutation(
     orpc.titles.setEpisodeOrder.mutationOptions({
       onSuccess: async () => {
         const detailOptions = orpc.titles.get.queryOptions({ input: { id: titleId } });

@@ -23,8 +23,20 @@ describe("matchSonarrToTmdb", () => {
     const tmdb = [1, 2, 3, 4].map((n) => tmdbEp(1, n));
     const tvdb = [tvdbEp(1, 1), tvdbEp(1, 2), tvdbEp(2, 1), tvdbEp(2, 2)];
     expect(strip(matchSonarrToTmdb(tvdb, tmdb))).toEqual([
-      { seasonNumber: 1, episodes: [[1, 1], [1, 2]] },
-      { seasonNumber: 2, episodes: [[1, 3], [1, 4]] },
+      {
+        seasonNumber: 1,
+        episodes: [
+          [1, 1],
+          [1, 2],
+        ],
+      },
+      {
+        seasonNumber: 2,
+        episodes: [
+          [1, 3],
+          [1, 4],
+        ],
+      },
     ]);
   });
 
@@ -42,7 +54,13 @@ describe("matchSonarrToTmdb", () => {
     ];
     const tvdb = [tvdbEp(1, 1, "2020-01-01"), tvdbEp(1, 2, "2020-01-15")];
     expect(strip(matchSonarrToTmdb(tvdb, tmdb))).toEqual([
-      { seasonNumber: 1, episodes: [[1, 1], [1, 3]] },
+      {
+        seasonNumber: 1,
+        episodes: [
+          [1, 1],
+          [1, 3],
+        ],
+      },
     ]);
   });
 
@@ -54,7 +72,13 @@ describe("matchSonarrToTmdb", () => {
       tvdbEp(1, 3, "2020-01-15"),
     ];
     expect(strip(matchSonarrToTmdb(tvdb, tmdb))).toEqual([
-      { seasonNumber: 1, episodes: [[1, 1], [1, 2]] },
+      {
+        seasonNumber: 1,
+        episodes: [
+          [1, 1],
+          [1, 2],
+        ],
+      },
     ]);
   });
 
@@ -70,8 +94,21 @@ describe("matchSonarrToTmdb", () => {
       tvdbEp(2, 2, "2020-01-05", 5),
     ];
     expect(strip(matchSonarrToTmdb(tvdb, tmdb))).toEqual([
-      { seasonNumber: 1, episodes: [[1, 1], [1, 2], [1, 3]] },
-      { seasonNumber: 2, episodes: [[1, 4], [1, 5]] },
+      {
+        seasonNumber: 1,
+        episodes: [
+          [1, 1],
+          [1, 2],
+          [1, 3],
+        ],
+      },
+      {
+        seasonNumber: 2,
+        episodes: [
+          [1, 4],
+          [1, 5],
+        ],
+      },
     ]);
   });
 
@@ -92,8 +129,20 @@ describe("matchSonarrToTmdb", () => {
       tvdbEp(0, 3, "2021-05-05"),
     ];
     expect(strip(matchSonarrToTmdb(tvdb, tmdb))).toEqual([
-      { seasonNumber: 1, episodes: [[1, 1], [1, 3]] },
-      { seasonNumber: 0, episodes: [[1, 2], [0, 1]] },
+      {
+        seasonNumber: 1,
+        episodes: [
+          [1, 1],
+          [1, 3],
+        ],
+      },
+      {
+        seasonNumber: 0,
+        episodes: [
+          [1, 2],
+          [0, 1],
+        ],
+      },
     ]);
   });
 
@@ -108,15 +157,35 @@ describe("matchSonarrToTmdb", () => {
       tvdbEp(2, 2, "2020-01-05", 5),
     ];
     expect(strip(matchSonarrToTmdb(tvdb, tmdb))).toEqual([
-      { seasonNumber: 1, episodes: [[1, 1], [1, 2]] },
-      { seasonNumber: 2, episodes: [[1, 4], [1, 5]] },
+      {
+        seasonNumber: 1,
+        episodes: [
+          [1, 1],
+          [1, 2],
+        ],
+      },
+      {
+        seasonNumber: 2,
+        episodes: [
+          [1, 4],
+          [1, 5],
+        ],
+      },
       { seasonNumber: 0, episodes: [[1, 3]] },
     ]);
   });
 
   test("an extra TMDB episode early on doesn't push later seasons out of place", () => {
     // TMDB has an extra episode (week 3) that TVDB doesn't count; dates are weekly
-    const dates = ["2020-01-01", "2020-01-08", "2020-01-15", "2020-01-22", "2020-01-29", "2020-02-05", "2020-02-12"];
+    const dates = [
+      "2020-01-01",
+      "2020-01-08",
+      "2020-01-15",
+      "2020-01-22",
+      "2020-01-29",
+      "2020-02-05",
+      "2020-02-12",
+    ];
     const tmdb = dates.map((d, i) => tmdbEp(1, i + 1, d));
     const tvdb = [
       tvdbEp(1, 1, dates[0], 1),
@@ -127,8 +196,22 @@ describe("matchSonarrToTmdb", () => {
       tvdbEp(2, 3, dates[6], 6),
     ];
     expect(strip(matchSonarrToTmdb(tvdb, tmdb))).toEqual([
-      { seasonNumber: 1, episodes: [[1, 1], [1, 2], [1, 4]] },
-      { seasonNumber: 2, episodes: [[1, 5], [1, 6], [1, 7]] },
+      {
+        seasonNumber: 1,
+        episodes: [
+          [1, 1],
+          [1, 2],
+          [1, 4],
+        ],
+      },
+      {
+        seasonNumber: 2,
+        episodes: [
+          [1, 5],
+          [1, 6],
+          [1, 7],
+        ],
+      },
     ]);
   });
 
@@ -137,7 +220,14 @@ describe("matchSonarrToTmdb", () => {
     const tvdb = [tvdbEp(1, 1), tvdbEp(2, 1), tvdbEp(2, 2)];
     expect(matchSonarrToTmdb(tvdb, tmdb)).toEqual([
       { seasonNumber: 1, episodes: [[1, 1]], tvdbEpisodes: [1] },
-      { seasonNumber: 2, episodes: [[1, 2], [1, 3]], tvdbEpisodes: [1, 2] },
+      {
+        seasonNumber: 2,
+        episodes: [
+          [1, 2],
+          [1, 3],
+        ],
+        tvdbEpisodes: [1, 2],
+      },
     ]);
   });
 });

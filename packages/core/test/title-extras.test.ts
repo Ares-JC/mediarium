@@ -9,7 +9,10 @@ describe("mapTitleExtras", () => {
   test("keeps YouTube trailers first, text-free pictures first, and both keyword shapes", () => {
     const extras = mapTitleExtras({
       tagline: "  Evil has had many names.  ",
-      created_by: [{ id: 1, name: "Patrick McKay", profile_path: "/p.jpg" }, { id: 2, name: "" }],
+      created_by: [
+        { id: 1, name: "Patrick McKay", profile_path: "/p.jpg" },
+        { id: 2, name: "" },
+      ],
       networks: [{ id: 3, name: "Prime Video", logo_path: "/n.png" }],
       keywords: { results: [{ id: 10, name: "elves" }] },
       images: {

@@ -23,7 +23,10 @@ import {
   getUpcomingMovies,
   getUserStatusCounts,
 } from "@mediarium/db/queries/discovery";
-import { getLatestMovieWatchDates, getRecentPlaybackProgress } from "@mediarium/db/queries/playback";
+import {
+  getLatestMovieWatchDates,
+  getRecentPlaybackProgress,
+} from "@mediarium/db/queries/playback";
 import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import type { DisplayStatus } from "./display-status";
@@ -364,7 +367,10 @@ function getHalfWatchedMovies(
   progressRows: ReturnType<typeof getRecentPlaybackProgress>,
 ): ContinueWatchingItem[] {
   const movieRows = progressRows.filter((r) => !r.episodeId && r.titleType === "movie");
-  const finished = getLatestMovieWatchDates(userId, movieRows.map((r) => r.titleId));
+  const finished = getLatestMovieWatchDates(
+    userId,
+    movieRows.map((r) => r.titleId),
+  );
   return movieRows
     .filter((r) => {
       const watchedAt = finished.get(r.titleId);

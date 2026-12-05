@@ -41,7 +41,7 @@ export function HeroBanner({
         {/* Content */}
         <div className="absolute inset-0 flex items-end">
           <div className="w-full pb-8">
-            <div className="mx-auto max-w-6xl xl:max-w-7xl 2xl:max-w-[110rem] pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))]">
+            <div className="mx-auto max-w-6xl pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] xl:max-w-7xl 2xl:max-w-[110rem]">
               <div
                 className="animate-stagger-item"
                 style={{ "--stagger-index": 3 } as React.CSSProperties}

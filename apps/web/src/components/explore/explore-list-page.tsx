@@ -1,11 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import {
-  IconDeviceTv,
-  IconFlame,
-  IconLoader,
-  IconMovie,
-  IconSparkles,
-} from "@tabler/icons-react";
+import { IconDeviceTv, IconFlame, IconLoader, IconMovie, IconSparkles } from "@tabler/icons-react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
@@ -15,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
+import { currentYear } from "@/lib/clock";
 import { ANIME_GENRE_ID, EXPLORE_LISTS, type ExploreList } from "@/lib/explore-lists";
 import {
   EXPLORE_STALE_MS,
@@ -24,7 +19,6 @@ import {
   withoutLibraryTitles,
 } from "@/lib/explore-prefs";
 import { orpc } from "@/lib/orpc/client";
-import { currentYear } from "@/lib/clock";
 
 interface Page {
   items: {
@@ -53,29 +47,28 @@ const nextPage = (last: { page: number; totalPages: number }) =>
 export function ExploreListPage({ list }: { list: ExploreList }) {
   const { t } = useLingui();
 
-  const meta: Record<ExploreList, { title: string; description: string; icon: React.ReactNode }> =
-    {
-      trending: {
-        title: t`Trending Today`,
-        description: t`What everyone is watching right now.`,
-        icon: <IconFlame aria-hidden={true} className="text-primary size-7" />,
-      },
-      movies: {
-        title: t`Movies`,
-        description: "",
-        icon: <IconMovie aria-hidden={true} className="text-primary size-7" />,
-      },
-      tv: {
-        title: t`TV Shows`,
-        description: "",
-        icon: <IconDeviceTv aria-hidden={true} className="text-primary size-7" />,
-      },
-      anime: {
-        title: t`Anime`,
-        description: "",
-        icon: <IconSparkles aria-hidden={true} className="text-primary size-7" />,
-      },
-    };
+  const meta: Record<ExploreList, { title: string; description: string; icon: React.ReactNode }> = {
+    trending: {
+      title: t`Trending Today`,
+      description: t`What everyone is watching right now.`,
+      icon: <IconFlame aria-hidden={true} className="text-primary size-7" />,
+    },
+    movies: {
+      title: t`Movies`,
+      description: "",
+      icon: <IconMovie aria-hidden={true} className="text-primary size-7" />,
+    },
+    tv: {
+      title: t`TV Shows`,
+      description: "",
+      icon: <IconDeviceTv aria-hidden={true} className="text-primary size-7" />,
+    },
+    anime: {
+      title: t`Anime`,
+      description: "",
+      icon: <IconSparkles aria-hidden={true} className="text-primary size-7" />,
+    },
+  };
   const tabLabels: Record<ExploreList, string> = {
     trending: t`Trending`,
     movies: t`Movies`,
@@ -118,11 +111,10 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
               type: "tv" as const,
               genreId: ANIME_GENRE_ID,
               language: "ja",
-              sortBy: mode === "top" ? ("vote_average.desc" as const) : ("popularity.desc" as const),
+              sortBy:
+                mode === "top" ? ("vote_average.desc" as const) : ("popularity.desc" as const),
               // "Trending" anime: new popular ones on air right now (not the long-running classics)
-              ...(mode === "trending"
-                ? { airingNow: true, yearMin: currentYear() - 5 }
-                : {}),
+              ...(mode === "trending" ? { airingNow: true, yearMin: currentYear() - 5 } : {}),
               page,
             }
           : { type: mediaType, sortBy: "vote_average.desc" as const, page },
@@ -168,7 +160,10 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
   const hideInLibrary = useHideInLibrary();
   const items = useMemo(() => {
     const statuses = Object.assign({}, ...pages.map((p) => p.userStatuses)) as Page["userStatuses"];
-    const progress = Object.assign({}, ...pages.map((p) => p.episodeProgress)) as Page["episodeProgress"];
+    const progress = Object.assign(
+      {},
+      ...pages.map((p) => p.episodeProgress),
+    ) as Page["episodeProgress"];
     return uniqueTitles(pages.flatMap((p) => p.items)).map((item) =>
       Object.assign({}, item, {
         userStatus: statuses[item.id] ?? null,

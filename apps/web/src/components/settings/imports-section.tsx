@@ -514,7 +514,9 @@ function ChooseStep({
               <Trans>Connect with {sourceLabel}</Trans>
             </p>
             <p className="text-muted-foreground text-xs">
-              <Trans>Authorize Mediarium to read your {sourceLabel} library. No password shared.</Trans>
+              <Trans>
+                Authorize Mediarium to read your {sourceLabel} library. No password shared.
+              </Trans>
             </p>
           </div>
         </button>

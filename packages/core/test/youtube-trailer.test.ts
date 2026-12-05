@@ -27,7 +27,10 @@ describe("isSubtitledName", () => {
 describe("scoreLatamTrailer", () => {
   test("official Latin channel with the dubbed trailer scores high", () => {
     expect(
-      scoreLatamTrailer(result("La Odisea | Tráiler Oficial Doblado", "Universal Pictures México"), names),
+      scoreLatamTrailer(
+        result("La Odisea | Tráiler Oficial Doblado", "Universal Pictures México"),
+        names,
+      ),
     ).toBeGreaterThanOrEqual(8);
   });
 
@@ -37,10 +40,17 @@ describe("scoreLatamTrailer", () => {
       names,
     );
     expect(
-      scoreLatamTrailer(result("La Odisea - Tráiler subtitulado", "Universal Pictures México"), names),
+      scoreLatamTrailer(
+        result("La Odisea - Tráiler subtitulado", "Universal Pictures México"),
+        names,
+      ),
     ).toBeLessThan(official);
-    expect(scoreLatamTrailer(result("La Odisea reacción al tráiler", "Fan"), names)).toBeLessThan(4);
-    expect(scoreLatamTrailer(result("Gladiador 2 tráiler latino", "Paramount Pictures México"), names)).toBe(-1);
+    expect(scoreLatamTrailer(result("La Odisea reacción al tráiler", "Fan"), names)).toBeLessThan(
+      4,
+    );
+    expect(
+      scoreLatamTrailer(result("Gladiador 2 tráiler latino", "Paramount Pictures México"), names),
+    ).toBe(-1);
   });
 
   test("normalize drops accents and punctuation", () => {
@@ -54,11 +64,23 @@ describe("YouTube key in Settings", () => {
   test("saved key is described by its last 4 and resets non-Spanish trailers", () => {
     insertTitle({ id: "m1", tmdbId: 1 });
     insertTitle({ id: "m2", tmdbId: 2 });
-    testDb.update(titles).set({ trailerVideoKey: "a", trailerLanguage: "en" }).where(eq(titles.id, "m1")).run();
-    testDb.update(titles).set({ trailerVideoKey: "b", trailerLanguage: "es" }).where(eq(titles.id, "m2")).run();
+    testDb
+      .update(titles)
+      .set({ trailerVideoKey: "a", trailerLanguage: "en" })
+      .where(eq(titles.id, "m1"))
+      .run();
+    testDb
+      .update(titles)
+      .set({ trailerVideoKey: "b", trailerLanguage: "es" })
+      .where(eq(titles.id, "m2"))
+      .run();
 
     setYoutubeApiKey("  AIzaTestKey1234 ");
-    expect(describeYoutubeApiKey()).toEqual({ configured: true, source: "settings", last4: "1234" });
+    expect(describeYoutubeApiKey()).toEqual({
+      configured: true,
+      source: "settings",
+      last4: "1234",
+    });
     expect(latamSearchEnabled()).toBe(true);
     const langs = testDb.select({ id: titles.id, l: titles.trailerLanguage }).from(titles).all();
     expect(langs.find((r) => r.id === "m1")?.l).toBeNull();

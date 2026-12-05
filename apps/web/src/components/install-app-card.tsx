@@ -60,7 +60,9 @@ export function InstallAppCard() {
         </p>
         <p className="text-muted-foreground text-sm leading-relaxed">
           {canPrompt ? (
-            <Trans>Install it: it gets its own icon and opens full screen, without the browser bar.</Trans>
+            <Trans>
+              Install it: it gets its own icon and opens full screen, without the browser bar.
+            </Trans>
           ) : apple ? (
             <>
               {t`In Safari, tap Share`}{" "}

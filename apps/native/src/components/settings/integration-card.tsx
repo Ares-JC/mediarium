@@ -112,8 +112,8 @@ export function IntegrationCard({ config, connection }: IntegrationCardProps) {
     orpc.account.integrations.create.mutationOptions({
       onSuccess: (result) => {
         // Stop editing only if nothing new was typed while the save was in flight.
-        setUsernameDraft(
-          (draft) => (draft !== null && draft.trim() === (result.serverUsername ?? "") ? null : draft),
+        setUsernameDraft((draft) =>
+          draft !== null && draft.trim() === (result.serverUsername ?? "") ? null : draft,
         );
         toast.success(t`${label} user saved`);
         queryClient.invalidateQueries({ queryKey: orpc.account.integrations.key() });

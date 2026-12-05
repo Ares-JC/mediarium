@@ -512,7 +512,9 @@ export const AvailabilityOfferSchema = z
     platformId: z.string().describe("Platform ID"),
     providerName: z.string().describe("Display name (e.g. Netflix, Hulu)"),
     logoPath: z.string().nullable().describe("Provider logo image path"),
-    offerType: z.string().describe("Offer category: stream (subscription), free (free or with ads) or purchase"),
+    offerType: z
+      .string()
+      .describe("Offer category: stream (subscription), free (free or with ads) or purchase"),
     watchUrl: z.string().nullable().describe("Direct link to watch on this provider"),
     isUserSubscribed: z.boolean().describe("Whether the user subscribes to this platform"),
   })
@@ -655,7 +657,7 @@ export const TmdbBrowseItem = z
     releaseDate: z.string().nullable().describe("Release date (ISO 8601)"),
     firstAirDate: z.string().nullable().describe("First air date (ISO 8601)"),
     voteAverage: z.number().nullable().describe("Average rating (0-10)"),
-    isAnime: z.boolean().optional().describe("Japanese animation (shown as \"Anime\")"),
+    isAnime: z.boolean().optional().describe('Japanese animation (shown as "Anime")'),
   })
   .meta({
     id: "BrowseItem",
@@ -758,11 +760,7 @@ export const SonarrSettingsOutput = z
 export const SonarrSettingsUpdateInput = z
   .object({
     url: z.string().max(500).describe("Sonarr address; empty to disconnect"),
-    apiKey: z
-      .string()
-      .max(200)
-      .optional()
-      .describe("Sonarr API key; omit to keep the saved one"),
+    apiKey: z.string().max(200).optional().describe("Sonarr API key; omit to keep the saved one"),
   })
   .meta({ description: "Save the Sonarr connection" });
 
@@ -879,12 +877,17 @@ export const ProfileOverviewOutput = z
     currentStreakDays: z
       .number()
       .describe("Consecutive days with something watched, up to today or yesterday"),
-    longestStreakDays: z.number().describe("Longest run of consecutive days with something watched"),
+    longestStreakDays: z
+      .number()
+      .describe("Longest run of consecutive days with something watched"),
     level: z
       .object({
         level: z.number().describe("1-based level, from hours watched"),
         fromHours: z.number().describe("Hours where this level starts"),
-        nextHours: z.number().nullable().describe("Hours where the next level starts; null at the top"),
+        nextHours: z
+          .number()
+          .nullable()
+          .describe("Hours where the next level starts; null at the top"),
       })
       .describe("Viewer level from hours watched"),
     cover: z
@@ -1077,7 +1080,9 @@ export const ContinueWatchingOutput = z
               durationSeconds: z.number().describe("Runtime, in seconds"),
             })
             .nullable()
-            .describe("Where the user stopped this movie or the next episode on their media server"),
+            .describe(
+              "Where the user stopped this movie or the next episode on their media server",
+            ),
         })
         .meta({ description: "An in-progress show, or a half-watched movie or episode" }),
     ),

@@ -156,6 +156,8 @@ export function getYearReview(userId: string, year: number): YearReview {
       watches,
     })),
     topGenres,
-    firstWatch: first ? { ...describe(first.titleId), date: localDateString(first.watchedAt) } : null,
+    firstWatch: first
+      ? { ...describe(first.titleId), date: localDateString(first.watchedAt) }
+      : null,
   };
 }

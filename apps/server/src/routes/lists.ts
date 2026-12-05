@@ -1,6 +1,11 @@
 import { Hono } from "hono";
 
-import { getRadarrList, getSonarrList, parseStatusParam, resolveListToken } from "@mediarium/core/lists";
+import {
+  getRadarrList,
+  getSonarrList,
+  parseStatusParam,
+  resolveListToken,
+} from "@mediarium/core/lists";
 
 const app = new Hono();
 

@@ -38,7 +38,9 @@ export function getIntegrationConfigs(i18n: I18n): IntegrationConfig[] {
       setupSteps: [
         i18n._(msg`Open Plex, go to Settings > Webhooks`),
         i18n._(msg`Click "Add Webhook" and paste the URL above`),
-        i18n._(msg`Mediarium will automatically log movies and episodes when you finish watching them`),
+        i18n._(
+          msg`Mediarium will automatically log movies and episodes when you finish watching them`,
+        ),
       ],
     },
     {
@@ -54,7 +56,9 @@ export function getIntegrationConfigs(i18n: I18n): IntegrationConfig[] {
         i18n._(msg`Go to Dashboard > Plugins > Webhook`),
         i18n._(msg`Add a "Generic Destination" and paste the URL above`),
         i18n._(msg`Enable the "Playback Stop" notification type`),
-        i18n._(msg`Mediarium will automatically log movies and episodes when you finish watching them`),
+        i18n._(
+          msg`Mediarium will automatically log movies and episodes when you finish watching them`,
+        ),
       ],
     },
     {
@@ -72,7 +76,9 @@ export function getIntegrationConfigs(i18n: I18n): IntegrationConfig[] {
         i18n._(msg`Open Emby, go to Settings > Webhooks`),
         i18n._(msg`Add a new webhook and paste the URL above`),
         i18n._(msg`Enable the "Playback" event category`),
-        i18n._(msg`Mediarium will automatically log movies and episodes when you finish watching them`),
+        i18n._(
+          msg`Mediarium will automatically log movies and episodes when you finish watching them`,
+        ),
       ],
     },
     {

@@ -169,7 +169,7 @@ export const contract = {
           tags: ["Titles"],
           summary: "Where a title can be watched in every country",
           description:
-            "Streaming, free and purchase services for every country (JustWatch data via TMDB), for the \"available in N countries\" window. Kept for 12 hours.",
+            'Streaming, free and purchase services for every country (JustWatch data via TMDB), for the "available in N countries" window. Kept for 12 hours.',
           successDescription: "Countries and their services",
         }),
       )

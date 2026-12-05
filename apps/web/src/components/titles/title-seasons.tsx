@@ -39,10 +39,10 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { commandPaletteOpenAtom, commandPaletteQueryAtom } from "@/lib/atoms/command-palette";
 import { revealEpisodeTitlesAtom } from "@/lib/atoms/spoilers";
+import { todayIso } from "@/lib/clock";
 import { findAiringEpisodes, findNextEpisode } from "@/lib/next-episode";
 import { orpc } from "@/lib/orpc/client";
 import { invalidateTrackingQueries } from "@/lib/orpc/invalidate";
-import { todayIso } from "@/lib/clock";
 import type { Season } from "@mediarium/api/schemas";
 import { formatShortDate } from "@mediarium/i18n/format";
 
@@ -143,9 +143,7 @@ export function TitleSeasons({
     null,
   );
   const { mutateAsync: logWatchNow } = useMutation(orpc.tracking.logWatch.mutationOptions());
-  const { mutateAsync: deleteOneWatch } = useMutation(
-    orpc.tracking.deleteWatch.mutationOptions(),
-  );
+  const { mutateAsync: deleteOneWatch } = useMutation(orpc.tracking.deleteWatch.mutationOptions());
 
   // When seasons are streamed via Suspense, sync them into context
   useEffect(() => {
@@ -310,9 +308,7 @@ export function TitleSeasons({
     return () => timers.forEach((id) => window.clearTimeout(id));
   }, [picker, pickedSeasonId]);
 
-  const confirmName = confirm
-    ? seasonName(confirm.season)
-    : "";
+  const confirmName = confirm ? seasonName(confirm.season) : "";
   const confirmCount = confirm?.season.episodes.length ?? 0;
 
   /** Aired episodes of a season not watched yet. */
@@ -432,7 +428,7 @@ export function TitleSeasons({
             ref={chipRowRef}
             role="tablist"
             aria-label={t`Seasons`}
-            className="relative -my-1 flex min-w-0 flex-1 gap-1.5 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="relative -my-1 flex min-w-0 flex-1 [scrollbar-width:none] gap-1.5 overflow-x-auto py-1 [&::-webkit-scrollbar]:hidden"
           >
             {pickerSeasons.map((season) => {
               const selected = season.id === pickedSeasonId;
@@ -487,17 +483,17 @@ export function TitleSeasons({
         <div className="flex shrink-0 items-center gap-2">
           {/* The window has an eye on each episode; this one (all titles at once) stays out */}
           {!picker && (
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => setReveal(!reveal)}
-            aria-pressed={reveal}
-            aria-label={reveal ? t`Hide titles` : t`Reveal titles`}
-            title={reveal ? t`Hide titles` : t`Reveal titles`}
-            className={reveal ? "text-primary border-primary/40" : ""}
-          >
-            {reveal ? <IconEyeOff aria-hidden={true} /> : <IconEye aria-hidden={true} />}
-          </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => setReveal(!reveal)}
+              aria-pressed={reveal}
+              aria-label={reveal ? t`Hide titles` : t`Reveal titles`}
+              title={reveal ? t`Hide titles` : t`Reveal titles`}
+              className={reveal ? "text-primary border-primary/40" : ""}
+            >
+              {reveal ? <IconEyeOff aria-hidden={true} /> : <IconEye aria-hidden={true} />}
+            </Button>
           )}
           <Button
             variant="outline"
@@ -509,31 +505,31 @@ export function TitleSeasons({
           >
             <IconArrowsSort aria-hidden={true} />
           </Button>
-        {showMenu && (
-          <DropdownMenu modal={false}>
-            <DropdownMenuTrigger
-              render={
-                <Button variant="outline" size="icon" aria-label={t`More options`}>
-                  <IconDots aria-hidden={true} />
-                </Button>
-              }
-            />
-            <DropdownMenuContent align="end" className="min-w-64">
-              {userStatus !== "completed" && (
-                <DropdownMenuItem onClick={() => setMarkAllOpen(true)}>
-                  <IconChecks aria-hidden={true} />
-                  <Trans>Mark the whole show as watched</Trans>
-                </DropdownMenuItem>
-              )}
-              {canChangeOrder && (
-                <DropdownMenuItem onClick={() => setOrderOpen(true)}>
-                  <IconListNumbers aria-hidden={true} />
-                  <Trans>Group seasons by…</Trans>
-                </DropdownMenuItem>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
+          {showMenu && (
+            <DropdownMenu modal={false}>
+              <DropdownMenuTrigger
+                render={
+                  <Button variant="outline" size="icon" aria-label={t`More options`}>
+                    <IconDots aria-hidden={true} />
+                  </Button>
+                }
+              />
+              <DropdownMenuContent align="end" className="min-w-64">
+                {userStatus !== "completed" && (
+                  <DropdownMenuItem onClick={() => setMarkAllOpen(true)}>
+                    <IconChecks aria-hidden={true} />
+                    <Trans>Mark the whole show as watched</Trans>
+                  </DropdownMenuItem>
+                )}
+                {canChangeOrder && (
+                  <DropdownMenuItem onClick={() => setOrderOpen(true)}>
+                    <IconListNumbers aria-hidden={true} />
+                    <Trans>Group seasons by…</Trans>
+                  </DropdownMenuItem>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
       </div>
 
@@ -665,9 +661,7 @@ export function TitleSeasons({
                   <Button
                     variant="ghost"
                     size="icon"
-                    onClick={() =>
-                      setConfirm({ season, action: complete ? "unwatch" : "watch" })
-                    }
+                    onClick={() => setConfirm({ season, action: complete ? "unwatch" : "watch" })}
                     aria-label={complete ? t`Unmark season` : t`Mark season watched`}
                     title={complete ? t`Unmark season` : t`Mark season watched`}
                     className={`shrink-0 ${complete ? "text-muted-foreground hover:text-destructive" : "text-primary hover:bg-primary/10 hover:text-primary"}`}
@@ -717,7 +711,9 @@ export function TitleSeasons({
                       const epNum = ep.episodeNumber;
                       const log = logByEpisode.get(ep.id);
                       const watchCount = log?.count ?? (isWatched ? 1 : 0);
-                      const watchedOn = log?.lastWatchedAt ? formatShortDate(log.lastWatchedAt) : null;
+                      const watchedOn = log?.lastWatchedAt
+                        ? formatShortDate(log.lastWatchedAt)
+                        : null;
                       const revealedOne = revealedIds.has(ep.id);
                       // The episode you're up to always shows its name (never its synopsis);
                       // the others not watched yet stay hidden unless revealed
@@ -725,7 +721,8 @@ export function TitleSeasons({
                       const showName = isWatched || reveal || revealedOne || isNext;
                       const showOverview = isWatched || reveal || revealedOne;
                       const canReveal = !isWatched && !reveal && (!showName || !!ep.overview);
-                      const absolute = showAbsolute && ep.absoluteNumber != null ? ep.absoluteNumber : null;
+                      const absolute =
+                        showAbsolute && ep.absoluteNumber != null ? ep.absoluteNumber : null;
                       const code = `E${String(epNum).padStart(2, "0")}`;
                       const checkLabel = isWatched
                         ? t`Episode ${epNum}: watch again, change the date or remove`
@@ -783,7 +780,7 @@ export function TitleSeasons({
                                   className={`absolute start-1.5 bottom-1.5 flex size-7 items-center justify-center rounded-full ring-1 backdrop-blur-md transition-colors ${
                                     revealedOne
                                       ? "bg-primary text-primary-foreground ring-primary"
-                                      : "bg-black/55 text-white ring-white/15 hover:bg-primary hover:text-primary-foreground"
+                                      : "hover:bg-primary hover:text-primary-foreground bg-black/55 text-white ring-white/15"
                                   }`}
                                 >
                                   {revealedOne ? (
@@ -798,7 +795,11 @@ export function TitleSeasons({
                             <div className="min-w-0 flex-1">
                               <p
                                 className={`line-clamp-2 text-sm leading-snug font-medium sm:text-[0.9375rem] ${
-                                  isWatched ? "text-muted-foreground" : !showName ? "text-muted-foreground" : ""
+                                  isWatched
+                                    ? "text-muted-foreground"
+                                    : !showName
+                                      ? "text-muted-foreground"
+                                      : ""
                                 }`}
                               >
                                 {absolute != null ? (
@@ -840,7 +841,7 @@ export function TitleSeasons({
                               title={checkLabel}
                               className={`flex size-11 shrink-0 items-center justify-center rounded-full border-2 font-mono text-sm font-bold transition-all active:scale-90 disabled:opacity-60 ${
                                 isWatched
-                                  ? "border-status-completed bg-status-completed text-white shadow-status-completed/40 shadow-[0_0_14px_-3px]"
+                                  ? "border-status-completed bg-status-completed shadow-status-completed/40 text-white shadow-[0_0_14px_-3px]"
                                   : "border-muted-foreground/40 hover:border-status-completed hover:bg-status-completed/10"
                               }`}
                             >

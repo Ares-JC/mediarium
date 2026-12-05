@@ -16,7 +16,11 @@ import {
   purgeMetadataCache as purgeMetadataFn,
 } from "@mediarium/core/cache";
 import { changeMetadataLanguage, getMetadataLanguage } from "@mediarium/core/metadata-language";
-import { describeMdblistApiKey, setMdblistApiKey, testMdblistApiKey } from "@mediarium/core/ratings";
+import {
+  describeMdblistApiKey,
+  setMdblistApiKey,
+  testMdblistApiKey,
+} from "@mediarium/core/ratings";
 import { getSetting, setSetting } from "@mediarium/core/settings";
 import { getSonarrSettings, saveSonarrSettings, testSonarr } from "@mediarium/core/sonarr";
 import { getSystemHealth } from "@mediarium/core/system-health";

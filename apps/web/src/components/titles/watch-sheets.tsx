@@ -7,10 +7,10 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { currentDate } from "@/lib/clock";
 import { getErrorMessage } from "@/lib/error-messages";
 import { orpc } from "@/lib/orpc/client";
 import { invalidateTrackingQueries } from "@/lib/orpc/invalidate";
-import { currentDate } from "@/lib/clock";
 
 /**
  * A sheet that slides up from the bottom on phones (a centered window on computers), the page
@@ -115,8 +115,7 @@ export function WatchDateSheet({
     if (!episode) return;
     try {
       if (mode === "change") {
-        const watchId =
-          episode.lastWatchId || (await resolveLastWatchId?.(episode.id)) || null;
+        const watchId = episode.lastWatchId || (await resolveLastWatchId?.(episode.id)) || null;
         if (watchId) await deleteWatch({ kind: "episode", watchId });
       }
       await logWatch({ kind: "episode", id: episode.id, watchedAt: date.toISOString() });

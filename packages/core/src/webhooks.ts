@@ -1,6 +1,9 @@
 import { updateIntegrationSettings } from "@mediarium/db/queries/integrations";
 import { deletePlaybackProgress, upsertPlaybackProgress } from "@mediarium/db/queries/playback";
-import { findEpisodeBySeasonAndNumber, findSeasonByTitleAndNumber } from "@mediarium/db/queries/title";
+import {
+  findEpisodeBySeasonAndNumber,
+  findSeasonByTitleAndNumber,
+} from "@mediarium/db/queries/title";
 import {
   getLibraryShows,
   getRecentEpisodeWatch,

@@ -105,7 +105,9 @@ export function YoutubeKeySection() {
           spellCheck={false}
           value={key}
           onChange={(e) => setKey(e.target.value)}
-          placeholder={status?.configured ? t`Paste a new key to replace it` : t`Paste your YouTube key`}
+          placeholder={
+            status?.configured ? t`Paste a new key to replace it` : t`Paste your YouTube key`
+          }
           aria-label={t`YouTube key`}
           className="sm:flex-1"
         />

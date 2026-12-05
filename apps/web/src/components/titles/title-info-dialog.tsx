@@ -79,10 +79,7 @@ function TitleInfoSheet({ title }: { title: ResolvedTitle }) {
     ? 0
     : showSeasons
         .filter((s) => s.seasonNumber !== 0)
-        .reduce(
-          (sum, s) => sum + s.episodes.reduce((n, ep) => n + (ep.runtimeMinutes ?? 0), 0),
-          0,
-        );
+        .reduce((sum, s) => sum + s.episodes.reduce((n, ep) => n + (ep.runtimeMinutes ?? 0), 0), 0);
   const totalHours = Math.round(totalMinutes / 60);
   const showTypes: Record<string, string> = {
     Scripted: t`Scripted`,
@@ -209,9 +206,7 @@ function TitleInfoSheet({ title }: { title: ResolvedTitle }) {
         {isMovie && runtime > 0 && (
           <Row label={t`Runtime`}>{h > 0 ? t`${h} h ${m} min` : t`${m} min`}</Row>
         )}
-        {!isMovie && totalHours > 0 && (
-          <Row label={t`Total time`}>{t`${totalHours} h`}</Row>
-        )}
+        {!isMovie && totalHours > 0 && <Row label={t`Total time`}>{t`${totalHours} h`}</Row>}
         {!isMovie && facts?.showType && (
           <Row label={t`Type`}>{showTypes[facts.showType] ?? facts.showType}</Row>
         )}

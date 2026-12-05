@@ -139,17 +139,18 @@ export function LibraryFilters({
   return (
     <div className="flex flex-wrap items-center gap-2 py-1">
       {/* Type pills */}
-      {!hideType && types.map((typ) => (
-        <Button
-          key={typ.value ?? "all"}
-          variant={filters.type === typ.value ? "default" : "outline"}
-          size="sm"
-          className="rounded-full"
-          onClick={() => onFilterChange("type", typ.value)}
-        >
-          {typ.label}
-        </Button>
-      ))}
+      {!hideType &&
+        types.map((typ) => (
+          <Button
+            key={typ.value ?? "all"}
+            variant={filters.type === typ.value ? "default" : "outline"}
+            size="sm"
+            className="rounded-full"
+            onClick={() => onFilterChange("type", typ.value)}
+          >
+            {typ.label}
+          </Button>
+        ))}
 
       {!hideType && <Divider />}
 
@@ -181,7 +182,9 @@ export function LibraryFilters({
                 >
                   <div
                     className={`flex size-3.5 items-center justify-center rounded border transition-colors ${
-                      isActive ? "border-primary bg-primary text-primary-foreground" : "border-border"
+                      isActive
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border"
                     }`}
                   >
                     {isActive && <IconCheck className="size-2.5" strokeWidth={3} />}

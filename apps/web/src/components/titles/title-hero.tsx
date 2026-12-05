@@ -75,9 +75,12 @@ export function TitleHero({
     // The buttons fade after a moment, leaving the trailer clean
     hideTimer.current = window.setTimeout(() => setControlsShown(false), 2500);
   };
-  useEffect(() => () => {
-    if (hideTimer.current) window.clearTimeout(hideTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (hideTimer.current) window.clearTimeout(hideTimer.current);
+    },
+    [],
+  );
   // Cinema mode ends with the trailer
   if (!trailerPlaying && cinema) setCinema(false);
   const dim = cinema ? "opacity-25" : "opacity-100";
@@ -166,7 +169,9 @@ export function TitleHero({
             className={`from-background/90 via-background/40 absolute inset-0 bg-gradient-to-r to-transparent transition-opacity duration-700 ${dim}`}
           />
           <div className="from-background/50 absolute inset-0 bg-gradient-to-b via-transparent to-transparent" />
-          <div className={`bg-background/15 absolute inset-0 transition-opacity duration-700 ${dim}`} />
+          <div
+            className={`bg-background/15 absolute inset-0 transition-opacity duration-700 ${dim}`}
+          />
           {palette?.darkMuted && (
             <div
               className="absolute inset-0 opacity-40 mix-blend-multiply"
@@ -221,9 +226,7 @@ export function TitleHero({
       <div
         className={`flex flex-col gap-5 transition-[margin] duration-700 ease-out md:flex-row md:gap-8 ${
           // Cinema mode: the details move below the video, which is then seen whole
-          title.backdropPath
-            ? `relative z-10 ${cinema ? "mt-4 md:mt-6" : "-mt-36 md:-mt-48"}`
-            : ""
+          title.backdropPath ? `relative z-10 ${cinema ? "mt-4 md:mt-6" : "-mt-36 md:-mt-48"}` : ""
         }`}
       >
         <div className="flex items-end gap-4 md:block md:shrink-0 md:self-start">

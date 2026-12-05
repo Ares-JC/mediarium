@@ -60,9 +60,7 @@ function weekdayName(day: number) {
 function YearPage() {
   const { year: requested } = Route.useSearch();
   const year = requested ?? defaultYear();
-  const { data, isPending } = useQuery(
-    orpc.library.yearReview.queryOptions({ input: { year } }),
-  );
+  const { data, isPending } = useQuery(orpc.library.yearReview.queryOptions({ input: { year } }));
 
   return (
     <div className="mx-auto max-w-4xl space-y-10 pb-6">
@@ -190,7 +188,11 @@ function YearContent({ review }: { review: YearReview }) {
           />
           <MiniStat icon={IconSparkles} value={review.episodesWatched} label={t`Episodes`} />
           <MiniStat icon={IconMovie} value={review.moviesWatched} label={t`Movies`} />
-          <MiniStat icon={IconFlame} value={review.longestStreakDays} label={t`Best streak (days)`} />
+          <MiniStat
+            icon={IconFlame}
+            value={review.longestStreakDays}
+            label={t`Best streak (days)`}
+          />
         </div>
       </section>
 
@@ -202,10 +204,7 @@ function YearContent({ review }: { review: YearReview }) {
 
       {/* Little facts */}
       <section className="grid gap-3 sm:grid-cols-3">
-        <Fact
-          label={t`Days with something watched`}
-          value={formatNumber(review.daysWatched)}
-        />
+        <Fact label={t`Days with something watched`} value={formatNumber(review.daysWatched)} />
         {review.favoriteWeekday != null && (
           <Fact label={t`Your favorite day`} value={weekdayName(review.favoriteWeekday)} />
         )}
@@ -283,7 +282,9 @@ function MonthsChart({ review }: { review: YearReview }) {
               )}
               <div
                 className={`w-full max-w-10 rounded-t-lg transition-[height] duration-700 ${
-                  top ? "from-highlight to-highlight/60 bg-gradient-to-t" : "from-primary/80 to-primary/40 bg-gradient-to-t"
+                  top
+                    ? "from-highlight to-highlight/60 bg-gradient-to-t"
+                    : "from-primary/80 to-primary/40 bg-gradient-to-t"
                 }`}
                 style={{ height: `${Math.max(minutes > 0 ? 4 : 1, (minutes / max) * 100)}%` }}
               />
@@ -328,7 +329,8 @@ function TopSeries({ review }: { review: YearReview }) {
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
           <div className="min-w-0">
             <p className="text-highlight flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider uppercase">
-              <IconTrophy aria-hidden={true} className="size-4" />#1
+              <IconTrophy aria-hidden={true} className="size-4" />
+              #1
             </p>
             <p className="font-display mt-1 truncate text-3xl font-semibold text-white sm:text-4xl">
               {first.title}
@@ -356,7 +358,12 @@ function TopSeries({ review }: { review: YearReview }) {
                 </span>
                 <div className="bg-muted aspect-[2/3] w-12 shrink-0 overflow-hidden rounded-lg">
                   {item.posterPath && (
-                    <img src={item.posterPath} alt="" loading="lazy" className="size-full object-cover" />
+                    <img
+                      src={item.posterPath}
+                      alt=""
+                      loading="lazy"
+                      className="size-full object-cover"
+                    />
                   )}
                 </div>
                 <span className="min-w-0 flex-1 truncate font-medium">{item.title}</span>
@@ -449,7 +456,9 @@ function TopGenres({ review }: { review: YearReview }) {
 function Fact({ label, value, to }: { label: string; value: string; to?: string }) {
   const body = (
     <>
-      <p className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">{label}</p>
+      <p className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
+        {label}
+      </p>
       <p className="font-display mt-1.5 truncate text-xl">{value}</p>
     </>
   );

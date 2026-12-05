@@ -40,7 +40,7 @@ export function BackButton({
         else void router.navigate({ to: "/following" });
       }}
       className={cn(
-        "border-border/60 bg-background/70 hover:border-primary/50 hover:bg-primary/15 hover:text-primary h-9 rounded-lg ps-3 pe-4 text-sm backdrop-blur-md transition-colors hover:shadow-[0_0_14px_-4px] hover:shadow-primary/50",
+        "border-border/60 bg-background/70 hover:border-primary/50 hover:bg-primary/15 hover:text-primary hover:shadow-primary/50 h-9 rounded-lg ps-3 pe-4 text-sm backdrop-blur-md transition-colors hover:shadow-[0_0_14px_-4px]",
         className,
       )}
     >

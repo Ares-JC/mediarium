@@ -16,7 +16,10 @@ import {
   updateImportJobProgress,
 } from "@mediarium/db/queries/imports";
 import { refreshPlannerStats } from "@mediarium/db/queries/maintenance";
-import { findEpisodeBySeasonAndNumber, findSeasonByTitleAndNumber } from "@mediarium/db/queries/title";
+import {
+  findEpisodeBySeasonAndNumber,
+  findSeasonByTitleAndNumber,
+} from "@mediarium/db/queries/title";
 import { createLogger } from "@mediarium/logger";
 import { getTvDetails } from "@mediarium/tmdb/client";
 

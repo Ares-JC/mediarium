@@ -60,8 +60,6 @@ import {
 } from "./image-cache";
 import { getMetadataLanguage, getMetadataLanguageChangedAt } from "./metadata-language";
 import { generateProviderUrl, providerSearchName } from "./providers";
-import { getWatchRegion } from "./watch-region";
-import { findLatamTrailer, isSubtitledName, latamSearchEnabled } from "./youtube-trailer";
 import {
   findSonarrSeries,
   getSonarrConfig,
@@ -75,6 +73,8 @@ import {
   generateTitleBackdropThumbHash,
   generateTitlePosterThumbHash,
 } from "./thumbhash";
+import { getWatchRegion } from "./watch-region";
+import { findLatamTrailer, isSubtitledName, latamSearchEnabled } from "./youtube-trailer";
 
 const log = createLogger("metadata");
 

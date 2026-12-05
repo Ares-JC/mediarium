@@ -79,9 +79,21 @@ describe("applyDetailFallback", () => {
         overview: "x",
         translations: {
           translations: [
-            { iso_639_1: "es", iso_3166_1: "MX", data: { title: "Ant-Man and the Wasp: Quantumania" } },
-            { iso_639_1: "es", iso_3166_1: "ES", data: { title: "Ant-Man y la Avispa: Quantumanía" } },
-            { iso_639_1: "en", iso_3166_1: "US", data: { title: "Ant-Man and the Wasp: Quantumania" } },
+            {
+              iso_639_1: "es",
+              iso_3166_1: "MX",
+              data: { title: "Ant-Man and the Wasp: Quantumania" },
+            },
+            {
+              iso_639_1: "es",
+              iso_3166_1: "ES",
+              data: { title: "Ant-Man y la Avispa: Quantumanía" },
+            },
+            {
+              iso_639_1: "en",
+              iso_3166_1: "US",
+              data: { title: "Ant-Man and the Wasp: Quantumania" },
+            },
           ],
         },
       },
@@ -100,7 +112,11 @@ describe("applyDetailFallback", () => {
         overview: "x",
         translations: {
           translations: [
-            { iso_639_1: "es", iso_3166_1: "MX", data: { title: "Harry Potter y el cáliz de fuego" } },
+            {
+              iso_639_1: "es",
+              iso_3166_1: "MX",
+              data: { title: "Harry Potter y el cáliz de fuego" },
+            },
             { iso_639_1: "en", iso_3166_1: "US", data: { title: "" } },
           ],
         },
@@ -114,7 +130,10 @@ describe("applyDetailFallback", () => {
 
   test("keeps an overview TMDB already returned", () => {
     setTmdbLanguage("es-ES");
-    const result = applyDetailFallback({ name: "x", overview: "Ya traducido", translations }, "name");
+    const result = applyDetailFallback(
+      { name: "x", overview: "Ya traducido", translations },
+      "name",
+    );
     expect(result.overview).toBe("Ya traducido");
   });
 });

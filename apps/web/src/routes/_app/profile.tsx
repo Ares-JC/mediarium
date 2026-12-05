@@ -292,9 +292,23 @@ function useWatchTime(minutes: number) {
 function StatisticsCards({ overview }: { overview: ProfileOverview }) {
   const watchTime = useWatchTime(overview.minutesWatched);
   const cards = [
-    { icon: IconDeviceTv, value: formatNumber(overview.seriesWatched), label: <Trans>Series</Trans>, accent: true },
-    { icon: IconMovie, value: formatNumber(overview.moviesWatched), label: <Trans>Movies</Trans>, accent: true },
-    { icon: IconCalendarCheck, value: formatNumber(overview.episodesWatched), label: <Trans>Episodes</Trans> },
+    {
+      icon: IconDeviceTv,
+      value: formatNumber(overview.seriesWatched),
+      label: <Trans>Series</Trans>,
+      accent: true,
+    },
+    {
+      icon: IconMovie,
+      value: formatNumber(overview.moviesWatched),
+      label: <Trans>Movies</Trans>,
+      accent: true,
+    },
+    {
+      icon: IconCalendarCheck,
+      value: formatNumber(overview.episodesWatched),
+      label: <Trans>Episodes</Trans>,
+    },
     { icon: IconClock, value: watchTime, label: <Trans>Watch time</Trans> },
   ];
   return (
@@ -337,9 +351,7 @@ function StatisticsCards({ overview }: { overview: ProfileOverview }) {
 
 /** "My watchlist": what's waiting, newest first, with a way to add more. */
 function WatchlistRow() {
-  const { data, isPending } = useQuery(
-    orpc.library.list.queryOptions({ input: WATCHLIST_INPUT }),
-  );
+  const { data, isPending } = useQuery(orpc.library.list.queryOptions({ input: WATCHLIST_INPUT }));
   const items = data?.items ?? [];
 
   return (
@@ -350,10 +362,7 @@ function WatchlistRow() {
           <Trans>My watchlist</Trans>
         </h2>
         {items.length > 0 && (
-          <Link
-            to="/library"
-            className="text-primary shrink-0 text-sm font-medium hover:underline"
-          >
+          <Link to="/library" className="text-primary shrink-0 text-sm font-medium hover:underline">
             <Trans>See all</Trans>
           </Link>
         )}
@@ -362,7 +371,10 @@ function WatchlistRow() {
         <div className="flex gap-4 px-6 py-2 sm:px-2">
           {isPending &&
             Array.from({ length: 5 }).map((_, i) => (
-              <Skeleton key={i} className="aspect-[2/3] w-[150px] shrink-0 rounded-xl sm:w-[180px]" />
+              <Skeleton
+                key={i}
+                className="aspect-[2/3] w-[150px] shrink-0 rounded-xl sm:w-[180px]"
+              />
             ))}
           {items.map((item, i) => (
             <div

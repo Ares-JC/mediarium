@@ -150,18 +150,22 @@ function toSeasons(pairs: Pair[]): MatchedSeasons {
     list.push(pair);
     seasons.set(pair.tvdbSeason, list);
   }
-  return [...seasons.entries()]
-    // Specials (0) after the regular seasons
-    .sort(([a], [b]) => (a === 0 ? 1 : 0) - (b === 0 ? 1 : 0) || a - b)
-    .map(([seasonNumber, list]) => {
-      // Keep TVDB's order within the season
-      const ordered = [...list].sort((x, y) => x.tvdbEpisode - y.tvdbEpisode);
-      return {
-        seasonNumber,
-        episodes: ordered.map((p) => [p.tmdb.seasonNumber, p.tmdb.episodeNumber] as [number, number]),
-        tvdbEpisodes: ordered.map((p) => p.tvdbEpisode),
-      };
-    });
+  return (
+    [...seasons.entries()]
+      // Specials (0) after the regular seasons
+      .sort(([a], [b]) => (a === 0 ? 1 : 0) - (b === 0 ? 1 : 0) || a - b)
+      .map(([seasonNumber, list]) => {
+        // Keep TVDB's order within the season
+        const ordered = [...list].sort((x, y) => x.tvdbEpisode - y.tvdbEpisode);
+        return {
+          seasonNumber,
+          episodes: ordered.map(
+            (p) => [p.tmdb.seasonNumber, p.tmdb.episodeNumber] as [number, number],
+          ),
+          tvdbEpisodes: ordered.map((p) => p.tvdbEpisode),
+        };
+      })
+  );
 }
 
 /**
@@ -191,7 +195,9 @@ function matchByAbsolute(tvdb: SonarrEpisode[], tmdb: TmdbEpisodeRef[]) {
       if (used.has(k)) continue;
       const candidate = tmdb[k];
       const diff =
-        ep.airDate && candidate?.airDate ? dateDiff(ep.airDate, candidate.airDate) : Math.abs(k - index);
+        ep.airDate && candidate?.airDate
+          ? dateDiff(ep.airDate, candidate.airDate)
+          : Math.abs(k - index);
       // Prefer the same air date; otherwise the expected position
       const score = diff + Math.abs(k - index) * 0.01;
       if (score < bestDiff) {
@@ -267,9 +273,7 @@ function matchSpecials(tvdbSpecials: SonarrEpisode[], tmdbSpecials: TmdbEpisodeR
     const airDate = ep.airDate;
     const match = tmdbSpecials
       .filter((s) => !used.has(s) && s.airDate && dateDiff(airDate, s.airDate) <= 2)
-      .sort(
-        (x, y) => dateDiff(airDate, x.airDate ?? "") - dateDiff(airDate, y.airDate ?? ""),
-      )[0];
+      .sort((x, y) => dateDiff(airDate, x.airDate ?? "") - dateDiff(airDate, y.airDate ?? ""))[0];
     if (!match) continue;
     used.add(match);
     pairs.push({ tvdbSeason: 0, tvdbEpisode: ep.episodeNumber, tmdb: match });
@@ -325,9 +329,7 @@ export function matchSonarrToTmdb(
   // special or a season.
   const running = tvdbRunningOrder(sorted);
   const pairs =
-    lineUpByPosition(running, tmdb) ??
-    matchByAbsolute(sorted, tmdb) ??
-    matchByOrder(running, tmdb);
+    lineUpByPosition(running, tmdb) ?? matchByAbsolute(sorted, tmdb) ?? matchByOrder(running, tmdb);
   const remainingSpecials = sorted.filter(
     (e) => e.seasonNumber === 0 && e.absoluteEpisodeNumber == null,
   );

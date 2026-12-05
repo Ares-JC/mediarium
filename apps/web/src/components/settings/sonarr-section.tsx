@@ -92,8 +92,8 @@ export function SonarrSection() {
           </CardTitle>
           <CardDescription>
             <Trans>
-              Optional. Lets shows that are in your Sonarr be arranged with TheTVDB's seasons
-              (often the best order for anime), from "Group seasons by…" on the show's page.
+              Optional. Lets shows that are in your Sonarr be arranged with TheTVDB's seasons (often
+              the best order for anime), from "Group seasons by…" on the show's page.
             </Trans>
           </CardDescription>
         </div>
@@ -129,7 +129,9 @@ export function SonarrSection() {
             type="password"
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}
-            placeholder={data?.hasApiKey ? t`Saved (type to replace it)` : t`Sonarr → Settings → General`}
+            placeholder={
+              data?.hasApiKey ? t`Saved (type to replace it)` : t`Sonarr → Settings → General`
+            }
             autoComplete="off"
           />
         </div>

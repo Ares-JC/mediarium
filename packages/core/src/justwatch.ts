@@ -85,9 +85,7 @@ export async function getDirectLinks(
     const wanted = type === "movie" ? "MOVIE" : "SHOW";
     const node = response.data?.popularTitles?.edges
       ?.map((edge) => edge.node)
-      .find(
-        (n) => n?.objectType === wanted && n.content?.externalIds?.tmdbId === String(tmdbId),
-      );
+      .find((n) => n?.objectType === wanted && n.content?.externalIds?.tmdbId === String(tmdbId));
     if (!node) return [];
 
     const links: DirectLink[] = [];

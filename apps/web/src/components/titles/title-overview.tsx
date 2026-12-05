@@ -14,16 +14,21 @@ import {
   IconVideo,
 } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
-import { useAtom } from "jotai";
 import { Link } from "@tanstack/react-router";
+import { useAtom } from "jotai";
 import { type ReactNode, useMemo, useState } from "react";
 
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { revealEpisodeTitlesAtom } from "@/lib/atoms/spoilers";
-import { episodeProgress, type EpisodeRef, findAiringEpisodes, findNextEpisode } from "@/lib/next-episode";
-import { orpc } from "@/lib/orpc/client";
 import { nowMs } from "@/lib/clock";
+import {
+  episodeProgress,
+  type EpisodeRef,
+  findAiringEpisodes,
+  findNextEpisode,
+} from "@/lib/next-episode";
+import { orpc } from "@/lib/orpc/client";
 import type { CastMember, ResolvedTitle } from "@mediarium/api/schemas";
 import { formatDate, formatNumber, formatShortDate } from "@mediarium/i18n/format";
 
@@ -144,101 +149,104 @@ function ShowSpotlight({
     <section>
       <div className="grid gap-3 lg:grid-cols-[1.4fr_1fr]">
         <div className="grid content-start gap-3">
-        {next ? (
-          <EpisodeCard
-            ref_={next}
-            label={progress.watched > 0 ? t`Up next for you` : t`Start here`}
-            accent={true}
-            onClick={openTab ? () => openTab("episodes") : undefined}
-          />
-        ) : progress.watched > 0 && progress.watched >= progress.aired ? (
-          <div className="border-primary/30 bg-primary/10 flex flex-col justify-center gap-1 rounded-xl border px-4 py-3.5">
-            <p className="text-primary font-display text-lg">{t`You're all caught up`}</p>
-            <p className="text-muted-foreground text-sm">
-              {upcoming
-                ? t`The next episode is coming. You'll see it here.`
-                : t`No new episodes announced yet.`}
-            </p>
-          </div>
-        ) : null}
-        {upcoming ? (
-          <EpisodeCard
-            ref_={upcoming}
-            label={t`Next to air`}
-            upcoming={true}
-            hideName={!reveal && !watched.has(upcoming.episode.id)}
-          />
-        ) : showLatest && latest ? (
-          <EpisodeCard
-            ref_={latest}
-            label={t`Latest episode`}
-            hideName={!reveal && !watched.has(latest.episode.id)}
-          />
-        ) : null}
-      </div>
+          {next ? (
+            <EpisodeCard
+              ref_={next}
+              label={progress.watched > 0 ? t`Up next for you` : t`Start here`}
+              accent={true}
+              onClick={openTab ? () => openTab("episodes") : undefined}
+            />
+          ) : progress.watched > 0 && progress.watched >= progress.aired ? (
+            <div className="border-primary/30 bg-primary/10 flex flex-col justify-center gap-1 rounded-xl border px-4 py-3.5">
+              <p className="text-primary font-display text-lg">{t`You're all caught up`}</p>
+              <p className="text-muted-foreground text-sm">
+                {upcoming
+                  ? t`The next episode is coming. You'll see it here.`
+                  : t`No new episodes announced yet.`}
+              </p>
+            </div>
+          ) : null}
+          {upcoming ? (
+            <EpisodeCard
+              ref_={upcoming}
+              label={t`Next to air`}
+              upcoming={true}
+              hideName={!reveal && !watched.has(upcoming.episode.id)}
+            />
+          ) : showLatest && latest ? (
+            <EpisodeCard
+              ref_={latest}
+              label={t`Latest episode`}
+              hideName={!reveal && !watched.has(latest.episode.id)}
+            />
+          ) : null}
+        </div>
 
-      <div className="border-border/50 bg-card/40 flex flex-col justify-center gap-2.5 rounded-xl border px-4 py-3.5">
-        <div className="flex items-center justify-between gap-3">
-          <p className="font-display text-2xl tabular-nums">
-            {formatNumber(progress.watched)}
-            <span className="text-muted-foreground text-lg"> / {formatNumber(progress.aired)}</span>
-          </p>
-          <div className="flex items-center gap-2">
-            <p className="text-primary font-mono text-sm font-semibold tabular-nums">
-              {Math.round(percent)}%
+        <div className="border-border/50 bg-card/40 flex flex-col justify-center gap-2.5 rounded-xl border px-4 py-3.5">
+          <div className="flex items-center justify-between gap-3">
+            <p className="font-display text-2xl tabular-nums">
+              {formatNumber(progress.watched)}
+              <span className="text-muted-foreground text-lg">
+                {" "}
+                / {formatNumber(progress.aired)}
+              </span>
             </p>
-            {/* Show every episode's title (spoilers): a small eye, out of the way */}
-            <button
-              type="button"
-              onClick={() => setReveal(!reveal)}
-              aria-pressed={reveal}
-              aria-label={reveal ? t`Hide titles` : t`Reveal titles`}
-              title={reveal ? t`Hide titles` : t`Reveal titles`}
-              className={`-me-1.5 rounded-md p-1.5 transition-colors ${
-                reveal
-                  ? "bg-primary/15 text-primary"
-                  : "text-muted-foreground hover:bg-primary/10 hover:text-primary"
-              }`}
-            >
-              {reveal ? (
-                <IconEyeOff aria-hidden={true} className="size-4" />
-              ) : (
-                <IconEye aria-hidden={true} className="size-4" />
-              )}
-            </button>
+            <div className="flex items-center gap-2">
+              <p className="text-primary font-mono text-sm font-semibold tabular-nums">
+                {Math.round(percent)}%
+              </p>
+              {/* Show every episode's title (spoilers): a small eye, out of the way */}
+              <button
+                type="button"
+                onClick={() => setReveal(!reveal)}
+                aria-pressed={reveal}
+                aria-label={reveal ? t`Hide titles` : t`Reveal titles`}
+                title={reveal ? t`Hide titles` : t`Reveal titles`}
+                className={`-me-1.5 rounded-md p-1.5 transition-colors ${
+                  reveal
+                    ? "bg-primary/15 text-primary"
+                    : "text-muted-foreground hover:bg-primary/10 hover:text-primary"
+                }`}
+              >
+                {reveal ? (
+                  <IconEyeOff aria-hidden={true} className="size-4" />
+                ) : (
+                  <IconEye aria-hidden={true} className="size-4" />
+                )}
+              </button>
+            </div>
           </div>
+          <div className="bg-muted h-2 overflow-hidden rounded-full">
+            <div
+              className="from-primary to-highlight h-full rounded-full bg-gradient-to-r transition-[width] duration-700"
+              style={{ width: `${percent}%` }}
+            />
+          </div>
+          <p className="text-muted-foreground text-sm">
+            {progress.minutesLeft > 0 && progress.watched > 0
+              ? t`About ${timeLeft} left to catch up`
+              : plural(progress.aired, { one: "# episode out", other: "# episodes out" })}
+          </p>
+          {firstWatchedAt && (
+            <p className="text-muted-foreground/80 text-xs">
+              {t`Started ${startedOn}`}
+              {lastWatchedOn ? ` · ${t`last watched ${lastWatchedOn}`}` : ""}
+            </p>
+          )}
+          {upcoming?.episode.airDate ? (
+            <NextAirDate ref_={upcoming} />
+          ) : status === "Ended" || status === "Canceled" ? (
+            <p className="text-muted-foreground flex items-center gap-1.5 text-sm">
+              <IconCalendarEvent aria-hidden={true} className="size-4 shrink-0" />
+              {status === "Canceled" ? t`The series was canceled` : t`The series has ended`}
+            </p>
+          ) : (
+            <p className="text-status-completed flex items-center gap-1.5 text-sm font-medium">
+              <IconCalendarEvent aria-hidden={true} className="size-4 shrink-0" />
+              {t`Next episode: date to be announced`}
+            </p>
+          )}
         </div>
-        <div className="bg-muted h-2 overflow-hidden rounded-full">
-          <div
-            className="from-primary to-highlight h-full rounded-full bg-gradient-to-r transition-[width] duration-700"
-            style={{ width: `${percent}%` }}
-          />
-        </div>
-        <p className="text-muted-foreground text-sm">
-          {progress.minutesLeft > 0 && progress.watched > 0
-            ? t`About ${timeLeft} left to catch up`
-            : plural(progress.aired, { one: "# episode out", other: "# episodes out" })}
-        </p>
-        {firstWatchedAt && (
-          <p className="text-muted-foreground/80 text-xs">
-            {t`Started ${startedOn}`}
-            {lastWatchedOn ? ` · ${t`last watched ${lastWatchedOn}`}` : ""}
-          </p>
-        )}
-        {upcoming?.episode.airDate ? (
-          <NextAirDate ref_={upcoming} />
-        ) : status === "Ended" || status === "Canceled" ? (
-          <p className="text-muted-foreground flex items-center gap-1.5 text-sm">
-            <IconCalendarEvent aria-hidden={true} className="size-4 shrink-0" />
-            {status === "Canceled" ? t`The series was canceled` : t`The series has ended`}
-          </p>
-        ) : (
-          <p className="text-status-completed flex items-center gap-1.5 text-sm font-medium">
-            <IconCalendarEvent aria-hidden={true} className="size-4 shrink-0" />
-            {t`Next episode: date to be announced`}
-          </p>
-        )}
-      </div>
       </div>
     </section>
   );
@@ -498,11 +506,7 @@ function Gallery({ images }: { images: { url: string; width: number; height: num
           <DialogTitle className="sr-only">{t`Gallery`}</DialogTitle>
           {open != null && (
             <div className="relative">
-              <img
-                src={images[open]?.url}
-                alt=""
-                className="max-h-[85vh] w-full object-contain"
-              />
+              <img src={images[open]?.url} alt="" className="max-h-[85vh] w-full object-contain" />
               {images.length > 1 && (
                 <>
                   <button

@@ -71,7 +71,9 @@ export type TmdbListResult = {
 const ANIMATION_GENRE_ID = 16;
 
 /** Japanese animation: TMDB's Animation genre plus Japanese origin. */
-export function isAnime(r: Pick<TmdbListResult, "genre_ids" | "original_language" | "origin_country">) {
+export function isAnime(
+  r: Pick<TmdbListResult, "genre_ids" | "original_language" | "origin_country">,
+) {
   if (!r.genre_ids?.includes(ANIMATION_GENRE_ID)) return false;
   return r.original_language === "ja" || (r.origin_country ?? []).includes("JP");
 }

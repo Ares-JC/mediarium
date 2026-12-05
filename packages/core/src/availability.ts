@@ -36,7 +36,8 @@ export async function refreshAvailability(titleId: string) {
     return (
       sameKind.find((link) => link.packageId === providerId)?.url ??
       sameKind.find(
-        (link) => link.packageId == null && serviceKey(link.serviceName) === serviceKey(providerName),
+        (link) =>
+          link.packageId == null && serviceKey(link.serviceName) === serviceKey(providerName),
       )?.url ??
       null
     );

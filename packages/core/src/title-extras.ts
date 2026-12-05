@@ -165,7 +165,8 @@ function fromRow(row: NonNullable<ReturnType<typeof getTitleExtrasRow>>): TitleE
 function mapCertifications(raw: TmdbTitleExtras): TitleFacts["certifications"] {
   const out: TitleFacts["certifications"] = [];
   for (const r of raw.content_ratings?.results ?? []) {
-    if (r.iso_3166_1 && r.rating?.trim()) out.push({ region: r.iso_3166_1, rating: r.rating.trim() });
+    if (r.iso_3166_1 && r.rating?.trim())
+      out.push({ region: r.iso_3166_1, rating: r.rating.trim() });
   }
   for (const r of raw.release_dates?.results ?? []) {
     const dates = (r.release_dates ?? []).filter((d) => d.certification?.trim());
