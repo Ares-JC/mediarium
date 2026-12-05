@@ -1,11 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import {
-  IconChevronRight,
-  IconInfoCircle,
-  IconListDetails,
-  IconStack2,
-  IconTrophy,
-} from "@tabler/icons-react";
+import { IconInfoCircle, IconListDetails, IconStack2, IconTrophy } from "@tabler/icons-react";
 import { useSetAtom } from "jotai";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
@@ -26,10 +20,10 @@ export function parseTitleTab(value: unknown): TitleTab | undefined {
 const OTHER_EPISODES = "Other episodes";
 
 /**
- * Which tab is open: Overview | Episodes for shows, or Overview alone. A movie in a saga gets a
- * Saga button instead, which opens the saga in a window over the page (a short list to look at,
- * not a long one to work through). Shared by the buttons (in the header, next to the poster) and
- * the content below.
+ * Which tab is open: Overview | Episodes for shows, Overview | Saga for movies in a saga, or
+ * Overview alone. Saga doesn't replace the page: it opens the saga in a window over it (a short
+ * list to look at), so Overview stays selected. Shared by the buttons (in the header, next to
+ * the poster, and up in the top bar once scrolled) and the content below.
  */
 export function useTitleTabs({
   tab: requested,
@@ -46,7 +40,7 @@ export function useTitleTabs({
   const wanted = onTabChange ? requested : localTab;
 
   const hasEpisodes = titleType === "tv" && seasons.length > 0;
-  const second: TitleTab | null = hasEpisodes ? "episodes" : null;
+  const second: TitleTab | null = hasEpisodes ? "episodes" : saga ? "saga" : null;
   const active: TitleTab = second && wanted === second ? wanted : "overview";
   // The saga window; an address ending in ?tab=saga opens it
   const [sagaOpen, setSagaOpenState] = useState(requested === "saga");
@@ -63,6 +57,11 @@ export function useTitleTabs({
   );
 
   function select(next: TitleTab) {
+    // Saga isn't a tab of its own: it opens in a window over the page
+    if (next === "saga") {
+      setSagaOpenState(true);
+      return;
+    }
     if (next === active) return;
     if (onTabChange) onTabChange(next);
     else setLocalTab(next);
@@ -116,71 +115,31 @@ export function TitleTabBar({ state }: { state: TitleTabsState }) {
   }, [inNav, second, state, setNavTabs]);
   useEffect(() => () => setNavTabs(null), [setNavTabs]);
 
-  if (!second) return state.saga ? <SagaButton state={state} /> : null;
+  if (!second) return null;
   return (
     <div ref={barRef}>
       <TabButtons state={state} />
+      <SagaDialog state={state} />
     </div>
   );
 }
 
 /**
- * A movie's saga: a button where the tabs would be (the saga's name and progress, a gold trophy
- * once complete) that opens every movie of the saga in a window, the page blurred behind it.
+ * Every movie of the saga in a window, the page blurred behind it. The window grows with the
+ * saga (up to the screen's height, then its list scrolls) and stays compact for short ones.
  */
-function SagaButton({ state }: { state: TitleTabsState }) {
-  const { t } = useLingui();
+function SagaDialog({ state }: { state: TitleTabsState }) {
   const { saga, sagaOpen, setSagaOpen } = state;
   if (!saga) return null;
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => setSagaOpen(true)}
-        aria-haspopup="dialog"
-        className={`group flex h-11 w-full items-center gap-3 rounded-xl border px-3 text-start transition-[background-color,border-color,box-shadow] sm:max-w-lg ${
-          saga.complete
-            ? "border-amber-400/35 bg-amber-400/[0.07] hover:border-amber-400/60 hover:shadow-[0_0_22px_-8px] hover:shadow-amber-400/60"
-            : "border-border/60 bg-card/70 hover:border-primary/50 hover:bg-card"
-        }`}
-      >
-        <span
-          className={`flex size-7 shrink-0 items-center justify-center rounded-lg ${
-            saga.complete ? "bg-amber-400/15 text-amber-300" : "bg-primary/15 text-primary"
-          }`}
-        >
-          {saga.complete ? (
-            <IconTrophy aria-hidden={true} className="size-4" />
-          ) : (
-            <IconStack2 aria-hidden={true} className="size-4" />
-          )}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="text-muted-foreground block text-[0.6875rem] leading-tight font-medium tracking-wider uppercase">
-            {t`Saga`}
-          </span>
-          <span className="block truncate text-sm leading-tight font-semibold">
-            {saga.collection.name}
-          </span>
-        </span>
-        <span className="text-muted-foreground font-mono text-xs tabular-nums">
-          {saga.watchedCount}/{saga.total}
-        </span>
-        <IconChevronRight
-          aria-hidden={true}
-          className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
-        />
-      </button>
-
-      <Dialog open={sagaOpen} onOpenChange={setSagaOpen}>
-        <DialogContent className="flex max-h-[min(85dvh,52rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-3xl">
-          <DialogTitle className="sr-only">{saga.collection.name}</DialogTitle>
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-            <CollectionPanel state={saga} bare={true} />
-          </div>
-        </DialogContent>
-      </Dialog>
-    </>
+    <Dialog open={sagaOpen} onOpenChange={setSagaOpen}>
+      <DialogContent className="flex max-h-[calc(100dvh-2.5rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-3xl">
+        <DialogTitle className="sr-only">{saga.collection.name}</DialogTitle>
+        <div className="min-h-0 overflow-y-auto overscroll-contain">
+          <CollectionPanel state={saga} bare={true} />
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -193,7 +152,7 @@ function TabButtons({
   size?: "header" | "nav";
 }) {
   const { t } = useLingui();
-  const { active, second, select, seasonCount, episodeCount } = state;
+  const { active, second, saga, select, seasonCount, episodeCount } = state;
   if (!second) return null;
   const buttonClass = (isActive: boolean) =>
     `flex ${size === "nav" ? "h-8 px-2 text-xs sm:px-2.5 sm:text-[0.8125rem]" : "h-[30px] px-3 text-sm"} flex-1 items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap transition-colors focus-visible:ring-primary/50 focus-visible:ring-2 focus-visible:outline-none ${
@@ -227,10 +186,11 @@ function TabButtons({
         type="button"
         role="tab"
         aria-selected={active === second}
+        aria-haspopup={second === "saga" ? "dialog" : undefined}
         onClick={() => select(second)}
         className={buttonClass(active === second)}
       >
-        {second === "episodes" && (
+        {second === "episodes" ? (
           <>
             <IconListDetails
               aria-hidden={true}
@@ -245,9 +205,29 @@ function TabButtons({
               {t`${seasonCount} S · ${episodeCount} EP`}
             </span>
           </>
+        ) : (
+          saga && <CollectionTabLabel state={saga} />
         )}
       </button>
     </div>
+  );
+}
+
+/** "Saga 2/3" on the tab, a gold trophy once it's complete. */
+function CollectionTabLabel({ state }: { state: NonNullable<TitleTabsState["saga"]> }) {
+  const { t } = useLingui();
+  return (
+    <>
+      {state.complete ? (
+        <IconTrophy aria-hidden={true} className="size-4 text-amber-300" />
+      ) : (
+        <IconStack2 aria-hidden={true} className="size-4" />
+      )}
+      {t`Saga`}
+      <span className="font-mono text-xs tabular-nums opacity-75">
+        {state.watchedCount}/{state.total}
+      </span>
+    </>
   );
 }
 

@@ -153,7 +153,7 @@ function withTitleIds(items: BrowseItem[], extra: BrowseItem[] = []) {
       ...item,
       ...(entry?.title ? { title: entry.title } : {}),
       id: entry?.id ?? "",
-      posterPath: browsePosterUrl(item.posterPath),
+      posterPath: browsePosterUrl(entry?.posterPath ?? item.posterPath),
       posterThumbHash: entry?.posterThumbHash ?? null,
     };
   });

@@ -5648,3 +5648,15 @@ msgstr "Metacritic: {metacritic}"
 #: apps/web/src
 msgid "TMDB: {tmdbValue}"
 msgstr "TMDB: {tmdbValue}"
+
+#: apps/web/src/components/titles/favorite-button.tsx
+msgid "Hold to add to favorites"
+msgstr "Hold to add to favorites"
+
+#: apps/web/src/components/titles/favorite-button.tsx
+msgid "Hold to remove from favorites"
+msgstr "Hold to remove from favorites"
+
+#: apps/web/src/components/titles/favorite-button.tsx
+msgid "Keep holding to change the favorite"
+msgstr "Keep holding to change the favorite"

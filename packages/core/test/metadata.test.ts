@@ -288,6 +288,21 @@ describe("ensureBrowseTitlesExist", () => {
     expect(result.get("200-movie")?.title).toBeUndefined();
   });
 
+  test("gives the stored poster of fully fetched titles, so a title has one poster", () => {
+    insertTitle({ id: "fetched-1", tmdbId: 100, type: "movie", title: "La galerista" });
+    testDb
+      .update(titles)
+      .set({ lastFetchedAt: new Date(), posterPath: "/page.jpg" })
+      .where(eq(titles.id, "fetched-1"))
+      .run();
+
+    const result = ensureBrowseTitlesExist([
+      { tmdbId: 100, type: "movie", title: "La galerista", posterPath: "/list.jpg" },
+    ]);
+
+    expect(result.get("100-movie")?.posterPath).toBe("/page.jpg");
+  });
+
   test("returns empty map for empty input", () => {
     const result = ensureBrowseTitlesExist([]);
     expect(result.size).toBe(0);

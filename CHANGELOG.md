@@ -2,6 +2,26 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.17 — 2026-12-05
+
+Vuelven las pestañas Resumen | Saga, la ventana de Saga se adapta a su tamaño, el corazón se mantiene presionado y se acaban los pósters guardados de más.
+
+### Qué cambia
+
+- **Pestañas de las películas:** vuelven **Resumen | Saga** junto al póster, y al bajar suben a la barra de arriba como antes. Ahora **Saga abre la ventana flotante** (con el fondo difuminado) y Resumen queda marcado.
+- **Ventana de Saga a la medida:** crece según cuántas películas tenga la saga, hasta casi el alto de la pantalla, y solo entonces aparece la barra para bajar. Una saga de 2 o 3 películas queda compacta.
+- **Corazón: se mantiene presionado**, igual que el ✓ de las tarjetas. Al presionarlo se llena un **anillo rosa** alrededor; si lo sueltas antes, no cambia nada y te avisa "Mantén presionado un poco más". Vale para agregar y para quitar, en la cabecera del tráiler y en la fila de botones.
+- **Un solo póster por título:** las listas (Top 10, Descubrir, recomendaciones) ahora muestran el **mismo póster que la ficha** del título (antes podía salir uno en español en la lista y otro en inglés en la ficha).
+- **Mucho menos espacio en pósters:** para cada película recomendada o de una lista, Mediarium calculaba su "huella de color" (el difuminado que se ve mientras carga la imagen) **descargando y guardando el póster completo para siempre**, aunque nunca abrieras ese título. Por eso se acumulaban decenas de miles de pósters. Ahora usa una **miniatura de 92 px que no se guarda**. Los pósters que sobran se van borrando solos con la limpieza semanal de imágenes que no están en ninguna biblioteca.
+
+### Detalles técnicos
+
+- `title-tabs.tsx`: vuelve la pestaña `saga` (con `CollectionTabLabel`); `select("saga")` abre `SagaDialog` en vez de cambiar de panel. El diálogo usa `max-h-[calc(100dvh-2.5rem)]` y altura según su contenido.
+- `favorite-button.tsx`: mantener presionado 700 ms con anillo SVG (mismo patrón que `HoldToConfirmButton`), con aviso al soltar antes; se quitó el diálogo de confirmación.
+- `image-cache.ts`: `loadImageForPreview()` lee la copia guardada o baja un tamaño mínimo (pósters w92, fondos w300, episodios w92, fotos w45) **sin guardarlo**; `generateThumbHash` lo usa. `fetchRemoteImage` acepta un tamaño.
+- `ensureBrowseTitlesTransaction` devuelve el `posterPath` guardado de los títulos ya completos y `withTitleIds` lo usa en las listas.
+- Pruebas nuevas en `image-cache.test.ts` y `metadata.test.ts`; mocks de `image-cache` actualizados.
+
 ## 1.7.16 — 2026-12-05
 
 Calificaciones de IMDb y Rotten Tomatoes, Saga en una ventana, corazón con ruedita y un caché de imágenes mucho más liviano.

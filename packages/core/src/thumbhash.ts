@@ -13,7 +13,7 @@ import {
 import { createLogger } from "@mediarium/logger";
 import type { ImageCategory } from "@mediarium/tmdb/image";
 
-import { loadImageBuffer } from "./image-cache";
+import { loadImageForPreview } from "./image-cache";
 
 const log = createLogger("thumbhash");
 
@@ -28,7 +28,7 @@ export async function generateThumbHash(
 ): Promise<string | null> {
   const filename = path.basename(imagePath);
   const source =
-    sourceBuffer === undefined ? await loadImageBuffer(imagePath, category) : sourceBuffer;
+    sourceBuffer === undefined ? await loadImageForPreview(imagePath, category) : sourceBuffer;
   if (!source) return null;
 
   try {

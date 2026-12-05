@@ -553,7 +553,10 @@ interface BrowseTitleInput {
  */
 export function ensureBrowseTitlesTransaction(
   items: BrowseTitleInput[],
-): Map<string, { id: string; posterThumbHash: string | null; title?: string }> {
+): Map<
+  string,
+  { id: string; posterThumbHash: string | null; title?: string; posterPath?: string | null }
+> {
   if (items.length === 0) return new Map();
 
   // Deduplicate by (tmdbId, type)
@@ -573,6 +576,7 @@ export function ensureBrowseTitlesTransaction(
       type: titles.type,
       posterThumbHash: titles.posterThumbHash,
       title: titles.title,
+      posterPath: titles.posterPath,
       lastFetchedAt: titles.lastFetchedAt,
     })
     .from(titles)
@@ -581,7 +585,7 @@ export function ensureBrowseTitlesTransaction(
 
   const result = new Map<
     string,
-    { id: string; posterThumbHash: string | null; title?: string }
+    { id: string; posterThumbHash: string | null; title?: string; posterPath?: string | null }
   >();
   for (const row of existing) {
     result.set(`${row.tmdbId}-${row.type}`, {
@@ -590,6 +594,8 @@ export function ensureBrowseTitlesTransaction(
       // A fully fetched title has the best name in the chosen language (with fallbacks applied):
       // lists use it too, so a card and its page show the same name
       ...(row.lastFetchedAt && row.title ? { title: row.title } : {}),
+      // Same for the poster: one picture per title, not a different one per list
+      ...(row.lastFetchedAt && row.posterPath ? { posterPath: row.posterPath } : {}),
     });
   }
 

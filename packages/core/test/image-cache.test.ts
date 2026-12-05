@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { getLocalImagePath, imageCacheEnabled, loadImageBuffer } from "../src/image-cache";
+import {
+  getLocalImagePath,
+  imageCacheEnabled,
+  loadImageBuffer,
+  loadImageForPreview,
+} from "../src/image-cache";
 
 beforeEach(() => {
   process.env.IMAGE_CACHE_ENABLED = "false";
@@ -121,5 +126,28 @@ describe("loadImageBuffer", () => {
 
     const result = await loadImageBuffer("/huge.jpg", "posters");
     expect(result).toBeNull();
+  });
+});
+
+// ─── loadImageForPreview ────────────────────────────────────────────
+
+describe("loadImageForPreview", () => {
+  test("fetches a tiny version for placeholders", async () => {
+    const urls: string[] = [];
+    mockFetch(async (input) => {
+      urls.push(String(input));
+      return new Response(new Uint8Array([1, 2, 3]), {
+        status: 200,
+        headers: { "content-type": "image/jpeg" },
+      });
+    });
+
+    await loadImageForPreview("/poster.jpg", "posters");
+    await loadImageForPreview("/backdrop.jpg", "backdrops");
+
+    expect(urls).toEqual([
+      "https://image.tmdb.org/t/p/w92/poster.jpg",
+      "https://image.tmdb.org/t/p/w300/backdrop.jpg",
+    ]);
   });
 });

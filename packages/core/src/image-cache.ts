@@ -60,8 +60,10 @@ const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB
 async function fetchRemoteImage(
   tmdbPath: string,
   category: ImageCategory,
+  sizeOverride?: string,
 ): Promise<{ buffer: Buffer; contentType: string } | null> {
-  const url = tmdbCdnImageUrl(tmdbPath, category) ?? `${TMDB_IMAGE_BASE_URL}${tmdbPath}`;
+  const url =
+    tmdbCdnImageUrl(tmdbPath, category, sizeOverride) ?? `${TMDB_IMAGE_BASE_URL}${tmdbPath}`;
 
   let res: Response;
   try {
@@ -179,6 +181,32 @@ export async function loadImageBuffer(
   }
 
   const remote = await fetchRemoteImage(tmdbPath, category);
+  return remote?.buffer ?? null;
+}
+
+/** Tiny TMDB sizes, enough for a blurred placeholder or a color (about 100 px). */
+const PREVIEW_SIZES: Record<ImageCategory, string> = {
+  posters: "w92",
+  backdrops: "w300",
+  stills: "w92",
+  logos: "w92",
+  profiles: "w45",
+};
+
+/**
+ * A picture for working out its placeholder (thumbhash) or colors: the cached copy when there is
+ * one, else a tiny version from TMDB that is NOT saved. Recommended and listed titles get their
+ * placeholder without filling the disk with full-size posters nobody opened.
+ */
+export async function loadImageForPreview(
+  tmdbPath: string,
+  category: ImageCategory,
+): Promise<Buffer | null> {
+  if (imageCacheEnabled()) {
+    const cached = await readCachedImage(category, path.basename(tmdbPath));
+    if (cached) return cached;
+  }
+  const remote = await fetchRemoteImage(tmdbPath, category, PREVIEW_SIZES[category]);
   return remote?.buffer ?? null;
 }
 

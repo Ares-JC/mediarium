@@ -70,6 +70,7 @@ vi.mock("../src/image-cache", () => ({
   deleteOrphanedImage: async () => {},
   imageCacheEnabled: () => true,
   loadImageBuffer: async () => undefined,
+  loadImageForPreview: async () => null,
 }));
 
 vi.mock("../src/thumbhash", () => ({
