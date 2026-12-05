@@ -137,6 +137,10 @@ export const DiscoverInput = z
       .optional()
       .describe("Only anime: Japanese animation (combined with genreId when given)"),
     keywordId: z.number().int().optional().describe("TMDB keyword ID to filter by"),
+    airingNow: z
+      .boolean()
+      .optional()
+      .describe("Series only: shows with an episode aired in the last 3 weeks or due next week"),
   })
   .merge(PageParam)
   .meta({ description: "Genre-based discovery filters" });

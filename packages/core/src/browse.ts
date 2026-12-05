@@ -426,6 +426,13 @@ export function buildDiscoverParams(
     params.with_genres = input.genreId && input.genreId !== 16 ? `16,${input.genreId}` : "16";
     params.with_original_language = input.language ?? "ja";
   } else if (input.genreId) params.with_genres = String(input.genreId);
+  if (input.airingNow && input.type === "tv") {
+    // On air now: an episode out in the last 3 weeks or coming next week (what people are
+    // watching and talking about this season, not the all-time classics)
+    const day = 24 * 60 * 60 * 1000;
+    params["air_date.gte"] = new Date(Date.now() - 21 * day).toISOString().slice(0, 10);
+    params["air_date.lte"] = new Date(Date.now() + 7 * day).toISOString().slice(0, 10);
+  }
   if (input.yearMin) params[`${dateKey}.gte`] = `${input.yearMin}-01-01`;
   if (input.yearMax) params[`${dateKey}.lte`] = `${input.yearMax}-12-31`;
   if (input.ratingMin != null) params["vote_average.gte"] = String(input.ratingMin);

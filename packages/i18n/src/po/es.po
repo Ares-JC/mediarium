@@ -5439,3 +5439,7 @@ msgstr "Abrir"
 #: apps/web/src/components/settings/youtube-key-section.tsx
 msgid "Go to Credentials, create an API key restricted to YouTube Data API v3, and paste it here."
 msgstr "Ve a Credenciales, crea una clave de API restringida a YouTube Data API v3 y pégala aquí."
+
+#: apps/web/src/components/explore/explore-list-page.tsx
+msgid "The anime everyone is watching now: new popular shows on air this season."
+msgstr "El anime que todos están viendo ahora: series nuevas y populares en emisión esta temporada."

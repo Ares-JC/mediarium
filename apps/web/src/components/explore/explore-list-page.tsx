@@ -85,7 +85,6 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
   // Movies, shows and anime can be seen three ways: what's hot right now, popular, or best rated
   const [mode, setMode] = useState<ListMode>("trending");
   const mediaType = list === "movies" ? ("movie" as const) : ("tv" as const);
-  const thisYear = new Date().getFullYear();
 
   // One query per source; only the one on screen runs
   const trendingQuery = useInfiniteQuery(
@@ -119,8 +118,10 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
               genreId: ANIME_GENRE_ID,
               language: "ja",
               sortBy: mode === "top" ? ("vote_average.desc" as const) : ("popularity.desc" as const),
-              // "Trending" anime: the popular ones that started this year or last
-              ...(mode === "trending" ? { yearMin: thisYear - 1 } : {}),
+              // "Trending" anime: new popular ones on air right now (not the long-running classics)
+              ...(mode === "trending"
+                ? { airingNow: true, yearMin: new Date().getFullYear() - 5 }
+                : {}),
               page,
             }
           : { type: mediaType, sortBy: "vote_average.desc" as const, page },
@@ -149,7 +150,7 @@ export function ExploreListPage({ list }: { list: ExploreList }) {
   const modeHints: Record<ListMode, string> = {
     trending:
       list === "anime"
-        ? t`The anime everyone is watching: popular shows that started this year or last.`
+        ? t`The anime everyone is watching now: new popular shows on air this season.`
         : t`What's being watched and talked about the most today.`,
     popular: t`Popular on TMDB right now, new and old.`,
     top: t`The highest rated of all time.`,

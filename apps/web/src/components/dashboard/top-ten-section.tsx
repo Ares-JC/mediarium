@@ -16,7 +16,7 @@ const TOP_COUNT = 10;
 
 /**
  * Today's top 10 for a content type. Movies and series follow TMDB's trending list; anime, the
- * most popular Japanese animation. Only what has already come out counts: a big premiere
+ * most popular new Japanese animation on air this season. Only what has already come out counts: a big premiere
  * people are searching for (but can't watch yet) belongs in "Most anticipated", not here.
  * Each rank is a big outlined number in the logo's violet-to-orange gradient, laid half over
  * the poster's lower-left corner.
@@ -31,7 +31,16 @@ export function TopTenSection({ type }: { type: MediaKind }) {
   });
   const anime = useQuery({
     ...orpc.discover.browse.queryOptions({
-      input: { type: "tv", genreId: ANIME_GENRE_ID, anime: true, sortBy: "popularity.desc" },
+      // New anime on air this season, most popular first: what people watch and talk about
+      // now, not the long-running classics (started in the last 5 years)
+      input: {
+        type: "tv",
+        genreId: ANIME_GENRE_ID,
+        anime: true,
+        airingNow: true,
+        yearMin: new Date().getFullYear() - 5,
+        sortBy: "popularity.desc",
+      },
     }),
     enabled: type === "anime",
   });
@@ -76,7 +85,7 @@ export function TopTenSection({ type }: { type: MediaKind }) {
                 }`}
                 style={{ "--stagger-index": i } as React.CSSProperties}
               >
-                <div className="w-[150px] sm:w-[180px] lg:w-[200px]">
+                <div className="relative z-10 w-[150px] sm:w-[180px] lg:w-[200px]">
                   <span className="sr-only">#{rank} </span>
                   <TitleCard
                     id={item.id}
@@ -124,8 +133,9 @@ function RankNumber({ rank }: { rank: number }) {
     <svg
       aria-hidden={true}
       viewBox={`0 0 ${width} 112`}
-      // Fades almost away while the poster is hovered (or focused), so the cover shows whole
-      className="pointer-events-none absolute start-0 bottom-[4.5rem] z-20 h-[6.5rem] w-auto drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)] transition-[opacity,translate] duration-300 ease-out select-none group-focus-within/rank:translate-y-1 group-focus-within/rank:opacity-20 group-hover/rank:translate-y-1 group-hover/rank:opacity-20 sm:h-[7.75rem] lg:h-[8.5rem]"
+      // While the poster is hovered (or focused), the number fades and slides behind it (its
+      // layer drops under the poster halfway through), so the cover shows whole
+      className="pointer-events-none absolute start-0 bottom-[4.5rem] z-20 h-[6.5rem] w-auto drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)] transition-[opacity,translate,z-index] duration-500 ease-out select-none group-focus-within/rank:z-0 group-focus-within/rank:translate-x-4 group-focus-within/rank:opacity-40 group-hover/rank:z-0 group-hover/rank:translate-x-4 group-hover/rank:opacity-40 sm:h-[7.75rem] lg:h-[8.5rem]"
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">

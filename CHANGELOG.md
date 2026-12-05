@@ -2,6 +2,23 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.14 — 2026-12-04
+
+Top 10 de anime con lo de ahora, y el número del Top 10 se esconde detrás del póster.
+
+### Qué cambia
+
+- **Top 10 anime con anime actual:** antes salían los más populares de todos los tiempos en TMDB (Pokémon, Doraemon, Naruto, One Piece), porque son famosos desde hace años. Ahora el Top 10 muestra el **anime nuevo que está en emisión esta temporada**: series que empezaron en los últimos 5 años y tienen un episodio salido en las últimas 3 semanas o por salir la próxima, ordenadas por popularidad actual.
+  - Lo mismo en "Ver todo" → **Tendencias** de anime.
+  - Los clásicos siguen en **Populares** y **Mejor valoradas**.
+- **Número del Top 10:** al pasar el mouse por una portada, el número se desvanece y **se desliza detrás del póster**, en vez de quedarse encima transparente. Al quitar el mouse vuelve adelante.
+
+### Detalles técnicos
+
+- `discover.browse` acepta `airingNow` (series con `air_date` entre hace 21 días y dentro de 7); el Top 10 y Tendencias de anime lo combinan con `yearMin` = año actual − 5.
+- Top 10: el póster va en una capa `z-10` y el número pasa de `z-20` a `z-0` con `opacity` y `translate` (500 ms).
+- Versión 1.7.14.
+
 ## 1.7.13 — 2026-12-04
 
 Barra de arriba ordenada en el celular y lista de episodios más compacta.
