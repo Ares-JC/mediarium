@@ -117,7 +117,7 @@ function TabButtons({
   const { active, second, saga, select, seasonCount, episodeCount } = state;
   if (!second) return null;
   const buttonClass = (isActive: boolean) =>
-    `flex ${size === "nav" ? "h-8 px-2.5 text-[0.8125rem]" : "h-[30px] px-3 text-sm"} flex-1 items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap transition-colors focus-visible:ring-primary/50 focus-visible:ring-2 focus-visible:outline-none ${
+    `flex ${size === "nav" ? "h-8 px-2 text-xs sm:px-2.5 sm:text-[0.8125rem]" : "h-[30px] px-3 text-sm"} flex-1 items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap transition-colors focus-visible:ring-primary/50 focus-visible:ring-2 focus-visible:outline-none ${
       isActive
         ? "bg-primary text-primary-foreground shadow-primary/30 shadow-[0_4px_14px_-6px]"
         : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
@@ -138,7 +138,10 @@ function TabButtons({
         onClick={() => select("overview")}
         className={buttonClass(active === "overview")}
       >
-        <IconInfoCircle aria-hidden={true} className="size-4" />
+        <IconInfoCircle
+          aria-hidden={true}
+          className={size === "nav" ? "hidden size-4 sm:block" : "size-4"}
+        />
         {t`Overview`}
       </button>
       <button
@@ -150,7 +153,10 @@ function TabButtons({
       >
         {second === "episodes" ? (
           <>
-            <IconListDetails aria-hidden={true} className="size-4" />
+            <IconListDetails
+              aria-hidden={true}
+              className={size === "nav" ? "hidden size-4 sm:block" : "size-4"}
+            />
             {t`Episodes`}
             <span
               className={`hidden font-mono text-xs font-medium tabular-nums opacity-75 ${

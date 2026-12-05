@@ -151,7 +151,7 @@ export function NavBar({
 
   return (
     <header className="border-border/50 bg-background sm:bg-background/80 sticky top-0 z-50 border-b pt-[env(safe-area-inset-top)] backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-6xl xl:max-w-7xl 2xl:max-w-[110rem] items-center justify-between gap-5 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] sm:gap-0 sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))]">
+      <div className="relative mx-auto flex h-14 max-w-6xl xl:max-w-7xl 2xl:max-w-[110rem] items-center justify-between gap-5 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] sm:gap-0 sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))]">
         <div className="flex items-center gap-3 sm:gap-6">
           {/* Detail pages: "Back" lives in the top bar, so it's always in view */}
           {backTarget && (
@@ -219,13 +219,17 @@ export function NavBar({
           </nav>
           {/* The page's type pills, once they scroll out of view */}
           <NavKindPill />
-          {/* A title's Overview | Episodes, once they scroll out of view */}
-          {titleTabs && (
+        </div>
+
+        {/* A title's Overview | Episodes, once they scroll out of view: centered in the bar,
+            leaving Back on the left and settings/profile on the right */}
+        {titleTabs && (
+          <div className="absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
             <div className="animate-in fade-in slide-in-from-top-2 duration-300">
               {titleTabs.render()}
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
         <div className="flex flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-1">
           {/* Desktop search: just the magnifier (⌘K still opens it) */}

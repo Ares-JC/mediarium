@@ -2,6 +2,21 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.13 — 2026-12-04
+
+Barra de arriba ordenada en el celular y lista de episodios más compacta.
+
+### Qué cambia
+
+- **Resumen | Episodios centrados en la barra de arriba** (celular y computadora) al bajar en una ficha. En el celular ya no empujan fuera el engranaje ⚙️ y tu perfil (J): quedan **Volver** a la izquierda, los botones al centro y ⚙️ y J a la derecha. En el celular los botones son un poco más chicos y sin ícono, para que entre todo.
+- **Episodios en el celular:** la imagen de cada episodio ya no ocupa todo el ancho. Ahora es una **miniatura a la izquierda** con el número encima, y el nombre y los datos al lado, como en las apps de series. Caben muchos más episodios en la pantalla.
+
+### Detalles técnicos
+
+- `NavBar`: las pestañas del título van en un contenedor absoluto centrado (`left-1/2 -translate-x-1/2`); `TabButtons` tamaño "nav" sin íconos en celular.
+- `TitleSeasons`: se quita la imagen grande de celular; la miniatura (`h-16 w-28`, `sm:h-[4.5rem] sm:w-32`) se muestra en todos los tamaños.
+- Versión 1.7.13.
+
 ## 1.7.12 — 2026-12-04
 
 ### Qué cambia

@@ -450,26 +450,6 @@ export function TitleSeasons({
                             highlightId === ep.id ? "bg-primary/15" : ""
                           }`}
                         >
-                          {/* Mobile: still banner above episode info */}
-                          {stillPath && (
-                            <div className="bg-muted relative mx-3 mt-3 aspect-video overflow-hidden rounded-xl sm:hidden">
-                              <img
-                                src={stillPath}
-                                alt={isWatched || reveal ? (ep.name ?? "") : ""}
-                                width={600}
-                                height={338}
-                                loading="lazy"
-                                decoding="async"
-                                className={`h-full w-full object-cover transition-opacity ${isWatched ? "opacity-45" : ""}`}
-                              />
-                              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                              <EpisodeBadge
-                                number={ep.episodeNumber}
-                                watched={isWatched}
-                                className="absolute start-3 bottom-3 text-sm"
-                              />
-                            </div>
-                          )}
                           <div className="flex gap-3.5 px-4 py-3.5">
                             <button
                               type="button"
@@ -507,9 +487,10 @@ export function TitleSeasons({
                                 </motion.div>
                               )}
                             </button>
-                            {/* Desktop: thumbnail with the episode number on it */}
+                            {/* Thumbnail with the episode number on it (small on phones, so the
+                                list doesn't take the whole screen) */}
                             {stillPath && (
-                              <div className="bg-muted relative hidden h-[4.5rem] w-32 shrink-0 overflow-hidden rounded-lg sm:block">
+                              <div className="bg-muted relative h-16 w-28 shrink-0 overflow-hidden rounded-lg sm:h-[4.5rem] sm:w-32">
                                 <img
                                   src={stillPath}
                                   alt={isWatched || reveal ? (ep.name ?? "") : ""}
