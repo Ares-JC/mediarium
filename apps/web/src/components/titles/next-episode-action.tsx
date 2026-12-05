@@ -152,7 +152,12 @@ export function NextEpisodeAction() {
       const label = t`S${s} E${e}`;
       void handleWatchEpisode(episode.id, s, e, false, {
         onChangeDate: () =>
-          setDateFor({ id: episode.id, label, airDate: episode.airDate ?? null, lastWatchId: null }),
+          setDateFor({
+            id: episode.id,
+            label,
+            airDate: episode.airDate ?? null,
+            lastWatchId: null,
+          }),
       });
     };
   });
