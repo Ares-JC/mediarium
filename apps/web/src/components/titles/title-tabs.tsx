@@ -268,10 +268,11 @@ function TabButtons({
       <button
         type="button"
         role="tab"
-        aria-selected={active === second}
-        aria-haspopup={second === "saga" ? "dialog" : undefined}
+        // Opens a window: never the selected one (the page stays on the Overview)
+        aria-selected={false}
+        aria-haspopup="dialog"
         onClick={() => select(second)}
-        className={buttonClass(active === second)}
+        className={buttonClass(false)}
       >
         {second === "episodes" ? (
           <>
