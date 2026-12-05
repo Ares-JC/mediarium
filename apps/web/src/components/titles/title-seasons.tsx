@@ -50,99 +50,8 @@ import { useTitleActions } from "./use-title-actions";
 import { EpisodeWatchedSheet, type SheetEpisode, WatchDateSheet } from "./watch-sheets";
 
 export function SeasonsSkeleton() {
-  /** An episode and its season, by ID (for the sheets). */
-  function findEpisode(episodeId: string) {
-    for (const season of seasons) {
-      const ep = season.episodes.find((e) => e.id === episodeId);
-      if (ep) return { season, ep };
-    }
-    return null;
-  }
-
-  function sheetEpisode(episodeId: string | null): SheetEpisode | null {
-    if (!episodeId) return null;
-    const found = findEpisode(episodeId);
-    if (!found) return null;
-    const log = logByEpisode.get(episodeId);
-    const named = watchedSet.has(episodeId) || reveal || revealedIds.has(episodeId);
-    return {
-      id: episodeId,
-      label: episodeLabel(
-        found.season.seasonNumber,
-        found.ep.episodeNumber,
-        named ? found.ep.name : null,
-      ),
-      airDate: found.ep.airDate ?? null,
-      lastWatchId: log?.lastWatchId || null,
-      count: log?.count ?? 0,
-    };
-  }
-
-  /** The latest watch's ID, fresh from the server (right after marking it may not be known yet). */
-  async function latestWatchId(episodeId: string) {
-    const info = await queryClient.fetchQuery({
-      ...orpc.tracking.userInfo.queryOptions({ input: { id: titleId } }),
-      staleTime: 0,
-    });
-    return info.episodeLog.find((entry) => entry.episodeId === episodeId)?.lastWatchId ?? null;
-  }
-
-  async function watchAgain(episodeId: string) {
-    setWatchedSheetFor(null);
-    try {
-      await logWatchNow({ kind: "episode", id: episodeId, watchedAt: new Date().toISOString() });
-      toast.success(t`Watched again`, {
-        action: {
-          label: t`Change date`,
-          onClick: () => setDateSheet({ episodeId, mode: "change" }),
-        },
-        duration: 6000,
-      });
-    } catch {
-      toast.error(t`Failed to mark episode`);
-    } finally {
-      await invalidateTrackingQueries(queryClient);
-    }
-  }
-
-  async function removeLatestWatch(episodeId: string) {
-    setWatchedSheetFor(null);
-    const found = findEpisode(episodeId);
-    const log = logByEpisode.get(episodeId);
-    if (!found) return;
-    // The only watch: the episode goes back to not watched (with the usual undo-safe path)
-    if (!log || log.count <= 1 || !log.lastWatchId) {
-      void handleWatchEpisode(episodeId, found.season.seasonNumber, found.ep.episodeNumber, true);
-      return;
-    }
-    try {
-      await deleteOneWatch({ kind: "episode", watchId: log.lastWatchId });
-      toast.success(t`Watch removed`);
-    } catch {
-      toast.error(t`Failed to unmark episode`);
-    } finally {
-      await invalidateTrackingQueries(queryClient);
-    }
-  }
-
   return (
     <div className="space-y-4">
-      <EpisodeWatchedSheet
-        episode={sheetEpisode(watchedSheetFor)}
-        onOpenChange={(open) => !open && setWatchedSheetFor(null)}
-        onRewatch={() => watchedSheetFor && void watchAgain(watchedSheetFor)}
-        onChangeDate={() => {
-          if (watchedSheetFor) setDateSheet({ episodeId: watchedSheetFor, mode: "change" });
-          setWatchedSheetFor(null);
-        }}
-        onRemove={() => watchedSheetFor && void removeLatestWatch(watchedSheetFor)}
-      />
-      <WatchDateSheet
-        episode={sheetEpisode(dateSheet?.episodeId ?? null)}
-        mode={dateSheet?.mode ?? "change"}
-        resolveLastWatchId={latestWatchId}
-        onOpenChange={(open) => !open && setDateSheet(null)}
-      />
       <div className="flex items-center gap-2">
         <Skeleton className="size-6 rounded" />
         <Skeleton className="h-8 w-36" />
@@ -397,8 +306,99 @@ export function TitleSeasons({
     : "";
   const confirmCount = confirm?.season.episodes.length ?? 0;
 
+  /** An episode and its season, by ID (for the sheets). */
+  function findEpisode(episodeId: string) {
+    for (const season of seasons) {
+      const ep = season.episodes.find((e) => e.id === episodeId);
+      if (ep) return { season, ep };
+    }
+    return null;
+  }
+
+  function sheetEpisode(episodeId: string | null): SheetEpisode | null {
+    if (!episodeId) return null;
+    const found = findEpisode(episodeId);
+    if (!found) return null;
+    const log = logByEpisode.get(episodeId);
+    const named = watchedSet.has(episodeId) || reveal || revealedIds.has(episodeId);
+    return {
+      id: episodeId,
+      label: episodeLabel(
+        found.season.seasonNumber,
+        found.ep.episodeNumber,
+        named ? found.ep.name : null,
+      ),
+      airDate: found.ep.airDate ?? null,
+      lastWatchId: log?.lastWatchId || null,
+      count: log?.count ?? 0,
+    };
+  }
+
+  /** The latest watch's ID, fresh from the server (right after marking it may not be known yet). */
+  async function latestWatchId(episodeId: string) {
+    const info = await queryClient.fetchQuery({
+      ...orpc.tracking.userInfo.queryOptions({ input: { id: titleId } }),
+      staleTime: 0,
+    });
+    return info.episodeLog.find((entry) => entry.episodeId === episodeId)?.lastWatchId ?? null;
+  }
+
+  async function watchAgain(episodeId: string) {
+    setWatchedSheetFor(null);
+    try {
+      await logWatchNow({ kind: "episode", id: episodeId, watchedAt: new Date().toISOString() });
+      toast.success(t`Watched again`, {
+        action: {
+          label: t`Change date`,
+          onClick: () => setDateSheet({ episodeId, mode: "change" }),
+        },
+        duration: 6000,
+      });
+    } catch {
+      toast.error(t`Failed to mark episode`);
+    } finally {
+      await invalidateTrackingQueries(queryClient);
+    }
+  }
+
+  async function removeLatestWatch(episodeId: string) {
+    setWatchedSheetFor(null);
+    const found = findEpisode(episodeId);
+    const log = logByEpisode.get(episodeId);
+    if (!found) return;
+    // The only watch: the episode goes back to not watched (with the usual undo-safe path)
+    if (!log || log.count <= 1 || !log.lastWatchId) {
+      void handleWatchEpisode(episodeId, found.season.seasonNumber, found.ep.episodeNumber, true);
+      return;
+    }
+    try {
+      await deleteOneWatch({ kind: "episode", watchId: log.lastWatchId });
+      toast.success(t`Watch removed`);
+    } catch {
+      toast.error(t`Failed to unmark episode`);
+    } finally {
+      await invalidateTrackingQueries(queryClient);
+    }
+  }
+
   return (
     <div className="space-y-4">
+      <EpisodeWatchedSheet
+        episode={sheetEpisode(watchedSheetFor)}
+        onOpenChange={(open) => !open && setWatchedSheetFor(null)}
+        onRewatch={() => watchedSheetFor && void watchAgain(watchedSheetFor)}
+        onChangeDate={() => {
+          if (watchedSheetFor) setDateSheet({ episodeId: watchedSheetFor, mode: "change" });
+          setWatchedSheetFor(null);
+        }}
+        onRemove={() => watchedSheetFor && void removeLatestWatch(watchedSheetFor)}
+      />
+      <WatchDateSheet
+        episode={sheetEpisode(dateSheet?.episodeId ?? null)}
+        mode={dateSheet?.mode ?? "change"}
+        resolveLastWatchId={latestWatchId}
+        onOpenChange={(open) => !open && setDateSheet(null)}
+      />
       <div
         className={
           picker
