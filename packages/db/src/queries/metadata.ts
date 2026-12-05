@@ -318,7 +318,10 @@ export function getAvailabilityOffersForTitle(titleId: string, region?: string) 
 
 /** Forget when "Where to watch" was last checked, so every title is fetched again. */
 export function resetAvailabilityChecks() {
-  db.update(titles).set({ availabilityCheckedAt: null }).run();
+  db.update(titles)
+    .set({ availabilityCheckedAt: null })
+    .where(isNotNull(titles.availabilityCheckedAt))
+    .run();
 }
 
 // ─── Recommendations ─────────────────────────────────────────────────
