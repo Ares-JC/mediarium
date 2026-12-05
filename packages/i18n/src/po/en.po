@@ -5769,3 +5769,15 @@ msgstr "Box office"
 msgctxt "content rating"
 msgid "Rating"
 msgstr "Rating"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "{seasons, plural, one {# season} other {# seasons}}"
+msgstr "{seasons, plural, one {# season} other {# seasons}}"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "{episodes, plural, one {# episode} other {# episodes}}"
+msgstr "{episodes, plural, one {# episode} other {# episodes}}"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "+{hiddenBrands} more"
+msgstr "+{hiddenBrands} more"

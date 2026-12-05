@@ -1,13 +1,15 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { IconExternalLink, IconInfoSquareRounded } from "@tabler/icons-react";
+import { IconArrowUpRight, IconInfoSquareRounded } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
 
+import { TmdbLogo } from "@/components/tmdb-logo";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { orpc } from "@/lib/orpc/client";
 import type { ResolvedTitle } from "@mediarium/api/schemas";
 import { i18n } from "@mediarium/i18n";
-import { formatDate, formatList, formatNumber } from "@mediarium/i18n/format";
+import { formatDate, formatNumber } from "@mediarium/i18n/format";
 
 /** 🇺🇸 from "US". */
 function flag(code: string) {
@@ -61,8 +63,11 @@ export function TitleInfoButton({ title }: { title: ResolvedTitle }) {
   );
 }
 
+const BRANDS_SHOWN = 8;
+
 function TitleInfoSheet({ title }: { title: ResolvedTitle }) {
   const { t } = useLingui();
+  const [showAllBrands, setShowAllBrands] = useState(false);
   const { data: extras } = useQuery(orpc.titles.extras.queryOptions({ input: { id: title.id } }));
   const facts = extras?.facts;
   const isMovie = title.type === "movie";
@@ -91,13 +96,53 @@ function TitleInfoSheet({ title }: { title: ResolvedTitle }) {
       ? title.titleEn
       : null;
   const kind = isMovie ? "movie" : "show";
-  const links = [
-    { name: "TMDB", url: `https://www.themoviedb.org/${isMovie ? "movie" : "tv"}/${title.tmdbId}` },
-    ...(title.imdbId ? [{ name: "IMDb", url: `https://www.imdb.com/title/${title.imdbId}/` }] : []),
-    ...(isMovie
-      ? [{ name: "Letterboxd", url: `https://letterboxd.com/tmdb/${title.tmdbId}/` }]
+  const brands = [...(extras?.networks ?? []), ...(extras?.companies ?? [])].filter(
+    (b, i, all) => all.findIndex((x) => x.name === b.name) === i,
+  );
+  const hiddenBrands = brands.length - BRANDS_SHOWN;
+  // Each site with its own colors, like their buttons
+  const links: { name: string; url: string; className: string; badge: ReactNode }[] = [
+    ...(title.imdbId
+      ? [
+          {
+            name: "IMDb",
+            url: `https://www.imdb.com/title/${title.imdbId}/`,
+            className: "bg-[#f5c518] text-black",
+            badge: <span className="font-black">IMDb</span>,
+          },
+        ]
       : []),
-    { name: "Trakt", url: `https://trakt.tv/search/tmdb/${title.tmdbId}?id_type=${kind}` },
+    {
+      name: "TMDB",
+      url: `https://www.themoviedb.org/${isMovie ? "movie" : "tv"}/${title.tmdbId}`,
+      className: "bg-[#0d253f] ring-1 ring-[#01b4e4]/30",
+      badge: <TmdbLogo className="h-3 w-auto" />,
+    },
+    ...(isMovie
+      ? [
+          {
+            name: "Letterboxd",
+            url: `https://letterboxd.com/tmdb/${title.tmdbId}/`,
+            className: "bg-[#202830] text-white ring-1 ring-white/10",
+            badge: (
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden={true} className="inline-flex -space-x-1">
+                  <span className="size-2.5 rounded-full bg-[#ff8000]" />
+                  <span className="size-2.5 rounded-full bg-[#00e054]" />
+                  <span className="size-2.5 rounded-full bg-[#40bcf4]" />
+                </span>
+                Letterboxd
+              </span>
+            ),
+          },
+        ]
+      : []),
+    {
+      name: "Trakt",
+      url: `https://trakt.tv/search/tmdb/${title.tmdbId}?id_type=${kind}`,
+      className: "bg-[#ed1c24] text-white",
+      badge: <span>Trakt</span>,
+    },
   ];
 
   return (
@@ -124,7 +169,10 @@ function TitleInfoSheet({ title }: { title: ResolvedTitle }) {
           <Row label={t`Runtime`}>{h > 0 ? t`${h} h ${m} min` : t`${m} min`}</Row>
         )}
         {!isMovie && seasons > 0 && (
-          <Row label={t`Seasons`}>{t`${seasons} seasons · ${episodes} episodes`}</Row>
+          <Row label={t`Seasons`}>
+            {plural(seasons, { one: "# season", other: "# seasons" })}
+            {episodes > 0 && ` · ${plural(episodes, { one: "# episode", other: "# episodes" })}`}
+          </Row>
         )}
         {title.contentRating && (
           <Row label={t({ message: "Rating", context: "content rating" })}>
@@ -147,14 +195,44 @@ function TitleInfoSheet({ title }: { title: ResolvedTitle }) {
             </span>
           </Row>
         )}
-        {extras && extras.companies.length > 0 && (
-          <Row label={t`Studios`}>{formatList(extras.companies.map((c) => c.name))}</Row>
-        )}
-        {extras && extras.networks.length > 0 && (
-          <Row label={t`Networks`}>{formatList(extras.networks.map((n) => n.name))}</Row>
-        )}
         {facts?.budget != null && <Row label={t`Budget`}>{money(facts.budget)}</Row>}
         {facts?.revenue != null && <Row label={t`Box office`}>{money(facts.revenue)}</Row>}
+        {brands.length > 0 && (
+          <div className="space-y-2.5 px-5 py-3.5">
+            <dt className="text-muted-foreground text-sm font-medium">
+              {isMovie ? t`Studios` : t`Networks and studios`}
+            </dt>
+            <dd className="flex flex-wrap gap-1.5">
+              {(showAllBrands ? brands : brands.slice(0, BRANDS_SHOWN)).map((b) => (
+                <span
+                  key={`${b.tmdbId}-${b.name}`}
+                  className="border-border/60 bg-background/40 flex h-9 items-center gap-2 rounded-lg border ps-1.5 pe-2.5"
+                >
+                  {b.logoPath ? (
+                    <span className="flex h-6 w-10 items-center justify-center rounded bg-white/90 px-1">
+                      <img
+                        src={b.logoPath}
+                        alt=""
+                        loading="lazy"
+                        className="max-h-4 max-w-full object-contain"
+                      />
+                    </span>
+                  ) : null}
+                  <span className="text-xs">{b.name}</span>
+                </span>
+              ))}
+              {brands.length > BRANDS_SHOWN && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllBrands(!showAllBrands)}
+                  className="text-primary hover:bg-primary/10 h-9 rounded-lg px-2.5 text-xs font-semibold transition-colors"
+                >
+                  {showAllBrands ? t`Show less` : t`+${hiddenBrands} more`}
+                </button>
+              )}
+            </dd>
+          </div>
+        )}
       </dl>
       <div className="border-border/50 flex flex-wrap justify-center gap-2 border-t px-5 py-4">
         {links.map((link) => (
@@ -163,10 +241,11 @@ function TitleInfoSheet({ title }: { title: ResolvedTitle }) {
             href={link.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="border-border/60 hover:border-primary/50 hover:bg-accent/60 inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors"
+            title={link.name}
+            className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-bold transition-[opacity,transform] hover:opacity-90 active:scale-95 ${link.className}`}
           >
-            {link.name}
-            <IconExternalLink aria-hidden={true} className="size-3.5 opacity-60" />
+            {link.badge}
+            <IconArrowUpRight aria-hidden={true} className="size-3.5 opacity-70" />
           </a>
         ))}
       </div>

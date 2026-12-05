@@ -5769,3 +5769,15 @@ msgstr "Recaudación"
 msgctxt "content rating"
 msgid "Rating"
 msgstr "Clasificación"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "{seasons, plural, one {# season} other {# seasons}}"
+msgstr "{seasons, plural, one {# temporada} other {# temporadas}}"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "{episodes, plural, one {# episode} other {# episodes}}"
+msgstr "{episodes, plural, one {# episodio} other {# episodios}}"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "+{hiddenBrands} more"
+msgstr "+{hiddenBrands} más"

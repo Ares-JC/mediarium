@@ -1,12 +1,9 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import {
-  IconArrowRight,
-  IconBuildingBroadcastTower,
   IconCalendarEvent,
   IconChevronLeft,
   IconChevronRight,
-  IconExternalLink,
   IconEye,
   IconEyeOff,
   IconHash,
@@ -57,7 +54,7 @@ export function TitleTagline({ titleId }: { titleId: string }) {
 /**
  * Everything in the Overview tab, top to bottom: where you are (next episode and progress, or
  * when you watched the movie), cast and creators, pictures, videos, more like this, and details
- * (networks, companies, keywords and links).
+ * (keywords).
  */
 export function TitleOverview({
   title,
@@ -572,93 +569,35 @@ function Videos({ videos }: { videos: { key: string; name: string; type: string 
 
 type Extras = NonNullable<ReturnType<typeof useTitleExtras>["data"]>;
 
-/** Networks and companies (logos), keywords (open a list of titles) and outside links. */
+/**
+ * Keywords (each opens a list of titles). Networks, studios and outside links live in the
+ * technical sheet (the ⓘ button by the heart).
+ */
 function Details({ title, extras }: { title: ResolvedTitle; extras?: Extras }) {
   const { t } = useLingui();
-  const brands = [...(extras?.networks ?? []), ...(extras?.companies ?? [])].filter(
-    (b, i, all) => all.findIndex((x) => x.name === b.name) === i,
-  );
   const keywords = extras?.keywords ?? [];
-  const tmdbUrl = `https://www.themoviedb.org/${title.type}/${title.tmdbId}`;
+  if (keywords.length === 0) return null;
 
   return (
-    <section className="border-border/50 bg-card/30 grid gap-8 rounded-3xl border p-5 sm:p-7 lg:grid-cols-[1fr_1.4fr]">
-      <div className="space-y-6">
-        {brands.length > 0 && (
-          <div className="space-y-3">
-            <h3 className="text-muted-foreground flex items-center gap-2 text-xs font-semibold tracking-wider uppercase">
-              <IconBuildingBroadcastTower aria-hidden={true} className="size-4" />
-              {title.type === "tv" ? t`Networks and studios` : t`Studios`}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {brands.map((b) => (
-                <span
-                  key={`${b.tmdbId}-${b.name}`}
-                  className="border-border/60 bg-background/40 flex h-11 items-center gap-2.5 rounded-xl border px-3"
-                >
-                  {b.logoPath && (
-                    <span className="flex h-7 w-12 items-center justify-center rounded-md bg-white/90 px-1">
-                      <img src={b.logoPath} alt="" loading="lazy" className="max-h-5 max-w-full object-contain" />
-                    </span>
-                  )}
-                  <span className="text-sm">{b.name}</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-        <div className="space-y-3">
-          <h3 className="text-muted-foreground flex items-center gap-2 text-xs font-semibold tracking-wider uppercase">
-            <IconExternalLink aria-hidden={true} className="size-4" />
-            {t`More on`}
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {title.imdbId && (
-              <a
-                href={`https://www.imdb.com/title/${title.imdbId}/`}
-                target="_blank"
-                rel="noreferrer"
-                className="flex h-10 items-center gap-2 rounded-xl bg-[#F5C518] px-3.5 text-sm font-bold text-black transition-opacity hover:opacity-90"
-              >
-                IMDb
-                <IconArrowRight aria-hidden={true} className="size-4 rtl:rotate-180" />
-              </a>
-            )}
-            <a
-              href={tmdbUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex h-10 items-center gap-2 rounded-xl bg-[#0d253f] px-3.5 text-sm font-bold text-[#01b4e4] ring-1 ring-[#01b4e4]/30 transition-opacity hover:opacity-90"
-            >
-              TMDB
-              <IconArrowRight aria-hidden={true} className="size-4 rtl:rotate-180" />
-            </a>
-          </div>
-        </div>
+    <section className="border-border/50 bg-card/30 space-y-3 rounded-3xl border p-5 sm:p-7">
+      <h3 className="text-muted-foreground flex items-center gap-2 text-xs font-semibold tracking-wider uppercase">
+        <IconTargetArrow aria-hidden={true} className="size-4" />
+        {t`Keywords`}
+      </h3>
+      <div className="flex flex-wrap gap-2">
+        {keywords.map((k) => (
+          <Link
+            key={k.id}
+            to="/keywords/$id"
+            params={{ id: String(k.id) }}
+            search={{ name: k.name, type: title.type }}
+            className="border-border/60 text-muted-foreground hover:border-primary/40 hover:text-primary flex h-8 items-center gap-1 rounded-full border px-3 text-sm transition-colors"
+          >
+            <IconHash aria-hidden={true} className="size-3.5 opacity-60" />
+            {k.name}
+          </Link>
+        ))}
       </div>
-
-      {keywords.length > 0 && (
-        <div className="space-y-3">
-          <h3 className="text-muted-foreground flex items-center gap-2 text-xs font-semibold tracking-wider uppercase">
-            <IconTargetArrow aria-hidden={true} className="size-4" />
-            {t`Keywords`}
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {keywords.map((k) => (
-              <Link
-                key={k.id}
-                to="/keywords/$id"
-                params={{ id: String(k.id) }}
-                search={{ name: k.name, type: title.type }}
-                className="border-border/60 text-muted-foreground hover:border-primary/40 hover:text-primary flex h-8 items-center gap-1 rounded-full border px-3 text-sm transition-colors"
-              >
-                <IconHash aria-hidden={true} className="size-3.5 opacity-60" />
-                {k.name}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
     </section>
   );
 }

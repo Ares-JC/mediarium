@@ -2,6 +2,23 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.22 — 2026-12-05
+
+La ficha técnica se queda con los logos de cadenas y estudios y los enlaces a otros sitios; el final del Resumen deja solo las palabras clave.
+
+### Qué cambia
+
+- **Ficha técnica (ⓘ) más completa:**
+  - **Cadenas y estudios con su logo**, como antes al final del Resumen. Si son muchos (algunos animes tienen más de 30 cadenas), se ven los 8 primeros y un botón **"+N más"** para mostrar el resto.
+  - **Enlaces con los colores de cada sitio:** IMDb (amarillo), TMDB (con su logo), Letterboxd (con sus tres círculos, en películas) y Trakt (rojo).
+  - **"1 temporadas" → "1 temporada"**: las temporadas y episodios ahora respetan el singular y el plural.
+- **Final del Resumen más limpio:** se quitaron "Cadenas y estudios" y "Más en" (IMDb / TMDB), que ahora están en la ficha técnica. Queda solo **Palabras clave**. Vale para películas, series y animes.
+
+### Detalles técnicos
+
+- `title-info-dialog.tsx`: bloque de marcas (`networks` + `companies` sin repetir, `BRANDS_SHOWN = 8`), enlaces con estilos propios (`TmdbLogo` en TMDB) y `plural()` para temporadas y episodios.
+- `title-overview.tsx`: `Details` solo con palabras clave (no se muestra si no hay).
+
 ## 1.7.21 — 2026-12-05
 
 Series y animes con la misma cabecera que las películas, episodios mejor ordenados en el celular y la barra de arriba del celular con el logo.
