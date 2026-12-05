@@ -16,8 +16,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { currentDate } from "@/lib/clock";
 import { getErrorMessage } from "@/lib/error-messages";
@@ -75,7 +75,18 @@ function SheetOption({
 function When({ date, time = false }: { date: Date; time?: boolean }) {
   return (
     <span className="text-muted-foreground text-sm tabular-nums">
-      {formatDate(date, time ? { hour: "numeric", minute: "2-digit", year: undefined, month: undefined, day: undefined } : { year: undefined, month: "short", day: "numeric" })}
+      {formatDate(
+        date,
+        time
+          ? {
+              hour: "numeric",
+              minute: "2-digit",
+              year: undefined,
+              month: undefined,
+              day: undefined,
+            }
+          : { year: undefined, month: "short", day: "numeric" },
+      )}
     </span>
   );
 }
@@ -200,7 +211,10 @@ export function WatchDateSheet({
             <span className="flex-1">{t`Last month`}</span>
             <When date={lastMonth} />
           </SheetOption>
-          <SheetOption disabled={isPending} onClick={() => setCustom({ date: today, time: nowTime })}>
+          <SheetOption
+            disabled={isPending}
+            onClick={() => setCustom({ date: today, time: nowTime })}
+          >
             <IconCalendarEvent aria-hidden={true} className="text-muted-foreground size-5" />
             <span className="flex-1">{t`Choose a date and time`}</span>
             <IconChevronRight aria-hidden={true} className="text-muted-foreground size-4" />
