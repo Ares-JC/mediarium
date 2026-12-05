@@ -158,13 +158,23 @@ export function TitleSeasons({
   const [reveal, setReveal] = useAtom(revealEpisodeTitlesAtom);
   // Episodes revealed one by one with their own eye (only on this page)
   const [revealedIds, setRevealedIds] = useState<ReadonlySet<string>>(() => new Set());
-  const toggleRevealed = (id: string) =>
+  const toggleRevealed = (id: string) => {
+    const revealing = !revealedIds.has(id);
     setRevealedIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
       return next;
     });
+    // The synopsis may land below the fold: bring the whole episode into view
+    if (revealing) {
+      window.setTimeout(() => {
+        document
+          .getElementById(`episode-${id}`)
+          ?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }, 60);
+    }
+  };
 
   /** The next episode to watch (see findNextEpisode); its season opens on its own. */
   const nextEpisode = useMemo(() => {

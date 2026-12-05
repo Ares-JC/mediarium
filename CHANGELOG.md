@@ -2,6 +2,20 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.30 — 2026-12-05
+
+Ventana de Episodios más grande.
+
+### Qué cambia
+
+- **La ventana de Episodios ocupa casi toda la pantalla:** más ancha (hasta unos 1100 px) y casi todo el alto, con un margen chico. Entran muchos más episodios a la vista sin desplazarse.
+- **Al tocar el ojo de un episodio**, si su sinopsis queda por debajo del borde, la lista baja sola lo justo para mostrarlo completo.
+
+### Detalles técnicos
+
+- `title-tabs.tsx`: `EpisodesDialog` con `sm:h-[calc(100dvh-3rem)]` y `sm:max-w-[min(calc(100%-3rem),70rem)]`.
+- `title-seasons.tsx`: `toggleRevealed` hace `scrollIntoView({ block: "nearest" })` del episodio al mostrarlo.
+
 ## 1.7.29 — 2026-12-05
 
 Episodios en una ventana flotante, al estilo de las apps de streaming.
