@@ -80,13 +80,20 @@ export function TitleSeasons({
   seasons: streamedSeasons,
   anime = false,
   focusNext = true,
+  layout = "accordion",
 }: {
   seasons?: Season[];
   /** Anime are known by their running number (#20), however short. */
   anime?: boolean;
   /** Scroll to the next episode to watch and light it up when the list opens (default on). */
   focusNext?: boolean;
+  /**
+   * "accordion": every season, each one unfolds. "picker" (the Episodes window): a row of
+   * seasons to pick from, and only the chosen season's episodes below.
+   */
+  layout?: "accordion" | "picker";
 } = {}) {
+  const picker = layout === "picker";
   const { t } = useLingui();
   const { seasons, setSeasons, watchingEp } = useTitleContext();
 
@@ -237,6 +244,21 @@ export function TitleSeasons({
     return newestFirst ? ascending.reverse() : ascending;
   }, [seasons, newestFirst]);
 
+  // The window shows one season: the one picked, else where you're up to, else the first
+  const pickedSeasonId = openSeason ?? focusTarget?.seasonId ?? orderedSeasons[0]?.id ?? null;
+  const visibleSeasons = picker
+    ? orderedSeasons.filter((season) => season.id === pickedSeasonId)
+    : orderedSeasons;
+  // Seasons in story order for the picker row (specials and extras first, as in the list)
+  const pickerSeasons = newestFirst ? [...orderedSeasons].reverse() : orderedSeasons;
+  const chipRefs = useRef(new Map<string, HTMLButtonElement>());
+  useEffect(() => {
+    if (!picker || !pickedSeasonId) return;
+    chipRefs.current
+      .get(pickedSeasonId)
+      ?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [picker, pickedSeasonId]);
+
   const confirmName = confirm
     ? seasonName(confirm.season)
     : "";
@@ -244,17 +266,67 @@ export function TitleSeasons({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <IconDeviceTvOld aria-hidden={true} className="text-primary size-6 shrink-0" />
-          <h2 className="font-display text-2xl tracking-tight sm:text-[1.75rem]">
-            <Trans>Seasons</Trans>
-          </h2>
-          <span className="bg-primary/10 text-primary border-primary/25 rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums">
-            {seasons.length}
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
+      <div
+        className={
+          picker
+            ? "bg-background/95 sticky top-0 z-20 -mx-3 flex items-center gap-2 px-3 py-3 backdrop-blur-md sm:-mx-5 sm:px-5"
+            : "flex items-center justify-between gap-3"
+        }
+      >
+        {picker && pickerSeasons.length <= 1 ? (
+          // A single season: nothing to pick
+          <div className="min-w-0 flex-1" />
+        ) : picker ? (
+          // A row of seasons to pick from (scrolls sideways when there are many)
+          <div
+            role="tablist"
+            aria-label={t`Seasons`}
+            className="-my-1 flex min-w-0 flex-1 gap-1.5 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {pickerSeasons.map((season) => {
+              const selected = season.id === pickedSeasonId;
+              const total = season.episodes.length;
+              const done = total > 0 && (seasonProgress.get(season.id) ?? 0) === total;
+              const label = seasonNumbers.get(season.id) ?? "";
+              const seasonNo = Number(label);
+              return (
+                <button
+                  key={season.id}
+                  ref={(el) => {
+                    if (el) chipRefs.current.set(season.id, el);
+                    else chipRefs.current.delete(season.id);
+                  }}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  title={seasonName(season)}
+                  onClick={() => setOpenSeason(season.id)}
+                  className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 font-mono text-sm font-semibold tabular-nums transition-colors ${
+                    selected
+                      ? "border-primary bg-primary text-primary-foreground shadow-primary/30 shadow-[0_4px_14px_-6px]"
+                      : done
+                        ? "border-primary/30 text-primary hover:bg-primary/10"
+                        : "border-border/60 text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                  }`}
+                >
+                  {/^\d+$/.test(label) ? t`S${seasonNo}` : label}
+                  {done && !selected && <IconCheck aria-hidden={true} className="size-3.5" />}
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="flex min-w-0 items-center gap-2.5">
+            <IconDeviceTvOld aria-hidden={true} className="text-primary size-6 shrink-0" />
+            <h2 className="font-display text-2xl tracking-tight sm:text-[1.75rem]">
+              <Trans>Seasons</Trans>
+            </h2>
+            <span className="bg-primary/10 text-primary border-primary/25 rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums">
+              {seasons.length}
+            </span>
+          </div>
+        )}
+        <div className="flex shrink-0 items-center gap-2">
           <Button
             variant="outline"
             size="icon"
@@ -369,8 +441,8 @@ export function TitleSeasons({
       </AlertDialog>
 
       <div className="space-y-2.5">
-        {orderedSeasons.map((season) => {
-          const isOpen = openSeason === season.id;
+        {visibleSeasons.map((season) => {
+          const isOpen = picker || openSeason === season.id;
           const watchedCount = seasonProgress.get(season.id) ?? 0;
           const totalCount = season.episodes.length;
           const progressPercent = totalCount > 0 ? (watchedCount / totalCount) * 100 : 0;
@@ -394,9 +466,11 @@ export function TitleSeasons({
               >
                 <button
                   type="button"
-                  onClick={() => setOpenSeason(isOpen ? null : season.id)}
-                  aria-expanded={isOpen}
-                  className="group/season flex min-w-0 flex-1 cursor-pointer items-center gap-3.5 text-start sm:gap-4"
+                  onClick={picker ? undefined : () => setOpenSeason(isOpen ? null : season.id)}
+                  aria-expanded={picker ? undefined : isOpen}
+                  className={`group/season flex min-w-0 flex-1 items-center gap-3.5 text-start sm:gap-4 ${
+                    picker ? "cursor-default" : "cursor-pointer"
+                  }`}
                 >
                   <SeasonRing number={number} progress={progressPercent} complete={complete} />
                   <span className="min-w-0 flex-1">
@@ -419,10 +493,12 @@ export function TitleSeasons({
                       </span>
                     )}
                   </span>
-                  <IconChevronDown
-                    aria-hidden={true}
-                    className={`text-muted-foreground size-5 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                  />
+                  {!picker && (
+                    <IconChevronDown
+                      aria-hidden={true}
+                      className={`text-muted-foreground size-5 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                    />
+                  )}
                 </button>
                 {totalCount > 0 && (
                   <Button
@@ -447,7 +523,7 @@ export function TitleSeasons({
               <AnimatePresence>
                 {isOpen && (
                   <motion.div
-                    initial={{ height: 0, opacity: 0 }}
+                    initial={picker ? false : { height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{

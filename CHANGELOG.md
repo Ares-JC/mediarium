@@ -2,6 +2,26 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.29 — 2026-12-05
+
+Episodios en una ventana flotante, al estilo de las apps de streaming.
+
+### Qué cambia
+
+- **Episodios se abre en una ventana**, igual que la Saga de las películas: la ficha queda siempre en el Resumen y la ventana aparece encima, con el fondo difuminado.
+  - Se abre desde el botón **Episodios** de la fila de botones, desde la pestaña **Episodios** de la barra de arriba, desde la tarjeta "Te toca" del Resumen y desde Continuar viendo o Próximos episodios.
+  - Arriba, el nombre de la serie y una **fila de temporadas** para elegir (T1, T2… y "SP" para especiales). En series largas como One Piece la fila se desliza de lado; las temporadas ya completas llevan un ✓. Si la serie tiene una sola temporada, la fila no aparece.
+  - Se abre **en tu temporada**, con el episodio que te toca a la vista e iluminado (o el próximo estreno, si estás al día).
+  - Debajo, **solo los episodios de esa temporada**, con su propia barra para bajar; la fila de temporadas queda fija arriba.
+  - Cada episodio funciona igual que antes: marcar visto, ojo para mostrar título y sinopsis, calendario, y marcar o desmarcar la temporada entera. Arriba a la derecha siguen el ojo general, el orden y el menú (marcar toda la serie, agrupar temporadas como TVDB).
+  - En el celular la ventana ocupa casi toda la pantalla, y **el botón Atrás la cierra** (no te saca de la ficha). Lo mismo con la ventana de la Saga.
+
+### Detalles técnicos
+
+- `title-tabs.tsx`: la página siempre muestra el Resumen; `useTitleTabs` abre `episodes` / `saga` como ventanas guardadas en la dirección (`?tab=…`) con una entrada nueva en el historial (`onTabChange(tab, { push: true })`), y al cerrarlas desde la ventana vuelve atrás. Nuevo `EpisodesDialog`; `TitleTabPanels` solo con el Resumen.
+- `title-seasons.tsx`: `layout="picker"` (fila de temporadas fija con desplazamiento lateral y solo la temporada elegida, sin plegar); `layout="accordion"` sigue disponible.
+- `titles.$id.tsx`: `replace: !options?.push`.
+
 ## 1.7.28 — 2026-12-05
 
 Arreglos en Resumen | Episodios de las series.

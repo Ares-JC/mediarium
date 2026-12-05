@@ -5781,3 +5781,7 @@ msgstr "{episodes, plural, one {# episode} other {# episodes}}"
 #: apps/web/src/components/titles/title-info-dialog.tsx
 msgid "+{hiddenBrands} more"
 msgstr "+{hiddenBrands} more"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "S{seasonNo}"
+msgstr "S{seasonNo}"

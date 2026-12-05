@@ -33,7 +33,8 @@ export function useTitleTabs({
   onTabChange,
 }: {
   tab?: TitleTab;
-  onTabChange?: (tab: TitleTab) => void;
+  /** `push`: a new history entry (opening a window), so the phone's Back button closes it. */
+  onTabChange?: (tab: TitleTab, options?: { push?: boolean }) => void;
 }) {
   const { titleType, seasons } = useTitleContext();
   const saga = useCollection();
@@ -41,55 +42,58 @@ export function useTitleTabs({
   const barRef = useRef<HTMLDivElement>(null);
   const [localTab, setLocalTab] = useState<TitleTab | undefined>(requested);
   const wanted = onTabChange ? requested : localTab;
+  // Whether the open window was opened from this page (then closing it goes Back in history)
+  const openedHere = useRef(false);
 
   const hasEpisodes = titleType === "tv" && seasons.length > 0;
   const second: TitleTab | null = hasEpisodes ? "episodes" : saga ? "saga" : null;
-  const active: TitleTab = second && wanted === second ? wanted : "overview";
-  // The saga window; an address ending in ?tab=saga opens it
-  const [sagaOpen, setSagaOpenState] = useState(requested === "saga");
-  function setSagaOpen(open: boolean) {
-    setSagaOpenState(open);
-    if (!open && wanted === "saga") {
-      if (onTabChange) onTabChange("overview");
-      else setLocalTab("overview");
+  // The page itself always shows the Overview; Episodes and Saga open in a window over it
+  const active: TitleTab = "overview";
+  const dialog =
+    wanted === "episodes" && hasEpisodes ? "episodes" : wanted === "saga" && saga ? "saga" : null;
+
+  function openDialog(kind: "episodes" | "saga") {
+    if (onTabChange) {
+      openedHere.current = true;
+      onTabChange(kind, { push: true });
+    } else setLocalTab(kind);
+  }
+
+  function closeDialog() {
+    if (!onTabChange) {
+      setLocalTab("overview");
+      return;
     }
+    if (openedHere.current) {
+      openedHere.current = false;
+      window.history.back();
+    } else onTabChange("overview");
+  }
+
+  function select(next: TitleTab) {
+    if (next === "episodes" || next === "saga") {
+      openDialog(next);
+      return;
+    }
+    // Overview: only when the header is scrolled away (the tabs are up in the top bar), back to
+    // the top of the page
+    const bar = barRef.current;
+    if (!bar || bar.getBoundingClientRect().bottom > NAV_TABS_OFFSET) return;
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   const regular = seasons.filter(
     (season) => season.seasonNumber !== 0 && season.name !== OTHER_EPISODES,
   );
 
-  function select(next: TitleTab) {
-    // Saga isn't a tab of its own: it opens in a window over the page
-    if (next === "saga") {
-      setSagaOpenState(true);
-      return;
-    }
-    if (next !== active) {
-      if (onTabChange) onTabChange(next);
-      else setLocalTab(next);
-    }
-    const bar = barRef.current;
-    // Only when the buttons in the header are scrolled away (they're up in the top bar):
-    // Overview goes back to the top of the page; Episodes starts right under the top bar.
-    // Pressing the tab that's already open does the same, so it always brings you back up.
-    // (the same point where the tabs appear up in the top bar)
-    if (!bar || bar.getBoundingClientRect().bottom > NAV_TABS_OFFSET) return;
-    if (next === "overview") window.scrollTo({ top: 0, behavior: "smooth" });
-    else {
-      panelRef.current?.scrollIntoView({
-        block: "start",
-        behavior: next === active ? "smooth" : "auto",
-      });
-    }
-  }
-
   return {
     active,
     second,
     saga,
-    sagaOpen: sagaOpen && saga != null,
-    setSagaOpen,
+    sagaOpen: dialog === "saga",
+    episodesOpen: dialog === "episodes",
+    setSagaOpen: (open: boolean) => (open ? openDialog("saga") : closeDialog()),
+    setEpisodesOpen: (open: boolean) => (open ? openDialog("episodes") : closeDialog()),
     select,
     panelRef,
     barRef,
@@ -104,7 +108,7 @@ export type TitleTabsState = ReturnType<typeof useTitleTabs>;
  * The tab buttons, in the header. Once they scroll away they move up into the top bar (which
  * folds its links into icons), shown by an IntersectionObserver: no work while scrolling.
  */
-export function TitleTabBar({ state }: { state: TitleTabsState }) {
+export function TitleTabBar({ state, anime = false }: { state: TitleTabsState; anime?: boolean }) {
   const [inNav, setInNav] = useState(false);
   const setNavTabs = useSetAtom(navTitleTabsAtom);
   const { barRef, second } = state;
@@ -132,41 +136,54 @@ export function TitleTabBar({ state }: { state: TitleTabsState }) {
   return (
     <div ref={barRef} aria-hidden={true} className="h-px -mb-px">
       {second === "saga" && <SagaDialog state={state} />}
+      {second === "episodes" && <EpisodesDialog state={state} anime={anime} />}
     </div>
   );
 }
 
-/**
- * The Episodes button in a show's actions row. It opens the episode list; while the list is
- * open it reads "Overview" and takes you back.
- */
+/** The Episodes button in a show's actions row: opens every season in a window. */
 export function EpisodesActionButton({ state }: { state: TitleTabsState }) {
   const { t } = useLingui();
-  const { active, select } = state;
-  const open = active === "episodes";
   return (
     <button
       type="button"
-      onClick={() => select(open ? "overview" : "episodes")}
-      aria-pressed={open}
-      className={`flex h-9 items-center gap-2 rounded-lg border px-3.5 text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] active:scale-[0.97] ${
-        open
-          ? "border-primary bg-primary text-primary-foreground shadow-primary/30 shadow-[0_4px_14px_-6px]"
-          : "border-border/60 hover:border-primary/50 hover:bg-accent/60"
-      }`}
+      onClick={() => state.select("episodes")}
+      aria-haspopup="dialog"
+      className="border-border/60 hover:border-primary/50 hover:bg-accent/60 flex h-9 items-center gap-2 rounded-lg border px-3.5 text-sm font-medium whitespace-nowrap transition-[background-color,border-color,transform] active:scale-[0.97]"
     >
-      {open ? (
-        <>
-          <IconInfoCircle aria-hidden={true} className="size-4" />
-          {t`Overview`}
-        </>
-      ) : (
-        <>
-          <IconListDetails aria-hidden={true} className="size-4" />
-          {t`Episodes`}
-        </>
-      )}
+      <IconListDetails aria-hidden={true} className="size-4" />
+      {t`Episodes`}
     </button>
+  );
+}
+
+/**
+ * Every season in a window over the page, like streaming apps: the show and your progress at
+ * the top, a row of seasons to pick from, and only that season's episodes scrolling below. It
+ * opens at the season and episode you're up to (or the next to air when you're caught up).
+ * Nearly full screen on phones; the phone's Back button closes it.
+ */
+function EpisodesDialog({ state, anime }: { state: TitleTabsState; anime: boolean }) {
+  const { t } = useLingui();
+  const { titleName } = useTitleContext();
+  const { episodesOpen, setEpisodesOpen } = state;
+  return (
+    <Dialog open={episodesOpen} onOpenChange={setEpisodesOpen}>
+      <DialogContent className="flex h-[calc(100dvh-1rem)] max-w-[calc(100%-1rem)] flex-col gap-0 overflow-hidden p-0 sm:h-[min(88dvh,60rem)] sm:max-w-3xl">
+        <div className="border-border/50 shrink-0 border-b px-5 pt-5 pb-3 pe-14">
+          <p className="text-muted-foreground text-[0.6875rem] font-semibold tracking-wider uppercase">
+            {t`Episodes`}
+          </p>
+          <DialogTitle className="mt-0.5 truncate text-xl">{titleName}</DialogTitle>
+        </div>
+        <div
+          data-episodes-scroll=""
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4 sm:px-5"
+        >
+          {episodesOpen && <TitleSeasons anime={anime} layout="picker" />}
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -290,29 +307,19 @@ function CollectionTabLabel({ state }: { state: NonNullable<TitleTabsState["saga
   );
 }
 
-/** What the open tab shows, under the header. */
+/** The page under the header: always the Overview (Episodes and Saga open in windows). */
 export function TitleTabPanels({
   state,
-  anime,
   overview,
 }: {
   state: TitleTabsState;
-  anime: boolean;
-  /** The Overview tab; it gets a way to switch tabs (e.g. "Up next" → Episodes). */
+  /** The Overview; it gets a way to open Episodes or Saga (e.g. "Up next" → Episodes). */
   overview: (openTab: (tab: TitleTab) => void) => ReactNode;
 }) {
-  const { active, select, panelRef } = state;
+  const { select, panelRef } = state;
   return (
-    <div
-      ref={panelRef}
-      role="tabpanel"
-      // At least a screen tall: switching to a short tab while scrolled down keeps the
-      // page where it is (its start under the top bar, the buttons still up there) instead of
-      // jumping back to the header because the page got shorter
-      className="min-h-[calc(100dvh-5rem)] scroll-mt-[calc(4.5rem+env(safe-area-inset-top))] space-y-6"
-    >
-      {active === "overview" && overview(select)}
-      {active === "episodes" && <TitleSeasons anime={anime} />}
+    <div ref={panelRef} className="space-y-6">
+      {overview(select)}
     </div>
   );
 }

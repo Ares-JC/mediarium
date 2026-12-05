@@ -35,7 +35,7 @@ export function TitleDetailContent({
   data: TitleDetailData;
   /** Open tab (from the address); unset opens Overview. */
   tab?: TitleTab;
-  onTabChange?: (tab: TitleTab) => void;
+  onTabChange?: (tab: TitleTab, options?: { push?: boolean }) => void;
   /** Keyboard shortcuts (Escape goes back etc.). */
   shortcuts?: boolean;
 }) {
@@ -72,7 +72,7 @@ function TitleBody({
 }: {
   data: TitleDetailData;
   tab?: TitleTab;
-  onTabChange?: (tab: TitleTab) => void;
+  onTabChange?: (tab: TitleTab, options?: { push?: boolean }) => void;
 }) {
   const tabs = useTitleTabs({ tab, onTabChange });
   return (
@@ -93,7 +93,7 @@ function TitleBody({
           />
         }
         hideSynopsis={true}
-        tabs={<TitleTabBar state={tabs} />}
+        tabs={<TitleTabBar state={tabs} anime={isAnimeTitle(title)} />}
 
       >
         <TitleAvailability availability={availability} />
@@ -101,7 +101,6 @@ function TitleBody({
 
       <TitleTabPanels
         state={tabs}
-        anime={isAnimeTitle(title)}
         overview={(openTab) => (
           <TitleOverview
             title={title}

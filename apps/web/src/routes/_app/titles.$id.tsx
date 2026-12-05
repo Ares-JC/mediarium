@@ -54,10 +54,11 @@ function TitleDetailPage() {
     <TitleDetailContent
       data={data}
       tab={tab}
-      onTabChange={(next) =>
+      onTabChange={(next, options) =>
         void navigate({
           search: next === "overview" ? {} : { tab: next },
-          replace: true,
+          // Opening a window adds a history entry, so Back closes it
+          replace: !options?.push,
           resetScroll: false,
         })
       }
