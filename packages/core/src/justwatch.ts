@@ -100,7 +100,7 @@ export async function getDirectLinks(
         : PURCHASE_TYPES.has(monetization)
           ? "purchase"
           : null;
-      if (!url || !kind || !/^https:\/\//.test(url)) continue;
+      if (!url || !kind || !url.startsWith("https://")) continue;
       const serviceName = offer.package?.clearName ?? "";
       const key = `${offer.package?.packageId ?? serviceName}|${kind}`;
       if (seen.has(key)) continue;

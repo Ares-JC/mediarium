@@ -182,8 +182,7 @@ describe("getFilteredLibraryFeed last_watched sort", () => {
 describe("getLibraryGenresList", () => {
   test("returns empty array when user has no titles", () => {
     insertUser();
-    const genres = getLibraryGenresList("user-1");
-    expect(genres).toEqual([]);
+    expect(getLibraryGenresList("user-1")).toEqual([]);
   });
 });
 

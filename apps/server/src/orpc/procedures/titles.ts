@@ -43,16 +43,16 @@ export const collection = os.titles.collection
   .handler(({ input, context }) => getTitleCollection(input.id, context.user.id));
 
 export const extras = os.titles.extras.use(authed).handler(async ({ input }) => {
-  const extras = await getTitleExtras(input.id);
+  const data = await getTitleExtras(input.id);
   return {
-    ...extras,
-    creators: extras.creators.map((p) => ({
+    ...data,
+    creators: data.creators.map((p) => ({
       ...p,
       profilePath: tmdbImageUrl(p.profilePath, "profiles"),
     })),
-    networks: extras.networks.map((n) => ({ ...n, logoPath: tmdbImageUrl(n.logoPath, "logos") })),
-    companies: extras.companies.map((c) => ({ ...c, logoPath: tmdbImageUrl(c.logoPath, "logos") })),
-    images: extras.images.map((img) => ({
+    networks: data.networks.map((n) => ({ ...n, logoPath: tmdbImageUrl(n.logoPath, "logos") })),
+    companies: data.companies.map((c) => ({ ...c, logoPath: tmdbImageUrl(c.logoPath, "logos") })),
+    images: data.images.map((img) => ({
       url: tmdbImageUrl(img.path, "backdrops") ?? "",
       width: img.width,
       height: img.height,
