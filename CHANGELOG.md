@@ -2,6 +2,25 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.33 — 2026-12-05
+
+Ventanas que aparecen con suavidad, al estilo iOS.
+
+### Qué cambia
+
+- **Todas las ventanas flotantes** (Episodios, Saga, Ficha técnica, confirmaciones, Cambiar fecha…) aparecen ahora con una animación suave en vez del "zoom" brusco de antes:
+  - el **fondo** se oscurece y se difumina con un desvanecido;
+  - la **ventana** crece levemente, sube un poquito y se desvanece al entrar, con la curva de animación tipo Apple (arranca rápido y frena suave); al cerrarse hace lo contrario, un poco más rápido;
+  - unos 0,3 segundos al abrir y 0,2 al cerrar: rápido, pero sin brusquedad.
+- **En el celular**, la ventana de Episodios y las hojas de opciones de un episodio (Ver de nuevo, Cambiar fecha…) **suben deslizándose desde abajo** y bajan al cerrarse, como en iOS. La ventana de Episodios ahora sale pegada al borde inferior, como una hoja.
+- Si tu sistema tiene activado "reducir movimiento", las hojas aparecen sin animación.
+
+### Detalles técnicos
+
+- `dialog.tsx` y `alert-dialog.tsx`: `duration-300` (`data-closed:duration-200`), `ease-[cubic-bezier(0.32,0.72,0,1)]`, `slide-in-from-bottom-2`, fondo `bg-black/65` con `backdrop-blur-md`.
+- `globals.css`: animaciones `mediarium-sheet-in/out` para la clase `.sheet-mobile` en pantallas de menos de 640 px (fuera de las capas de utilidades para ganarle al zoom), sin animación con `prefers-reduced-motion`.
+- `watch-sheets.tsx` y `EpisodesDialog` usan `.sheet-mobile`; la ventana de Episodios en celular va anclada abajo.
+
 ## 1.7.32 — 2026-12-05
 
 La fila de temporadas se mueve sola hasta tu temporada.

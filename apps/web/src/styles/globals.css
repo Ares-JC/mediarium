@@ -192,9 +192,40 @@
   }
 }
 
+/* Sheets on phones (episode options, change date, the Episodes window): they slide up from the
+   bottom and back down, iOS style. Outside the utility layers, so they win over the zoom. */
+@keyframes mediarium-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes mediarium-sheet-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (max-width: 639.98px) {
+  .sheet-mobile[data-open] {
+    animation: mediarium-sheet-in 380ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+  .sheet-mobile[data-closed] {
+    animation: mediarium-sheet-out 260ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-stagger-item,
-  .animate-pulse {
+  .animate-pulse,
+  .sheet-mobile[data-open],
+  .sheet-mobile[data-closed] {
     animation: none;
   }
 }

@@ -169,7 +169,7 @@ function EpisodesDialog({ state, anime }: { state: TitleTabsState; anime: boolea
   const { episodesOpen, setEpisodesOpen } = state;
   return (
     <Dialog open={episodesOpen} onOpenChange={setEpisodesOpen}>
-      <DialogContent className="flex h-[calc(100dvh-1rem)] max-w-[calc(100%-1rem)] flex-col gap-0 overflow-hidden p-0 sm:h-[calc(100dvh-3rem)] sm:max-w-[min(calc(100%-3rem),70rem)]">
+      <DialogContent className="sheet-mobile flex h-[calc(100dvh-2.5rem)] flex-col gap-0 overflow-hidden p-0 max-sm:top-auto max-sm:bottom-0 max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-b-none sm:h-[calc(100dvh-3rem)] sm:max-w-[min(calc(100%-3rem),70rem)]">
         <div className="border-border/50 shrink-0 border-b px-5 pt-5 pb-3 pe-14">
           <p className="text-muted-foreground text-[0.6875rem] font-semibold tracking-wider uppercase">
             {t`Episodes`}
