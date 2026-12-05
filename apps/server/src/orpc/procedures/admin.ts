@@ -16,12 +16,13 @@ import {
   purgeMetadataCache as purgeMetadataFn,
 } from "@mediarium/core/cache";
 import { changeMetadataLanguage, getMetadataLanguage } from "@mediarium/core/metadata-language";
-import { changeWatchRegion, getWatchRegion } from "@mediarium/core/watch-region";
+import { describeMdblistApiKey, setMdblistApiKey, testMdblistApiKey } from "@mediarium/core/ratings";
 import { getSetting, setSetting } from "@mediarium/core/settings";
 import { getSonarrSettings, saveSonarrSettings, testSonarr } from "@mediarium/core/sonarr";
 import { getSystemHealth } from "@mediarium/core/system-health";
 import { isTelemetryEnabled } from "@mediarium/core/telemetry";
 import { getCachedUpdateCheck, isUpdateCheckEnabled } from "@mediarium/core/update-check";
+import { changeWatchRegion, getWatchRegion } from "@mediarium/core/watch-region";
 import {
   describeYoutubeApiKey,
   setYoutubeApiKey,
@@ -65,6 +66,7 @@ export const settingsGet = os.admin.settings.get.use(admin).handler(() => {
       region: getWatchRegion(),
     },
     youtube: describeYoutubeApiKey(),
+    mdblist: describeMdblistApiKey(),
   };
 });
 
@@ -72,6 +74,13 @@ export const settingsTestYoutube = os.admin.settings.testYoutube
   .use(admin)
   .handler(async ({ input }) => {
     const reason = await testYoutubeApiKey(input.apiKey);
+    return { ok: reason == null, reason };
+  });
+
+export const settingsTestMdblist = os.admin.settings.testMdblist
+  .use(admin)
+  .handler(async ({ input }) => {
+    const reason = await testMdblistApiKey(input.apiKey);
     return { ok: reason == null, reason };
   });
 
@@ -95,6 +104,9 @@ export const settingsUpdate = os.admin.settings.update.use(admin).handler(({ inp
   }
   if (input.youtube) {
     setYoutubeApiKey(input.youtube.apiKey);
+  }
+  if (input.mdblist) {
+    setMdblistApiKey(input.mdblist.apiKey);
   }
 });
 

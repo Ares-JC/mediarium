@@ -31,6 +31,7 @@ export const WATCH_REGION = process.env.WATCH_REGION || "US";
  * looked up once on YouTube, in the official Latin American channels.
  */
 export const YOUTUBE_API_KEY = process.env.YOUTUBE_API_KEY || "";
+export const MDBLIST_API_KEY = process.env.MDBLIST_API_KEY || "";
 
 // ─── Dates ───────────────────────────────────────────────────
 

@@ -15,6 +15,7 @@ export const implementedRouter = {
     similar: titles.similar,
     collection: titles.collection,
     extras: titles.extras,
+    ratings: titles.ratings,
     episodeOrders: titles.episodeOrders,
     setEpisodeOrder: titles.setEpisodeOrder,
   },
@@ -74,6 +75,7 @@ export const implementedRouter = {
       get: admin.settingsGet,
       update: admin.settingsUpdate,
       testYoutube: admin.settingsTestYoutube,
+      testMdblist: admin.settingsTestMdblist,
     },
     backups: {
       list: admin.backupsList,

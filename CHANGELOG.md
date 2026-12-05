@@ -2,6 +2,35 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.16 — 2026-12-05
+
+Calificaciones de IMDb y Rotten Tomatoes, Saga en una ventana, corazón con ruedita y un caché de imágenes mucho más liviano.
+
+### Qué cambia
+
+- **Calificaciones de varios sitios en cada ficha**, en una fila de "pastillas" debajo del año y los géneros:
+  - **IMDb** (con su número de votos al pasar el mouse, y enlace a su página), **Rotten Tomatoes** 🍅 de críticos (🤢 si baja de 60 %), el **Popcornmeter** 🍿 del público, **Metacritic** (con su color verde, amarillo o rojo) y **TMDB** en porcentaje, con enlace.
+  - TMDB sale siempre. Las demás necesitan una **clave gratuita de MDBList**, que se pone en **Ajustes → Metadatos** (o con `MDBLIST_API_KEY`). La clave se comprueba antes de guardarla y luego solo se muestran sus últimos 4 caracteres.
+  - Cada título se consulta **como máximo una vez por semana** y se guarda en tu servidor. Si MDBList falla, se reintenta al día siguiente, no en cada visita. La clave gratuita da 1.000 consultas al día.
+  - La estrella con la nota de TMDB y el logo de TMDB de la línea de datos pasan a esta fila.
+- **Saga en una ventana flotante:** en las películas de una saga ya no hay pestañas Resumen | Saga. Donde iban las pestañas aparece un **botón con el nombre de la saga**, el progreso (4/4) y un trofeo dorado si está completa. Al pulsarlo, la saga se abre en una **ventana centrada con el fondo difuminado**, como el buscador, con su propia barra para bajar si es larga.
+  - Las series y animes mantienen sus pestañas **Resumen | Episodios**.
+  - Una dirección con `?tab=saga` abre directamente la ventana.
+- **Corazón:** al marcarlo ahora se ve una **ruedita circular** girando un momento mientras se guarda, como en los demás botones.
+- **Caché de imágenes más liviano** (bueno para cualquier servidor con Mediarium):
+  - Las **imágenes de episodios** se guardan en **500 px de ancho en vez de 1280**. Se ven igual de nítidas (en la app se muestran en 128–400 px), pero pesan unas 4 veces menos.
+  - Al instalar esta versión, Mediarium **borra una sola vez** las imágenes de episodios grandes. Las que abras vuelven al momento en el tamaño nuevo, y el resto se repone en la tarea nocturna de imágenes.
+  - Cada domingo, en el mantenimiento de la base de datos, se borran las imágenes de títulos que **no están en la biblioteca de nadie** (cosas que solo miraste en Descubrir o en la búsqueda), si tienen más de un mes. Si vuelves a abrir ese título, se descargan otra vez.
+  - Pósters, fondos, fotos del reparto y logos de tus títulos no se tocan.
+
+### Detalles técnicos
+
+- Calificaciones: tabla nueva `titleRatings` (JSON + `fetchedAt`, migración `20261205130000_title_ratings`), `packages/core/src/ratings.ts` (`getTitleRatings`, `mapMdblistRatings`, clave `mdblistApiKey` en ajustes o `MDBLIST_API_KEY`, `testMdblistApiKey`), endpoint `titles.ratings` (`GET /titles/{id}/ratings`) y `admin.settings.testMdblist`. `AdminSettingsOutput.mdblist` y `AdminSettingsUpdateInput.mdblist`. Consulta `https://api.mdblist.com/tmdb/{movie|show}/{id}`. Web: `title-scores.tsx` y `mdblist-key-section.tsx`. Pruebas en `ratings.test.ts`.
+- Saga: `useTitleTabs` ya no ofrece la pestaña `saga`; `SagaButton` (en `title-tabs.tsx`) abre `CollectionPanel` (prop nueva `bare`) dentro de un `Dialog` con desplazamiento interno. Se quitó `CollectionTabLabel`.
+- Corazón: `FavoriteButton` muestra un anillo girando y espera al menos 650 ms.
+- Imágenes: `IMAGE_CATEGORY_SIZES.stills` = `w500`. `shrinkCachedStillsOnce()` (core/cache) se ejecuta al arrancar y deja la marca `imageCacheStillsSize` en ajustes. `sweepUnusedImages()` se ejecuta en el trabajo semanal `optimizeDb`, usando `getImageFilenamesForTitles(getLibraryTitleIds())` como lista de imágenes a conservar.
+- `.env.example` y `docker-compose.yml`: `MDBLIST_API_KEY`.
+
 ## 1.7.15 — 2026-12-05
 
 Ajustes con panel lateral, corazón más seguro, tráileres con un solo criterio (latino, subtitulado u original) y portada con capturas reales.

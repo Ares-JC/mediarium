@@ -308,6 +308,14 @@ export const AdminSettingsOutput = z
         .describe("Where the key comes from: Settings or the YOUTUBE_API_KEY variable"),
       last4: z.string().nullable().describe("Last 4 characters of the key (never the whole key)"),
     }),
+    mdblist: z.object({
+      configured: z.boolean().describe("Whether an MDBList API key is set"),
+      source: z
+        .enum(["settings", "env"])
+        .nullable()
+        .describe("Where the key comes from: Settings or the MDBLIST_API_KEY variable"),
+      last4: z.string().nullable().describe("Last 4 characters of the key (never the whole key)"),
+    }),
   })
   .meta({ description: "Combined admin settings for registration, update checks, and telemetry" });
 
@@ -337,12 +345,25 @@ export const AdminSettingsUpdateInput = z
           .describe("YouTube Data API key to save; null or empty removes it"),
       })
       .optional(),
+    mdblist: z
+      .object({
+        apiKey: z
+          .string()
+          .max(200)
+          .nullable()
+          .describe("MDBList API key to save; null or empty removes it"),
+      })
+      .optional(),
   })
   .meta({ description: "Partial update to admin settings" });
 
 export const TestYoutubeKeyInput = z
   .object({ apiKey: z.string().min(1).max(200).describe("YouTube Data API key to check") })
   .meta({ description: "A YouTube key to check" });
+
+export const TestMdblistKeyInput = z
+  .object({ apiKey: z.string().min(1).max(200).describe("MDBList API key to check") })
+  .meta({ description: "An MDBList key to check" });
 
 export const TestYoutubeKeyOutput = z
   .object({
@@ -864,6 +885,18 @@ export const ProfileOverviewOutput = z
       .describe("Cover art for the profile: the most-watched series"),
   })
   .meta({ description: "The user's all-time watching summary for the profile page" });
+
+export const TitleRatingsOutput = z
+  .object({
+    imdb: z.number().nullable().describe("IMDb score, 0–10"),
+    imdbVotes: z.number().int().nullable().describe("Number of IMDb votes"),
+    tomatoes: z.number().nullable().describe("Rotten Tomatoes Tomatometer (critics), 0–100"),
+    popcorn: z.number().nullable().describe("Rotten Tomatoes Popcornmeter (audience), 0–100"),
+    metacritic: z.number().nullable().describe("Metacritic score, 0–100"),
+    letterboxd: z.number().nullable().describe("Letterboxd score, 0–5"),
+    imdbId: z.string().nullable().describe("IMDb ID (tt…), for the link"),
+  })
+  .meta({ description: "Scores from other sites (empty without an MDBList key)" });
 
 export const TitleExtrasOutput = z
   .object({

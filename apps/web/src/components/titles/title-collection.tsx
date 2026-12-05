@@ -1,11 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import {
-  IconCheck,
-  IconChecks,
-  IconLoader,
-  IconStack2,
-  IconTrophy,
-} from "@tabler/icons-react";
+import { IconCheck, IconChecks, IconLoader, IconTrophy } from "@tabler/icons-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -112,26 +106,15 @@ export function useCollection() {
 
 export type CollectionState = NonNullable<ReturnType<typeof useCollection>>;
 
-/** "Saga 2/3" for the tab, a gold trophy once it's complete. */
-export function CollectionTabLabel({ state }: { state: CollectionState }) {
-  const { t } = useLingui();
-  return (
-    <>
-      {state.complete ? (
-        <IconTrophy aria-hidden={true} className="size-4 text-amber-300" />
-      ) : (
-        <IconStack2 aria-hidden={true} className="size-4" />
-      )}
-      {t`Saga`}
-      <span className="font-mono text-xs tabular-nums opacity-75">
-        {state.watchedCount}/{state.total}
-      </span>
-    </>
-  );
-}
-
-/** The saga tab: a banner with the progress, then every movie in order with its watched mark. */
-export function CollectionPanel({ state }: { state: CollectionState }) {
+/** The saga: a banner with the progress, then every movie in order with its watched mark. */
+export function CollectionPanel({
+  state,
+  bare = false,
+}: {
+  state: CollectionState;
+  /** Inside a window: no frame of its own. */
+  bare?: boolean;
+}) {
   const { t } = useLingui();
   const { titleId } = useTitleContext();
   const {
@@ -150,7 +133,9 @@ export function CollectionPanel({ state }: { state: CollectionState }) {
   } = state;
 
   return (
-    <section className="border-border/50 bg-card/40 overflow-hidden rounded-2xl border">
+    <section
+      className={bare ? "bg-card/40" : "border-border/50 bg-card/40 overflow-hidden rounded-2xl border"}
+    >
       <div className="relative overflow-hidden px-5 pt-8 pb-5 sm:px-7">
         {collection.backdropPath && (
           <img

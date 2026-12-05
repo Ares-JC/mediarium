@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import {
   IconCalendarEvent,
   IconCircleCheck,
@@ -7,18 +7,17 @@ import {
   IconLoader,
   IconMovie,
   IconRefresh,
-  IconStarFilled,
 } from "@tabler/icons-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { ExpandableText } from "@/components/expandable-text";
-import { TmdbLogo } from "@/components/tmdb-logo";
 import { splitTitle } from "@/lib/split-title";
 import { thumbHashToUrl } from "@/lib/thumbhash";
 import type { ColorPalette, ResolvedTitle } from "@mediarium/api/schemas";
 
 import { BackdropTrailer, TrailerControls, type TrailerState } from "./backdrop-trailer";
 import { GenreCollapse } from "./genre-collapse";
+import { TitleScores } from "./title-scores";
 
 export function TitleHero({
   title,
@@ -40,7 +39,6 @@ export function TitleHero({
   tabs?: ReactNode;
   children?: ReactNode;
 }) {
-  const { t } = useLingui();
   const dateStr = title.releaseDate ?? title.firstAirDate;
   const year = dateStr?.slice(0, 4);
   const palette = title.colorPalette;
@@ -275,12 +273,6 @@ export function TitleHero({
                 )}
                 {year && <span>{year}</span>}
                 {title.genres.length > 0 && <GenreCollapse genres={title.genres} />}
-                {title.voteAverage != null && title.voteAverage > 0 && (
-                  <span className="text-primary inline-flex items-center gap-1">
-                    <IconStarFilled className="size-3.5 translate-y-[-0.5px]" />
-                    {title.voteAverage.toFixed(1)}
-                  </span>
-                )}
                 {title.status &&
                   !(title.type === "movie" && title.status === "Released") &&
                   !(title.type === "tv" && title.status === "Returning Series") && (
@@ -289,16 +281,8 @@ export function TitleHero({
                       {title.status}
                     </span>
                   )}
-                <a
-                  href={`https://www.themoviedb.org/${title.type === "movie" ? "movie" : "tv"}/${title.tmdbId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t`View on TMDB`}
-                  className="inline-flex items-center opacity-70 transition-opacity hover:opacity-40"
-                >
-                  <TmdbLogo className="h-2.5 w-auto" />
-                </a>
               </div>
+              <TitleScores title={title} />
             </div>
           </div>
         </div>
@@ -333,12 +317,6 @@ export function TitleHero({
                 )}
                 {year && <span>{year}</span>}
                 {title.genres.length > 0 && <GenreCollapse genres={title.genres} />}
-                {title.voteAverage != null && title.voteAverage > 0 && (
-                  <span className="text-primary inline-flex items-center gap-1">
-                    <IconStarFilled className="size-3.5 translate-y-[-0.5px]" />
-                    {title.voteAverage.toFixed(1)}
-                  </span>
-                )}
                 {title.status &&
                   !(title.type === "movie" && title.status === "Released") &&
                   !(title.type === "tv" && title.status === "Returning Series") && (
@@ -347,16 +325,8 @@ export function TitleHero({
                       {title.status}
                     </span>
                   )}
-                <a
-                  href={`https://www.themoviedb.org/${title.type === "movie" ? "movie" : "tv"}/${title.tmdbId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t`View on TMDB`}
-                  className="inline-flex items-center opacity-70 transition-opacity hover:opacity-40"
-                >
-                  <TmdbLogo className="h-2.5 w-auto" />
-                </a>
               </div>
+              <TitleScores title={title} />
             </div>
           </div>
 

@@ -345,6 +345,10 @@ export function startJobs() {
     }
 
     optimizeDatabase();
+
+    // Pictures of titles nobody has in their library, a month old or more
+    const { sweepUnusedImages } = await import("@mediarium/core/cache");
+    await sweepUnusedImages();
   });
 
   log.debug(`Registered ${jobs.size} scheduled jobs`);

@@ -56,9 +56,11 @@ import {
   SystemStatusOutput,
   TitleCollectionOutput,
   TitleDetailOutput,
+  TestMdblistKeyInput,
   TestYoutubeKeyInput,
   TestYoutubeKeyOutput,
   TitleExtrasOutput,
+  TitleRatingsOutput,
   TitleRecommendationsOutput,
   TrendingOutput,
   TrendingTypeParam,
@@ -158,6 +160,20 @@ export const contract = {
       )
       .input(IdParam)
       .output(TitleExtrasOutput),
+    ratings: oc
+      .meta(
+        openapi({
+          method: "GET",
+          path: "/titles/{id}/ratings",
+          tags: ["Titles"],
+          summary: "Get a title's scores from other sites",
+          description:
+            "IMDb, Rotten Tomatoes (Tomatometer and Popcornmeter), Metacritic and Letterboxd scores from MDBList, kept for a week. All empty when no MDBList key is set.",
+          successDescription: "Scores (null when unknown)",
+        }),
+      )
+      .input(IdParam)
+      .output(TitleRatingsOutput),
     episodeOrders: oc
       .meta(
         openapi({
@@ -789,6 +805,19 @@ export const contract = {
           }),
         )
         .input(TestYoutubeKeyInput)
+        .output(TestYoutubeKeyOutput),
+      testMdblist: oc
+        .meta(
+          openapi({
+            method: "POST",
+            path: "/admin/settings/mdblist/test",
+            tags: ["Admin"],
+            summary: "Check an MDBList key",
+            description: "Check an MDBList API key with one lookup, without saving it.",
+            successDescription: "Whether the key works",
+          }),
+        )
+        .input(TestMdblistKeyInput)
         .output(TestYoutubeKeyOutput),
     },
     backups: {

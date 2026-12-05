@@ -9,6 +9,7 @@ import {
   listEpisodeGroups,
   setEpisodeGroup,
 } from "@mediarium/core/metadata";
+import { getTitleRatings } from "@mediarium/core/ratings";
 import { getTitleExtras } from "@mediarium/core/title-extras";
 import { getDisplayStatusesByTitleIds } from "@mediarium/core/tracking";
 import { tmdbImageUrl } from "@mediarium/tmdb/image";
@@ -68,3 +69,7 @@ export const episodeOrders = os.titles.episodeOrders
 export const setEpisodeOrder = os.titles.setEpisodeOrder
   .use(admin)
   .handler(({ input }) => setEpisodeGroup(input.id, input.groupId));
+
+export const ratings = os.titles.ratings
+  .use(authed)
+  .handler(({ input }) => getTitleRatings(input.id));

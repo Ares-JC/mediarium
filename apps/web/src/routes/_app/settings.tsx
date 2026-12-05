@@ -30,6 +30,7 @@ import { CacheSection } from "@/components/settings/danger-section";
 import { ImportsSection } from "@/components/settings/imports-section";
 import { IntegrationsSection } from "@/components/settings/integrations-section";
 import { LanguageSection } from "@/components/settings/language-section";
+import { MdblistKeySection } from "@/components/settings/mdblist-key-section";
 import { MetadataLanguageSection } from "@/components/settings/metadata-language-section";
 import { RegistrationSection } from "@/components/settings/registration-section";
 import { SonarrSection } from "@/components/settings/sonarr-section";
@@ -190,7 +191,7 @@ function useSections(isAdmin: boolean) {
         group: "server",
         icon: IconDatabase,
         label: t`Metadata`,
-        description: t`Information language, country for where to watch and Latin trailers`,
+        description: t`Information language, country, Latin trailers and scores from other sites`,
         adminOnly: true,
       },
       {
@@ -539,6 +540,9 @@ function SectionContent({
           </AdminCard>
           <AdminCard>
             <YoutubeKeySection />
+          </AdminCard>
+          <AdminCard>
+            <MdblistKeySection />
           </AdminCard>
         </>
       );

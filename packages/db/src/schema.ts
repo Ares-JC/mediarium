@@ -318,6 +318,18 @@ export const titleExtras = sqliteTable("titleExtras", {
   fetchedAt: int("fetchedAt", { mode: "timestamp" }).notNull(),
 });
 
+/**
+ * Scores from other sites (IMDb, Rotten Tomatoes, Popcornmeter, Metacritic, Letterboxd), fetched
+ * from MDBList when a key is set and kept for a week. Stored as JSON text.
+ */
+export const titleRatings = sqliteTable("titleRatings", {
+  titleId: text("titleId")
+    .primaryKey()
+    .references(() => titles.id, { onDelete: "cascade" }),
+  ratings: text("ratings"),
+  fetchedAt: int("fetchedAt", { mode: "timestamp" }).notNull(),
+});
+
 /** Titles the user marked as favorite (the heart on a title page), shown on the profile. */
 export const userFavorites = sqliteTable(
   "userFavorites",

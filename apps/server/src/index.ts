@@ -6,6 +6,7 @@ import { secureHeaders } from "hono/secure-headers";
 
 import { CACHE_DIR } from "@mediarium/config";
 import { createBackup, ensureBackupDir } from "@mediarium/core/backup";
+import { shrinkCachedStillsOnce } from "@mediarium/core/cache";
 import { recoverInterruptedCronRuns } from "@mediarium/core/cron";
 import { ensureImageDirs, imageCacheEnabled } from "@mediarium/core/image-cache";
 import { applyMetadataLanguage } from "@mediarium/core/metadata-language";
@@ -76,6 +77,8 @@ registerJobScheduleProvider(getJobSchedules);
 
 // Start background jobs
 startJobs();
+// Old 1280 px episode pictures are deleted once, in the background, to come back smaller
+void shrinkCachedStillsOnce().catch((err) => log.warn("Failed to shrink cached stills:", err));
 
 // ─── App ──────────────────────────────────────────────────────
 

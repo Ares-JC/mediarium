@@ -5,7 +5,8 @@ const IMAGE_BASE_URL = process.env.TMDB_IMAGE_BASE_URL || "https://image.tmdb.or
 export const IMAGE_CATEGORY_SIZES: Record<ImageCategory, string> = {
   posters: "w500",
   backdrops: "w1280",
-  stills: "w1280",
+  // Episode pictures show at most ~400 px wide: 500 keeps them sharp at a quarter of the weight
+  stills: "w500",
   logos: "w92",
   profiles: "w185",
 };

@@ -5564,3 +5564,87 @@ msgstr "It will no longer show up among the favorites on your profile. It stays 
 #: apps/web/src/components/titles
 msgid "This trailer has no subtitles"
 msgstr "This trailer has no subtitles"
+
+#: apps/web/src
+msgid "Information language, country, Latin trailers and scores from other sites"
+msgstr "Information language, country, Latin trailers and scores from other sites"
+
+#: apps/web/src
+msgid "MDBList key saved"
+msgstr "MDBList key saved"
+
+#: apps/web/src
+msgid "MDBList key removed"
+msgstr "MDBList key removed"
+
+#: apps/web/src
+msgid "Failed to save the MDBList key"
+msgstr "Failed to save the MDBList key"
+
+#: apps/web/src
+msgid "MDBList didn't accept this key"
+msgstr "MDBList didn't accept this key"
+
+#: apps/web/src
+msgid "Scores from IMDb and Rotten Tomatoes (MDBList)"
+msgstr "Scores from IMDb and Rotten Tomatoes (MDBList)"
+
+#: apps/web/src
+msgid "Optional. Shows the IMDb, Rotten Tomatoes (critics and audience) and Metacritic scores on every title, next to TMDB's. Each title is looked up at most once a week. The free key allows 1,000 lookups a day."
+msgstr "Optional. Shows the IMDb, Rotten Tomatoes (critics and audience) and Metacritic scores on every title, next to TMDB's. Each title is looked up at most once a week. The free key allows 1,000 lookups a day."
+
+#: apps/web/src
+msgid "Key set in the server's environment (••••{last4})"
+msgstr "Key set in the server's environment (••••{last4})"
+
+#: apps/web/src
+msgid "Key saved (••••{last4})"
+msgstr "Key saved (••••{last4})"
+
+#: apps/web/src
+msgid "Paste your MDBList key"
+msgstr "Paste your MDBList key"
+
+#: apps/web/src
+msgid "MDBList key"
+msgstr "MDBList key"
+
+#: apps/web/src
+msgid "How to get a key (free, 1 minute)"
+msgstr "How to get a key (free, 1 minute)"
+
+#: apps/web/src
+msgid "Sign in at mdblist.com (you can use your Trakt account)."
+msgstr "Sign in at mdblist.com (you can use your Trakt account)."
+
+#: apps/web/src
+msgid "Open Preferences and find \"API Access\"."
+msgstr "Open Preferences and find \"API Access\"."
+
+#: apps/web/src
+msgid "Copy your API key and paste it here."
+msgstr "Copy your API key and paste it here."
+
+#: apps/web/src
+msgid "IMDb: {imdbValue} ({imdbVotes} votes)"
+msgstr "IMDb: {imdbValue} ({imdbVotes} votes)"
+
+#: apps/web/src
+msgid "IMDb: {imdbValue}"
+msgstr "IMDb: {imdbValue}"
+
+#: apps/web/src
+msgid "Rotten Tomatoes critics: {tomatoes}%"
+msgstr "Rotten Tomatoes critics: {tomatoes}%"
+
+#: apps/web/src
+msgid "Rotten Tomatoes audience: {popcorn}%"
+msgstr "Rotten Tomatoes audience: {popcorn}%"
+
+#: apps/web/src
+msgid "Metacritic: {metacritic}"
+msgstr "Metacritic: {metacritic}"
+
+#: apps/web/src
+msgid "TMDB: {tmdbValue}"
+msgstr "TMDB: {tmdbValue}"

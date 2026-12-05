@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { IconHeart, IconHeartFilled, IconLoader } from "@tabler/icons-react";
+import { IconHeart, IconHeartFilled } from "@tabler/icons-react";
 import { useState } from "react";
 
 import {
@@ -41,7 +41,8 @@ export function FavoriteButton({
     if (pending) return;
     setPending(true);
     try {
-      await handleFavorite();
+      // Saving takes a blink; the ring stays a moment so the click is clearly felt
+      await Promise.all([handleFavorite(), new Promise((r) => setTimeout(r, 650))]);
     } finally {
       setPending(false);
     }
@@ -62,7 +63,10 @@ export function FavoriteButton({
         className={`${className} ${isFavorite ? activeClassName : idleClassName} disabled:cursor-wait`}
       >
         {pending ? (
-          <IconLoader aria-hidden={true} className={`${iconClassName} animate-spin`} />
+          <span
+            aria-hidden={true}
+            className={`${iconClassName} animate-spin rounded-full border-2 border-rose-400 border-t-transparent`}
+          />
         ) : isFavorite ? (
           <IconHeartFilled
             aria-hidden={true}
