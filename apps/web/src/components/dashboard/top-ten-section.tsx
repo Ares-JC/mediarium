@@ -179,7 +179,7 @@ function TopTenSkeleton() {
       <div className="flex gap-6 overflow-hidden">
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="w-[150px] shrink-0 sm:w-[180px] lg:w-[200px]">
-            <Skeleton className="aspect-[2/3] w-full rounded-xl" />
+            <Skeleton className="aspect-[2/3] w-full rounded-2xl" />
           </div>
         ))}
       </div>
