@@ -11,11 +11,13 @@ Episodios sin spoilers pero con el título del que te toca, un ojito por episodi
 - **El episodio que te toca muestra su título**, sea el 1 (si no empezaste) o por donde vayas. Solo el título: **nunca su resumen**. Vale en el Resumen ("Empieza aquí" / "Te toca") y en la lista de Episodios. Los demás episodios sin ver siguen ocultos como "Episodio N".
 - **Un ojito por episodio:** cada episodio oculto tiene su propio 👁 al lado. Al tocarlo se muestran **su título y su sinopsis, solo de ese episodio**, y con otro toque se vuelven a ocultar. El ojo de arriba ("Mostrar títulos") sigue sirviendo para mostrar todos de una vez.
 - **Celular:** el cuadrito para marcar visto pasa a ir **sobre la esquina de la miniatura**, así la lista ya no pierde una columna. En la computadora sigue a la izquierda.
+- **Pestaña Resumen siempre te sube:** al bajar en una ficha, pulsar **Resumen** (en la barra de arriba) no hacía nada si ya estaba marcada, y en las películas siempre lo está. Ahora pulsar la pestaña abierta te lleva arriba (Resumen) o al inicio de la lista (Episodios), en películas, series y animes.
 - **Resumen de series más compacto en la web:** las tarjetas "Empieza aquí / Te toca" y "Último episodio / Próximo" ahora son horizontales (imagen chica al costado y los datos al lado), una debajo de la otra, junto al cuadro de progreso, también más compacto. Mismos datos, la mitad de alto.
 
 ### Detalles técnicos
 
 - `title-seasons.tsx`: `revealedIds` (estado local) con un botón de ojo por episodio; `showName` incluye el próximo episodio (`nextEpisode`) y `showOverview` no. Botón de visto duplicado sobre la miniatura (`sm:hidden`), el de la izquierda queda `hidden sm:flex` cuando hay miniatura.
+- `title-tabs.tsx`: `select()` también desplaza cuando la pestaña ya está abierta.
 - `title-overview.tsx`: `EpisodeCard` horizontal (miniatura `w-32`–`w-40`, `min-h-[5.5rem]`); la tarjeta del próximo episodio ya no oculta el nombre. Rejilla `lg:grid-cols-[1.4fr_1fr]` con las tarjetas apiladas.
 
 ## 1.7.17 — 2026-12-05

@@ -62,15 +62,22 @@ export function useTitleTabs({
       setSagaOpenState(true);
       return;
     }
-    if (next === active) return;
-    if (onTabChange) onTabChange(next);
-    else setLocalTab(next);
+    if (next !== active) {
+      if (onTabChange) onTabChange(next);
+      else setLocalTab(next);
+    }
     const bar = barRef.current;
-    // Only when the buttons in the header are scrolled away: Overview goes back to the top of
-    // the page; Episodes and Saga start right under the floating buttons
+    // Only when the buttons in the header are scrolled away (they're up in the top bar):
+    // Overview goes back to the top of the page; Episodes starts right under the top bar.
+    // Pressing the tab that's already open does the same, so it always brings you back up.
     if (!bar || bar.getBoundingClientRect().bottom > 0) return;
     if (next === "overview") window.scrollTo({ top: 0, behavior: "smooth" });
-    else panelRef.current?.scrollIntoView({ block: "start" });
+    else {
+      panelRef.current?.scrollIntoView({
+        block: "start",
+        behavior: next === active ? "smooth" : "auto",
+      });
+    }
   }
 
   return {
