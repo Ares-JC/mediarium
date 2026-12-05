@@ -9,6 +9,7 @@ import { createBackup, ensureBackupDir } from "@mediarium/core/backup";
 import { shrinkCachedStillsOnce } from "@mediarium/core/cache";
 import { recoverInterruptedCronRuns } from "@mediarium/core/cron";
 import { ensureImageDirs, imageCacheEnabled } from "@mediarium/core/image-cache";
+import { refreshImdbRatingsIfStale } from "@mediarium/core/imdb-ratings";
 import { applyMetadataLanguage } from "@mediarium/core/metadata-language";
 import { registerJobScheduleProvider } from "@mediarium/core/system-health";
 import { closeDatabase, isDatabaseAccessBlocked } from "@mediarium/db/client";
@@ -79,6 +80,10 @@ registerJobScheduleProvider(getJobSchedules);
 startJobs();
 // Old 1280 px episode pictures are deleted once, in the background, to come back smaller
 void shrinkCachedStillsOnce().catch((err) => log.warn("Failed to shrink cached stills:", err));
+// IMDb scores (official file, weekly): fetched in the background when missing or old
+void refreshImdbRatingsIfStale().catch((err) =>
+  log.warn("Failed to refresh IMDb ratings:", err),
+);
 
 // ─── App ──────────────────────────────────────────────────────
 

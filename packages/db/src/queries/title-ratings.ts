@@ -1,7 +1,7 @@
-import { eq, isNotNull } from "drizzle-orm";
+import { and, eq, isNotNull } from "drizzle-orm";
 
 import { db } from "../client";
-import { titleRatings } from "../schema";
+import { titleGenres, titleRatings } from "../schema";
 
 export type TitleRatingsRow = typeof titleRatings.$inferSelect;
 
@@ -20,4 +20,15 @@ export function saveTitleRatings(row: TitleRatingsRow): void {
 /** Forget every saved score (a new key fetches them again). */
 export function clearTitleRatings(): void {
   db.delete(titleRatings).where(isNotNull(titleRatings.fetchedAt)).run();
+}
+
+/** Whether a title has a given TMDB genre (16 = Animation). */
+export function titleHasGenre(titleId: string, genreId: number): boolean {
+  return (
+    db
+      .select({ titleId: titleGenres.titleId })
+      .from(titleGenres)
+      .where(and(eq(titleGenres.titleId, titleId), eq(titleGenres.genreId, genreId)))
+      .get() != null
+  );
 }

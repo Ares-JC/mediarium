@@ -330,6 +330,16 @@ export const titleRatings = sqliteTable("titleRatings", {
   fetchedAt: int("fetchedAt", { mode: "timestamp" }).notNull(),
 });
 
+/**
+ * IMDb's own scores, from the official ratings file IMDb publishes (refreshed weekly). Only
+ * titles with enough votes are kept, so lookups need no request at all.
+ */
+export const imdbRatings = sqliteTable("imdbRatings", {
+  imdbId: text("imdbId").primaryKey(),
+  rating: real("rating").notNull(),
+  votes: int("votes").notNull(),
+});
+
 /** Titles the user marked as favorite (the heart on a title page), shown on the profile. */
 export const userFavorites = sqliteTable(
   "userFavorites",

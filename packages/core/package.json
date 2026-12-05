@@ -1,6 +1,6 @@
 {
   "name": "@mediarium/core",
-  "version": "1.7.18",
+  "version": "1.7.19",
   "private": true,
   "type": "module",
   "exports": {
@@ -15,6 +15,7 @@
     "./display-status": "./src/display-status.ts",
     "./export": "./src/export.ts",
     "./image-cache": "./src/image-cache.ts",
+    "./imdb-ratings": "./src/imdb-ratings.ts",
     "./imports": "./src/imports/index.ts",
     "./imports/parsers": "./src/imports/parsers.ts",
     "./integrations": "./src/integrations.ts",

@@ -1,6 +1,11 @@
 import { describe, expect, test } from "vitest";
 
-import { EMPTY_RATINGS, getTitleRatings, mapMdblistRatings } from "../src/ratings";
+import {
+  EMPTY_RATINGS,
+  getTitleRatings,
+  mapMdblistRatings,
+  pickAnilistScore,
+} from "../src/ratings";
 
 describe("mapMdblistRatings", () => {
   test("picks each site's score and the IMDb votes", () => {
@@ -21,6 +26,7 @@ describe("mapMdblistRatings", () => {
       popcorn: 78,
       metacritic: null,
       letterboxd: 3.4,
+      anilist: null,
       imdbId: "tt1234567",
     });
   });
@@ -30,8 +36,23 @@ describe("mapMdblistRatings", () => {
   });
 });
 
+describe("pickAnilistScore", () => {
+  const media = [
+    { averageScore: 70, startDate: { year: 1997 } },
+    { averageScore: 86, startDate: { year: 2023 } },
+  ];
+
+  test("takes the one from the title's year", () => {
+    expect(pickAnilistScore(media, 2023)).toBe(86);
+  });
+
+  test("no match for the year gives nothing", () => {
+    expect(pickAnilistScore(media, 2010)).toBeNull();
+  });
+});
+
 describe("getTitleRatings", () => {
-  test("without a key nothing is looked up", async () => {
+  test("an unknown title has no scores", async () => {
     expect(await getTitleRatings("missing-title")).toEqual(EMPTY_RATINGS);
   });
 });

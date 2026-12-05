@@ -1,9 +1,11 @@
 import { MDBLIST_API_KEY } from "@mediarium/config";
+import { getImdbRating } from "@mediarium/db/queries/imdb-ratings";
 import { getTitleById } from "@mediarium/db/queries/title";
 import {
   clearTitleRatings,
   getTitleRatingsRow,
   saveTitleRatings,
+  titleHasGenre,
 } from "@mediarium/db/queries/title-ratings";
 import { createLogger } from "@mediarium/logger";
 
@@ -29,6 +31,8 @@ export interface TitleRatings {
   metacritic: number | null;
   /** Letterboxd, 0–5 */
   letterboxd: number | null;
+  /** AniList (anime), 0–100 */
+  anilist: number | null;
   imdbId: string | null;
 }
 
@@ -39,6 +43,7 @@ export const EMPTY_RATINGS: TitleRatings = {
   popcorn: null,
   metacritic: null,
   letterboxd: null,
+  anilist: null,
   imdbId: null,
 };
 
@@ -97,6 +102,7 @@ export function mapMdblistRatings(raw: MdblistAnswer): TitleRatings {
     popcorn: value("popcorn"),
     metacritic: value("metacritic"),
     letterboxd: value("letterboxd"),
+    anilist: null,
     imdbId: raw.ids?.imdb ?? raw.imdbid ?? null,
   };
 }
@@ -135,34 +141,123 @@ function parseStored(text: string | null): TitleRatings {
   }
 }
 
+const ANIMATION_GENRE_ID = 16;
+
+type AnilistMedia = {
+  averageScore?: number | null;
+  startDate?: { year?: number | null } | null;
+  title?: { native?: string | null; romaji?: string | null; english?: string | null } | null;
+};
+
 /**
- * A title's scores from other sites. Without a key: nothing (the page shows only TMDB's score).
- * With one: the saved scores while they're fresh, else one MDBList lookup, saved for a week.
+ * AniList's score for an anime (free, no key). Searched by its original (Japanese) title, and
+ * only taken when the year matches, so a remake or a namesake isn't picked by mistake.
+ */
+export function pickAnilistScore(media: AnilistMedia[], year: number | null): number | null {
+  const candidates = media.filter((m) => typeof m.averageScore === "number" && m.averageScore > 0);
+  const match =
+    year == null
+      ? candidates[0]
+      : candidates.find(
+          (m) => m.startDate?.year != null && Math.abs(m.startDate.year - year) <= 1,
+        );
+  return match?.averageScore ?? null;
+}
+
+async function fetchAnilistScore(search: string, year: number | null): Promise<number | null> {
+  const query = `query ($search: String) {
+    Page(perPage: 6) {
+      media(search: $search, type: ANIME) {
+        averageScore
+        startDate { year }
+        title { native romaji english }
+      }
+    }
+  }`;
+  try {
+    const res = await fetch("https://graphql.anilist.co", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ query, variables: { search } }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { data?: { Page?: { media?: AnilistMedia[] } } };
+    return pickAnilistScore(body.data?.Page?.media ?? [], year);
+  } catch {
+    return null;
+  }
+}
+
+function isAnimeTitle(title: { id: string; originalLanguage: string | null }): boolean {
+  return (
+    title.originalLanguage === "ja" && titleHasGenre(title.id, ANIMATION_GENRE_ID)
+  );
+}
+
+/** The IMDb score from IMDb's own ratings file, when the title is in it (no request). */
+function imdbFromDataset(imdbId: string | null): Pick<TitleRatings, "imdb" | "imdbVotes"> {
+  const row = imdbId ? getImdbRating(imdbId) : undefined;
+  return { imdb: row?.rating ?? null, imdbVotes: row?.votes ?? null };
+}
+
+/**
+ * A title's scores from other sites:
+ * - IMDb, always, from IMDb's official ratings file (refreshed weekly, no request per title);
+ * - AniList for anime (free, no key);
+ * - with an MDBList key: Rotten Tomatoes (critics and audience), Metacritic and Letterboxd.
+ * What needs a request is saved and fetched again at most once a week.
  */
 export async function getTitleRatings(titleId: string, now = new Date()): Promise<TitleRatings> {
+  const title = getTitleById(titleId);
+  if (!title) return EMPTY_RATINGS;
+  const base: TitleRatings = {
+    ...EMPTY_RATINGS,
+    ...imdbFromDataset(title.imdbId),
+    imdbId: title.imdbId,
+  };
+
   const apiKey = getMdblistApiKey();
-  if (!apiKey) return EMPTY_RATINGS;
+  const anime = isAnimeTitle(title);
+  if (!apiKey && !anime) return base;
+
+  const merge = (fetched: TitleRatings): TitleRatings => ({
+    ...fetched,
+    imdb: fetched.imdb ?? base.imdb,
+    imdbVotes: fetched.imdbVotes ?? base.imdbVotes,
+    imdbId: fetched.imdbId ?? base.imdbId,
+  });
 
   const stored = getTitleRatingsRow(titleId);
   if (stored && now.getTime() - stored.fetchedAt.getTime() < RATINGS_MAX_AGE_MS) {
-    return parseStored(stored.ratings);
+    return merge(parseStored(stored.ratings));
+  }
+  if (!title.tmdbId) return merge(parseStored(stored?.ratings ?? null));
+
+  let fetched: TitleRatings = { ...EMPTY_RATINGS };
+  let failed = false;
+  if (apiKey) {
+    const result = await fetchMdblist(title.tmdbId, title.type as "movie" | "tv", apiKey);
+    if (result.ok) fetched = mapMdblistRatings(result.data);
+    else {
+      failed = true;
+      log.debug(`MDBList lookup failed for "${title.title}": ${result.reason}`);
+    }
+  }
+  if (anime) {
+    const year = Number((title.firstAirDate ?? title.releaseDate ?? "").slice(0, 4)) || null;
+    fetched.anilist = await fetchAnilistScore(title.originalTitle ?? title.title, year);
   }
 
-  const title = getTitleById(titleId);
-  if (!title?.tmdbId) return parseStored(stored?.ratings ?? null);
-
-  const result = await fetchMdblist(title.tmdbId, title.type as "movie" | "tv", apiKey);
-  if (!result.ok) {
-    log.debug(`MDBList lookup failed for "${title.title}": ${result.reason}`);
+  if (failed && stored) {
     // Keep what we had; try again tomorrow rather than on every visit
     saveTitleRatings({
       titleId,
-      ratings: stored?.ratings ?? null,
+      ratings: stored.ratings,
       fetchedAt: new Date(now.getTime() - RATINGS_MAX_AGE_MS + RETRY_AFTER_MS),
     });
-    return parseStored(stored?.ratings ?? null);
+    return merge(parseStored(stored.ratings));
   }
-  const ratings = mapMdblistRatings(result.data);
-  saveTitleRatings({ titleId, ratings: JSON.stringify(ratings), fetchedAt: now });
-  return ratings;
+  saveTitleRatings({ titleId, ratings: JSON.stringify(fetched), fetchedAt: now });
+  return merge(fetched);
 }

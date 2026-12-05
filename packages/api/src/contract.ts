@@ -168,7 +168,7 @@ export const contract = {
           tags: ["Titles"],
           summary: "Get a title's scores from other sites",
           description:
-            "IMDb, Rotten Tomatoes (Tomatometer and Popcornmeter), Metacritic and Letterboxd scores from MDBList, kept for a week. All empty when no MDBList key is set.",
+            "IMDb (from IMDb's official ratings file) and AniList scores, plus Rotten Tomatoes (Tomatometer and Popcornmeter), Metacritic and Letterboxd from MDBList when a key is set. Fetched scores are kept for a week.",
           successDescription: "Scores (null when unknown)",
         }),
       )

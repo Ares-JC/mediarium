@@ -349,6 +349,10 @@ export function startJobs() {
     // Pictures of titles nobody has in their library, a month old or more
     const { sweepUnusedImages } = await import("@mediarium/core/cache");
     await sweepUnusedImages();
+
+    // IMDb scores from IMDb's official ratings file
+    const { refreshImdbRatings } = await import("@mediarium/core/imdb-ratings");
+    await refreshImdbRatings().catch((err) => log.warn("Failed to refresh IMDb ratings:", err));
   });
 
   log.debug(`Registered ${jobs.size} scheduled jobs`);

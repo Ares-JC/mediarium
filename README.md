@@ -198,7 +198,7 @@ Mediarium uses the same database layout as Sofa. With the Mediarium container st
 | `TMDB_API_READ_ACCESS_TOKEN` |    ✅    | TMDB data (posters, cast, recommendations). Use the *API Read Access Token*   |
 | `BETTER_AUTH_SECRET`         |    ✅    | A long random key for sessions (`openssl rand -base64 32`)                    |
 | `BETTER_AUTH_URL`            |    ✅    | The address you open Mediarium with (e.g. `http://192.168.1.10:7341`)         |
-| `MDBLIST_API_KEY`            |          | IMDb, Rotten Tomatoes and Metacritic scores (free key at mdblist.com; or set it in Settings) |
+| `MDBLIST_API_KEY`            |          | Rotten Tomatoes and Metacritic scores (free key at mdblist.com; or set it in Settings). IMDb and AniList need nothing |
 | `YOUTUBE_API_KEY`            |          | Latin dubbed trailers from YouTube when TMDB has none (or set it in Settings) |
 | `TRUSTED_ORIGINS`            |          | Other addresses you sign in from (e.g. Tailscale), comma-separated            |
 | `DATA_DIR`                   |          | Data folder. In Docker it's `/data`                                           |

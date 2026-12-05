@@ -1,4 +1,4 @@
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import {
   IconCalendarEvent,
   IconCircleCheck,
@@ -39,8 +39,18 @@ export function TitleHero({
   tabs?: ReactNode;
   children?: ReactNode;
 }) {
+  const { t } = useLingui();
   const dateStr = title.releaseDate ?? title.firstAirDate;
   const year = dateStr?.slice(0, 4);
+  // Movies: "2 h 1 min"
+  const h = Math.floor((title.runtimeMinutes ?? 0) / 60);
+  const m = (title.runtimeMinutes ?? 0) % 60;
+  const runtime =
+    title.type === "movie" && title.runtimeMinutes
+      ? h > 0
+        ? t`${h} h ${m} min`
+        : t`${m} min`
+      : null;
   const palette = title.colorPalette;
   // Background trailer: playing, sound, and "cinema" mode (a click on it makes it taller and
   // brighter, pushing the details down; another click brings them back)
@@ -272,6 +282,7 @@ export function TitleHero({
                   </div>
                 )}
                 {year && <span>{year}</span>}
+                {runtime && <span>{runtime}</span>}
                 {title.genres.length > 0 && <GenreCollapse genres={title.genres} />}
                 {title.status &&
                   !(title.type === "movie" && title.status === "Released") &&
@@ -316,6 +327,7 @@ export function TitleHero({
                   </div>
                 )}
                 {year && <span>{year}</span>}
+                {runtime && <span>{runtime}</span>}
                 {title.genres.length > 0 && <GenreCollapse genres={title.genres} />}
                 {title.status &&
                   !(title.type === "movie" && title.status === "Released") &&

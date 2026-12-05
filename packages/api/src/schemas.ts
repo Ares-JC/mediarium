@@ -894,9 +894,13 @@ export const TitleRatingsOutput = z
     popcorn: z.number().nullable().describe("Rotten Tomatoes Popcornmeter (audience), 0–100"),
     metacritic: z.number().nullable().describe("Metacritic score, 0–100"),
     letterboxd: z.number().nullable().describe("Letterboxd score, 0–5"),
+    anilist: z.number().nullable().describe("AniList score (anime), 0–100"),
     imdbId: z.string().nullable().describe("IMDb ID (tt…), for the link"),
   })
-  .meta({ description: "Scores from other sites (empty without an MDBList key)" });
+  .meta({
+    description:
+      "Scores from other sites: IMDb (official ratings file) and AniList always; Rotten Tomatoes, Metacritic and Letterboxd with an MDBList key",
+  });
 
 export const TitleExtrasOutput = z
   .object({

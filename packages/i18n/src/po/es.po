@@ -5587,7 +5587,7 @@ msgstr "MDBList no aceptó esta clave"
 
 #: apps/web/src
 msgid "Scores from IMDb and Rotten Tomatoes (MDBList)"
-msgstr "Calificaciones de IMDb y Rotten Tomatoes (MDBList)"
+msgstr "Calificaciones de Rotten Tomatoes y Metacritic (MDBList)"
 
 #: apps/web/src
 msgid "Optional. Shows the IMDb, Rotten Tomatoes (critics and audience) and Metacritic scores on every title, next to TMDB's. Each title is looked up at most once a week. The free key allows 1,000 lookups a day."
@@ -5668,3 +5668,15 @@ msgstr "Mostrar el título y la sinopsis de este episodio"
 #: apps/web/src/components/titles/title-seasons.tsx
 msgid "Hide this episode's title and synopsis"
 msgstr "Ocultar el título y la sinopsis de este episodio"
+
+#: apps/web/src/components/titles/title-scores.tsx
+msgid "AniList: {anilist}%"
+msgstr "AniList: {anilist}%"
+
+#: apps/web/src/components/settings/mdblist-key-section.tsx
+msgid "Rotten Tomatoes and Metacritic scores (MDBList)"
+msgstr "Calificaciones de Rotten Tomatoes y Metacritic (MDBList)"
+
+#: apps/web/src/components/settings/mdblist-key-section.tsx
+msgid "Optional. IMDb and AniList scores already show without anything to set up. With a free MDBList key, every title also shows Rotten Tomatoes (critics and audience) and Metacritic. Each title is looked up at most once a week; the free key allows 1,000 lookups a day."
+msgstr "Opcional. Las calificaciones de IMDb y AniList ya se ven sin configurar nada. Con una clave gratuita de MDBList, cada título muestra además Rotten Tomatoes (críticos y público) y Metacritic. Cada título se consulta como máximo una vez por semana; la clave gratuita permite 1.000 consultas al día."

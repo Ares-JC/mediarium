@@ -5668,3 +5668,15 @@ msgstr "Show this episode's title and synopsis"
 #: apps/web/src/components/titles/title-seasons.tsx
 msgid "Hide this episode's title and synopsis"
 msgstr "Hide this episode's title and synopsis"
+
+#: apps/web/src/components/titles/title-scores.tsx
+msgid "AniList: {anilist}%"
+msgstr "AniList: {anilist}%"
+
+#: apps/web/src/components/settings/mdblist-key-section.tsx
+msgid "Rotten Tomatoes and Metacritic scores (MDBList)"
+msgstr "Rotten Tomatoes and Metacritic scores (MDBList)"
+
+#: apps/web/src/components/settings/mdblist-key-section.tsx
+msgid "Optional. IMDb and AniList scores already show without anything to set up. With a free MDBList key, every title also shows Rotten Tomatoes (critics and audience) and Metacritic. Each title is looked up at most once a week; the free key allows 1,000 lookups a day."
+msgstr "Optional. IMDb and AniList scores already show without anything to set up. With a free MDBList key, every title also shows Rotten Tomatoes (critics and audience) and Metacritic. Each title is looked up at most once a week; the free key allows 1,000 lookups a day."

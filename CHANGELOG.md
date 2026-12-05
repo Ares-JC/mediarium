@@ -2,6 +2,26 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.19 — 2026-12-05
+
+Calificaciones de IMDb y AniList automáticas para todos, en una línea limpia al estilo Plex, y la duración de las películas.
+
+### Qué cambia
+
+- **IMDb automático, sin claves ni cuentas:** IMDb publica gratis un archivo oficial con las notas de todas sus películas y series (permitido para uso personal). Mediarium lo descarga **una vez por semana** (unos 8 MB) y guarda solo los títulos con más de 1.000 votos. Así cada ficha muestra su nota de IMDb **al instante, sin hacer ninguna consulta** por título. La primera descarga se hace sola al arrancar esta versión.
+- **AniList para anime:** las fichas de anime muestran la nota de AniList (gratis, sin clave), buscada por su título original japonés y comprobando el año, para no confundirla con un remake. Se guarda una semana.
+- **Rotten Tomatoes 🍅 🍿 y Metacritic** siguen siendo un extra opcional con la clave gratuita de MDBList (Ajustes → Metadatos). El texto de esa sección ahora lo explica.
+- **Línea de calificaciones al estilo Plex:** sin burbujas, solo el logo chico y el número en negrita, uno al lado del otro: `IMDb 8.4 · 🍅 94% · 🍿 96% · AL 86% · TMDB 82%`. Al pasar el mouse por IMDb se ven sus votos, y IMDb y TMDB abren su página.
+- **Arreglado el logo de TMDB invisible:** la ficha tiene la línea de datos dos veces (una para celular, oculta en computadora) y el logo usaba un identificador repetido que apuntaba a la copia oculta. Por eso se veía solo "82%" en una burbuja vacía.
+- **Duración en las películas:** la línea de datos muestra cuánto dura, por ejemplo "3 h 1 min".
+
+### Detalles técnicos
+
+- Tabla nueva `imdbRatings` (`imdbId`, `rating`, `votes`; migración `20261205140000_imdb_ratings`). `packages/core/src/imdb-ratings.ts`: `refreshImdbRatings()` descarga `datasets.imdbws.com/title.ratings.tsv.gz` en streaming (`DecompressionStream`), filtra `MIN_VOTES = 1000` y reemplaza la tabla en una transacción; `refreshImdbRatingsIfStale()` al arrancar; también en el trabajo semanal `optimizeDb`. Marca `imdbRatingsUpdatedAt` en ajustes.
+- `ratings.ts`: `getTitleRatings` une IMDb del archivo (sin red), AniList (`graphql.anilist.co`, `pickAnilistScore` por año ±1) para anime (idioma `ja` + género 16, `titleHasGenre`) y MDBList si hay clave. `TitleRatingsOutput.anilist` nuevo.
+- Web: `title-scores.tsx` en línea sin bordes, insignia AniList; `TmdbLogo` con `useId` para el degradado; `title-hero.tsx` muestra `runtimeMinutes` en películas.
+- Pruebas: `imdb-ratings.test.ts` (`parseRatingLine`) y `pickAnilistScore`.
+
 ## 1.7.18 — 2026-12-05
 
 Episodios sin spoilers pero con el título del que te toca, un ojito por episodio, el ✓ sobre la miniatura en el celular y tarjetas del Resumen más compactas.

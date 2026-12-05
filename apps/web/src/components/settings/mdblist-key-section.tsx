@@ -70,13 +70,14 @@ export function MdblistKeySection() {
         </div>
         <div>
           <CardTitle>
-            <Trans>Scores from IMDb and Rotten Tomatoes (MDBList)</Trans>
+            <Trans>Rotten Tomatoes and Metacritic scores (MDBList)</Trans>
           </CardTitle>
           <CardDescription>
             <Trans>
-              Optional. Shows the IMDb, Rotten Tomatoes (critics and audience) and Metacritic
-              scores on every title, next to TMDB's. Each title is looked up at most once a week.
-              The free key allows 1,000 lookups a day.
+              Optional. IMDb and AniList scores already show without anything to set up. With a
+              free MDBList key, every title also shows Rotten Tomatoes (critics and audience) and
+              Metacritic. Each title is looked up at most once a week; the free key allows 1,000
+              lookups a day.
             </Trans>
           </CardDescription>
         </div>
