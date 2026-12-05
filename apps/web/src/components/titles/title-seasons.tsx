@@ -461,6 +461,8 @@ export function TitleSeasons({
           </div>
         )}
         <div className="flex shrink-0 items-center gap-2">
+          {/* The window has an eye on each episode; this one (all titles at once) stays out */}
+          {!picker && (
           <Button
             variant="outline"
             size="icon"
@@ -472,6 +474,7 @@ export function TitleSeasons({
           >
             {reveal ? <IconEyeOff aria-hidden={true} /> : <IconEye aria-hidden={true} />}
           </Button>
+          )}
           <Button
             variant="outline"
             size="icon"
