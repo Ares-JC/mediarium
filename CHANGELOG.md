@@ -2,6 +2,28 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.24 — 2026-12-05
+
+Tarjetas de póster con diseño propio y un Resumen más compacto.
+
+### Qué cambia
+
+- **Tarjetas de póster nuevas** (Descubrir, Top 10, biblioteca, recomendaciones, filmografías, perfil):
+  - **El póster es el protagonista:** sin el bloque con fondo debajo, con esquinas más redondeadas.
+  - La **nota** va en una **pastilla de vidrio** sobre la esquina inferior izquierda del póster, con una sombra suave para que siempre se lea.
+  - Tu **estado** (viendo / completado) es un **punto brillante** en la esquina inferior derecha.
+  - El **progreso de episodios** es una **línea luminosa** en el borde inferior del póster.
+  - Debajo, solo el **título** y **"2026 · Anime"** en texto fino. Se fue la píldora "PELÍCULA".
+  - Al pasar el mouse, el póster **se eleva** con un brillo del color de la página y el título se ilumina.
+- **Resumen más compacto:**
+  - Menos espacio entre la sinopsis, las tarjetas de episodios, Reparto y el resto de secciones.
+  - El botón **"Mostrar títulos"** deja de ocupar una fila sola: ahora es un **ojito** en la esquina del cuadro de progreso.
+
+### Detalles técnicos
+
+- `title-card.tsx`: `CardInner` rediseñado (póster `rounded-2xl` con `group-hover:-translate-y-1` y sombra `shadow-primary/50`, nota y punto de estado sobre el póster, `ProgressBar` con degradado y brillo, textos sin píldora de tipo). `TitleCardSkeleton` acorde.
+- `title-overview.tsx`: `space-y-8` (antes 12) y el botón de mostrar títulos dentro del cuadro de progreso.
+
 ## 1.7.23 — 2026-12-05
 
 La cabecera de la ficha, bien distribuida.

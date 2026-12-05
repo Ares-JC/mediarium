@@ -70,8 +70,9 @@ export function TitleOverview({
 }) {
   const { data: extras } = useTitleExtras(title.id);
   return (
-    <div className="space-y-12">
-      {about && <div className="max-w-4xl space-y-4">{about}</div>}
+    // Sections closer together: the page shows more without scrolling
+    <div className="space-y-8">
+      {about && <div className="max-w-4xl space-y-3">{about}</div>}
       {title.type === "tv" ? (
         <ShowSpotlight openTab={openTab} status={title.status} />
       ) : (
@@ -136,22 +137,7 @@ function ShowSpotlight({
   const percent = progress.aired > 0 ? (progress.watched / progress.aired) * 100 : 0;
 
   return (
-    <section className="space-y-3">
-      <div className="flex justify-end">
-        <button
-          type="button"
-          onClick={() => setReveal(!reveal)}
-          aria-pressed={reveal}
-          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-xs"
-        >
-          {reveal ? (
-            <IconEyeOff aria-hidden={true} className="size-4" />
-          ) : (
-            <IconEye aria-hidden={true} className="size-4" />
-          )}
-          {reveal ? t`Hide titles` : t`Reveal titles`}
-        </button>
-      </div>
+    <section>
       <div className="grid gap-3 lg:grid-cols-[1.4fr_1fr]">
         <div className="grid content-start gap-3">
         {next ? (
@@ -188,14 +174,35 @@ function ShowSpotlight({
       </div>
 
       <div className="border-border/50 bg-card/40 flex flex-col justify-center gap-2.5 rounded-xl border px-4 py-3.5">
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="flex items-center justify-between gap-3">
           <p className="font-display text-2xl tabular-nums">
             {formatNumber(progress.watched)}
             <span className="text-muted-foreground text-lg"> / {formatNumber(progress.aired)}</span>
           </p>
-          <p className="text-primary font-mono text-sm font-semibold tabular-nums">
-            {Math.round(percent)}%
-          </p>
+          <div className="flex items-center gap-2">
+            <p className="text-primary font-mono text-sm font-semibold tabular-nums">
+              {Math.round(percent)}%
+            </p>
+            {/* Show every episode's title (spoilers): a small eye, out of the way */}
+            <button
+              type="button"
+              onClick={() => setReveal(!reveal)}
+              aria-pressed={reveal}
+              aria-label={reveal ? t`Hide titles` : t`Reveal titles`}
+              title={reveal ? t`Hide titles` : t`Reveal titles`}
+              className={`-me-1.5 rounded-md p-1.5 transition-colors ${
+                reveal
+                  ? "bg-primary/15 text-primary"
+                  : "text-muted-foreground hover:bg-primary/10 hover:text-primary"
+              }`}
+            >
+              {reveal ? (
+                <IconEyeOff aria-hidden={true} className="size-4" />
+              ) : (
+                <IconEye aria-hidden={true} className="size-4" />
+              )}
+            </button>
+          </div>
         </div>
         <div className="bg-muted h-2 overflow-hidden rounded-full">
           <div

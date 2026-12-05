@@ -3,9 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import {
   IconBookmarkFilled,
   IconCircleCheckFilled,
-  IconDeviceTv,
   IconLoader,
-  IconMovie,
   IconPlayerPlayFilled,
   IconPlus,
   IconStarFilled,
@@ -26,9 +24,9 @@ import { thumbHashToUrl } from "@/lib/thumbhash";
 
 export function TitleCardSkeleton() {
   return (
-    <div className="bg-card overflow-hidden rounded-xl ring-1 ring-white/[0.06]">
-      <Skeleton className="aspect-[2/3] w-full rounded-none" />
-      <div className="px-3 pt-2.5 pb-3">
+    <div>
+      <Skeleton className="aspect-[2/3] w-full rounded-2xl" />
+      <div className="px-0.5 pt-2.5">
         <Skeleton className="h-4 w-3/4" />
         <Skeleton className="mt-1.5 h-3 w-1/2" />
       </div>
@@ -182,11 +180,11 @@ function ProgressBar({ watched, total }: { watched: number; total: number }) {
   return (
     <Tooltip>
       <TooltipTrigger
-        className="absolute right-0 bottom-0 left-0 z-10 h-1 cursor-default bg-white/10"
+        className="absolute inset-x-0 bottom-0 z-10 h-1 cursor-default bg-black/40"
         render={<div />}
       >
         <div
-          className="bg-status-watching h-full transition-[width] duration-500 ease-out"
+          className="from-primary to-highlight h-full rounded-e-full bg-gradient-to-r shadow-[0_0_8px] shadow-primary/70 transition-[width] duration-500 ease-out"
           style={{ width: `${pct}%` }}
         />
       </TooltipTrigger>
@@ -197,6 +195,11 @@ function ProgressBar({ watched, total }: { watched: number; total: number }) {
   );
 }
 
+/**
+ * A poster card, Mediarium style: the poster leads (no box under it), the score sits in a glass
+ * chip on its bottom corner, your progress is a glowing line along its bottom edge, and under it
+ * just the name and "2026 · Anime". On hover the poster lifts with a glow in the page's color.
+ */
 function CardInner({
   title,
   type,
@@ -213,17 +216,15 @@ function CardInner({
   const statusConfig = useStatusConfig();
   const typeLabel = isAnime ? t`Anime` : type === "movie" ? t`Movie` : t`Series`;
   const year = releaseDate?.slice(0, 4);
-  const TypeIcon = type === "movie" ? IconMovie : IconDeviceTv;
   const placeholderUrl = thumbHashToUrl(posterThumbHash);
-
-  const ringClass = userStatus ? "ring-primary/25 shadow-sm shadow-primary/5" : "ring-white/[0.06]";
+  const score = voteAverage != null && voteAverage > 0 ? voteAverage.toFixed(1) : null;
 
   return (
-    <div
-      className={`bg-card hover:shadow-primary/5 hover:ring-primary/25 relative overflow-hidden rounded-xl ring-1 transition-[box-shadow,ring-color] duration-200 ease-out hover:shadow-lg ${ringClass}`}
-    >
+    <div>
       <div
-        className="bg-card aspect-[2/3] overflow-hidden"
+        className={`bg-card relative aspect-[2/3] overflow-hidden rounded-2xl ring-1 transition-[transform,box-shadow,ring-color] duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_-14px] group-hover:shadow-primary/50 group-hover:ring-primary/40 ${
+          userStatus ? "ring-primary/25" : "ring-white/[0.07]"
+        }`}
         style={
           placeholderUrl
             ? {
@@ -234,7 +235,7 @@ function CardInner({
         }
       >
         {posterPath ? (
-          <motion.div style={tiltStyles?.imageStyle}>
+          <motion.div style={tiltStyles?.imageStyle} className="h-full">
             <img
               src={posterPath}
               alt={title}
@@ -242,77 +243,64 @@ function CardInner({
               height={450}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           </motion.div>
         ) : (
           <div className="from-card via-secondary to-muted relative flex h-full items-center justify-center overflow-hidden bg-gradient-to-br">
-            <div
-              className="pointer-events-none absolute inset-0 opacity-[0.06]"
-              style={{
-                backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-              }}
-            />
-            <div className="from-primary/10 absolute inset-0 bg-gradient-to-t via-transparent to-transparent" />
-            <div className="relative px-3 text-center">
-              <p className="font-display text-foreground/70 text-sm leading-snug tracking-tight">
-                {title}
-              </p>
-            </div>
+            <div className="from-primary/15 absolute inset-0 bg-gradient-to-t via-transparent to-transparent" />
+            <p className="font-display text-foreground/70 relative px-3 text-center text-sm leading-snug tracking-tight">
+              {title}
+            </p>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+        {/* A soft shade at the bottom so the score always reads */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+        {score && (
+          <span className="absolute start-2 bottom-2.5 z-10 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-xs font-semibold text-white tabular-nums ring-1 ring-white/10 backdrop-blur-md">
+            <IconStarFilled aria-hidden={true} className="text-primary size-3" />
+            {score}
+          </span>
+        )}
+        {userStatus && (
+          <Tooltip>
+            <TooltipTrigger
+              className="absolute end-2.5 bottom-3 z-10 flex cursor-default items-center"
+              render={<div />}
+            >
+              <span
+                className={`block size-2.5 rounded-full ring-2 ring-black/40 ${
+                  userStatus === "completed"
+                    ? "bg-status-completed shadow-[0_0_8px] shadow-status-completed/80"
+                    : "bg-status-watching shadow-[0_0_8px] shadow-status-watching/80"
+                }`}
+              />
+            </TooltipTrigger>
+            <TooltipContent>{statusConfig[userStatus].label}</TooltipContent>
+          </Tooltip>
+        )}
         {tiltStyles && (
           <motion.div
-            className="pointer-events-none absolute inset-0 z-[5] rounded-xl"
+            className="pointer-events-none absolute inset-0 z-[5] rounded-2xl"
             style={{
               background: tiltStyles.glareBackground,
               opacity: tiltStyles.glareOpacity,
             }}
           />
         )}
+        {episodeProgress && episodeProgress.watched > 0 && (
+          <ProgressBar watched={episodeProgress.watched} total={episodeProgress.total} />
+        )}
       </div>
 
-      <div className="px-3.5 pt-3 pb-3.5">
-        <div className="flex items-center gap-2">
-          {userStatus && (
-            <Tooltip>
-              <TooltipTrigger
-                className="shrink-0 cursor-default"
-                render={<div className="flex items-center" />}
-              >
-                <span className="relative flex size-2">
-                  <span
-                    className={`absolute inline-flex h-full w-full rounded-full opacity-40 ${userStatus === "completed" ? "bg-status-completed" : "bg-status-watching"}`}
-                  />
-                  <span
-                    className={`relative inline-flex size-2 rounded-full ${userStatus === "completed" ? "bg-status-completed" : "bg-status-watching"}`}
-                  />
-                </span>
-              </TooltipTrigger>
-              <TooltipContent>{statusConfig[userStatus].label}</TooltipContent>
-            </Tooltip>
-          )}
-          <p className="line-clamp-1 text-[0.9375rem] leading-snug font-medium">{title}</p>
-        </div>
-        <div className="text-muted-foreground mt-2 flex items-center gap-2 text-[0.8125rem]">
-          <span className="border-primary/25 bg-primary/10 text-primary inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-px text-[0.6875rem] font-medium tracking-wide uppercase">
-            <TypeIcon aria-hidden={true} className="size-3" />
-            {typeLabel}
-          </span>
-          {year && <span>{year}</span>}
-          {voteAverage != null && voteAverage > 0 && (
-            <span className="text-primary/80 ml-auto flex items-center gap-0.5">
-              <IconStarFilled aria-hidden={true} className="size-3" />
-              {voteAverage.toFixed(1)}
-            </span>
-          )}
-        </div>
+      <div className="px-0.5 pt-2.5">
+        <p className="group-hover:text-primary line-clamp-1 text-[0.9375rem] leading-snug font-medium transition-colors">
+          {title}
+        </p>
+        <p className="text-muted-foreground mt-0.5 text-[0.8125rem]">
+          {year ? `${year} · ${typeLabel}` : typeLabel}
+        </p>
       </div>
-
-      {episodeProgress && episodeProgress.watched > 0 && (
-        <ProgressBar watched={episodeProgress.watched} total={episodeProgress.total} />
-      )}
     </div>
   );
 }
