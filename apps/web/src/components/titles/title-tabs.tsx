@@ -16,6 +16,9 @@ export function parseTitleTab(value: unknown): TitleTab | undefined {
   return value === "overview" || value === "episodes" || value === "saga" ? value : undefined;
 }
 
+/** Height of the top bar (px): once the header's marker passes it, the tabs show up there. */
+const NAV_TABS_OFFSET = 68;
+
 /** Extra season holding episodes an alternative ordering skipped (named by the server). */
 const OTHER_EPISODES = "Other episodes";
 
@@ -70,7 +73,8 @@ export function useTitleTabs({
     // Only when the buttons in the header are scrolled away (they're up in the top bar):
     // Overview goes back to the top of the page; Episodes starts right under the top bar.
     // Pressing the tab that's already open does the same, so it always brings you back up.
-    if (!bar || bar.getBoundingClientRect().bottom > 0) return;
+    // (the same point where the tabs appear up in the top bar)
+    if (!bar || bar.getBoundingClientRect().bottom > NAV_TABS_OFFSET) return;
     if (next === "overview") window.scrollTo({ top: 0, behavior: "smooth" });
     else {
       panelRef.current?.scrollIntoView({
@@ -110,7 +114,7 @@ export function TitleTabBar({ state }: { state: TitleTabsState }) {
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => setInNav(!entry.isIntersecting && entry.boundingClientRect.top < 80),
-      { rootMargin: "-68px 0px 0px 0px" },
+      { rootMargin: `-${NAV_TABS_OFFSET}px 0px 0px 0px` },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -133,12 +137,12 @@ export function TitleTabBar({ state }: { state: TitleTabsState }) {
 }
 
 /**
- * The Episodes button in a show's actions row: seasons and episodes at a glance. It opens the
- * episode list (lit while open); pressed again it goes back to the overview.
+ * The Episodes button in a show's actions row. It opens the episode list; while the list is
+ * open it reads "Overview" and takes you back.
  */
 export function EpisodesActionButton({ state }: { state: TitleTabsState }) {
   const { t } = useLingui();
-  const { active, select, seasonCount, episodeCount } = state;
+  const { active, select } = state;
   const open = active === "episodes";
   return (
     <button
@@ -151,11 +155,17 @@ export function EpisodesActionButton({ state }: { state: TitleTabsState }) {
           : "border-border/60 hover:border-primary/50 hover:bg-accent/60"
       }`}
     >
-      <IconListDetails aria-hidden={true} className="size-4" />
-      {t`Episodes`}
-      <span className="font-mono text-xs font-medium tabular-nums opacity-75">
-        {t`${seasonCount} S · ${episodeCount} EP`}
-      </span>
+      {open ? (
+        <>
+          <IconInfoCircle aria-hidden={true} className="size-4" />
+          {t`Overview`}
+        </>
+      ) : (
+        <>
+          <IconListDetails aria-hidden={true} className="size-4" />
+          {t`Episodes`}
+        </>
+      )}
     </button>
   );
 }
@@ -208,7 +218,7 @@ function TabButtons({
   size?: "header" | "nav";
 }) {
   const { t } = useLingui();
-  const { active, second, saga, select, seasonCount, episodeCount } = state;
+  const { active, second, saga, select } = state;
   if (!second) return null;
   const buttonClass = (isActive: boolean) =>
     `flex ${size === "nav" ? "h-8 px-2 text-xs sm:px-2.5 sm:text-[0.8125rem]" : "h-[30px] px-3 text-sm"} flex-1 items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap transition-colors focus-visible:ring-primary/50 focus-visible:ring-2 focus-visible:outline-none ${
@@ -253,13 +263,6 @@ function TabButtons({
               className={size === "nav" ? "hidden size-4 sm:block" : "size-4"}
             />
             {t`Episodes`}
-            <span
-              className={`hidden font-mono text-xs font-medium tabular-nums opacity-75 ${
-                size === "nav" ? "lg:inline" : "min-[400px]:inline"
-              }`}
-            >
-              {t`${seasonCount} S · ${episodeCount} EP`}
-            </span>
           </>
         ) : (
           saga && <CollectionTabLabel state={saga} />

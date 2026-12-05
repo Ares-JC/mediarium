@@ -36,7 +36,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { commandPaletteOpenAtom, commandPaletteQueryAtom } from "@/lib/atoms/command-palette";
 import { revealEpisodeTitlesAtom } from "@/lib/atoms/spoilers";
-import { findNextEpisode } from "@/lib/next-episode";
+import { findAiringEpisodes, findNextEpisode } from "@/lib/next-episode";
 import type { Season } from "@mediarium/api/schemas";
 import { formatShortDate } from "@mediarium/i18n/format";
 
@@ -164,23 +164,33 @@ export function TitleSeasons({
     const next = findNextEpisode(seasons, watchedSet);
     return next ? { seasonId: next.season.id, episodeId: next.episode.id } : null;
   }, [seasons, watchedSet]);
+  /**
+   * Where the list opens: the episode you're up to; caught up, the next one to air (or the latest
+   * that aired), so the season you're following is always open.
+   */
+  const focusTarget = useMemo(() => {
+    if (nextEpisode) return nextEpisode;
+    const { latest, upcoming } = findAiringEpisodes(seasons);
+    const ref = upcoming ?? latest;
+    return ref ? { seasonId: ref.season.id, episodeId: ref.episode.id } : null;
+  }, [nextEpisode, seasons]);
   const [highlightId, setHighlightId] = useState<string | null>(null);
   const autoOpened = useRef(false);
   useEffect(() => {
-    if (autoOpened.current || !nextEpisode) return;
+    if (autoOpened.current || !focusTarget) return;
     autoOpened.current = true;
-    setOpenSeason(nextEpisode.seasonId);
+    setOpenSeason(focusTarget.seasonId);
     if (!focusNext) return;
-    setHighlightId(nextEpisode.episodeId);
+    setHighlightId(focusTarget.episodeId);
     // Wait for the season to unfold, then bring the episode to the middle of the screen
     // (no cleanup: these run once, and must survive the list re-rendering meanwhile)
     window.setTimeout(() => {
       document
-        .getElementById(`episode-${nextEpisode.episodeId}`)
+        .getElementById(`episode-${focusTarget.episodeId}`)
         ?.scrollIntoView({ block: "center", behavior: "smooth" });
     }, 350);
     window.setTimeout(() => setHighlightId(null), 4000);
-  }, [nextEpisode, focusNext]);
+  }, [focusTarget, focusNext]);
 
   // Display order (per browser): first season at the top (specials and extras before season 1),
   // or the newest season at the top. Episodes follow the same direction.

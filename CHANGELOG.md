@@ -2,6 +2,21 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.28 — 2026-12-05
+
+Arreglos en Resumen | Episodios de las series.
+
+### Qué cambia
+
+- **Resumen siempre te sube al póster:** las pestañas aparecen en la barra de arriba un poco antes de lo que el código consideraba "ya bajaste"; en esa franja, pulsar Resumen no hacía nada. Ahora ambos usan el mismo punto, en todas las series y películas.
+- **Episodios se abre donde estás aunque estés al día:** si ya viste todo lo emitido (por ejemplo Ranma ½ esperando el próximo episodio), antes no se desplegaba ninguna temporada. Ahora se abre la temporada del **próximo estreno** (o la del último episodio emitido) y te lleva a ese episodio.
+- **Botón Episodios más simple:** dice solo **"Episodios"** (sin "3 T · 36 EP"), y mientras ves los episodios cambia a **"Resumen"** para volver. En la barra de arriba, la pestaña también dice solo "Episodios".
+
+### Detalles técnicos
+
+- `title-tabs.tsx`: `NAV_TABS_OFFSET = 68` compartido por el `IntersectionObserver` y `select()`; `EpisodesActionButton` alterna entre "Episodios" y "Resumen"; sin contadores en las pestañas.
+- `title-seasons.tsx`: `focusTarget` usa el próximo episodio o, al día, `findAiringEpisodes` (próximo estreno o último emitido).
+
 ## 1.7.27 — 2026-12-05
 
 La barra de arriba de vidrio, más ancha y asentada.
