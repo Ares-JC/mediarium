@@ -55,6 +55,9 @@ describe("mapTitleExtras", () => {
         seasons: null,
         episodes: null,
         lastAirDate: null,
+        certifications: [],
+        homepage: null,
+        showType: null,
       },
     });
   });
@@ -74,6 +77,31 @@ describe("mapTitleExtras", () => {
     expect(facts.revenue).toBeNull();
     expect(facts.seasons).toBe(2);
   });
+
+  test("facts: age ratings per country, official site and kind of show", () => {
+    const { facts } = mapTitleExtras({
+      homepage: "https://example.com",
+      type: "Scripted",
+      content_ratings: { results: [{ iso_3166_1: "US", rating: "TV-14" }] },
+      release_dates: {
+        results: [
+          {
+            iso_3166_1: "MX",
+            release_dates: [
+              { certification: "", type: 4 },
+              { certification: "B", type: 3 },
+            ],
+          },
+        ],
+      },
+    });
+    expect(facts.certifications).toEqual([
+      { region: "US", rating: "TV-14" },
+      { region: "MX", rating: "B" },
+    ]);
+    expect(facts.homepage).toBe("https://example.com");
+    expect(facts.showType).toBe("Scripted");
+  });
 });
 
 describe("getTitleExtras", () => {
@@ -92,7 +120,7 @@ describe("getTitleExtras", () => {
         keywords: JSON.stringify([{ id: 1, name: "space" }]),
         images: "not json",
         videos: null,
-        facts: JSON.stringify({ countries: ["US"] }),
+        facts: JSON.stringify({ countries: ["US"], certifications: [] }),
         fetchedAt: new Date(),
       })
       .run();

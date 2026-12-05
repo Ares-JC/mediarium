@@ -2,6 +2,7 @@ import { ExpandableText } from "@/components/expandable-text";
 import { getThemeCssProperties } from "@/lib/theme";
 import type { AvailabilityOffer, CastMember, ResolvedTitle, Season } from "@mediarium/api/schemas";
 
+import { NextEpisodeAction } from "./next-episode-action";
 import { TitleActions } from "./title-actions";
 import { TitleAvailability } from "./title-availability";
 import { TitleHero } from "./title-hero";
@@ -22,6 +23,7 @@ export interface TitleDetailData {
   title: ResolvedTitle;
   seasons: Season[];
   availability: AvailabilityOffer[];
+  availabilityRegion?: string;
   cast: CastMember[];
 }
 
@@ -66,7 +68,7 @@ export function TitleDetailContent({
  * like a summary.
  */
 function TitleBody({
-  data: { title, availability, cast },
+  data: { title, availability, availabilityRegion, cast },
   tab,
   onTabChange,
 }: {
@@ -83,6 +85,7 @@ function TitleBody({
         actions={
           <TitleActions
             title={title}
+            next={tabs.second === "episodes" ? <NextEpisodeAction /> : undefined}
             saga={
               tabs.second === "saga" ? (
                 <SagaActionButton state={tabs} />
@@ -96,7 +99,11 @@ function TitleBody({
         tabs={<TitleTabBar state={tabs} anime={isAnimeTitle(title)} />}
 
       >
-        <TitleAvailability availability={availability} />
+        <TitleAvailability
+          availability={availability}
+          region={availabilityRegion}
+          titleId={title.id}
+        />
       </TitleHero>
 
       <TitleTabPanels

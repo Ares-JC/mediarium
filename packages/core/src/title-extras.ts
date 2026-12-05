@@ -36,6 +36,12 @@ export interface TitleFacts {
   seasons: number | null;
   episodes: number | null;
   lastAirDate: string | null;
+  /** Age ratings by country (TV-14 in the US, 12 in Germany…). */
+  certifications: { region: string; rating: string }[];
+  /** The official site. */
+  homepage: string | null;
+  /** Kind of show: Scripted, Reality, Documentary, Miniseries… */
+  showType: string | null;
 }
 
 export const EMPTY_FACTS: TitleFacts = {
@@ -46,6 +52,9 @@ export const EMPTY_FACTS: TitleFacts = {
   seasons: null,
   episodes: null,
   lastAirDate: null,
+  certifications: [],
+  homepage: null,
+  showType: null,
 };
 
 export const EMPTY_TITLE_EXTRAS: TitleExtras = {
@@ -122,6 +131,9 @@ export function mapTitleExtras(raw: TmdbTitleExtras): TitleExtras {
       seasons: raw.number_of_seasons ?? null,
       episodes: raw.number_of_episodes ?? null,
       lastAirDate: raw.last_air_date ?? null,
+      certifications: mapCertifications(raw),
+      homepage: raw.homepage?.startsWith("http") ? raw.homepage : null,
+      showType: raw.type ?? null,
     },
   };
 }
@@ -149,6 +161,23 @@ function fromRow(row: NonNullable<ReturnType<typeof getTitleExtrasRow>>): TitleE
   };
 }
 
+/** Age ratings by country, one per country (the theatrical one for movies when there are several). */
+function mapCertifications(raw: TmdbTitleExtras): TitleFacts["certifications"] {
+  const out: TitleFacts["certifications"] = [];
+  for (const r of raw.content_ratings?.results ?? []) {
+    if (r.iso_3166_1 && r.rating?.trim()) out.push({ region: r.iso_3166_1, rating: r.rating.trim() });
+  }
+  for (const r of raw.release_dates?.results ?? []) {
+    const dates = (r.release_dates ?? []).filter((d) => d.certification?.trim());
+    // 3 = theatrical, then any other with a rating
+    const pick = dates.find((d) => d.type === 3) ?? dates[0];
+    if (r.iso_3166_1 && pick?.certification) {
+      out.push({ region: r.iso_3166_1, rating: pick.certification.trim() });
+    }
+  }
+  return out.slice(0, 40);
+}
+
 function parseFacts(text: string | null): TitleFacts {
   if (!text) return EMPTY_FACTS;
   try {
@@ -165,7 +194,13 @@ function parseFacts(text: string | null): TitleFacts {
 export async function getTitleExtras(titleId: string, now = Date.now()): Promise<TitleExtras> {
   const row = getTitleExtrasRow(titleId);
   // Copies saved before the facts existed are fetched again once
-  if (row && row.facts != null && now - row.fetchedAt.getTime() < TITLE_EXTRAS_MAX_AGE_MS) {
+  // Copies saved before the newer facts (age ratings, official site) are fetched again once
+  if (
+    row &&
+    row.facts != null &&
+    row.facts.includes('"certifications"') &&
+    now - row.fetchedAt.getTime() < TITLE_EXTRAS_MAX_AGE_MS
+  ) {
     return fromRow(row);
   }
 

@@ -9,6 +9,7 @@ import {
   listEpisodeGroups,
   setEpisodeGroup,
 } from "@mediarium/core/metadata";
+import { getAvailabilityCountries } from "@mediarium/core/availability";
 import { getTitleRatings } from "@mediarium/core/ratings";
 import { getTitleExtras } from "@mediarium/core/title-extras";
 import { getDisplayStatusesByTitleIds } from "@mediarium/core/tracking";
@@ -73,3 +74,7 @@ export const setEpisodeOrder = os.titles.setEpisodeOrder
 export const ratings = os.titles.ratings
   .use(authed)
   .handler(({ input }) => getTitleRatings(input.id));
+
+export const availabilityCountries = os.titles.availabilityCountries
+  .use(authed)
+  .handler(({ input }) => getAvailabilityCountries(input.id));

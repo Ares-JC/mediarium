@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import {
   IconArrowsSort,
@@ -306,6 +307,14 @@ export function TitleSeasons({
     : "";
   const confirmCount = confirm?.season.episodes.length ?? 0;
 
+  /** Aired episodes of a season not watched yet. */
+  function airedLeft(season: Season) {
+    const today = new Date().toISOString().slice(0, 10);
+    return season.episodes.filter(
+      (ep) => !watchedSet.has(ep.id) && ep.airDate != null && ep.airDate <= today,
+    ).length;
+  }
+
   /** An episode and its season, by ID (for the sheets). */
   function findEpisode(episodeId: string) {
     for (const season of seasons) {
@@ -420,7 +429,9 @@ export function TitleSeasons({
             {pickerSeasons.map((season) => {
               const selected = season.id === pickedSeasonId;
               const total = season.episodes.length;
-              const done = total > 0 && (seasonProgress.get(season.id) ?? 0) === total;
+              const seen = seasonProgress.get(season.id) ?? 0;
+              const done = total > 0 && seen === total;
+              const pct = total > 0 ? Math.round((seen / total) * 100) : 0;
               const label = seasonNumbers.get(season.id) ?? "";
               const seasonNo = Number(label);
               return (
@@ -444,7 +455,12 @@ export function TitleSeasons({
                   }`}
                 >
                   {/^\d+$/.test(label) ? t`S${seasonNo}` : label}
-                  {done && !selected && <IconCheck aria-hidden={true} className="size-3.5" />}
+                  {done ? (
+                    !selected && <IconCheck aria-hidden={true} className="size-3.5" />
+                  ) : pct > 0 ? (
+                    // How far into this season you are
+                    <span className="text-[0.6875rem] font-medium opacity-75">{pct}%</span>
+                  ) : null}
                 </button>
               );
             })}
@@ -656,6 +672,23 @@ export function TitleSeasons({
                   </Button>
                 )}
               </div>
+
+              {/* The window: a clear button to mark every aired episode of this season */}
+              {picker && !complete && airedLeft(season) > 0 && (
+                <div className="border-border/50 border-t px-3 py-2.5 sm:px-4">
+                  <button
+                    type="button"
+                    onClick={() => setConfirm({ season, action: "watch" })}
+                    className="border-primary/30 bg-primary/[0.07] text-primary hover:bg-primary/15 flex h-10 w-full items-center justify-center gap-2 rounded-xl border text-sm font-semibold transition-colors"
+                  >
+                    <IconChecks aria-hidden={true} className="size-4.5" />
+                    {plural(airedLeft(season), {
+                      one: "Mark the # aired episode as watched",
+                      other: "Mark the # aired episodes as watched",
+                    })}
+                  </button>
+                </div>
+              )}
 
               <AnimatePresence>
                 {isOpen && (

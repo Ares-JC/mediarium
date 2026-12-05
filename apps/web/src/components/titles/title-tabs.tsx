@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { navTitleTabsAtom } from "@/lib/atoms/title-tabs";
 
 import { CollectionPanel, useCollection } from "./title-collection";
-import { useTitleContext } from "./title-context";
+import { useTitleContext, useTitleUserInfo } from "./title-context";
 import { TitleSeasons } from "./title-seasons";
 
 export type TitleTab = "overview" | "episodes" | "saga";
@@ -165,8 +165,23 @@ export function EpisodesActionButton({ state }: { state: TitleTabsState }) {
  */
 function EpisodesDialog({ state, anime }: { state: TitleTabsState; anime: boolean }) {
   const { t } = useLingui();
-  const { titleName } = useTitleContext();
+  const { titleName, seasons } = useTitleContext();
+  const { episodeWatches } = useTitleUserInfo();
   const { episodesOpen, setEpisodesOpen } = state;
+  // Your progress through the whole show, one bar segment per season
+  const watched = new Set(episodeWatches);
+  const segments = seasons
+    .filter((season) => season.seasonNumber !== 0 && season.name !== OTHER_EPISODES)
+    .map((season) => ({
+      id: season.id,
+      name: season.name,
+      total: season.episodes.length,
+      seen: season.episodes.filter((ep) => watched.has(ep.id)).length,
+    }))
+    .filter((segment) => segment.total > 0);
+  const totalEpisodes = segments.reduce((sum, s) => sum + s.total, 0);
+  const seenEpisodes = segments.reduce((sum, s) => sum + s.seen, 0);
+  const percent = totalEpisodes > 0 ? Math.round((seenEpisodes / totalEpisodes) * 100) : 0;
   return (
     <Dialog open={episodesOpen} onOpenChange={setEpisodesOpen}>
       <DialogContent className="sheet-mobile flex h-[calc(100dvh-2.5rem)] flex-col gap-0 overflow-hidden p-0 max-sm:top-auto max-sm:bottom-0 max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-b-none sm:h-[calc(100dvh-3rem)] sm:max-w-[min(calc(100%-3rem),70rem)]">
@@ -175,6 +190,29 @@ function EpisodesDialog({ state, anime }: { state: TitleTabsState; anime: boolea
             {t`Episodes`}
           </p>
           <DialogTitle className="mt-0.5 truncate text-xl">{titleName}</DialogTitle>
+          {totalEpisodes > 0 && (
+            <div className="mt-3 space-y-1.5">
+              <div className="flex gap-[3px]" aria-hidden={true}>
+                {segments.map((s) => (
+                  <div
+                    key={s.id}
+                    title={`${s.name} · ${s.seen}/${s.total}`}
+                    className="bg-muted h-1.5 min-w-[3px] flex-1 overflow-hidden rounded-full"
+                  >
+                    <div
+                      className={`h-full rounded-full ${s.seen === s.total ? "bg-primary" : "bg-primary/70"}`}
+                      style={{ width: `${(s.seen / s.total) * 100}%` }}
+                    />
+                  </div>
+                ))}
+              </div>
+              <p className="text-muted-foreground text-xs">
+                <span className="text-foreground font-semibold tabular-nums">{seenEpisodes}</span>
+                <span className="tabular-nums"> / {totalEpisodes}</span>
+                <span className="text-primary ms-2 font-mono font-semibold">{percent}%</span>
+              </p>
+            </div>
+          )}
         </div>
         <div
           data-episodes-scroll=""

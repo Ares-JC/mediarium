@@ -5841,3 +5841,79 @@ msgstr "Ver de nuevo"
 #: apps/web/src/components/titles
 msgid "Remove this watch"
 msgstr "Eliminar esta visualización"
+
+#: apps/web/src/components/titles
+msgid "{count, plural, one {Available in # country} other {Available in # countries}}"
+msgstr "{count, plural, one {Disponible en # país} other {Disponible en # países}}"
+
+#: apps/web/src/components/titles
+msgid "Change the country"
+msgstr "Cambiar el país"
+
+#: apps/web/src/components/titles
+msgid "Data from JustWatch"
+msgstr "Datos de JustWatch"
+
+#: apps/web/src/components/titles
+msgid "Free with ads"
+msgstr "Gratis con anuncios"
+
+#: apps/web/src/components/titles
+msgid "Not available here yet."
+msgstr "Aún no está disponible aquí."
+
+#: apps/web/src/components/titles
+msgid "Other countries"
+msgstr "Otros países"
+
+#: apps/web/src/components/titles
+msgid "Where to watch in other countries"
+msgstr "Dónde ver en otros países"
+
+#: apps/web/src/components/titles
+msgid "Subscription"
+msgstr "Suscripción"
+
+#: apps/web/src/components/titles
+msgid "Mark {label} watched"
+msgstr "Marcar {label} como visto"
+
+#: apps/web/src/components/titles
+msgid "S{s} E{e}"
+msgstr "T{s} E{e}"
+
+#: apps/web/src/components/titles
+msgid "{0, plural, one {Mark the # aired episode as watched} other {Mark the # aired episodes as watched}}"
+msgstr "{0, plural, one {Marcar el episodio emitido como visto} other {Marcar los # episodios emitidos como vistos}}"
+
+#: apps/web/src/components/titles
+msgid "Documentary"
+msgstr "Documental"
+
+#: apps/web/src/components/titles
+msgid "Miniseries"
+msgstr "Miniserie"
+
+#: apps/web/src/components/titles
+msgid "Official site"
+msgstr "Sitio oficial"
+
+#: apps/web/src/components/titles
+msgid "Ratings by country"
+msgstr "Clasificación por país"
+
+#: apps/web/src/components/titles
+msgid "Scripted"
+msgstr "Ficción"
+
+#: apps/web/src/components/titles
+msgid "Talk show"
+msgstr "Programa de entrevistas"
+
+#: apps/web/src/components/titles
+msgid "Total time"
+msgstr "Tiempo total"
+
+#: apps/web/src/components/titles
+msgid "{totalHours} h"
+msgstr "{totalHours} h"

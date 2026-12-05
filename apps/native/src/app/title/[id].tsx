@@ -494,7 +494,9 @@ export default function TitleDetailScreen() {
               />
             </View>
             {(() => {
-              const stream = availability.filter((o) => o.offerType === "stream");
+              const stream = availability.filter(
+                (o) => o.offerType === "stream" || o.offerType === "free",
+              );
               const purchase = availability.filter((o) => o.offerType === "purchase");
               return (
                 <View className="gap-3">

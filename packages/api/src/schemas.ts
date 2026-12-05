@@ -512,7 +512,7 @@ export const AvailabilityOfferSchema = z
     platformId: z.string().describe("Platform ID"),
     providerName: z.string().describe("Display name (e.g. Netflix, Hulu)"),
     logoPath: z.string().nullable().describe("Provider logo image path"),
-    offerType: z.string().describe("Offer category: stream or purchase"),
+    offerType: z.string().describe("Offer category: stream (subscription), free (free or with ads) or purchase"),
     watchUrl: z.string().nullable().describe("Direct link to watch on this provider"),
     isUserSubscribed: z.boolean().describe("Whether the user subscribes to this platform"),
   })
@@ -705,6 +705,9 @@ export const TitleDetailOutput = z
     title: ResolvedTitleSchema,
     seasons: z.array(SeasonSchema).describe("TV seasons (empty for movies)"),
     availability: z.array(AvailabilityOfferSchema).describe("Streaming availability offers"),
+    availabilityRegion: z
+      .string()
+      .describe("Country the availability is for (ISO 3166-1, e.g. PE)"),
     cast: z.array(CastMemberSchema).describe("Cast and crew credits"),
     episodeOrder: z
       .object({ id: z.string(), name: z.string() })
@@ -896,6 +899,25 @@ export const ProfileOverviewOutput = z
   })
   .meta({ description: "The user's all-time watching summary for the profile page" });
 
+export const AvailabilityCountriesOutput = z
+  .object({
+    regions: z
+      .array(
+        z.object({
+          region: z.string().describe("Country (ISO 3166-1)"),
+          providers: z.array(
+            z.object({
+              name: z.string(),
+              logoPath: z.string().nullable(),
+              type: z.enum(["stream", "free", "purchase"]),
+            }),
+          ),
+        }),
+      )
+      .describe("Every country where the title can be watched, with its services"),
+  })
+  .meta({ description: "Where a title can be watched in every country (from JustWatch via TMDB)" });
+
 export const TitleRatingsOutput = z
   .object({
     imdb: z.number().nullable().describe("IMDb score, 0–10"),
@@ -946,6 +968,11 @@ export const TitleExtrasOutput = z
         seasons: z.number().nullable().describe("Number of seasons (shows)"),
         episodes: z.number().nullable().describe("Number of episodes (shows)"),
         lastAirDate: z.string().nullable().describe("Last aired date (shows)"),
+        certifications: z
+          .array(z.object({ region: z.string(), rating: z.string() }))
+          .describe("Age ratings by country"),
+        homepage: z.string().nullable().describe("Official site"),
+        showType: z.string().nullable().describe("Kind of show (Scripted, Reality…)"),
       })
       .describe("Technical facts for the info window"),
   })

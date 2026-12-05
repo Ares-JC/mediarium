@@ -1058,7 +1058,9 @@ async function ensureEnriched(
   return false;
 }
 
-const STREAM_TYPES = new Set(["flatrate", "free", "ads"]);
+// Subscriptions are "stream"; free services (with or without ads) are their own group
+const STREAM_TYPES = new Set(["flatrate"]);
+const FREE_TYPES = new Set(["free", "ads"]);
 const STREAM_PRIORITY: Record<string, number> = { flatrate: 0, free: 1, ads: 2 };
 const PURCHASE_PRIORITY: Record<string, number> = { rent: 0, buy: 1 };
 
@@ -1084,7 +1086,12 @@ function readAvailability(
 
   for (const [platformId, offers] of byPlatform) {
     const streamOffers = offers.filter((o) => STREAM_TYPES.has(o.offerType));
-    const purchaseOffers = offers.filter((o) => !STREAM_TYPES.has(o.offerType));
+    // A free option only shows when the service isn't already listed as a subscription
+    const freeOffers =
+      streamOffers.length > 0 ? [] : offers.filter((o) => FREE_TYPES.has(o.offerType));
+    const purchaseOffers = offers.filter(
+      (o) => !STREAM_TYPES.has(o.offerType) && !FREE_TYPES.has(o.offerType),
+    );
 
     // Emit one "stream" entry per platform (best offer type wins)
     if (streamOffers.length > 0) {
@@ -1096,6 +1103,21 @@ function readAvailability(
         providerName: best.providerName,
         logoPath: tmdbImageUrl(best.logoPath, "logos"),
         offerType: "stream",
+        watchUrl: best.watchUrl ?? generateProviderUrl(best.urlTemplate, titleName),
+        isUserSubscribed: userPlatformIds ? userPlatformIds.has(platformId) : false,
+      });
+    }
+
+    // One "free" entry per platform (free first, then with ads)
+    if (freeOffers.length > 0) {
+      const best = freeOffers.sort(
+        (a, b) => (STREAM_PRIORITY[a.offerType] ?? 99) - (STREAM_PRIORITY[b.offerType] ?? 99),
+      )[0];
+      result.push({
+        platformId,
+        providerName: best.providerName,
+        logoPath: tmdbImageUrl(best.logoPath, "logos"),
+        offerType: "free",
         watchUrl: best.watchUrl ?? generateProviderUrl(best.urlTemplate, titleName),
         isUserSubscribed: userPlatformIds ? userPlatformIds.has(platformId) : false,
       });
@@ -1310,6 +1332,7 @@ export async function getOrFetchTitle(
       ? { id: title.episodeGroup.id, name: title.episodeGroup.name }
       : null,
     availability,
+    availabilityRegion: getWatchRegion(),
     cast,
   };
 }

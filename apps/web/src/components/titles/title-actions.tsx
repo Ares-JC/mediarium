@@ -22,8 +22,11 @@ import { useTitleActions } from "./use-title-actions";
 export function TitleActions({
   title,
   saga,
+  next,
 }: {
   title: ResolvedTitle;
+  /** Shows: the button that marks the episode you're up to. */
+  next?: ReactNode;
   /** The Saga button (movies in a saga) or the Episodes button (shows). */
   saga?: ReactNode;
 }) {
@@ -56,6 +59,7 @@ export function TitleActions({
           )}
         </Button>
       )}
+      {next}
       {saga}
       {titleType === "movie" && <LogWatchDialog kind="movie" id={titleId} />}
       {/* Favorite: shows up on the profile */}

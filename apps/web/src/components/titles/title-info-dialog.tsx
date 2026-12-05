@@ -11,6 +11,8 @@ import type { ResolvedTitle } from "@mediarium/api/schemas";
 import { i18n } from "@mediarium/i18n";
 import { formatDate, formatNumber } from "@mediarium/i18n/format";
 
+import { useTitleContext } from "./title-context";
+
 /** 🇺🇸 from "US". */
 function flag(code: string) {
   return String.fromCodePoint(...[...code.toUpperCase()].map((c) => 127397 + c.charCodeAt(0)));
@@ -69,8 +71,37 @@ function TitleInfoSheet({ title }: { title: ResolvedTitle }) {
   const { t } = useLingui();
   const [showAllBrands, setShowAllBrands] = useState(false);
   const { data: extras } = useQuery(orpc.titles.extras.queryOptions({ input: { id: title.id } }));
+  const { seasons: showSeasons } = useTitleContext();
   const facts = extras?.facts;
   const isMovie = title.type === "movie";
+  // Shows: how long the whole thing takes to watch (regular episodes)
+  const totalMinutes = isMovie
+    ? 0
+    : showSeasons
+        .filter((s) => s.seasonNumber !== 0)
+        .reduce(
+          (sum, s) => sum + s.episodes.reduce((n, ep) => n + (ep.runtimeMinutes ?? 0), 0),
+          0,
+        );
+  const totalHours = Math.round(totalMinutes / 60);
+  const showTypes: Record<string, string> = {
+    Scripted: t`Scripted`,
+    Reality: t`Reality`,
+    Documentary: t`Documentary`,
+    Miniseries: t`Miniseries`,
+    News: t`News`,
+    "Talk Show": t`Talk show`,
+    Video: t`Video`,
+  };
+  // Age ratings: this country first, then the US, Mexico and Spain, then the rest
+  const preferred = ["US", "MX", "ES", "AR", "CO", "CL", "PE", "BR", "GB", "DE", "FR", "JP"];
+  const certifications = [...(facts?.certifications ?? [])]
+    .sort((a, b) => {
+      const ia = preferred.indexOf(a.region);
+      const ib = preferred.indexOf(b.region);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    })
+    .slice(0, 6);
 
   const statusNames: Record<string, string> = {
     Released: t`Released`,
@@ -143,6 +174,16 @@ function TitleInfoSheet({ title }: { title: ResolvedTitle }) {
       className: "bg-[#ed1c24] text-white",
       badge: <span>Trakt</span>,
     },
+    ...(facts?.homepage
+      ? [
+          {
+            name: t`Official site`,
+            url: facts.homepage,
+            className: "bg-primary/15 text-primary ring-1 ring-primary/30",
+            badge: <span>{t`Official site`}</span>,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -168,6 +209,12 @@ function TitleInfoSheet({ title }: { title: ResolvedTitle }) {
         {isMovie && runtime > 0 && (
           <Row label={t`Runtime`}>{h > 0 ? t`${h} h ${m} min` : t`${m} min`}</Row>
         )}
+        {!isMovie && totalHours > 0 && (
+          <Row label={t`Total time`}>{t`${totalHours} h`}</Row>
+        )}
+        {!isMovie && facts?.showType && (
+          <Row label={t`Type`}>{showTypes[facts.showType] ?? facts.showType}</Row>
+        )}
         {!isMovie && seasons > 0 && (
           <Row label={t`Seasons`}>
             {plural(seasons, { one: "# season", other: "# seasons" })}
@@ -177,6 +224,22 @@ function TitleInfoSheet({ title }: { title: ResolvedTitle }) {
         {title.contentRating && (
           <Row label={t({ message: "Rating", context: "content rating" })}>
             {title.contentRating}
+          </Row>
+        )}
+        {certifications.length > 0 && (
+          <Row label={t`Ratings by country`}>
+            <span className="inline-flex flex-wrap justify-end gap-1.5">
+              {certifications.map((c) => (
+                <span
+                  key={c.region}
+                  title={displayName(c.region, "region")}
+                  className="border-border/60 inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs"
+                >
+                  <span aria-hidden={true}>{flag(c.region)}</span>
+                  <span className="font-semibold">{c.rating}</span>
+                </span>
+              ))}
+            </span>
           </Row>
         )}
         {title.originalLanguage && (

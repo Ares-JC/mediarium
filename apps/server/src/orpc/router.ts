@@ -16,6 +16,7 @@ export const implementedRouter = {
     collection: titles.collection,
     extras: titles.extras,
     ratings: titles.ratings,
+    availabilityCountries: titles.availabilityCountries,
     episodeOrders: titles.episodeOrders,
     setEpisodeOrder: titles.setEpisodeOrder,
   },

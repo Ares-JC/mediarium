@@ -8,6 +8,7 @@ import { getTitleById } from "@mediarium/db/queries/title";
 import type { titleAvailability } from "@mediarium/db/schema";
 import { createLogger } from "@mediarium/logger";
 import { getWatchProviders } from "@mediarium/tmdb/client";
+import { tmdbImageUrl } from "@mediarium/tmdb/image";
 
 import { getDirectLinks, serviceKey } from "./justwatch";
 import { providerSearchName } from "./providers";
@@ -81,4 +82,57 @@ export async function refreshAvailability(titleId: string) {
 
 export function getAvailability(titleId: string) {
   return getAvailabilityForTitle(titleId);
+}
+
+// ─── Every country ─────────────────────────────────────────────
+
+type CountryProviders = {
+  region: string;
+  providers: { name: string; logoPath: string | null; type: "stream" | "free" | "purchase" }[];
+};
+
+const COUNTRIES_MAX_AGE_MS = 12 * 60 * 60 * 1000;
+const countriesCache = new Map<string, { at: number; regions: CountryProviders[] }>();
+
+/**
+ * Where a title can be watched in every country (one TMDB request, kept 12 hours in memory),
+ * for the "available in N countries" window. Each service is listed once per country, in its
+ * best way: subscription, then free, then buy or rent.
+ */
+export async function getAvailabilityCountries(
+  titleId: string,
+  now = Date.now(),
+): Promise<{ regions: CountryProviders[] }> {
+  const cached = countriesCache.get(titleId);
+  if (cached && now - cached.at < COUNTRIES_MAX_AGE_MS) return { regions: cached.regions };
+
+  const title = getTitleById(titleId);
+  if (!title) return { regions: [] };
+  const data = await getWatchProviders(title.tmdbId, title.type as "movie" | "tv");
+
+  const regions: CountryProviders[] = [];
+  for (const [region, offers] of Object.entries(data.results ?? {})) {
+    const seen = new Set<number>();
+    const providers: CountryProviders["providers"] = [];
+    const groups: [CountryProviders["providers"][number]["type"], typeof offers.flatrate][] = [
+      ["stream", offers.flatrate],
+      ["free", [...(offers.free ?? []), ...(offers.ads ?? [])]],
+      ["purchase", [...(offers.rent ?? []), ...(offers.buy ?? [])]],
+    ];
+    for (const [type, list] of groups) {
+      for (const p of list ?? []) {
+        if (seen.has(p.provider_id)) continue;
+        seen.add(p.provider_id);
+        providers.push({
+          name: p.provider_name ?? "",
+          logoPath: tmdbImageUrl(p.logo_path ?? null, "logos"),
+          type,
+        });
+      }
+    }
+    if (providers.length > 0) regions.push({ region, providers });
+  }
+  regions.sort((a, b) => a.region.localeCompare(b.region));
+  countriesCache.set(titleId, { at: now, regions });
+  return { regions };
 }

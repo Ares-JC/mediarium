@@ -2,6 +2,40 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.34 — 2026-12-05
+
+Marcar el siguiente episodio con un toque, temporadas con tu avance, una ficha técnica más completa y un "Dónde ver" más claro.
+
+### Qué cambia
+
+- **Botón "Marcar siguiente"** en las series: junto a los botones de la serie aparece **✓ T3 E05** (el episodio que te toca). Un toque y queda visto; el aviso trae **"Cambiar fecha"** por si lo viste otro día. Cuando ya estás al día, el botón desaparece.
+  - **En el celular**, si bajas por la página y el botón queda fuera de la vista, aparece una **cápsula flotante** sobre la barra de abajo con el episodio y su nombre, para marcarlo sin volver arriba.
+- **Ventana de Episodios:**
+  - Arriba, una **barra de avance por tramos** (un tramo por temporada) con cuántos episodios llevas del total y el **porcentaje**.
+  - Cada temporada en la fila de arriba muestra **tu porcentaje** (o ✓ si la terminaste).
+  - Un botón claro **"Marcar los N episodios emitidos como vistos"** en la temporada que estás mirando (solo cuenta los que ya salieron; pide confirmación).
+- **Ficha técnica** más completa:
+  - **Clasificación por país** (por ejemplo 🇺🇸 TV-14, 🇲🇽 B, 🇪🇸 12), con la bandera de cada país.
+  - **Tiempo total** de la serie (suma de todos los episodios, sin especiales).
+  - **Tipo** de serie (Ficción, Documental, Miniserie, Reality…).
+  - Enlace al **sitio oficial**, junto a IMDb, TMDB, Letterboxd y Trakt.
+  - La primera vez que abras una ficha guardada de antes, Mediarium vuelve a pedir sus datos para sumar lo nuevo.
+- **Dónde ver:**
+  - Muestra **el país** de la lista con su bandera; si eres administrador, un engranaje te lleva directo a cambiarlo.
+  - Nuevo grupo **"Gratis con anuncios"** (servicios gratuitos), separado de las suscripciones y de compra o alquiler.
+  - **"Otros países"**: abre una lista de los países donde está disponible el título ("Disponible en N países") con sus servicios.
+  - Crédito **"Datos de JustWatch"**, de donde salen estos datos.
+  - Si no está disponible en tu país, lo dice claramente.
+- **App móvil:** los servicios gratuitos siguen apareciendo con los de streaming.
+
+### Detalles técnicos
+
+- Nuevo `next-episode-action.tsx` (`NextEpisodeAction`): usa `findNextEpisode`, marca con `handleWatchEpisode` (con `onChangeDate` hacia `WatchDateSheet`); un `IntersectionObserver` muestra la cápsula flotante (portal, `sm:hidden`). `TitleActions` recibe la prop `next`.
+- `title-seasons.tsx`: porcentaje en los chips, botón de marcar emitidos (`airedLeft`, reutiliza la confirmación de temporada). `title-tabs.tsx`: barra segmentada en la cabecera de `EpisodesDialog`.
+- Ficha técnica: `getTitleExtras` agrega `release_dates` (películas) o `content_ratings` (series) al `append_to_response`; `TitleFacts` suma `certifications`, `homepage` y `showType` (esquema y prueba actualizados). Las copias sin `certifications` se vuelven a pedir una vez. El tiempo total se calcula en el cliente con `runtimeMinutes`.
+- Disponibilidad: `readAvailability` emite `offerType: "free"` para `free`/`ads` (solo si el servicio no está ya como suscripción). El detalle devuelve `availabilityRegion`. Nueva ruta `titles.availabilityCountries` (`GET /titles/{id}/availability/countries`, caché en memoria de 12 h) con `getAvailabilityCountries` en core.
+- Traducciones nuevas en `en.po`/`es.po`.
+
 ## 1.7.33 — 2026-12-05
 
 Ventanas que aparecen con suavidad, al estilo iOS.

@@ -764,6 +764,11 @@ export interface TmdbTitleExtras {
   number_of_episodes?: number | null;
   last_air_date?: string | null;
   type?: string | null;
+  homepage?: string | null;
+  release_dates?: {
+    results?: { iso_3166_1?: string; release_dates?: { certification?: string; type?: number }[] }[];
+  };
+  content_ratings?: { results?: { iso_3166_1?: string; rating?: string }[] };
   created_by?: { id: number; name?: string; profile_path?: string | null }[];
   networks?: { id: number; name?: string; logo_path?: string | null }[];
   production_companies?: { id: number; name?: string; logo_path?: string | null }[];
@@ -802,7 +807,8 @@ export interface TmdbTitleExtras {
 export async function getTitleExtras(tmdbId: number, type: "movie" | "tv") {
   const lang = metadataLanguage.split("-")[0];
   const query = {
-    append_to_response: "keywords,images,videos",
+    // Age ratings per country come along: release_dates (movies) / content_ratings (shows)
+    append_to_response: `keywords,images,videos,${type === "movie" ? "release_dates" : "content_ratings"}`,
     include_image_language: `null,${lang},en`,
     include_video_language: lang === "en" ? "en" : `${lang},en`,
   } as Record<string, unknown>;

@@ -5841,3 +5841,79 @@ msgstr "Watch again"
 #: apps/web/src/components/titles
 msgid "Remove this watch"
 msgstr "Remove this watch"
+
+#: apps/web/src/components/titles
+msgid "{count, plural, one {Available in # country} other {Available in # countries}}"
+msgstr "{count, plural, one {Available in # country} other {Available in # countries}}"
+
+#: apps/web/src/components/titles
+msgid "Change the country"
+msgstr "Change the country"
+
+#: apps/web/src/components/titles
+msgid "Data from JustWatch"
+msgstr "Data from JustWatch"
+
+#: apps/web/src/components/titles
+msgid "Free with ads"
+msgstr "Free with ads"
+
+#: apps/web/src/components/titles
+msgid "Not available here yet."
+msgstr "Not available here yet."
+
+#: apps/web/src/components/titles
+msgid "Other countries"
+msgstr "Other countries"
+
+#: apps/web/src/components/titles
+msgid "Where to watch in other countries"
+msgstr "Where to watch in other countries"
+
+#: apps/web/src/components/titles
+msgid "Subscription"
+msgstr "Subscription"
+
+#: apps/web/src/components/titles
+msgid "Mark {label} watched"
+msgstr "Mark {label} watched"
+
+#: apps/web/src/components/titles
+msgid "S{s} E{e}"
+msgstr "S{s} E{e}"
+
+#: apps/web/src/components/titles
+msgid "{0, plural, one {Mark the # aired episode as watched} other {Mark the # aired episodes as watched}}"
+msgstr "{0, plural, one {Mark the # aired episode as watched} other {Mark the # aired episodes as watched}}"
+
+#: apps/web/src/components/titles
+msgid "Documentary"
+msgstr "Documentary"
+
+#: apps/web/src/components/titles
+msgid "Miniseries"
+msgstr "Miniseries"
+
+#: apps/web/src/components/titles
+msgid "Official site"
+msgstr "Official site"
+
+#: apps/web/src/components/titles
+msgid "Ratings by country"
+msgstr "Ratings by country"
+
+#: apps/web/src/components/titles
+msgid "Scripted"
+msgstr "Scripted"
+
+#: apps/web/src/components/titles
+msgid "Talk show"
+msgstr "Talk show"
+
+#: apps/web/src/components/titles
+msgid "Total time"
+msgstr "Total time"
+
+#: apps/web/src/components/titles
+msgid "{totalHours} h"
+msgstr "{totalHours} h"

@@ -1,8 +1,17 @@
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { IconChevronRight, IconSettings, IconWorld } from "@tabler/icons-react";
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import { type ReactNode, useState } from "react";
 
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { useSession } from "@/lib/auth/client";
+import { orpc } from "@/lib/orpc/client";
 import type { AvailabilityOffer } from "@mediarium/api/schemas";
+import { i18n } from "@mediarium/i18n";
 
 const MAX_VISIBLE = 4;
 
@@ -120,10 +129,15 @@ function OffersByType({
     if (!byType[offer.offerType]) byType[offer.offerType] = [];
     byType[offer.offerType].push(offer);
   }
+  // Subscription, then free, then buy or rent, with a thin line between groups
+  const order = ["stream", "free", "purchase"];
+  const groups = Object.entries(byType).sort(
+    ([a], [b]) => (order.indexOf(a) + 10) % 10 - ((order.indexOf(b) + 10) % 10),
+  );
 
   return (
-    <div className="flex flex-wrap gap-4">
-      {Object.entries(byType).map(([type, typeOffers]) => {
+    <div className="flex flex-wrap gap-x-4 gap-y-3 [&>*+*]:border-s [&>*+*]:border-border/40 [&>*+*]:ps-4">
+      {groups.map(([type, typeOffers]) => {
         const visible = typeOffers.slice(0, MAX_VISIBLE);
         const overflow = typeOffers.slice(MAX_VISIBLE);
 
@@ -150,14 +164,173 @@ function OffersByType({
   );
 }
 
-export function TitleAvailability({ availability }: { availability: AvailabilityOffer[] }) {
+function regionName(code: string) {
+  try {
+    return new Intl.DisplayNames([i18n.locale], { type: "region" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+/** 🇵🇪 from "PE". */
+function flag(code: string) {
+  return String.fromCodePoint(...[...code.toUpperCase()].map((c) => 127397 + c.charCodeAt(0)));
+}
+
+/** "Where to watch · Peru ⚙": the country it's for, and (admins) a shortcut to change it. */
+function AvailabilityHeading({ region, children }: { region: string; children: ReactNode }) {
+  const { t } = useLingui();
+  const { data: session } = useSession();
+  return (
+    <div className="flex items-center gap-2">
+      <h2 className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
+        {children}
+      </h2>
+      <span className="text-muted-foreground/70 text-xs">
+        · <span aria-hidden={true}>{flag(region)}</span> {regionName(region)}
+      </span>
+      {session?.user.role === "admin" && (
+        <Link
+          to="/settings"
+          search={{ section: "metadata" }}
+          aria-label={t`Change the country`}
+          title={t`Change the country`}
+          className="text-muted-foreground/60 hover:text-primary rounded-md p-0.5 transition-colors"
+        >
+          <IconSettings aria-hidden={true} className="size-3.5" />
+        </Link>
+      )}
+    </div>
+  );
+}
+
+/** Under the services: other countries (a window with each one's services) and the data credit. */
+function AvailabilityFooter({ titleId }: { titleId: string }) {
+  const { t } = useLingui();
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5">
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="text-muted-foreground hover:text-primary inline-flex items-center gap-1 text-xs font-medium transition-colors"
+      >
+        <IconWorld aria-hidden={true} className="size-3.5" />
+        {t`Other countries`}
+        <IconChevronRight aria-hidden={true} className="size-3.5" />
+      </button>
+      <span className="text-muted-foreground/50 text-[0.6875rem]">
+        <Trans>Data from JustWatch</Trans>
+      </span>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="flex max-h-[calc(100dvh-2.5rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-lg">
+          {open && <CountriesList titleId={titleId} />}
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+function CountriesList({ titleId }: { titleId: string }) {
+  const { t } = useLingui();
+  const { data, isPending } = useQuery(
+    orpc.titles.availabilityCountries.queryOptions({ input: { id: titleId } }),
+  );
+  const regions = [...(data?.regions ?? [])].sort((a, b) =>
+    regionName(a.region).localeCompare(regionName(b.region), i18n.locale),
+  );
+  const count = regions.length;
+  const typeLabel: Record<string, string> = {
+    stream: t`Subscription`,
+    free: t`Free with ads`,
+    purchase: t`Buy or Rent`,
+  };
+  return (
+    <>
+      <div className="border-border/50 border-b px-5 pt-5 pb-3 pe-12">
+        <DialogTitle className="text-lg">{t`Where to watch in other countries`}</DialogTitle>
+        {!isPending && (
+          <p className="text-muted-foreground mt-0.5 text-sm">
+            {plural(count, { one: "Available in # country", other: "Available in # countries" })}
+          </p>
+        )}
+      </div>
+      <div className="min-h-0 overflow-y-auto overscroll-contain px-5 py-3">
+        {isPending ? (
+          <p className="text-muted-foreground py-6 text-center text-sm">{t`Loading…`}</p>
+        ) : (
+          <ul className="divide-border/40 divide-y">
+            {regions.map((r) => (
+              <li key={r.region} className="space-y-2 py-3">
+                <p className="text-sm font-medium">
+                  <span aria-hidden={true}>{flag(r.region)}</span> {regionName(r.region)}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {r.providers.map((p) => (
+                    <span
+                      key={`${p.type}-${p.name}`}
+                      title={`${p.name} · ${typeLabel[p.type]}`}
+                      className={`border-border/40 bg-card size-8 overflow-hidden rounded-md border ${
+                        p.type === "purchase" ? "opacity-60" : ""
+                      }`}
+                    >
+                      {p.logoPath ? (
+                        <img src={p.logoPath} alt={p.name} loading="lazy" className="size-full object-cover" />
+                      ) : (
+                        <span className="text-muted-foreground flex size-full items-center justify-center text-[0.5rem]">
+                          {p.name.slice(0, 2)}
+                        </span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </>
+  );
+}
+
+export function TitleAvailability({
+  availability,
+  region,
+  titleId,
+}: {
+  availability: AvailabilityOffer[];
+  /** The country the services are for. */
+  region?: string;
+  titleId?: string;
+}) {
   const { t } = useLingui();
   const offerLabels: Record<string, string> = {
     stream: t`Stream`,
+    free: t`Free with ads`,
     purchase: t`Buy or Rent`,
   };
 
-  if (availability.length === 0) return null;
+  if (availability.length === 0) {
+    // Not in this country: still offer the other countries
+    return titleId && region ? (
+      <div className="space-y-2 pt-1">
+        <AvailabilityHeading region={region}>
+          <Trans>Where to Watch</Trans>
+        </AvailabilityHeading>
+        <p className="text-muted-foreground text-sm">{t`Not available here yet.`}</p>
+        <AvailabilityFooter titleId={titleId} />
+      </div>
+    ) : null;
+  }
+  const footer = titleId ? <AvailabilityFooter titleId={titleId} /> : null;
+  const heading = (label: ReactNode) =>
+    region ? (
+      <AvailabilityHeading region={region}>{label}</AvailabilityHeading>
+    ) : (
+      <h2 className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
+        {label}
+      </h2>
+    );
 
   const userOffers = availability.filter((o) => o.isUserSubscribed);
   const otherOffers = availability.filter((o) => !o.isUserSubscribed);
@@ -167,9 +340,7 @@ export function TitleAvailability({ availability }: { availability: Availability
     return (
       <div className="space-y-4 pt-1">
         <div className="space-y-2">
-          <h2 className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
-            <Trans>On your services</Trans>
-          </h2>
+          {heading(<Trans>On your services</Trans>)}
           <OffersByType offers={userOffers} offerLabels={offerLabels} />
         </div>
 
@@ -183,6 +354,7 @@ export function TitleAvailability({ availability }: { availability: Availability
             </div>
           </div>
         )}
+        {footer}
       </div>
     );
   }
@@ -190,10 +362,9 @@ export function TitleAvailability({ availability }: { availability: Availability
   // Default: single "Where to Watch" section
   return (
     <div className="space-y-2 pt-1">
-      <h2 className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
-        <Trans>Where to Watch</Trans>
-      </h2>
+      {heading(<Trans>Where to Watch</Trans>)}
       <OffersByType offers={availability} offerLabels={offerLabels} />
+      {footer}
     </div>
   );
 }
