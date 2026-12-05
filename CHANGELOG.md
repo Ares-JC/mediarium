@@ -2,20 +2,40 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
-## 1.7.15 — 2026-12-04
+## 1.7.15 — 2026-12-05
 
-Portada del proyecto con capturas reales y un arreglo en "Tu año".
+Ajustes con panel lateral, corazón más seguro, subtítulos del tráiler que sí se ven y portada con capturas reales.
 
 ### Qué cambia
 
+- **Ajustes rediseñados, con un panel a la izquierda** (como BookOrbit). Antes era una sola página larga; ahora cada cosa tiene su sección y se llega con un clic:
+  - **Tú:** Perfil, Plataformas de streaming, Apariencia (idioma, tamaño del texto y tráiler de fondo).
+  - **Conexiones:** Servidores multimedia (Plex, Jellyfin, Emby, Sonarr, Radarr) e Importar.
+  - **Servidor** (solo administradores): Estado del sistema, Metadatos (idioma de la información, país y tráileres latinos), Sonarr, Usuarios y acceso, Actualizaciones.
+  - **Mantenimiento** (solo administradores): Copias de seguridad y Caché.
+  - Arriba del panel hay un **buscador de ajustes**; abajo, **Cerrar sesión** y la versión.
+  - Cada sección abre con una cabecera: ícono, ruta (Ajustes › grupo), título y una frase de qué hace.
+  - **En el celular** se ve primero la lista de secciones; al tocar una se abre, con una flecha para volver.
+  - Cada sección tiene su propia dirección (por ejemplo `/settings?section=backups`), así que el botón Atrás del navegador funciona y se puede guardar en favoritos.
+- **Corazón (favoritos):**
+  - Al marcarlo muestra una **ruedita mientras se guarda** y no se puede pulsar dos veces seguidas.
+  - Para **quitar** un favorito ahora **pide confirmación**, igual que quitar un título de la biblioteca. Así un clic sin querer no lo borra.
+  - Vale para el corazón del tráiler y el de la fila de botones.
+- **Subtítulos del tráiler de fondo (botón CC):** antes se elegía Español o Inglés y no aparecía nada. Los subtítulos sí estaban, pero tapados: el video está ampliado para quitar las franjas negras, y abajo tiene la sombra y los datos del título. Ahora, al elegir un idioma:
+  - el tráiler pasa a **modo cine** (los datos bajan) y el video se muestra **completo, sin recorte**, con la sombra de abajo más corta;
+  - Mediarium intenta varias veces cargar la pista del idioma (o la traducción automática de YouTube);
+  - si el tráiler no tiene ninguna pista, avisa: "Este tráiler no tiene subtítulos".
 - **"Tu año en Mediarium":** el contador de series decía "37 Serie" en singular. Ahora dice **"37 Series"**.
-- **Portada en GitHub (README):** la galería ahora muestra Siguiendo en grande y, debajo, la ficha de una película con el tráiler de fondo, el Resumen de una serie, Episodios, Tu año, Descubrir y la Saga. En inglés y en español.
+- **Portada en GitHub (README):** la galería muestra Siguiendo en grande y, debajo, la ficha de una película con el tráiler de fondo, el Resumen de una serie, Episodios, Tu año, Descubrir y la Saga. En inglés y en español.
 
 ### Detalles técnicos
 
-- `year.tsx`: la etiqueta del contador usa `t({ message: "Series", context: "count of TV series" })`, para que no comparta traducción con la etiqueta "Serie" de las tarjetas. Entradas nuevas con `msgctxt` en `en.po` y `es.po`.
-- Capturas nuevas en `branding/screenshots/` (JPEG comprimido): `following.jpg`, `movie-trailer.jpg`, `series-overview.jpg`, `episodes.jpg`, `year-review.jpg`.
-- `README.md` y `README.es.md`: galería con una imagen principal y tres filas de dos.
+- `routes/_app/settings.tsx` reescrito: `validateSearch` con `section` (12 secciones), barra lateral `sticky` con grupos, filtro local, cabecera por sección y `SectionContent` que monta solo la sección abierta. En móvil, sin `section` se muestra la lista y con `section` el contenido. Las secciones de administrador no se muestran (y no se abren por URL) a usuarios normales. Se borró `settings-shell.tsx`.
+- `components/titles/favorite-button.tsx` nuevo: estado `pending` con `IconLoader`, `disabled` mientras guarda y `AlertDialog` para quitar. Lo usan `title-actions.tsx` y `TrailerControls`.
+- `backdrop-trailer.tsx`: `applyCaptions` reintenta a los 0, 0,7, 1,8 y 3,5 s, se cancela al cambiar y avisa con `onCaptionsMissing`. Prop nueva `fit` ("cover" con zoom 1,34 o "contain" sin zoom). `title-hero.tsx` activa modo cine al elegir subtítulos, usa `fit="contain"` y acorta el degradado inferior.
+- `year.tsx`: la etiqueta del contador usa `t({ message: "Series", context: "count of TV series" })`, con `msgctxt` en `en.po` y `es.po`.
+- Capturas nuevas en `branding/screenshots/` y galería nueva en `README.md` y `README.es.md`.
+- Textos nuevos traducidos en `en.po` y `es.po`.
 
 ## 1.7.14 — 2026-12-04
 

@@ -5448,3 +5448,119 @@ msgstr "El anime que todos están viendo ahora: series nuevas y populares en emi
 msgctxt "count of TV series"
 msgid "Series"
 msgstr "Series"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "You"
+msgstr "Tú"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Connections"
+msgstr "Conexiones"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Maintenance"
+msgstr "Mantenimiento"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Streaming services"
+msgstr "Plataformas de streaming"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Appearance"
+msgstr "Apariencia"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Media servers"
+msgstr "Servidores multimedia"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "System status"
+msgstr "Estado del sistema"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Metadata"
+msgstr "Metadatos"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Users and access"
+msgstr "Usuarios y acceso"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Updates"
+msgstr "Actualizaciones"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Cache"
+msgstr "Caché"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Search settings"
+msgstr "Buscar ajustes"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "No settings match your search"
+msgstr "Ningún ajuste coincide con tu búsqueda"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Back to settings"
+msgstr "Volver a ajustes"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Your name, photo, password and data export"
+msgstr "Tu nombre, foto, contraseña y exportación de datos"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "The platforms you pay for, shown first on every title"
+msgstr "Las plataformas que pagas, primero en cada título"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Language, text size and the background trailer"
+msgstr "Idioma, tamaño del texto y el tráiler de fondo"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Plex, Jellyfin, Emby, Sonarr and Radarr mark what you watch automatically"
+msgstr "Plex, Jellyfin, Emby, Sonarr y Radarr marcan solos lo que ves"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Bring your history from Trakt, Simkl or Letterboxd"
+msgstr "Trae tu historial desde Trakt, Simkl o Letterboxd"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Database, TMDB connection, background jobs and storage"
+msgstr "Base de datos, conexión con TMDB, tareas en segundo plano y almacenamiento"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Information language, country for where to watch and Latin trailers"
+msgstr "Idioma de la información, país para dónde ver y tráileres latinos"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Group anime seasons the way Sonarr does"
+msgstr "Agrupa las temporadas de anime como lo hace Sonarr"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Choose whether new people can create an account"
+msgstr "Elige si otras personas pueden crear una cuenta"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Check GitHub for new versions of Mediarium"
+msgstr "Busca en GitHub versiones nuevas de Mediarium"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Database copies, automatic schedule and restore"
+msgstr "Copias de la base de datos, programación automática y restauración"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Free disk space by purging metadata and cached images"
+msgstr "Libera espacio borrando metadatos e imágenes en caché"
+
+#: apps/web/src/components/titles
+msgid "Remove from favorites?"
+msgstr "¿Quitar de favoritos?"
+
+#: apps/web/src/components/titles
+msgid "It will no longer show up among the favorites on your profile. It stays in your library."
+msgstr "Dejará de aparecer entre los favoritos de tu perfil. Sigue en tu biblioteca."
+
+#: apps/web/src/components/titles
+msgid "This trailer has no subtitles"
+msgstr "Este tráiler no tiene subtítulos"

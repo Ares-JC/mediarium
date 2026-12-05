@@ -4,8 +4,6 @@ import {
   IconCheck,
   IconDots,
   IconExternalLink,
-  IconHeart,
-  IconHeartFilled,
   IconMaximize,
   IconPlayerPauseFilled,
   IconPlayerPlay,
@@ -28,9 +26,8 @@ import { backdropTrailerAtom } from "@/lib/atoms/backdrop-trailer";
 import { youtubeConfig } from "@/lib/youtube";
 import type { ResolvedTitle } from "@mediarium/api/schemas";
 
-import { useTitleUserInfo } from "./title-context";
+import { FavoriteButton } from "./favorite-button";
 import { VideoDialog } from "./trailer-dialog";
-import { useTitleActions } from "./use-title-actions";
 
 const YoutubeVideo = lazy(() => import("youtube-video-element/react"));
 
@@ -75,27 +72,48 @@ type YoutubePlayer = {
  * another track translated by YouTube; null turns them off. Tried again shortly after, since the
  * list of tracks only exists once the captions module has loaded.
  */
-function applyCaptions(video: HTMLElement | null, language: string | null) {
-  const run = () => {
+function applyCaptions(
+  video: HTMLElement | null,
+  language: string | null,
+  onMissing?: () => void,
+): () => void {
+  const timers: number[] = [];
+  let done = false;
+  const run = (last: boolean) => {
+    if (done) return;
     const api = (video as (HTMLElement & { api?: YoutubePlayer }) | null)?.api;
     if (!api?.setOption) return;
     if (!language) {
       api.unloadModule?.("captions");
+      done = true;
       return;
     }
     api.loadModule?.("captions");
     const tracks = (api.getOption?.("captions", "tracklist") ?? []) as { languageCode?: string }[];
-    const own = tracks.find((t) => t.languageCode?.toLowerCase().startsWith(language));
-    if (own?.languageCode) api.setOption("captions", "track", { languageCode: own.languageCode });
-    else if (tracks[0]?.languageCode) {
+    const own = tracks.find((tr) => tr.languageCode?.toLowerCase().startsWith(language));
+    if (own?.languageCode) {
+      api.setOption("captions", "track", { languageCode: own.languageCode });
+      done = true;
+    } else if (tracks[0]?.languageCode) {
+      // No track in that language: YouTube translates another one
       api.setOption("captions", "track", {
         languageCode: tracks[0].languageCode,
         translationLanguage: { languageCode: language },
       });
-    } else api.setOption("captions", "track", { languageCode: language });
+      done = true;
+    } else if (last) {
+      onMissing?.();
+    }
   };
-  run();
-  window.setTimeout(run, 1200);
+  // The list of tracks only shows up once the captions module has loaded, so try a few times
+  const delays = [0, 700, 1800, 3500];
+  delays.forEach((delay, i) => {
+    timers.push(window.setTimeout(() => run(i === delays.length - 1), delay));
+  });
+  return () => {
+    done = true;
+    timers.forEach((id) => window.clearTimeout(id));
+  };
 }
 
 export interface TrailerState {
@@ -118,6 +136,8 @@ export function BackdropTrailer({
   start = false,
   subtitles,
   captions = null,
+  fit = "cover",
+  onCaptionsMissing,
   onStateChange,
 }: {
   videoKey: string;
@@ -131,6 +151,9 @@ export function BackdropTrailer({
   subtitles?: string | null;
   /** Subtitles chosen with the CC button ("es", "en"), or null for none. */
   captions?: string | null;
+  /** "contain" shows the whole video (no zoom), so YouTube's subtitles at its bottom show. */
+  fit?: "cover" | "contain";
+  onCaptionsMissing?: () => void;
   onStateChange?: (state: TrailerState) => void;
 }) {
   const enabled = useAtomValue(backdropTrailerAtom);
@@ -139,6 +162,10 @@ export function BackdropTrailer({
   const [shown, setShown] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<VideoElement | null>(null);
+  const missingRef = useRef(onCaptionsMissing);
+  useEffect(() => {
+    missingRef.current = onCaptionsMissing;
+  }, [onCaptionsMissing]);
   const pausedRef = useRef(paused);
   const syncRef = useRef<() => void>(() => {});
 
@@ -147,7 +174,8 @@ export function BackdropTrailer({
   }, [muted, playing]);
 
   useEffect(() => {
-    if (shown) applyCaptions(videoRef.current, captions);
+    if (!shown) return;
+    return applyCaptions(videoRef.current, captions, () => missingRef.current?.());
   }, [captions, shown]);
 
   useEffect(() => {
@@ -234,7 +262,13 @@ export function BackdropTrailer({
     >
       {/* Zoomed in a bit: most trailers are widescreen with black bars baked into the video,
           and this crops them away so the picture reaches the top bar */}
-      <div className="absolute top-1/2 left-1/2 h-[max(56.25cqw,100cqh)] w-[max(100cqw,177.78cqh)] -translate-x-1/2 -translate-y-1/2 scale-[1.34]">
+      <div
+        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-[scale] duration-700 ${
+          fit === "contain"
+            ? "h-[min(56.25cqw,100cqh)] w-[min(100cqw,177.78cqh)] scale-100"
+            : "h-[max(56.25cqw,100cqh)] w-[max(100cqw,177.78cqh)] scale-[1.34]"
+        }`}
+      >
         <Suspense>
           <YoutubeVideo
             src={`https://www.youtube-nocookie.com/watch?v=${videoKey}`}
@@ -292,8 +326,6 @@ export function TrailerControls({
   onCaptionsChange?: (language: string | null) => void;
 }) {
   const { t } = useLingui();
-  const { isFavorite } = useTitleUserInfo();
-  const { handleFavorite } = useTitleActions();
   const [fullTrailer, setFullTrailer] = useState(false);
 
   async function share() {
@@ -328,19 +360,7 @@ export function TrailerControls({
         onClick={stop}
         onKeyDown={stop}
       >
-        <button
-          type="button"
-          onClick={handleFavorite}
-          aria-pressed={isFavorite}
-          aria-label={isFavorite ? t`Remove from favorites` : t`Add to favorites`}
-          className={round}
-        >
-          {isFavorite ? (
-            <IconHeartFilled aria-hidden={true} className="size-5 text-rose-400" />
-          ) : (
-            <IconHeart aria-hidden={true} className="size-5" />
-          )}
-        </button>
+        <FavoriteButton className={round} iconClassName="size-5" />
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger
             render={<button type="button" aria-label={t`More options`} className={round} />}

@@ -5448,3 +5448,119 @@ msgstr ""
 msgctxt "count of TV series"
 msgid "Series"
 msgstr "Series"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "You"
+msgstr "You"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Connections"
+msgstr "Connections"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Maintenance"
+msgstr "Maintenance"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Streaming services"
+msgstr "Streaming services"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Appearance"
+msgstr "Appearance"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Media servers"
+msgstr "Media servers"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "System status"
+msgstr "System status"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Metadata"
+msgstr "Metadata"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Users and access"
+msgstr "Users and access"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Updates"
+msgstr "Updates"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Cache"
+msgstr "Cache"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Search settings"
+msgstr "Search settings"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "No settings match your search"
+msgstr "No settings match your search"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Back to settings"
+msgstr "Back to settings"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Your name, photo, password and data export"
+msgstr "Your name, photo, password and data export"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "The platforms you pay for, shown first on every title"
+msgstr "The platforms you pay for, shown first on every title"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Language, text size and the background trailer"
+msgstr "Language, text size and the background trailer"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Plex, Jellyfin, Emby, Sonarr and Radarr mark what you watch automatically"
+msgstr "Plex, Jellyfin, Emby, Sonarr and Radarr mark what you watch automatically"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Bring your history from Trakt, Simkl or Letterboxd"
+msgstr "Bring your history from Trakt, Simkl or Letterboxd"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Database, TMDB connection, background jobs and storage"
+msgstr "Database, TMDB connection, background jobs and storage"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Information language, country for where to watch and Latin trailers"
+msgstr "Information language, country for where to watch and Latin trailers"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Group anime seasons the way Sonarr does"
+msgstr "Group anime seasons the way Sonarr does"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Choose whether new people can create an account"
+msgstr "Choose whether new people can create an account"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Check GitHub for new versions of Mediarium"
+msgstr "Check GitHub for new versions of Mediarium"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Database copies, automatic schedule and restore"
+msgstr "Database copies, automatic schedule and restore"
+
+#: apps/web/src/routes/_app/settings.tsx
+msgid "Free disk space by purging metadata and cached images"
+msgstr "Free disk space by purging metadata and cached images"
+
+#: apps/web/src/components/titles
+msgid "Remove from favorites?"
+msgstr "Remove from favorites?"
+
+#: apps/web/src/components/titles
+msgid "It will no longer show up among the favorites on your profile. It stays in your library."
+msgstr "It will no longer show up among the favorites on your profile. It stays in your library."
+
+#: apps/web/src/components/titles
+msgid "This trailer has no subtitles"
+msgstr "This trailer has no subtitles"

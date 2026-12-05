@@ -205,7 +205,7 @@ Mediarium uses the same database layout as Sofa. With the Mediarium container st
 | `LOG_LEVEL`                  |          | `error`, `warn`, `info` or `debug`                                            |
 | `OIDC_*`                     |          | Single sign-on (see `.env.example`)                                           |
 
-The full list is in [`.env.example`](./.env.example). Language, country and the YouTube key can also be changed in **Settings → Server**.
+The full list is in [`.env.example`](./.env.example). Language, country and the YouTube key can also be changed in **Settings → Metadata**.
 
 Mediarium checks for updates in [this repository's releases](https://github.com/Ares-JC/mediarium/releases) (you can turn it off). It doesn't send statistics anywhere.
 

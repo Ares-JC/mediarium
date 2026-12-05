@@ -205,7 +205,7 @@ Mediarium usa la misma estructura de base de datos que Sofa. Con el contenedor d
 | `LOG_LEVEL`                  |             | `error`, `warn`, `info` o `debug`                                                 |
 | `OIDC_*`                     |             | Inicio de sesión único (ver `.env.example`)                                       |
 
-La lista completa está en [`.env.example`](./.env.example). El idioma, el país y la clave de YouTube también se cambian en **Ajustes → Servidor**.
+La lista completa está en [`.env.example`](./.env.example). El idioma, el país y la clave de YouTube también se cambian en **Ajustes → Metadatos**.
 
 Mediarium busca actualizaciones en [las versiones de este repositorio](https://github.com/Ares-JC/mediarium/releases) (se puede apagar). No envía estadísticas a ningún lado.
 
