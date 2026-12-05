@@ -368,7 +368,9 @@ export function TitleHero({
 
           {tabs && (
             <div
-              className="order-4 md:order-none"
+              // Without tab buttons it's just an invisible marker: the negative margin cancels the
+              // column's gap, so "Where to watch" really ends at the poster's bottom edge
+              className={`order-4 md:order-none ${headerTabs ? "" : "-mt-5"}`}
               style={headerTabs && tabsGap > 0 ? { marginTop: tabsGap } : undefined}
             >
               {tabs}

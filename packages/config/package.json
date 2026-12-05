@@ -1,6 +1,6 @@
 {
   "name": "@mediarium/config",
-  "version": "1.7.22",
+  "version": "1.7.23",
   "private": true,
   "type": "module",
   "exports": {

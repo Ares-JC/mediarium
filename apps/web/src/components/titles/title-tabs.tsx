@@ -126,7 +126,7 @@ export function TitleTabBar({ state }: { state: TitleTabsState }) {
   // No tabs in the header: Episodes / Saga are buttons in the actions row. An empty marker tells
   // when the header has scrolled away, to show Overview | Episodes (or Saga) up in the top bar.
   return (
-    <div ref={barRef} aria-hidden={true} className="h-px">
+    <div ref={barRef} aria-hidden={true} className="h-px -mb-px">
       {second === "saga" && <SagaDialog state={state} />}
     </div>
   );

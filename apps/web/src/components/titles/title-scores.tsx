@@ -139,7 +139,7 @@ export function TitleScores({ title }: { title: ResolvedTitle }) {
   const tmdbValue = tmdbScore != null ? `${Math.round(tmdbScore * 10)}%` : "";
 
   return (
-    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
       {imdb != null && (
         <Score
           label={imdbVotes ? t`IMDb: ${imdbValue} (${imdbVotes} votes)` : t`IMDb: ${imdbValue}`}

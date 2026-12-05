@@ -2,6 +2,20 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.23 — 2026-12-05
+
+La cabecera de la ficha, bien distribuida.
+
+### Qué cambia
+
+- **"Dónde ver" al ras del borde inferior del póster**, de verdad: debajo quedaba un marcador invisible (el que hace aparecer las pestañas en la barra de arriba al bajar) que sumaba 20 px de espacio y empujaba los íconos de streaming hacia arriba.
+- **Más aire entre la línea de datos** (Serie · TV-14 · 1999 · Animación) **y la de calificaciones** (IMDb · AL · TMDB).
+
+### Detalles técnicos
+
+- `title-hero.tsx`: sin botones de pestañas, el contenedor del marcador lleva `-mt-5` para anular el `gap-5` de la columna; el marcador (`title-tabs.tsx`) usa `h-px -mb-px`.
+- `title-scores.tsx`: `mt-4`.
+
 ## 1.7.22 — 2026-12-05
 
 La ficha técnica se queda con los logos de cadenas y estudios y los enlaces a otros sitios; el final del Resumen deja solo las palabras clave.
