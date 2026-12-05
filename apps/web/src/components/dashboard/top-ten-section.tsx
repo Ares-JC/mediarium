@@ -135,7 +135,7 @@ function RankNumber({ rank }: { rank: number }) {
       viewBox={`0 0 ${width} 112`}
       // While the poster is hovered (or focused), the number fades and slides behind it (its
       // layer drops under the poster halfway through), so the cover shows whole
-      className="pointer-events-none absolute start-0 bottom-[4.5rem] z-20 h-[6.5rem] w-auto drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)] transition-[opacity,translate,z-index] duration-500 ease-out select-none group-focus-within/rank:z-0 group-focus-within/rank:translate-x-4 group-focus-within/rank:opacity-40 group-hover/rank:z-0 group-hover/rank:translate-x-4 group-hover/rank:opacity-40 sm:h-[7.75rem] lg:h-[8.5rem]"
+      className="pointer-events-none absolute start-0 bottom-[3.5rem] z-20 h-[6.5rem] w-auto drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)] transition-[opacity,translate,z-index] duration-500 ease-out select-none group-focus-within/rank:z-0 group-focus-within/rank:translate-x-4 group-focus-within/rank:opacity-40 group-hover/rank:z-0 group-hover/rank:translate-x-4 group-hover/rank:opacity-40 sm:h-[7.75rem] lg:h-[8.5rem]"
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">

@@ -20,8 +20,8 @@ import { navTitleTabsAtom } from "@/lib/atoms/title-tabs";
 
 /** Horizontal inset (px) of the desktop indicator; 0 = the highlight covers the whole link. */
 const DESKTOP_INDICATOR_INSET = 0;
-/** Width (px) of the mobile indicator bar (Tailwind `w-8` = 2rem). */
-const MOBILE_INDICATOR_WIDTH = 32;
+/** Width of the glass bubble behind the active tab on phones (px). */
+const MOBILE_INDICATOR_WIDTH = 64;
 
 const springTransition = {
   type: "spring",
@@ -296,11 +296,15 @@ export function MobileTabBar() {
   );
 
   return (
+    // Liquid glass: a floating capsule above the bottom edge; the page shows through it blurred
     <nav
       aria-label={t`Primary`}
-      className="border-border/50 bg-background/90 fixed right-0 bottom-0 left-0 z-50 border-t ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)] backdrop-blur-xl sm:hidden"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-[max(0.75rem,env(safe-area-inset-left))] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden"
     >
-      <div ref={containerRef} className="relative flex h-14 items-stretch">
+      <div
+        ref={containerRef}
+        className="bg-background/50 pointer-events-auto relative flex h-16 items-stretch rounded-[1.75rem] px-1 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.1),inset_0_-1px_0_0_rgb(255_255_255/0.03),0_12px_32px_-10px_rgb(0_0_0/0.75)] ring-1 ring-white/10 backdrop-blur-2xl backdrop-saturate-150 before:pointer-events-none before:absolute before:inset-0 before:rounded-[1.75rem] before:bg-gradient-to-b before:from-white/[0.08] before:to-transparent before:to-60%"
+      >
         {mobileTabs.map((tab, i) => {
           const Icon = tab.icon;
           if (tab.href == null) {
@@ -309,7 +313,7 @@ export function MobileTabBar() {
                 key="search"
                 type="button"
                 onClick={() => setCommandPaletteOpen(true)}
-                className="focus-visible:text-foreground relative flex flex-1 flex-col items-center justify-center gap-0.5 focus-visible:outline-none"
+                className="focus-visible:text-foreground relative z-10 flex flex-1 flex-col items-center justify-center gap-0.5 focus-visible:outline-none"
               >
                 <Icon aria-hidden={true} className="text-muted-foreground size-5" />
                 <span className="text-muted-foreground text-[0.6875rem] font-medium">
@@ -327,7 +331,7 @@ export function MobileTabBar() {
               }}
               to={tab.href}
               aria-current={isActive ? "page" : undefined}
-              className="focus-visible:text-foreground relative flex flex-1 flex-col items-center justify-center gap-0.5 focus-visible:outline-none"
+              className="focus-visible:text-foreground relative z-10 flex flex-1 flex-col items-center justify-center gap-0.5 focus-visible:outline-none"
             >
               <Icon className={`size-5 ${isActive ? "text-primary" : "text-muted-foreground"}`} />
               <span
@@ -338,17 +342,16 @@ export function MobileTabBar() {
             </Link>
           );
         })}
+        {/* A glass bubble that glides behind the active tab */}
         {indicatorLeft !== null && (
           <motion.div
-            className="bg-primary absolute top-0 h-0.5 w-8 rounded-full"
+            className="bg-primary/15 ring-primary/30 absolute inset-y-1.5 w-16 rounded-[1.375rem] shadow-[inset_0_1px_0_0_rgb(255_255_255/0.12)] ring-1"
             initial={false}
             animate={{ left: indicatorLeft }}
             transition={mobileInstant ? { duration: 0 } : springTransition}
           />
         )}
       </div>
-      {/* Safe area for devices with home indicator */}
-      <div className="h-[env(safe-area-inset-bottom)]" />
     </nav>
   );
 }

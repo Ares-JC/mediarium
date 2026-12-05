@@ -2,6 +2,23 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.26 — 2026-12-05
+
+Barra de abajo del celular de vidrio líquido.
+
+### Qué cambia
+
+- **Barra de abajo del celular (Siguiendo, Descubrir, Buscar, Perfil) con liquid glass:** ahora es una **cápsula flotante** separada de los bordes, con las esquinas muy redondeadas, que deja ver la página por detrás difuminada. La pestaña activa tiene una **burbuja de vidrio** del color del tema que se desliza de una a otra.
+- Los avisos (los mensajes que aparecen abajo) ahora salen **por encima de la barra** en el celular, para que no la tapen.
+- El contenido de las páginas deja un poco más de espacio abajo, para que lo último no quede detrás de la barra.
+- Los **números del Top 10** se alinearon de nuevo con el borde inferior del póster, que con las tarjetas nuevas quedó más abajo.
+
+### Detalles técnicos
+
+- `nav-bar.tsx` (`MobileTabBar`): cápsula `rounded-[1.75rem] bg-background/50 backdrop-blur-2xl backdrop-saturate-150` con margen y área segura; el indicador pasa de línea superior a burbuja `w-16` (`MOBILE_INDICATOR_WIDTH = 64`).
+- `_app.tsx`: `pb-[calc(5.5rem+env(safe-area-inset-bottom))]` en celular. `__root.tsx`: `mobileOffset` del `Toaster`.
+- `top-ten-section.tsx`: número a `bottom-[3.5rem]`.
+
 ## 1.7.25 — 2026-12-05
 
 Barra de arriba de vidrio líquido, "Continuar viendo" cinematográfico y el marco de los pósters arreglado.

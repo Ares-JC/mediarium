@@ -89,7 +89,11 @@ function AppShell() {
         <TooltipProvider>
           <Outlet />
         </TooltipProvider>
-        <Toaster position={direction === "rtl" ? "bottom-left" : "bottom-right"} />
+        <Toaster
+          position={direction === "rtl" ? "bottom-left" : "bottom-right"}
+          // Phones: above the floating bottom bar
+          mobileOffset={{ bottom: "calc(5.75rem + env(safe-area-inset-bottom))" }}
+        />
       </MotionConfig>
     </DirectionProvider>
   );
