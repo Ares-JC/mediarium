@@ -5,15 +5,8 @@ import { ContinueWatchingCard, type ContinueWatchingItemProps } from "./continue
 
 function ContinueWatchingSkeleton() {
   return (
-    <div className="bg-card/50 w-64 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/[0.06] sm:w-72">
-      <Skeleton className="aspect-video w-full rounded-none" />
-      <div className="flex items-center gap-3 p-3">
-        <div className="min-w-0 flex-1 space-y-2">
-          <Skeleton className="h-4 w-3/4" />
-          <Skeleton className="h-3 w-16" />
-        </div>
-        <Skeleton className="h-8 w-8 shrink-0 rounded-full" />
-      </div>
+    <div className="w-72 shrink-0 sm:w-80">
+      <Skeleton className="aspect-[16/10] w-full rounded-2xl" />
     </div>
   );
 }

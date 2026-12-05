@@ -67,7 +67,7 @@ export function DiscoverPills({
         const above = !entry.isIntersecting && entry.boundingClientRect.top < 80;
         setKindPill(above ? { page, kind: active } : null);
       },
-      { rootMargin: "-64px 0px 0px 0px" },
+      { rootMargin: "-72px 0px 0px 0px" },
     );
     observer.observe(el);
     return () => {

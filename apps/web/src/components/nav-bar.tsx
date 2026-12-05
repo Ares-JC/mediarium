@@ -146,8 +146,11 @@ export function NavBar(_props: {
   );
 
   return (
-    <header className="border-border/50 bg-background sm:bg-background/80 sticky top-0 z-50 border-b pt-[env(safe-area-inset-top)] backdrop-blur-xl">
-      <div className="relative mx-auto flex h-14 max-w-6xl xl:max-w-7xl 2xl:max-w-[110rem] items-center justify-between gap-5 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] sm:gap-0 sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))]">
+    // Liquid glass: a floating capsule over the page, which shows through it blurred, with a thin
+    // light along its top edge
+    <header className="pointer-events-none sticky top-0 z-50 pt-[calc(env(safe-area-inset-top)+0.5rem)] sm:pt-3">
+      <div className="mx-auto max-w-6xl pr-[max(0.5rem,env(safe-area-inset-right))] pl-[max(0.5rem,env(safe-area-inset-left))] sm:pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1rem,env(safe-area-inset-left))] xl:max-w-7xl 2xl:max-w-[110rem]">
+      <div className="bg-background/55 pointer-events-auto relative flex h-14 items-center justify-between gap-5 rounded-2xl px-2.5 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.09),inset_0_-1px_0_0_rgb(255_255_255/0.03),0_10px_30px_-12px_rgb(0_0_0/0.7)] ring-1 ring-white/10 backdrop-blur-2xl backdrop-saturate-150 before:pointer-events-none before:absolute before:inset-0 before:rounded-2xl before:bg-gradient-to-b before:from-white/[0.07] before:to-transparent before:to-60% sm:gap-0 sm:px-3">
         <div className="flex items-center gap-3 sm:gap-6">
           {/* Detail pages: "Back" lives in the top bar, so it's always in view */}
           {backTarget && (
@@ -261,6 +264,7 @@ export function NavBar(_props: {
             <IconSettings aria-hidden={true} className="size-5 sm:size-4" />
           </Link>
         </div>
+      </div>
       </div>
     </header>
   );

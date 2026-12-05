@@ -198,7 +198,7 @@ function ProgressBar({ watched, total }: { watched: number; total: number }) {
 /**
  * A poster card, Mediarium style: the poster leads (no box under it), the score sits in a glass
  * chip on its bottom corner, your progress is a glowing line along its bottom edge, and under it
- * just the name and "2026 · Anime". On hover the poster lifts with a glow in the page's color.
+ * just the name and "2026 · Anime". On hover its frame lights up with a glow in the page's color.
  */
 function CardInner({
   title,
@@ -222,9 +222,9 @@ function CardInner({
   return (
     <div>
       <div
-        className={`bg-card relative aspect-[2/3] overflow-hidden rounded-2xl ring-1 transition-[transform,box-shadow,ring-color] duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_-14px] group-hover:shadow-primary/50 group-hover:ring-primary/40 ${
-          userStatus ? "ring-primary/25" : "ring-white/[0.07]"
-        }`}
+        // A fine but visible frame; on hover it lights up in the page's color with a soft glow
+        // (no lift: rows that scroll sideways would cut the top edge off)
+        className="bg-card relative aspect-[2/3] overflow-hidden rounded-2xl transition-shadow duration-300 ease-out group-hover:shadow-[0_14px_34px_-14px] group-hover:shadow-primary/60"
         style={
           placeholderUrl
             ? {
@@ -288,6 +288,14 @@ function CardInner({
             }}
           />
         )}
+        {/* The frame, drawn inside the poster over the picture, so a sideways-scrolling row can
+            never cut it */}
+        <div
+          aria-hidden={true}
+          className={`pointer-events-none absolute inset-0 z-[6] rounded-2xl ring-[1.5px] ring-inset transition-[box-shadow,ring-color] duration-300 group-hover:ring-2 group-hover:ring-primary/80 ${
+            userStatus ? "ring-primary/35" : "ring-white/[0.14]"
+          }`}
+        />
         {episodeProgress && episodeProgress.watched > 0 && (
           <ProgressBar watched={episodeProgress.watched} total={episodeProgress.total} />
         )}

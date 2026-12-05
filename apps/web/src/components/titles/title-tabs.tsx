@@ -110,7 +110,7 @@ export function TitleTabBar({ state }: { state: TitleTabsState }) {
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => setInNav(!entry.isIntersecting && entry.boundingClientRect.top < 80),
-      { rootMargin: "-56px 0px 0px 0px" },
+      { rootMargin: "-68px 0px 0px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();

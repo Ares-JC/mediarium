@@ -2,6 +2,29 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.25 — 2026-12-05
+
+Barra de arriba de vidrio líquido, "Continuar viendo" cinematográfico y el marco de los pósters arreglado.
+
+### Qué cambia
+
+- **Barra de arriba "liquid glass":** deja de ser una franja pegada al borde y pasa a ser una **cápsula flotante de vidrio**, separada un poco de los bordes, con las esquinas redondeadas. Lo que pasa por detrás se ve difuminado y con más color, y tiene un brillo fino en el borde superior, al estilo de iOS 26. En el celular igual, con un margen más chico.
+- **"Continuar viendo" con diseño propio**, más cinematográfico:
+  - La tarjeta es **toda imagen**, más grande, sin el bloque de abajo.
+  - Arriba a la izquierda, una **pastilla de vidrio**: "Te toca", "Continuar · quedan 12 min" o "Película".
+  - Abajo, sobre la imagen: el **nombre en letra grande**, el episodio (**S23 E1160 · Encuentro en un campo…**) y cuántos llevas (1159/1180 episodios).
+  - Abajo a la derecha, un **anillo de progreso** que se llena según lo que llevas, con ▶ en el centro; al pasar el mouse se ilumina con el color del tema, igual que el marco de la tarjeta.
+  - Si dejaste algo a medias en Plex o Jellyfin, una **línea luminosa** en el borde inferior muestra cuánto viste.
+- **Pósters:**
+  - Al pasar el mouse **ya no se corta el borde de arriba**: se quitó el pequeño salto (las filas que se deslizan de lado cortaban lo que sobresalía) y el marco ahora se dibuja por dentro del póster.
+  - **Marco un poco más grueso** (fino pero notorio), que se ilumina con el color del tema al pasar el mouse.
+
+### Detalles técnicos
+
+- `nav-bar.tsx`: el `header` es transparente y contiene una cápsula `rounded-2xl bg-background/55 backdrop-blur-2xl backdrop-saturate-150 ring-white/10` con sombras internas y un brillo `before:` en degradado. Esqueleto de `_app.tsx` acorde. Observadores de las pestañas y las píldoras ajustados a la nueva altura (`-68px`, `-72px`).
+- `continue-watching-card.tsx`: tarjeta `aspect-[16/10]` `w-72`/`w-80`, texto sobre la imagen, anillo SVG de progreso; esqueleto acorde.
+- `title-card.tsx`: sin `-translate-y-1`; el marco es una capa `ring-inset` (`ring-[1.5px]`, `ring-2` al pasar el mouse) encima de la imagen.
+
 ## 1.7.24 — 2026-12-05
 
 Tarjetas de póster con diseño propio y un Resumen más compacto.
