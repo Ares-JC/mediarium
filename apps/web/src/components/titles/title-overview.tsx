@@ -155,19 +155,18 @@ function ShowSpotlight({
           {reveal ? t`Hide titles` : t`Reveal titles`}
         </button>
       </div>
-      <div className="grid gap-3 lg:grid-cols-[1.3fr_1fr]">
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 lg:grid-cols-[1.4fr_1fr]">
+        <div className="grid content-start gap-3">
         {next ? (
           <EpisodeCard
             ref_={next}
             label={progress.watched > 0 ? t`Up next for you` : t`Start here`}
             accent={true}
-            hideName={!reveal}
             onClick={openTab ? () => openTab("episodes") : undefined}
           />
         ) : progress.watched > 0 && progress.watched >= progress.aired ? (
-          <div className="border-primary/30 bg-primary/10 flex flex-col justify-center gap-1 rounded-2xl border p-5">
-            <p className="text-primary font-display text-xl">{t`You're all caught up`}</p>
+          <div className="border-primary/30 bg-primary/10 flex flex-col justify-center gap-1 rounded-xl border px-4 py-3.5">
+            <p className="text-primary font-display text-lg">{t`You're all caught up`}</p>
             <p className="text-muted-foreground text-sm">
               {upcoming
                 ? t`The next episode is coming. You'll see it here.`
@@ -191,9 +190,9 @@ function ShowSpotlight({
         ) : null}
       </div>
 
-      <div className="border-border/50 bg-card/40 flex flex-col justify-center gap-3 rounded-2xl border p-5">
+      <div className="border-border/50 bg-card/40 flex flex-col justify-center gap-2.5 rounded-xl border px-4 py-3.5">
         <div className="flex items-baseline justify-between gap-3">
-          <p className="font-display text-3xl tabular-nums">
+          <p className="font-display text-2xl tabular-nums">
             {formatNumber(progress.watched)}
             <span className="text-muted-foreground text-lg"> / {formatNumber(progress.aired)}</span>
           </p>
@@ -280,9 +279,10 @@ function EpisodeCard({
   const code = `S${String(season.seasonNumber).padStart(2, "0")} · E${String(episode.episodeNumber).padStart(2, "0")}`;
   const tag = finale ? t`Season finale` : premiere ? t`Season premiere` : null;
 
+  // Compact: the picture on the side, the details next to it (same facts, half the height)
   const body = (
     <>
-      <div className="bg-muted relative aspect-video overflow-hidden">
+      <div className="bg-muted relative aspect-video w-32 shrink-0 self-stretch overflow-hidden sm:w-36 xl:w-40">
         {episode.stillPath ? (
           <img
             src={episode.stillPath}
@@ -293,28 +293,27 @@ function EpisodeCard({
         ) : (
           <IconCalendarEvent
             aria-hidden={true}
-            className="text-muted-foreground/30 absolute inset-0 m-auto size-8"
+            className="text-muted-foreground/30 absolute inset-0 m-auto size-7"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-        <div className="absolute inset-x-3 bottom-2.5 flex items-center gap-2">
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-3.5 py-3">
+        <div className="flex flex-wrap items-center gap-1.5">
           <span
-            className={`font-mono text-xs font-semibold tracking-wider uppercase ${accent ? "text-primary" : "text-white/80"}`}
+            className={`font-mono text-[0.6875rem] font-semibold tracking-wider uppercase ${accent ? "text-primary" : "text-muted-foreground"}`}
           >
             {label}
           </span>
           {tag && (
-            <span className="bg-highlight/90 rounded px-1.5 py-0.5 font-mono text-[0.625rem] font-bold tracking-wider text-black uppercase">
+            <span className="bg-highlight/90 rounded px-1.5 py-px font-mono text-[0.5625rem] font-bold tracking-wider text-black uppercase">
               {tag}
             </span>
           )}
         </div>
-      </div>
-      <div className="space-y-1 p-3.5">
         <p className={`truncate font-medium ${hideName ? "text-muted-foreground" : ""}`}>
           {hideName ? t`Episode ${episodeNumber}` : (episode.name ?? t`Untitled`)}
         </p>
-        <p className="text-muted-foreground text-xs">
+        <p className="text-muted-foreground truncate text-xs">
           <span className="font-mono">{code}</span>
           {episode.runtimeMinutes ? ` · ${episode.runtimeMinutes} min` : ""}
           {episode.airDate ? ` · ${formatShortDate(episode.airDate)}` : ""}
@@ -328,7 +327,7 @@ function EpisodeCard({
       </div>
     </>
   );
-  const className = `group bg-card/50 overflow-hidden rounded-2xl text-start ring-1 transition-shadow ${
+  const className = `group bg-card/50 flex min-h-[5.5rem] overflow-hidden rounded-xl text-start ring-1 transition-shadow ${
     accent ? "ring-primary/40 hover:shadow-primary/10 hover:shadow-lg" : "ring-white/[0.06]"
   }`;
   return onClick ? (

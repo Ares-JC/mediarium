@@ -5660,3 +5660,11 @@ msgstr "Hold to remove from favorites"
 #: apps/web/src/components/titles/favorite-button.tsx
 msgid "Keep holding to change the favorite"
 msgstr "Keep holding to change the favorite"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Show this episode's title and synopsis"
+msgstr "Show this episode's title and synopsis"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Hide this episode's title and synopsis"
+msgstr "Hide this episode's title and synopsis"

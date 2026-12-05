@@ -5660,3 +5660,11 @@ msgstr "Mantén presionado para quitar de favoritos"
 #: apps/web/src/components/titles/favorite-button.tsx
 msgid "Keep holding to change the favorite"
 msgstr "Mantén presionado un poco más"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Show this episode's title and synopsis"
+msgstr "Mostrar el título y la sinopsis de este episodio"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Hide this episode's title and synopsis"
+msgstr "Ocultar el título y la sinopsis de este episodio"
