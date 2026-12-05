@@ -69,6 +69,33 @@ export function useTitleActions() {
     orpc.tracking.rate.mutationOptions(invalidateAfterMutation),
   );
 
+  const { mutateAsync: removeWatch } = useMutation(
+    orpc.tracking.deleteWatch.mutationOptions(invalidateAfterMutation),
+  );
+
+  /**
+   * "Undo" on the notice after marking an episode by hand: the watch just logged is deleted
+   * outright, so a mistaken tap leaves nothing behind (not in the history, stats or year review).
+   */
+  const undoEpisodeWatch = useCallback(
+    async (episodeId: string) => {
+      try {
+        const info = await queryClient.fetchQuery({
+          ...orpc.tracking.userInfo.queryOptions({ input: { id: titleId } }),
+          staleTime: 0,
+        });
+        const watchId = info.episodeLog.find((entry) => entry.episodeId === episodeId)?.lastWatchId;
+        if (!watchId) return;
+        await removeWatch({ kind: "episode", watchId });
+        await queryClient.invalidateQueries({ queryKey: userInfoKey });
+        toast.success(t`Undone: that watch wasn't saved`);
+      } catch {
+        toast.error(t`Couldn't undo it`);
+      }
+    },
+    [queryClient, titleId, userInfoKey, removeWatch, t],
+  );
+
   const catchUp = useCallback(
     async (episodeIds: string[]) => {
       await queryClient.cancelQueries({ queryKey: userInfoKey });
@@ -275,6 +302,7 @@ export function useTitleActions() {
                 label: t`Catch up`,
                 onClick: () => catchUp(previousUnwatched),
               },
+              cancel: { label: t`Undo`, onClick: () => void undoEpisodeWatch(episodeId) },
               duration: 8000,
             });
           } else if (options?.onChangeDate) {
@@ -282,10 +310,14 @@ export function useTitleActions() {
             toast.success(t`Watched S${seasonNum} E${epNum}`, {
               description: t`Marked as watched · now`,
               action: { label: t`Change date`, onClick: options.onChangeDate },
-              duration: 6000,
+              cancel: { label: t`Undo`, onClick: () => void undoEpisodeWatch(episodeId) },
+              duration: 8000,
             });
           } else {
-            toast.success(t`Watched S${seasonNum} E${epNum}`);
+            toast.success(t`Watched S${seasonNum} E${epNum}`, {
+              action: { label: t`Undo`, onClick: () => void undoEpisodeWatch(episodeId) },
+              duration: 8000,
+            });
           }
         } catch {
           setUserInfo((old) => ({
@@ -307,6 +339,7 @@ export function useTitleActions() {
       setWatchingEp,
       seasons,
       catchUp,
+      undoEpisodeWatch,
       unwatch,
       watch,
       t,

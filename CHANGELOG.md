@@ -2,6 +2,25 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.36 — 2026-12-05
+
+Menos marcas por error: el botón del siguiente episodio se mantiene presionado y cada marca manual se puede deshacer.
+
+### Qué cambia
+
+- **Botón ✓ T1 E1 (siguiente episodio):** ahora hay que **mantenerlo presionado** un momento (unos 0,7 segundos). Mientras lo sostienes, el botón se va **llenando de izquierda a derecha**, con su misma forma; al llenarse, marca el episodio. Si lo sueltas antes no pasa nada, y un toque rápido solo muestra el aviso "Mantén presionado para marcarlo como visto". Lo mismo en la cápsula flotante del celular.
+- **"Deshacer"** en el aviso que aparece al marcar un episodio a mano (desde el botón grande o desde la ventana de Episodios), durante unos 8 segundos:
+  - borra **por completo** esa visualización, como si nunca se hubiera marcado: no queda en el historial, ni en tus estadísticas, ni en el resumen del Año;
+  - el aviso sigue teniendo "Cambiar fecha" (y "Ponerse al día" cuando hay episodios anteriores sin ver).
+- **Lo que registra Plex o Jellyfin no cambia:** esas visualizaciones son reales y se guardan solas en tu historial.
+- Recordatorio: una marca manual equivocada también se borra después desde **Episodios → ✓ verde del episodio → "Eliminar esta visualización"**. "Cancelar" solo cierra la hoja, no borra nada.
+
+### Detalles técnicos
+
+- `next-episode-action.tsx`: `useHold` (pointer y teclado, `HOLD_MS = 700`) y `HoldFill`, un relleno que crece de 0 a 100 % dentro del botón (`overflow-hidden`, misma forma). La acción se guarda en `markRef`, actualizado en un efecto antes del `return` temprano.
+- `use-title-actions.ts`: `undoEpisodeWatch` lee `episodeLog` al día (`fetchQuery`, `staleTime: 0`) y llama a `tracking.deleteWatch` con el `lastWatchId`; se ofrece como `cancel`/`action` "Undo" en los avisos de `handleWatchEpisode` (duración 8 s).
+- Traducciones nuevas en `en.po`/`es.po`.
+
 ## 1.7.35 — 2026-12-05
 
 Limpieza del código: la revisión automática de GitHub vuelve a pasar.

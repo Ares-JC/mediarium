@@ -5909,3 +5909,23 @@ msgstr "Total time"
 #: apps/web/src/components/titles
 msgid "{totalHours} h"
 msgstr "{totalHours} h"
+
+#: apps/web/src/components/titles
+msgid "Keep holding to mark it watched"
+msgstr "Keep holding to mark it watched"
+
+#: apps/web/src/components/titles
+msgid "Hold to mark {label} watched"
+msgstr "Hold to mark {label} watched"
+
+#: apps/web/src/components/titles
+msgid "Undone: that watch wasn't saved"
+msgstr "Undone: that watch wasn't saved"
+
+#: apps/web/src/components/titles
+msgid "Couldn't undo it"
+msgstr "Couldn't undo it"
+
+#: apps/web/src/components/titles
+msgid "Undo"
+msgstr "Undo"
