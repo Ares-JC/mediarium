@@ -22,7 +22,31 @@ export interface TitleExtras {
   keywords: { id: number; name: string }[];
   images: { path: string; width: number; height: number }[];
   videos: { key: string; name: string; type: string }[];
+  /** Technical facts for the info window. */
+  facts: TitleFacts;
 }
+
+export interface TitleFacts {
+  /** Production countries as ISO codes ("US", "JP"). */
+  countries: string[];
+  /** Spoken languages as ISO 639-1 codes. */
+  languages: string[];
+  budget: number | null;
+  revenue: number | null;
+  seasons: number | null;
+  episodes: number | null;
+  lastAirDate: string | null;
+}
+
+export const EMPTY_FACTS: TitleFacts = {
+  countries: [],
+  languages: [],
+  budget: null,
+  revenue: null,
+  seasons: null,
+  episodes: null,
+  lastAirDate: null,
+};
 
 export const EMPTY_TITLE_EXTRAS: TitleExtras = {
   tagline: null,
@@ -32,6 +56,7 @@ export const EMPTY_TITLE_EXTRAS: TitleExtras = {
   keywords: [],
   images: [],
   videos: [],
+  facts: EMPTY_FACTS,
 };
 
 /** Turns TMDB's answer into what the Overview tab shows: trimmed, sorted and capped. */
@@ -79,6 +104,25 @@ export function mapTitleExtras(raw: TmdbTitleExtras): TitleExtras {
     keywords: (raw.keywords?.keywords ?? raw.keywords?.results ?? []).slice(0, MAX_KEYWORDS),
     images,
     videos,
+    facts: {
+      countries: [
+        ...new Set(
+          [
+            ...(raw.production_countries ?? []).map((c) => c.iso_3166_1 ?? ""),
+            ...(raw.origin_country ?? []),
+          ].filter((code) => /^[A-Z]{2}$/.test(code)),
+        ),
+      ].slice(0, 6),
+      languages: (raw.spoken_languages ?? [])
+        .map((l) => l.iso_639_1 ?? "")
+        .filter((code) => /^[a-z]{2}$/.test(code))
+        .slice(0, 6),
+      budget: raw.budget && raw.budget > 0 ? raw.budget : null,
+      revenue: raw.revenue && raw.revenue > 0 ? raw.revenue : null,
+      seasons: raw.number_of_seasons ?? null,
+      episodes: raw.number_of_episodes ?? null,
+      lastAirDate: raw.last_air_date ?? null,
+    },
   };
 }
 
@@ -101,7 +145,17 @@ function fromRow(row: NonNullable<ReturnType<typeof getTitleExtrasRow>>): TitleE
     keywords: parseList(row.keywords),
     images: parseList(row.images),
     videos: parseList(row.videos),
+    facts: parseFacts(row.facts),
   };
+}
+
+function parseFacts(text: string | null): TitleFacts {
+  if (!text) return EMPTY_FACTS;
+  try {
+    return { ...EMPTY_FACTS, ...(JSON.parse(text) as Partial<TitleFacts>) };
+  } catch {
+    return EMPTY_FACTS;
+  }
 }
 
 /**
@@ -110,7 +164,10 @@ function fromRow(row: NonNullable<ReturnType<typeof getTitleExtrasRow>>): TitleE
  */
 export async function getTitleExtras(titleId: string, now = Date.now()): Promise<TitleExtras> {
   const row = getTitleExtrasRow(titleId);
-  if (row && now - row.fetchedAt.getTime() < TITLE_EXTRAS_MAX_AGE_MS) return fromRow(row);
+  // Copies saved before the facts existed are fetched again once
+  if (row && row.facts != null && now - row.fetchedAt.getTime() < TITLE_EXTRAS_MAX_AGE_MS) {
+    return fromRow(row);
+  }
 
   const title = getTitleById(titleId);
   if (!title) return EMPTY_TITLE_EXTRAS;
@@ -125,6 +182,7 @@ export async function getTitleExtras(titleId: string, now = Date.now()): Promise
       keywords: JSON.stringify(extras.keywords),
       images: JSON.stringify(extras.images),
       videos: JSON.stringify(extras.videos),
+      facts: JSON.stringify(extras.facts),
       fetchedAt: new Date(now),
     });
     return extras;

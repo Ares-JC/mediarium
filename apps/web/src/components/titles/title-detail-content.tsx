@@ -8,7 +8,13 @@ import { TitleHero } from "./title-hero";
 import { TitleKeyboardShortcuts } from "./title-keyboard-shortcuts";
 import { TitleOverview, TitleTagline } from "./title-overview";
 import { TitleProvider } from "./title-provider";
-import { type TitleTab, TitleTabBar, TitleTabPanels, useTitleTabs } from "./title-tabs";
+import {
+  SagaActionButton,
+  type TitleTab,
+  TitleTabBar,
+  TitleTabPanels,
+  useTitleTabs,
+} from "./title-tabs";
 import { TitleTheme } from "./title-theme";
 
 export interface TitleDetailData {
@@ -73,9 +79,15 @@ function TitleBody({
       <TitleHero
         title={title}
         trailerVideoKey={title.trailerVideoKey}
-        actions={<TitleActions />}
+        actions={
+          <TitleActions
+            title={title}
+            saga={tabs.second === "saga" ? <SagaActionButton state={tabs} /> : undefined}
+          />
+        }
         hideSynopsis={true}
         tabs={<TitleTabBar state={tabs} />}
+        headerTabs={tabs.second === "episodes"}
       >
         <TitleAvailability availability={availability} />
       </TitleHero>

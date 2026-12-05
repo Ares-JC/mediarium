@@ -2,6 +2,38 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.20 — 2026-12-05
+
+Ficha técnica en una ventana, la cabecera de las películas reordenada, íconos de Rotten Tomatoes al estilo Plex y el póster en español de vuelta.
+
+### Qué cambia
+
+- **Ficha técnica:** un botón nuevo (ⓘ) junto al corazón abre una ventana con los datos del título:
+  - **título original** y **título oficial en inglés** (también en animes y películas japonesas);
+  - estado (Estrenada, En emisión, Finalizada…), fecha de estreno o primera y última emisión;
+  - duración, o temporadas y episodios;
+  - clasificación, idioma original y **país de producción con su bandera**;
+  - estudios y cadenas, **presupuesto y recaudación** (películas);
+  - enlaces a **TMDB, IMDb, Letterboxd y Trakt**.
+- **Cabecera de las películas reordenada:**
+  - Ya no hay pestañas Resumen | Saga debajo de "Dónde ver". El botón **Saga 4/6** (con trofeo dorado si está completa) va en la misma fila que "Lista" y "Marcar como visto", y abre la ventana de la saga.
+  - **"Dónde ver" baja hasta el borde inferior del póster** en todas las películas, tengan saga o no.
+  - Al bajar por la página, **Resumen | Saga** siguen apareciendo arriba, en la barra de navegación.
+  - **"Registrar visionado…" es ahora un botón redondo con un calendario**, junto al corazón.
+  - Las series y animes no cambian: siguen con Resumen | Episodios.
+- **Calificaciones:**
+  - Más espacio entre la línea de datos (Película · PG · 2021…) y la de calificaciones.
+  - Rotten Tomatoes con íconos al estilo Plex: **tomate rojo** o **mancha verde** para los críticos (según pase o no del 60 %), y **palomitas llenas** o **palomitas volcadas** para el público. Se fue el emoji 🤢.
+- **Póster en español otra vez:** TMDB a veces marca como principal el póster en inglés aunque se le pida en español, y desde la 1.7.17 las listas usaban el de la ficha (por eso "La galerista" salía como "The Gallerist"). Ahora, al cargar un título, Mediarium pide sus pósters y **elige el que está en español (primero el latino)**. Los títulos de tu biblioteca se actualizan esta noche en la tarea de las 3:00; los demás, al abrirlos.
+
+### Detalles técnicos
+
+- Ficha técnica: `title-info-dialog.tsx` (`TitleInfoButton`). `TitleExtras.facts` nuevo (`countries`, `languages`, `budget`, `revenue`, `seasons`, `episodes`, `lastAirDate`) desde los detalles de TMDB; columna `titleExtras.facts` (migración `20261205160000_title_extras_facts`); las copias sin `facts` se vuelven a pedir una vez. `TitleExtrasOutput.facts`.
+- Películas: `TitleTabBar` deja un marcador invisible (para la barra de arriba) y `SagaActionButton` va en `TitleActions` (prop nueva `saga`, y `title` para la ficha). `TitleHero` recibe `headerTabs`: sin pestañas, el hueco que alinea con el póster va antes de "Dónde ver". `LogWatchDialog` de películas: botón redondo con `IconCalendarPlus`.
+- `title-scores.tsx`: íconos SVG propios (tomate, mancha, palomitas, palomitas volcadas) y `mt-2.5`.
+- Pósters: `getMovieDetails`/`getTvDetails` piden `images` con `include_image_language=<idioma>,null` y `pickLocalizedPoster` elige el póster del idioma (región primero, nunca España para Latinoamérica si hay otro). Migración `20261205150000_refetch_library_posters` (marca los títulos de la biblioteca para refrescarse).
+- Pruebas: `localized-poster.test.ts`, hechos en `title-extras.test.ts`.
+
 ## 1.7.19 — 2026-12-05
 
 Calificaciones de IMDb y AniList automáticas para todos, en una línea limpia al estilo Plex, y la duración de las películas.

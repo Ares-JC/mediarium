@@ -26,6 +26,7 @@ export function TitleHero({
   tagline,
   hideSynopsis = false,
   tabs,
+  headerTabs = false,
   children,
 }: {
   title: ResolvedTitle;
@@ -37,6 +38,11 @@ export function TitleHero({
   hideSynopsis?: boolean;
   /** Tab buttons, at the bottom of the details, level with the poster's bottom edge. */
   tabs?: ReactNode;
+  /**
+   * Whether the tabs show as buttons in the header (shows). When not (movies), "Where to watch"
+   * is what lines up with the poster's bottom edge instead.
+   */
+  headerTabs?: boolean;
   children?: ReactNode;
 }) {
   const { t } = useLingui();
@@ -351,12 +357,19 @@ export function TitleHero({
 
           {actions}
 
-          {children && <div className="order-3 md:order-none">{children}</div>}
+          {children && (
+            <div
+              className="order-3 md:order-none"
+              style={!headerTabs && tabsGap > 0 ? { marginTop: tabsGap } : undefined}
+            >
+              {children}
+            </div>
+          )}
 
           {tabs && (
             <div
               className="order-4 md:order-none"
-              style={tabsGap > 0 ? { marginTop: tabsGap } : undefined}
+              style={headerTabs && tabsGap > 0 ? { marginTop: tabsGap } : undefined}
             >
               {tabs}
             </div>

@@ -1,17 +1,32 @@
 import { Trans } from "@lingui/react/macro";
 import { IconCheck, IconX } from "@tabler/icons-react";
+import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import type { ResolvedTitle } from "@mediarium/api/schemas";
 
 import { FavoriteButton } from "./favorite-button";
 import { LogWatchDialog } from "./log-watch-dialog";
 import { StarRating } from "./star-rating";
 import { StatusButton } from "./status-button";
 import { useTitleContext, useTitleUserInfo } from "./title-context";
+import { TitleInfoButton } from "./title-info-dialog";
 import { useTitleActions } from "./use-title-actions";
 
-export function TitleActions() {
+/**
+ * The row of buttons under the title: status, watched (movies), the saga (movies in one),
+ * then round buttons for logging a watch on a date, the heart and the technical sheet, and the
+ * stars.
+ */
+export function TitleActions({
+  title,
+  saga,
+}: {
+  title: ResolvedTitle;
+  /** The Saga button, for movies in a saga. */
+  saga?: ReactNode;
+}) {
   const { titleType, titleId } = useTitleContext();
   const { userStatus, userRating } = useTitleUserInfo();
   const { handleStatusChange, handleRating, handleWatchMovie, handleUnwatchMovie } =
@@ -41,6 +56,7 @@ export function TitleActions() {
           )}
         </Button>
       )}
+      {saga}
       {titleType === "movie" && <LogWatchDialog kind="movie" id={titleId} />}
       {/* Favorite: shows up on the profile */}
       <FavoriteButton
@@ -48,6 +64,7 @@ export function TitleActions() {
         activeClassName="border-rose-400/50 bg-rose-500/15 text-rose-400 shadow-[0_0_14px_-4px] shadow-rose-500/50"
         idleClassName="border-border/60 text-muted-foreground hover:border-rose-400/40 hover:text-rose-400"
       />
+      <TitleInfoButton title={title} />
       <Separator orientation="vertical" className="bg-border/50 mx-0.5 my-auto h-6" />
       <StarRating value={userRating ?? 0} onChange={handleRating} />
     </div>

@@ -5680,3 +5680,92 @@ msgstr "Calificaciones de Rotten Tomatoes y Metacritic (MDBList)"
 #: apps/web/src/components/settings/mdblist-key-section.tsx
 msgid "Optional. IMDb and AniList scores already show without anything to set up. With a free MDBList key, every title also shows Rotten Tomatoes (critics and audience) and Metacritic. Each title is looked up at most once a week; the free key allows 1,000 lookups a day."
 msgstr "Opcional. Las calificaciones de IMDb y AniList ya se ven sin configurar nada. Con una clave gratuita de MDBList, cada título muestra además Rotten Tomatoes (críticos y público) y Metacritic. Cada título se consulta como máximo una vez por semana; la clave gratuita permite 1.000 consultas al día."
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Technical sheet"
+msgstr "Ficha técnica"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Released"
+msgstr "Estrenada"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "On air"
+msgstr "En emisión"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Ended"
+msgstr "Finalizada"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Canceled"
+msgstr "Cancelada"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "In production"
+msgstr "En producción"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Post-production"
+msgstr "Postproducción"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Planned"
+msgstr "Planeada"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Rumored"
+msgstr "Rumoreada"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Pilot"
+msgstr "Piloto"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Original title"
+msgstr "Título original"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "English title"
+msgstr "Título en inglés"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Release date"
+msgstr "Fecha de estreno"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "First aired"
+msgstr "Primera emisión"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Last aired"
+msgstr "Última emisión"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Runtime"
+msgstr "Duración"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Original language"
+msgstr "Idioma original"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Country"
+msgstr "País"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Networks"
+msgstr "Cadenas"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Budget"
+msgstr "Presupuesto"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgid "Box office"
+msgstr "Recaudación"
+
+#: apps/web/src/components/titles/title-info-dialog.tsx
+msgctxt "content rating"
+msgid "Rating"
+msgstr "Clasificación"

@@ -47,7 +47,32 @@ describe("mapTitleExtras", () => {
       keywords: [],
       images: [],
       videos: [],
+      facts: {
+        countries: [],
+        languages: [],
+        budget: null,
+        revenue: null,
+        seasons: null,
+        episodes: null,
+        lastAirDate: null,
+      },
     });
+  });
+
+  test("facts: countries, languages, money and seasons", () => {
+    const { facts } = mapTitleExtras({
+      production_countries: [{ iso_3166_1: "US", name: "United States" }],
+      origin_country: ["US", "JP"],
+      spoken_languages: [{ iso_639_1: "en" }],
+      budget: 356000000,
+      revenue: 0,
+      number_of_seasons: 2,
+    });
+    expect(facts.countries).toEqual(["US", "JP"]);
+    expect(facts.languages).toEqual(["en"]);
+    expect(facts.budget).toBe(356000000);
+    expect(facts.revenue).toBeNull();
+    expect(facts.seasons).toBe(2);
   });
 });
 
@@ -67,6 +92,7 @@ describe("getTitleExtras", () => {
         keywords: JSON.stringify([{ id: 1, name: "space" }]),
         images: "not json",
         videos: null,
+        facts: JSON.stringify({ countries: ["US"] }),
         fetchedAt: new Date(),
       })
       .run();

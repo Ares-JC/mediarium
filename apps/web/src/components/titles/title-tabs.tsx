@@ -123,11 +123,39 @@ export function TitleTabBar({ state }: { state: TitleTabsState }) {
   useEffect(() => () => setNavTabs(null), [setNavTabs]);
 
   if (!second) return null;
+  // Movies: no tabs in the header (Saga is a button in the actions row); an empty marker tells
+  // when the header has scrolled away, to show Overview | Saga up in the top bar
+  if (second === "saga") {
+    return (
+      <div ref={barRef} aria-hidden={true} className="h-px">
+        <SagaDialog state={state} />
+      </div>
+    );
+  }
   return (
     <div ref={barRef}>
       <TabButtons state={state} />
-      <SagaDialog state={state} />
     </div>
+  );
+}
+
+/** The Saga button in a movie's actions row: progress, a gold trophy once complete. */
+export function SagaActionButton({ state }: { state: TitleTabsState }) {
+  const { saga, select } = state;
+  if (!saga) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => select("saga")}
+      aria-haspopup="dialog"
+      className={`flex h-9 items-center gap-2 rounded-lg border px-3.5 text-sm font-medium transition-[background-color,border-color,transform] active:scale-[0.97] ${
+        saga.complete
+          ? "border-amber-400/40 bg-amber-400/[0.08] text-amber-200 hover:border-amber-400/70"
+          : "border-border/60 hover:border-primary/50 hover:bg-accent/60"
+      }`}
+    >
+      <CollectionTabLabel state={saga} />
+    </button>
   );
 }
 

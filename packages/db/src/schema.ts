@@ -315,6 +315,7 @@ export const titleExtras = sqliteTable("titleExtras", {
   keywords: text("keywords"),
   images: text("images"),
   videos: text("videos"),
+  facts: text("facts"),
   fetchedAt: int("fetchedAt", { mode: "timestamp" }).notNull(),
 });
 

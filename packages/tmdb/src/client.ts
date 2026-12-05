@@ -298,7 +298,61 @@ export function applyDetailFallback<T extends { overview?: string | null; transl
   return result as T;
 }
 
+type TmdbImageEntry = {
+  file_path?: string | null;
+  iso_639_1?: string | null;
+  iso_3166_1?: string | null;
+  vote_average?: number | null;
+  vote_count?: number | null;
+};
+
+/**
+ * The poster in the chosen language when TMDB has one (Latin American first for es-MX, Spain's
+ * first for es-ES), else TMDB's main poster. TMDB's main poster is sometimes the English one even
+ * when asked in Spanish, while its lists show the Spanish one: this keeps them the same.
+ */
+export function pickLocalizedPoster(
+  posters: TmdbImageEntry[] | undefined,
+  fallback: string | null | undefined,
+  language: string = metadataLanguage,
+): string | null {
+  const [lang, region] = language.split("-");
+  if (!posters?.length || lang === "en") return fallback ?? null;
+  const inLanguage = posters.filter((p) => p.file_path && p.iso_639_1 === lang);
+  if (inLanguage.length === 0) return fallback ?? null;
+  // The current main poster already is one of them: keep it
+  if (fallback && inLanguage.some((p) => p.file_path === fallback)) return fallback;
+  const regional = inLanguage.filter((p) => p.iso_3166_1 === region);
+  const notSpain = region !== "ES" ? inLanguage.filter((p) => p.iso_3166_1 !== "ES") : [];
+  const pool = regional.length > 0 ? regional : notSpain.length > 0 ? notSpain : inLanguage;
+  const best = [...pool].sort(
+    (a, b) =>
+      (b.vote_average ?? 0) - (a.vote_average ?? 0) || (b.vote_count ?? 0) - (a.vote_count ?? 0),
+  )[0];
+  return best?.file_path ?? fallback ?? null;
+}
+
+/** Swap in the poster in the chosen language (see pickLocalizedPoster); drops the image list. */
+function withLocalizedPoster<T extends { poster_path?: string | null }>(data: T): T {
+  const { images, ...rest } = data as T & { images?: { posters?: TmdbImageEntry[] } };
+  return {
+    ...(rest as T),
+    poster_path: pickLocalizedPoster(images?.posters, data.poster_path),
+  };
+}
+
+/** Posters in the chosen language (and without text) come with the details. */
+function posterImagesQuery(): Record<string, string> {
+  const lang = metadataLanguage.split("-")[0] ?? "en";
+  return lang === "en" ? {} : { include_image_language: `${lang},null` };
+}
+
 /** Translated detail requests also fetch all translations for the fallback above. */
+/** Outside English, details also bring the posters, to pick the one in the chosen language. */
+function withPosters(appendToResponse: string) {
+  return metadataLanguage === "en-US" ? appendToResponse : `${appendToResponse},images`;
+}
+
 function withTranslations(appendToResponse: string) {
   return metadataLanguage === "en-US" ? appendToResponse : `${appendToResponse},translations`;
 }
@@ -338,22 +392,32 @@ export async function getMovieDetails(tmdbId: number) {
   const { data, error } = await client.GET("/3/movie/{movie_id}", {
     params: {
       path: { movie_id: tmdbId },
-      query: { append_to_response: withTranslations("release_dates") },
+      query: {
+        append_to_response: withTranslations(withPosters("release_dates")),
+        ...posterImagesQuery(),
+      } as Record<string, unknown>,
     },
   });
   if (error) throw new Error(`TMDB API error: movie/${tmdbId}`);
-  return applyDetailFallback(data as TmdbMovieDetails & { translations?: unknown }, "title");
+  return withLocalizedPoster(
+    applyDetailFallback(data as TmdbMovieDetails & { translations?: unknown }, "title"),
+  );
 }
 
 export async function getTvDetails(tmdbId: number) {
   const { data, error } = await client.GET("/3/tv/{series_id}", {
     params: {
       path: { series_id: tmdbId },
-      query: { append_to_response: withTranslations("content_ratings,external_ids") },
+      query: {
+        append_to_response: withTranslations(withPosters("content_ratings,external_ids")),
+        ...posterImagesQuery(),
+      } as Record<string, unknown>,
     },
   });
   if (error) throw new Error(`TMDB API error: tv/${tmdbId}`);
-  return applyDetailFallback(data as TmdbTvDetails & { translations?: unknown }, "name");
+  return withLocalizedPoster(
+    applyDetailFallback(data as TmdbTvDetails & { translations?: unknown }, "name"),
+  );
 }
 
 export interface TmdbEpisodeGroupSummary {
@@ -691,6 +755,15 @@ export async function getVideos(
 /** What the Overview tab adds to a title, fetched together in one request. */
 export interface TmdbTitleExtras {
   tagline?: string | null;
+  production_countries?: { iso_3166_1?: string; name?: string }[];
+  origin_country?: string[];
+  spoken_languages?: { iso_639_1?: string; english_name?: string; name?: string }[];
+  budget?: number | null;
+  revenue?: number | null;
+  number_of_seasons?: number | null;
+  number_of_episodes?: number | null;
+  last_air_date?: string | null;
+  type?: string | null;
   created_by?: { id: number; name?: string; profile_path?: string | null }[];
   networks?: { id: number; name?: string; logo_path?: string | null }[];
   production_companies?: { id: number; name?: string; logo_path?: string | null }[];

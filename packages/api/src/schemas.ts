@@ -927,6 +927,17 @@ export const TitleExtrasOutput = z
     videos: z
       .array(z.object({ key: z.string(), name: z.string(), type: z.string() }))
       .describe("YouTube videos: trailers, teasers, clips"),
+    facts: z
+      .object({
+        countries: z.array(z.string()).describe("Production countries (ISO 3166-1 codes)"),
+        languages: z.array(z.string()).describe("Spoken languages (ISO 639-1 codes)"),
+        budget: z.number().nullable().describe("Budget in US dollars (movies)"),
+        revenue: z.number().nullable().describe("Box office in US dollars (movies)"),
+        seasons: z.number().nullable().describe("Number of seasons (shows)"),
+        episodes: z.number().nullable().describe("Number of episodes (shows)"),
+        lastAirDate: z.string().nullable().describe("Last aired date (shows)"),
+      })
+      .describe("Technical facts for the info window"),
   })
   .meta({ description: "Extra details for a title's Overview tab" });
 

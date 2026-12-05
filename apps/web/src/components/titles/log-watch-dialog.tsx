@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { IconCalendarPlus, IconHistory } from "@tabler/icons-react";
+import { IconCalendarPlus } from "@tabler/icons-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useId, useState } from "react";
 import { toast } from "sonner";
@@ -44,8 +44,8 @@ export function resolveWatchedAt(date: string, time: string, now: Date): Date | 
 }
 
 /**
- * Log a watch of a movie or an episode on a chosen date (and optional time). Movies get a
- * labeled button; episodes get a compact icon button that fits in an episode row.
+ * Log a watch of a movie or an episode on a chosen date (and optional time). Both get a calendar
+ * icon button: a round one next to the heart for movies, a compact one in an episode row.
  */
 export function LogWatchDialog({
   kind,
@@ -106,16 +106,22 @@ export function LogWatchDialog({
   return (
     <>
       {kind === "movie" ? (
-        <Button
-          type="button"
-          variant="outline"
-          size="lg"
-          className="h-9 rounded-lg px-4 text-sm active:scale-[0.97]"
-          onClick={() => handleOpenChange(true)}
-        >
-          <IconHistory aria-hidden={true} className="size-3.5" />
-          {t`Log a watch…`}
-        </Button>
+        // A round calendar button next to the heart: logs a watch on a chosen date
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <button
+                type="button"
+                aria-label={t`Log a watch…`}
+                className="border-border/60 text-muted-foreground hover:border-primary/50 hover:text-foreground flex size-9 shrink-0 items-center justify-center rounded-full border transition-[color,border-color,transform] active:scale-90"
+                onClick={() => handleOpenChange(true)}
+              />
+            }
+          >
+            <IconCalendarPlus aria-hidden={true} className="size-4.5" />
+          </TooltipTrigger>
+          <TooltipContent>{t`Log a watch…`}</TooltipContent>
+        </Tooltip>
       ) : (
         <Tooltip>
           <TooltipTrigger
