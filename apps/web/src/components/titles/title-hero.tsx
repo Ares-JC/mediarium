@@ -10,15 +10,12 @@ import {
   IconStarFilled,
 } from "@tabler/icons-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
 
 import { ExpandableText } from "@/components/expandable-text";
 import { TmdbLogo } from "@/components/tmdb-logo";
 import { splitTitle } from "@/lib/split-title";
 import { thumbHashToUrl } from "@/lib/thumbhash";
-import { trailerSubtitles } from "@/lib/youtube";
 import type { ColorPalette, ResolvedTitle } from "@mediarium/api/schemas";
-import { i18n } from "@mediarium/i18n";
 
 import { BackdropTrailer, TrailerControls, type TrailerState } from "./backdrop-trailer";
 import { GenreCollapse } from "./genre-collapse";
@@ -71,12 +68,6 @@ export function TitleHero({
     if (!trailerPlaying) setCinema(false);
   }, [trailerPlaying]);
   const dim = cinema ? "opacity-25" : "opacity-100";
-  // English trailer (no dub in the app's language): YouTube subtitles in the app's language
-  const subtitles = trailerSubtitles(title.trailerLanguage, i18n.locale);
-  // CC button: starts with the automatic choice, then whatever the user picks
-  const [captions, setCaptions] = useState<string | null>(subtitles);
-  // Only warn about a trailer without subtitles when the user asked for them
-  const captionsPicked = useRef(false);
 
   // Computers: the poster's top lines up with the title and its bottom with the tab buttons.
   // The poster grows with the details (2:3, 200–300 px wide); when the details are shorter than
@@ -146,14 +137,8 @@ export function TitleHero({
             <BackdropTrailer
               videoKey={trailerVideoKey}
               muted={muted}
-              subtitles={subtitles}
               paused={paused}
               start={startTrailer}
-              captions={captions}
-              fit={cinema && captions ? "contain" : "cover"}
-              onCaptionsMissing={() => {
-                if (captionsPicked.current) toast(t`This trailer has no subtitles`);
-              }}
               onStateChange={setTrailer}
             />
           )}
@@ -162,11 +147,7 @@ export function TitleHero({
           <div
             className={`from-background via-background/70 to-background/30 absolute inset-0 bg-gradient-to-t transition-opacity duration-700 ${dim}`}
           />
-          <div
-            className={`from-background via-background/40 absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent transition-[height] duration-700 ${
-              cinema && captions ? "h-10" : "h-2/5"
-            }`}
-          />
+          <div className="from-background via-background/40 absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t to-transparent" />
           <div
             className={`from-background/90 via-background/40 absolute inset-0 bg-gradient-to-r to-transparent transition-opacity duration-700 ${dim}`}
           />
@@ -212,17 +193,6 @@ export function TitleHero({
               onToggleMuted={() => setMuted((m) => !m)}
               visible={controlsShown || !cinema}
               cinema={cinema}
-              subtitles={subtitles}
-              captions={captions}
-              onCaptionsChange={(language) => {
-                captionsPicked.current = true;
-                setCaptions(language);
-                // Subtitles sit at the bottom of the video: open it in full so they can be read
-                if (language) {
-                  setCinema(true);
-                  showControls();
-                }
-              }}
             />
           )}
         </div>

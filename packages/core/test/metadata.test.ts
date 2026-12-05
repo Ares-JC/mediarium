@@ -418,4 +418,18 @@ describe("pickTrailer by language and country", () => {
   test("English users get English", () => {
     expect(pickTrailer(videos, { language: "en", region: "US" })?.key).toBe("en");
   });
+
+  test("the Latin dub beats a subtitled trailer, which beats the original", () => {
+    const sub = makeVideo({
+      key: "es-sub",
+      name: "Tráiler oficial subtitulado",
+      iso_639_1: "es",
+      iso_3166_1: "MX",
+      type: "Trailer",
+      official: true,
+    });
+    expect(pickTrailer([...videos, sub], peru)?.key).toBe("es-mx");
+    const noDub = [...videos.filter((v) => v.key !== "es-mx"), sub];
+    expect(pickTrailer(noDub, { ...peru, originalLanguage: "en" })?.key).toBe("es-sub");
+  });
 });

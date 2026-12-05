@@ -40,7 +40,7 @@ It's built for people who want the polish of a streaming app without handing the
 - **Following** is your home: what you're in the middle of, what's coming, and your whole library with filters.
 - **Discover** shows what's new and trending, with a Top 10 per content type.
 - Title pages feel like a streaming app: a **silent background trailer**, *Overview | Episodes* tabs that jump to your next episode, a **Saga** tab for film series, and no spoilers.
-- **Latin American Spanish** is first-class: titles, genres, streaming services, and trailers dubbed for Latin America (or the original version with Spanish subtitles).
+- **Latin American Spanish** is first-class: titles, genres, streaming services, and official trailers dubbed for Latin America (or subtitled in Spanish, or the original).
 
 ## 📸 Screenshots
 
@@ -92,7 +92,7 @@ It's built for people who want the polish of a streaming app without handing the
     <td valign="top" width="50%">
 
 ### 🎞️ Title pages
-- Silent **background trailer** (computers on Wi-Fi), cinema mode, play, sound, subtitles and full screen
+- Silent **background trailer** (computers on Wi-Fi), cinema mode, play, sound and full screen
 - **Overview**: up next, progress and time left, next air date, cast and creators, gallery, videos, networks, keywords, IMDb/TMDB links
 - **Episodes** opens right at your next episode; unwatched titles stay hidden (no spoilers)
 - **Saga** tab for film series, with a trophy when it's complete
@@ -125,7 +125,7 @@ It's built for people who want the polish of a streaming app without handing the
 
 ### 🌎 In your language
 - English and Spanish, with **Latin American Spanish** first for titles and texts
-- Trailers: the Latin American dub first, else the original version with Spanish subtitles (Spain's dub only for films from Spain)
+- Official trailers: the Latin American dub first, then one subtitled in Spanish, else the original (Spain's dub only for films from Spain)
 - Optional YouTube search in official Latin channels when TMDB has no dub
 - **Where to watch** in your country, with direct links (JustWatch)
 

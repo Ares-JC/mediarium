@@ -61,7 +61,7 @@ import {
 import { getMetadataLanguage, getMetadataLanguageChangedAt } from "./metadata-language";
 import { generateProviderUrl, providerSearchName } from "./providers";
 import { getWatchRegion } from "./watch-region";
-import { findLatamTrailer, latamSearchEnabled } from "./youtube-trailer";
+import { findLatamTrailer, isSubtitledName, latamSearchEnabled } from "./youtube-trailer";
 import {
   findSonarrSeries,
   getSonarrConfig,
@@ -1324,8 +1324,8 @@ export interface TrailerPrefs {
 }
 
 /**
- * The trailer to show. In Spanish, Latin America comes first: the Latin American dub, and if
- * there isn't one, the trailer in the title's original language (shown with Spanish subtitles).
+ * The trailer to show. In Spanish, Latin America comes first: the Latin American dub, then an
+ * official trailer with Spanish subtitles burned in, then the original trailer as it is.
  * Spain's Spanish is used only for servers in Spain, or when it is the original version (a film
  * from Spain); otherwise it's never picked. Other app languages: that language, then the
  * original one, then English. Within each group: official trailers, then trailers, then teasers,
@@ -1347,8 +1347,11 @@ export function pickTrailer(
     const spanish = youtube.filter((v) => isLang(v, "es"));
     const fromSpain = spanish.filter((v) => country(v) === "ES");
     const latam = spanish.filter((v) => country(v) !== "ES");
-    if (spain) groups.push(fromSpain, latam);
-    else groups.push(latam);
+    // The Latin dub first, then a Latin trailer with Spanish subtitles
+    const latamDub = latam.filter((v) => !isSubtitledName(v.name ?? ""));
+    const latamSub = latam.filter((v) => isSubtitledName(v.name ?? ""));
+    if (spain) groups.push(fromSpain, latamDub, latamSub);
+    else groups.push(latamDub, latamSub);
     // No dub for the region: the original version (with subtitles; a Spanish film keeps its own)
     if (original) groups.push(youtube.filter((v) => isLang(v, original)));
     groups.push(youtube.filter((v) => isLang(v, "en")));
@@ -1397,9 +1400,15 @@ export async function refreshTrailer(titleId: string) {
       originalLanguage: title.originalLanguage,
     });
     let key = picked?.key ?? null;
-    let language = picked?.language ?? null;
+    // "es" is the Latin dub; "es-sub" a Spanish-subtitled trailer (the dub is still looked for)
+    const pickedVideo = (response.results ?? []).find((v) => v.key === key);
+    let language =
+      picked?.language === "es" && isSubtitledName(pickedVideo?.name ?? "")
+        ? "es-sub"
+        : (picked?.language ?? null);
     // TMDB has no Latin American dub: look for it on YouTube, in the official Latin channels
-    // (only with a YouTube key; one search per title, kept like the rest)
+    // (only with a YouTube key; one search per title, kept like the rest). A subtitled one found
+    // there only replaces a trailer that isn't in Spanish at all.
     const appLanguage = getMetadataLanguage().split("-")[0];
     if (
       appLanguage === "es" &&
@@ -1413,9 +1422,9 @@ export async function refreshTrailer(titleId: string) {
         year: (title.releaseDate ?? title.firstAirDate)?.slice(0, 4) ?? null,
         type: title.type as "movie" | "tv",
       });
-      if (latam) {
-        key = latam;
-        language = "es";
+      if (latam && (!latam.subtitled || language !== "es-sub")) {
+        key = latam.key;
+        language = latam.subtitled ? "es-sub" : "es";
       }
     }
     updateTrailerKey(titleId, key, language);

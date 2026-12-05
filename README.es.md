@@ -40,7 +40,7 @@ Está hecho para quien quiere lo bonito de una app de streaming sin entregarle s
 - **Siguiendo** es tu inicio: lo que estás viendo, lo que viene y toda tu biblioteca con filtros.
 - **Descubrir** muestra lo nuevo y lo que es tendencia, con un Top 10 por tipo.
 - La ficha de cada título se siente como una app de streaming: **tráiler de fondo sin sonido**, pestañas *Resumen | Episodios* que te llevan al episodio que te toca, pestaña **Saga** para las sagas de películas, y sin spoilers.
-- El **español latino** va primero: títulos, géneros, servicios de streaming y tráileres doblados al latino (o en su idioma original con subtítulos en español).
+- El **español latino** va primero: títulos, géneros, servicios de streaming y tráileres oficiales doblados al latino (o subtitulados al español, o el original).
 
 ## 📸 Capturas
 
@@ -92,7 +92,7 @@ Está hecho para quien quiere lo bonito de una app de streaming sin entregarle s
     <td valign="top" width="50%">
 
 ### 🎞️ Ficha de cada título
-- **Tráiler de fondo** sin sonido (computadoras con wifi), modo cine, reproducir, sonido, subtítulos y pantalla completa
+- **Tráiler de fondo** sin sonido (computadoras con wifi), modo cine, reproducir, sonido y pantalla completa
 - **Resumen**: el episodio que te toca, tu progreso y lo que te falta, la fecha del próximo, reparto y creadores, galería, videos, cadenas, palabras clave, IMDb y TMDB
 - **Episodios** se abre justo en el episodio que te toca; los que no viste no muestran su nombre (sin spoilers)
 - Pestaña **Saga** para las sagas de películas, con trofeo al completarla
@@ -125,7 +125,7 @@ Está hecho para quien quiere lo bonito de una app de streaming sin entregarle s
 
 ### 🌎 En tu idioma
 - Español e inglés, con el **español latino** primero en títulos y textos
-- Tráileres: primero el doblaje latino; si no hay, el original con subtítulos en español (el de España solo para películas de España)
+- Tráileres oficiales: primero el doblaje latino, luego uno subtitulado al español y si no, el original (el de España solo para películas de España)
 - Búsqueda opcional en los canales oficiales latinos de YouTube cuando TMDB no tiene el doblaje
 - **Dónde ver** en tu país, con enlaces directos (JustWatch)
 

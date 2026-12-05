@@ -4,7 +4,7 @@ Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versi
 
 ## 1.7.15 — 2026-12-05
 
-Ajustes con panel lateral, corazón más seguro, subtítulos del tráiler que sí se ven y portada con capturas reales.
+Ajustes con panel lateral, corazón más seguro, tráileres con un solo criterio (latino, subtitulado u original) y portada con capturas reales.
 
 ### Qué cambia
 
@@ -21,10 +21,12 @@ Ajustes con panel lateral, corazón más seguro, subtítulos del tráiler que s�
   - Al marcarlo muestra una **ruedita mientras se guarda** y no se puede pulsar dos veces seguidas.
   - Para **quitar** un favorito ahora **pide confirmación**, igual que quitar un título de la biblioteca. Así un clic sin querer no lo borra.
   - Vale para el corazón del tráiler y el de la fila de botones.
-- **Subtítulos del tráiler de fondo (botón CC):** antes se elegía Español o Inglés y no aparecía nada. Los subtítulos sí estaban, pero tapados: el video está ampliado para quitar las franjas negras, y abajo tiene la sombra y los datos del título. Ahora, al elegir un idioma:
-  - el tráiler pasa a **modo cine** (los datos bajan) y el video se muestra **completo, sin recorte**, con la sombra de abajo más corta;
-  - Mediarium intenta varias veces cargar la pista del idioma (o la traducción automática de YouTube);
-  - si el tráiler no tiene ninguna pista, avisa: "Este tráiler no tiene subtítulos".
+- **Tráileres: un solo criterio, sin botón de subtítulos.** El tráiler de fondo siempre se ve a pantalla completa en la cabecera, sin achicarse. Se quitó el botón CC y ya no se piden subtítulos automáticos a YouTube (se veían mal o quedaban tapados). En su lugar se elige mejor el tráiler, en este orden:
+  1. el tráiler oficial **doblado al español latino**;
+  2. si no hay, un tráiler oficial **subtitulado al español** (con los subtítulos ya grabados en el video);
+  3. si tampoco hay, el **tráiler oficial original**.
+  - Con la clave de YouTube puesta, si TMDB solo tiene el subtitulado, Mediarium igual busca el doblaje latino en los canales oficiales (y lo vuelve a intentar cada semana).
+  - Todos los tráileres guardados se vuelven a elegir con este criterio la próxima vez que abras cada título.
 - **"Tu año en Mediarium":** el contador de series decía "37 Serie" en singular. Ahora dice **"37 Series"**.
 - **Portada en GitHub (README):** la galería muestra Siguiendo en grande y, debajo, la ficha de una película con el tráiler de fondo, el Resumen de una serie, Episodios, Tu año, Descubrir y la Saga. En inglés y en español.
 
@@ -32,7 +34,8 @@ Ajustes con panel lateral, corazón más seguro, subtítulos del tráiler que s�
 
 - `routes/_app/settings.tsx` reescrito: `validateSearch` con `section` (12 secciones), barra lateral `sticky` con grupos, filtro local, cabecera por sección y `SectionContent` que monta solo la sección abierta. En móvil, sin `section` se muestra la lista y con `section` el contenido. Las secciones de administrador no se muestran (y no se abren por URL) a usuarios normales. Se borró `settings-shell.tsx`.
 - `components/titles/favorite-button.tsx` nuevo: estado `pending` con `IconLoader`, `disabled` mientras guarda y `AlertDialog` para quitar. Lo usan `title-actions.tsx` y `TrailerControls`.
-- `backdrop-trailer.tsx`: `applyCaptions` reintenta a los 0, 0,7, 1,8 y 3,5 s, se cancela al cambiar y avisa con `onCaptionsMissing`. Prop nueva `fit` ("cover" con zoom 1,34 o "contain" sin zoom). `title-hero.tsx` activa modo cine al elegir subtítulos, usa `fit="contain"` y acorta el degradado inferior.
+- Tráileres: `pickTrailer` separa los tráileres latinos en doblados y subtitulados (`isSubtitledName`: "subtitulado", "subs", "VOS"). `refreshTrailer` guarda `trailerLanguage` como `es` (doblaje) o `es-sub` (subtitulado), y busca el doblaje en YouTube también cuando solo hay subtitulado. `scoreLatamTrailer` ya no descarta los subtitulados latinos (−2 en vez de −4) y `findLatamTrailer` devuelve `{ key, subtitled }`. Migración `20261205120000_repick_trailers_subtitled` (vuelve a elegir los tráileres guardados). Pruebas nuevas.
+- Web: fuera el botón CC, `applyCaptions`, la prop `subtitles` de `BackdropTrailer`, `TrailerControls`, `TrailerDialog` y `VideoDialog`, y `lib/youtube.ts` (`cc_load_policy`).
 - `year.tsx`: la etiqueta del contador usa `t({ message: "Series", context: "count of TV series" })`, con `msgctxt` en `en.po` y `es.po`.
 - Capturas nuevas en `branding/screenshots/` y galería nueva en `README.md` y `README.es.md`.
 - Textos nuevos traducidos en `en.po` y `es.po`.

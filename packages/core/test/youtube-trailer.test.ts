@@ -6,6 +6,7 @@ import { clearAllTables, insertTitle, testDb } from "@mediarium/test/db";
 
 import {
   describeYoutubeApiKey,
+  isSubtitledName,
   latamSearchEnabled,
   normalize,
   scoreLatamTrailer,
@@ -14,6 +15,14 @@ import {
 
 const names = ["La Odisea", "The Odyssey"];
 const result = (title: string, channelTitle: string) => ({ videoId: "x", title, channelTitle });
+
+describe("isSubtitledName", () => {
+  test("spots subtitled trailers", () => {
+    expect(isSubtitledName("La Odisea | Tráiler Oficial Subtitulado")).toBe(true);
+    expect(isSubtitledName("Dune - Trailer (Subs. Español)")).toBe(true);
+    expect(isSubtitledName("La Odisea | Tráiler Oficial Doblado")).toBe(false);
+  });
+});
 
 describe("scoreLatamTrailer", () => {
   test("official Latin channel with the dubbed trailer scores high", () => {

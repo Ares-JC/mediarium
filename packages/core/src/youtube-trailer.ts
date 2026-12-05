@@ -122,8 +122,8 @@ export interface YoutubeResult {
 
 /**
  * Score a search result: an official Latin American channel, the title in its name, "doblado"
- * or "latino" in it. Subtitled versions, reactions, reviews and fan edits lose points. Below
- * the bar it isn't used.
+ * or "latino" in it. Subtitled versions lose a little (still used when there's no dub); Spain's
+ * versions, reactions, reviews and fan edits lose a lot. Below the bar it isn't used.
  */
 export function scoreLatamTrailer(result: YoutubeResult, titles: string[]): number {
   const name = normalize(result.title);
@@ -135,10 +135,17 @@ export function scoreLatamTrailer(result: YoutubeResult, titles: string[]): numb
   if (LATAM_CHANNELS.some((c) => channel.includes(c))) score += 5;
   if (/\b(doblad[oa]|latino|espanol latino|audio latino)\b/.test(name)) score += 3;
   if (/\b(trailer|trailer oficial|trailer final|avance)\b/.test(name)) score += 1;
-  if (/\b(subtitulad[oa]|subs?|vose|castellano|espana)\b/.test(name)) score -= 4;
+  // Spain's versions lose; a Latin subtitled trailer stays, but below the dub
+  if (/\b(vose|castellano|espana)\b/.test(name)) score -= 4;
+  else if (isSubtitledName(name)) score -= 2;
   if (/\b(reaccion|reaction|review|resena|fan made|fanmade|explicad[oa]|resumen|clip)\b/.test(name))
     score -= 6;
   return score;
+}
+
+/** "Subtitulado", "subs", "VOS"…: a trailer in its original voices with Spanish subtitles. */
+export function isSubtitledName(name: string): boolean {
+  return /\b(subtitulad[oa]s?|subs?|vos|v\.o\.s)\b/.test(normalize(name));
 }
 
 /** Minimum score: an official channel, or "doblado/latino" plus "tráiler". */
@@ -146,14 +153,15 @@ const MIN_SCORE = 4;
 
 /**
  * Looks for the Latin American trailer of a title on YouTube (one search, 100 units of the free
- * daily 10,000). Returns the video key, or null without a key, on errors or with no good match.
+ * daily 10,000): the dub first, else a Latin subtitled one. Returns the video key and whether
+ * it's the subtitled version, or null without a key, on errors or with no good match.
  */
 export async function findLatamTrailer(opts: {
   title: string;
   originalTitle?: string | null;
   year?: string | null;
   type: "movie" | "tv";
-}): Promise<string | null> {
+}): Promise<{ key: string; subtitled: boolean } | null> {
   const apiKey = getYoutubeApiKey();
   if (!apiKey) return null;
   const query = [opts.title, opts.year, "tráiler oficial español latino", opts.type === "tv" ? "serie" : ""]
@@ -191,7 +199,7 @@ export async function findLatamTrailer(opts: {
       .sort((a, b) => b.score - a.score)[0];
     if (!best || best.score < MIN_SCORE) return null;
     log.debug(`Latin trailer for "${opts.title}": ${best.r.channelTitle} — ${best.r.title}`);
-    return best.r.videoId;
+    return { key: best.r.videoId, subtitled: isSubtitledName(best.r.title) };
   } catch (err) {
     log.warn(`YouTube search error for "${opts.title}":`, err);
     return null;
