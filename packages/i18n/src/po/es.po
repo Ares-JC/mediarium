@@ -5929,3 +5929,15 @@ msgstr "No se pudo deshacer"
 #: apps/web/src/components/titles
 msgid "Undo"
 msgstr "Deshacer"
+
+#: apps/web/src/components/titles/watch-sheets.tsx
+msgid "When did you watch it?"
+msgstr "¿Cuándo lo viste?"
+
+#: apps/web/src/components/titles/watch-sheets.tsx
+msgid "Choose a date and time"
+msgstr "Elegir fecha y hora"
+
+#: apps/web/src/components/titles/watch-sheets.tsx
+msgid "Time"
+msgstr "Hora"

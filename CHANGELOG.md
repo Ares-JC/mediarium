@@ -13,6 +13,14 @@ Menos marcas por error: el botón del siguiente episodio se mantiene presionado 
   - borra **por completo** esa visualización, como si nunca se hubiera marcado: no queda en el historial, ni en tus estadísticas, ni en el resumen del Año;
   - el aviso sigue teniendo "Cambiar fecha" (y "Ponerse al día" cuando hay episodios anteriores sin ver).
 - **Lo que registra Plex o Jellyfin no cambia:** esas visualizaciones son reales y se guardan solas en tu historial.
+- **Avisos con más presencia:** los avisos que salen abajo ("Visto T1 E1", "No visto", errores…) ahora son tarjetas de vidrio más grandes, con el ícono en un círculo de color (amarillo si salió bien, rojo si hubo un error), el título en negrita y botones redondeados ("Cambiar fecha", "Deshacer") más fáciles de tocar.
+- **Hojas de abajo estilo iPhone** ("¿Cuándo lo viste?" y las opciones de un episodio visto):
+  - se **deslizan hacia abajo con el dedo** desde la rayita o el título para cerrarlas, y siguen al dedo mientras las arrastras; si la sueltas a medio camino, vuelve a su sitio;
+  - también se cierran **tocando fuera**, aunque estén abiertas sobre la ventana de Episodios;
+  - aparecen con la misma curva suave de iOS;
+  - si la cierras sin elegir nada, la marca se queda con la fecha y hora en que tocaste el botón.
+- **"¿Cuándo lo viste?"** tiene más presencia: opciones más grandes, cada una con su ícono y, a la derecha, la fecha que representa (por ejemplo "Ayer · 4 dic").
+- **"Elegir fecha y hora":** ahora puedes poner también la **hora**, en dos campos grandes lado a lado (fecha y hora), con la hora actual ya escrita.
 - **Recomendaciones de animes y series animadas:** ahora solo recomiendan títulos **animados**. Antes, en Bakugan por ejemplo, aparecía Battlestar Galactica (de imagen real) porque TMDB la sugería. Si TMDB no tiene ninguna sugerencia animada para ese título, se muestran las que haya. Las recomendaciones que ya tenías guardadas de títulos animados se vuelven a pedir solas la próxima vez que abras cada uno.
 - Recordatorio: una marca manual equivocada también se borra después desde **Episodios → ✓ verde del episodio → "Eliminar esta visualización"**. "Cancelar" solo cierra la hoja, no borra nada.
 
@@ -20,6 +28,9 @@ Menos marcas por error: el botón del siguiente episodio se mantiene presionado 
 
 - `next-episode-action.tsx`: `useHold` (pointer y teclado, `HOLD_MS = 700`) y `HoldFill`, un relleno que crece de 0 a 100 % dentro del botón (`overflow-hidden`, misma forma). La acción se guarda en `markRef`, actualizado en un efecto antes del `return` temprano.
 - `use-title-actions.ts`: `undoEpisodeWatch` lee `episodeLog` al día (`fetchQuery`, `staleTime: 0`) y llama a `tracking.deleteWatch` con el `lastWatchId`; se ofrece como `cancel`/`action` "Undo" en los avisos de `handleWatchEpisode` (duración 8 s).
+- Nuevo `components/ui/bottom-sheet.tsx` (`BottomSheet`): Base UI Dialog con `Backdrop forceRender` (se dibuja aunque esté anidado), cerrar al tocar el fondo, arrastrar para cerrar con eventos de puntero (distancia 90 px o velocidad 0,5 px/ms; arriba con resistencia) y salida desde la posición del dedo (`.sheet-swiped`). `.sheet-mobile[data-open]` pasa a `animation-fill-mode: backwards` para que el arrastre pueda mover la hoja. `watch-sheets.tsx` lo usa.
+- `ui/sonner.tsx`: `toastOptions.unstyled` con clases propias (vidrio, ícono en círculo por tipo con `group-data-[type=…]`, botones de acción y cancelar en píldora), `--width: 25rem`.
+- `WatchDateSheet`: íconos y fecha de cada opción (`When`), elegir fecha y hora (`type="time"`, nunca en el futuro).
 - `refreshRecommendations`: si el título tiene el género Animación (16), filtra `recommendations` y `similar` por `genre_ids` con 16 (si no queda ninguno, usa la lista completa). Migración `20261205170000_animated_recommendations`: borra las recomendaciones guardadas de títulos animados y pone `recommendationsCheckedAt` en NULL para que se vuelvan a pedir.
 - Traducciones nuevas en `en.po`/`es.po`.
 

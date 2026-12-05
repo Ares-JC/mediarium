@@ -5929,3 +5929,15 @@ msgstr "Couldn't undo it"
 #: apps/web/src/components/titles
 msgid "Undo"
 msgstr "Undo"
+
+#: apps/web/src/components/titles/watch-sheets.tsx
+msgid "When did you watch it?"
+msgstr "When did you watch it?"
+
+#: apps/web/src/components/titles/watch-sheets.tsx
+msgid "Choose a date and time"
+msgstr "Choose a date and time"
+
+#: apps/web/src/components/titles/watch-sheets.tsx
+msgid "Time"
+msgstr "Time"

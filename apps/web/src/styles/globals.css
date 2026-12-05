@@ -213,11 +213,16 @@
 }
 
 @media (max-width: 639.98px) {
+  /* "backwards": once it's in, the sheet is free to follow the finger (drag to close) */
   .sheet-mobile[data-open] {
-    animation: mediarium-sheet-in 380ms cubic-bezier(0.32, 0.72, 0, 1) both;
+    animation: mediarium-sheet-in 420ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
   }
   .sheet-mobile[data-closed] {
     animation: mediarium-sheet-out 260ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+  /* Swiped down by hand: it keeps sliding from where the finger left it */
+  .sheet-mobile.sheet-swiped {
+    animation: none;
   }
 }
 

@@ -1,21 +1,31 @@
 import { useLingui } from "@lingui/react/macro";
-import { IconCalendar, IconChevronRight, IconRotate, IconTrash } from "@tabler/icons-react";
+import {
+  IconBolt,
+  IconCalendar,
+  IconCalendarEvent,
+  IconCalendarMonth,
+  IconCalendarWeek,
+  IconChevronRight,
+  IconMoon,
+  IconRotate,
+  IconSparkles,
+  IconSun,
+  IconTrash,
+} from "@tabler/icons-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { Input } from "@/components/ui/input";
 import { currentDate } from "@/lib/clock";
 import { getErrorMessage } from "@/lib/error-messages";
 import { orpc } from "@/lib/orpc/client";
 import { invalidateTrackingQueries } from "@/lib/orpc/invalidate";
+import { formatDate } from "@mediarium/i18n/format";
 
-/**
- * A sheet that slides up from the bottom on phones (a centered window on computers), the page
- * blurred behind it. Used for an episode's quick options.
- */
+/** An episode's quick options: a sheet from the bottom on phones (swipe it down to close). */
 function Sheet({
   open,
   onOpenChange,
@@ -28,19 +38,9 @@ function Sheet({
   children: ReactNode;
 }) {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        showCloseButton={false}
-        className="sheet-mobile gap-0 p-0 max-sm:top-auto max-sm:bottom-0 max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-b-none max-sm:pb-[env(safe-area-inset-bottom)] sm:max-w-sm"
-      >
-        <div
-          aria-hidden={true}
-          className="bg-muted-foreground/30 mx-auto mt-2.5 h-1 w-10 rounded-full sm:hidden"
-        />
-        <DialogTitle className="px-5 pt-4 pb-2 text-center text-base">{title}</DialogTitle>
-        <div className="px-2 pb-3">{children}</div>
-      </DialogContent>
-    </Dialog>
+    <BottomSheet open={open} onOpenChange={onOpenChange} title={title}>
+      {children}
+    </BottomSheet>
   );
 }
 
@@ -60,12 +60,23 @@ function SheetOption({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`flex h-12 w-full items-center gap-3 rounded-xl px-3.5 text-start text-[0.9375rem] font-medium transition-colors disabled:opacity-50 ${
-        destructive ? "text-destructive hover:bg-destructive/10" : "hover:bg-accent/70"
+      className={`flex h-14 w-full items-center gap-3.5 rounded-2xl px-4 text-start text-base font-medium transition-[background-color,transform] duration-150 active:scale-[0.985] disabled:opacity-50 ${
+        destructive
+          ? "text-destructive hover:bg-destructive/10 active:bg-destructive/15"
+          : "hover:bg-accent/70 active:bg-accent"
       }`}
     >
       {children}
     </button>
+  );
+}
+
+/** The day (and time) an option stands for, small on the right. */
+function When({ date, time = false }: { date: Date; time?: boolean }) {
+  return (
+    <span className="text-muted-foreground text-sm tabular-nums">
+      {formatDate(date, time ? { hour: "numeric", minute: "2-digit", year: undefined, month: undefined, day: undefined } : { year: undefined, month: "short", day: "numeric" })}
+    </span>
   );
 }
 
@@ -105,7 +116,8 @@ export function WatchDateSheet({
 }) {
   const { t } = useLingui();
   const queryClient = useQueryClient();
-  const [custom, setCustom] = useState<string | null>(null);
+  // "Choose a date and time": what's typed so far
+  const [custom, setCustom] = useState<{ date: string; time: string } | null>(null);
   const { mutateAsync: deleteWatch } = useMutation(orpc.tracking.deleteWatch.mutationOptions());
   const { mutateAsync: logWatch, isPending } = useMutation(
     orpc.tracking.logWatch.mutationOptions(),
@@ -143,6 +155,7 @@ export function WatchDateSheet({
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(
     now.getDate(),
   ).padStart(2, "0")}`;
+  const nowTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
 
   return (
     <Sheet
@@ -151,61 +164,99 @@ export function WatchDateSheet({
         if (!open) setCustom(null);
         onOpenChange(open);
       }}
-      title={t`Change watch date`}
+      title={custom == null ? t`When did you watch it?` : t`Choose a date and time`}
     >
       {custom == null ? (
         <>
           <SheetOption disabled={isPending} onClick={() => void save(new Date())}>
-            {t`Now`}
+            <IconBolt aria-hidden={true} className="text-primary size-5" />
+            <span className="flex-1">{t`Now`}</span>
+            <When date={now} time={true} />
           </SheetOption>
           <SheetOption disabled={isPending} onClick={() => void save(atHour(now, 12))}>
-            {t`Today`}
+            <IconSun aria-hidden={true} className="text-muted-foreground size-5" />
+            <span className="flex-1">{t`Today`}</span>
+            <When date={now} />
           </SheetOption>
           <SheetOption disabled={isPending} onClick={() => void save(atHour(yesterday, 20))}>
-            {t`Yesterday`}
+            <IconMoon aria-hidden={true} className="text-muted-foreground size-5" />
+            <span className="flex-1">{t`Yesterday`}</span>
+            <When date={yesterday} />
           </SheetOption>
           {aired && (
             <SheetOption disabled={isPending} onClick={() => void save(aired)}>
-              {t`Release date`}
+              <IconSparkles aria-hidden={true} className="text-muted-foreground size-5" />
+              <span className="flex-1">{t`Release date`}</span>
+              <When date={aired} />
             </SheetOption>
           )}
           <SheetOption disabled={isPending} onClick={() => void save(lastWeek)}>
-            {t`Last week`}
+            <IconCalendarWeek aria-hidden={true} className="text-muted-foreground size-5" />
+            <span className="flex-1">{t`Last week`}</span>
+            <When date={lastWeek} />
           </SheetOption>
           <SheetOption disabled={isPending} onClick={() => void save(lastMonth)}>
-            {t`Last month`}
+            <IconCalendarMonth aria-hidden={true} className="text-muted-foreground size-5" />
+            <span className="flex-1">{t`Last month`}</span>
+            <When date={lastMonth} />
           </SheetOption>
-          <SheetOption disabled={isPending} onClick={() => setCustom(today)}>
-            <span className="flex-1">{t`Choose a date`}</span>
+          <SheetOption disabled={isPending} onClick={() => setCustom({ date: today, time: nowTime })}>
+            <IconCalendarEvent aria-hidden={true} className="text-muted-foreground size-5" />
+            <span className="flex-1">{t`Choose a date and time`}</span>
             <IconChevronRight aria-hidden={true} className="text-muted-foreground size-4" />
           </SheetOption>
         </>
       ) : (
         <form
-          className="space-y-3 px-3 pt-1 pb-1"
+          className="space-y-4 px-3 pt-1 pb-2"
           onSubmit={(e) => {
             e.preventDefault();
-            if (custom) void save(atHour(new Date(`${custom}T00:00:00`), 20));
+            if (!custom.date) return;
+            const picked = new Date(`${custom.date}T${custom.time || "20:00"}:00`);
+            // Never in the future (the server rejects it)
+            void save(picked > currentDate() ? currentDate() : picked);
           }}
         >
-          <Input
-            type="date"
-            value={custom}
-            max={today}
-            min="1900-01-01"
-            onChange={(e) => setCustom(e.target.value)}
-            aria-label={t`Date`}
-          />
-          <div className="flex gap-2">
+          <div className="grid grid-cols-[1.4fr_1fr] gap-3">
+            <label className="space-y-1.5">
+              <span className="text-muted-foreground block px-1 text-xs font-medium tracking-wide uppercase">
+                {t`Date`}
+              </span>
+              <Input
+                type="date"
+                value={custom.date}
+                max={today}
+                min="1900-01-01"
+                onChange={(e) => setCustom({ ...custom, date: e.target.value })}
+                className="h-14 rounded-2xl px-4 text-lg font-semibold tabular-nums"
+              />
+            </label>
+            <label className="space-y-1.5">
+              <span className="text-muted-foreground block px-1 text-xs font-medium tracking-wide uppercase">
+                {t`Time`}
+              </span>
+              <Input
+                type="time"
+                value={custom.time}
+                onChange={(e) => setCustom({ ...custom, time: e.target.value })}
+                className="h-14 rounded-2xl px-4 text-lg font-semibold tabular-nums"
+              />
+            </label>
+          </div>
+          <div className="flex gap-2.5">
             <Button
               type="button"
               variant="outline"
-              className="flex-1"
+              className="h-12 flex-1 rounded-2xl text-base"
               onClick={() => setCustom(null)}
             >
               {t`Back`}
             </Button>
-            <Button type="submit" className="flex-1" disabled={!custom || isPending}>
+            <Button
+              type="submit"
+              className="h-12 flex-1 rounded-2xl text-base font-semibold"
+              disabled={!custom.date || isPending}
+            >
               <IconCalendar aria-hidden={true} />
               {t`Save`}
             </Button>
