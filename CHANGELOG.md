@@ -2,6 +2,29 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.31 — 2026-12-05
+
+Episodios más rápidos de marcar, al estilo de las apps de seguimiento: un botón, un aviso con "Cambiar fecha" y hojas que suben desde abajo.
+
+### Qué cambia
+
+- **Cada episodio, más limpio:**
+  - Miniatura a la izquierda, **sin la píldora E05**. Abajo a la izquierda de la miniatura, el **ojo de spoiler** como botón de vidrio (solo en episodios sin ver); al tocarlo se ilumina y aparecen título y sinopsis.
+  - **Título más chico** con su número delante: en animes largos el **número absoluto** resaltado (**#1160 Encuentro en un campo nevado…**), en series normales el número de episodio (**5. Tu acero**).
+  - Debajo, en gris: **E05 · 3 may 2026 · 24 min** (en animes; la temporada ya está marcada arriba) o **4 may 2019 · 24 min** (en series normales).
+  - Si ya lo viste, una línea verde: **Visto · 5 dic 2026**.
+  - **En el celular solo el título**, sin sinopsis, para ahorrar espacio; **en la computadora** la sinopsis aparece en dos líneas cuando ya lo viste o lo destapaste con el ojo.
+- **Un solo botón redondo grande a la derecha:**
+  - Sin ver: un toque y queda **marcado al instante como visto ahora**. Abajo aparece el aviso **"Marcado como visto · ahora"** con el botón **"Cambiar fecha"**.
+  - Ya visto: muestra ✓ (o **2x, 3x…** si lo viste varias veces) y al tocarlo sube una hoja con **Ver de nuevo**, **Cambiar fecha** y **Eliminar esta visualización** (en rojo).
+  - Se fueron el cuadrito de la izquierda y el calendario de la derecha: sus funciones pasaron a estas hojas.
+- **"Cambiar fecha"** abre una hoja que **sube desde abajo** en el celular (ventana centrada en la computadora), con la página difuminada: **Ahora · Hoy · Ayer · Fecha de estreno · La semana pasada · El mes pasado · Elegir una fecha**. Mueve la última visualización a esa fecha.
+
+### Detalles técnicos
+
+- `getUserTitleInfo` devuelve `episodeLog` (por episodio: `count`, `lastWatchId`, `lastWatchedAt`) desde la misma consulta de visualizaciones; `UserInfo.episodeLog` en la API. Prueba nueva en `tracking.test.ts`.
+- Web: `watch-sheets.tsx` (`WatchDateSheet`, `EpisodeWatchedSheet`, hoja inferior en celular con `max-sm:`); `title-seasons.tsx` con la fila nueva, "ver de nuevo" (`logWatch`), "eliminar esta visualización" (`deleteWatch`, o desmarcar si era la única) y cambio de fecha (`deleteWatch` + `logWatch`, pidiendo al servidor el ID de la última visualización si aún no se conoce). `handleWatchEpisode` acepta `onChangeDate` para el aviso y escribe la visualización de forma optimista.
+
 ## 1.7.30 — 2026-12-05
 
 Ventana de Episodios más grande.

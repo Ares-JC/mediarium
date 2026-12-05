@@ -15,6 +15,7 @@ type UserInfo = {
   rating: number | null;
   favorite?: boolean;
   episodeWatches: string[];
+  episodeLog?: { episodeId: string; count: number; lastWatchId: string; lastWatchedAt: string }[];
 };
 
 
@@ -194,7 +195,13 @@ export function useTitleActions() {
   }, [getUserInfo, setUserInfo, queryClient, userInfoKey, titleId, titleName, unwatch, t]);
 
   const handleWatchEpisode = useCallback(
-    async (episodeId: string, seasonNum: number, epNum: number, isWatched: boolean) => {
+    async (
+      episodeId: string,
+      seasonNum: number,
+      epNum: number,
+      isWatched: boolean,
+      options?: { onChangeDate?: () => void },
+    ) => {
       await queryClient.cancelQueries({ queryKey: userInfoKey });
       setWatchingEp(episodeId);
 
@@ -230,6 +237,16 @@ export function useTitleActions() {
         setUserInfo((old) => ({
           ...old,
           episodeWatches: newWatches,
+          // Shows "Watched · today" right away, before the server answers
+          episodeLog: [
+            ...(old.episodeLog ?? []).filter((e) => e.episodeId !== episodeId),
+            {
+              episodeId,
+              count: 1,
+              lastWatchId: "",
+              lastWatchedAt: new Date().toISOString(),
+            },
+          ],
           status: old.status === null || old.status === "in_watchlist" ? "watching" : old.status,
         }));
 
@@ -260,6 +277,13 @@ export function useTitleActions() {
                 onClick: () => catchUp(previousUnwatched),
               },
               duration: 8000,
+            });
+          } else if (options?.onChangeDate) {
+            // Marked as watched now; the date can be changed right from the notice
+            toast.success(t`Watched S${seasonNum} E${epNum}`, {
+              description: t`Marked as watched · now`,
+              action: { label: t`Change date`, onClick: options.onChangeDate },
+              duration: 6000,
             });
           } else {
             toast.success(t`Watched S${seasonNum} E${epNum}`);

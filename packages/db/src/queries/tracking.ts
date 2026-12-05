@@ -293,14 +293,41 @@ export function getUserTitleInfo(userId: string, titleId: string) {
     .where(and(eq(userFavorites.userId, userId), eq(userFavorites.titleId, titleId)))
     .get();
 
-  const watchedEpisodeIds = db
-    .selectDistinct({ episodeId: userEpisodeWatches.episodeId })
+  // Every watch of this show's episodes: which ones are watched, how many times, and the latest
+  // watch of each (its date, and its ID so it can be moved or removed)
+  const episodeWatchRows = db
+    .select({
+      id: userEpisodeWatches.id,
+      episodeId: userEpisodeWatches.episodeId,
+      watchedAt: userEpisodeWatches.watchedAt,
+    })
     .from(userEpisodeWatches)
     .innerJoin(episodes, eq(userEpisodeWatches.episodeId, episodes.id))
     .innerJoin(seasons, eq(episodes.seasonId, seasons.id))
     .where(and(eq(userEpisodeWatches.userId, userId), eq(seasons.titleId, titleId)))
-    .all()
-    .map((w) => w.episodeId);
+    .all();
+  const episodeLogMap = new Map<
+    string,
+    { episodeId: string; count: number; lastWatchId: string; lastWatchedAt: Date }
+  >();
+  for (const row of episodeWatchRows) {
+    const entry = episodeLogMap.get(row.episodeId);
+    if (!entry) {
+      episodeLogMap.set(row.episodeId, {
+        episodeId: row.episodeId,
+        count: 1,
+        lastWatchId: row.id,
+        lastWatchedAt: row.watchedAt,
+      });
+    } else {
+      entry.count++;
+      if (row.watchedAt.getTime() >= entry.lastWatchedAt.getTime()) {
+        entry.lastWatchId = row.id;
+        entry.lastWatchedAt = row.watchedAt;
+      }
+    }
+  }
+  const watchedEpisodeIds = [...episodeLogMap.keys()];
 
   // When the user first and last watched it, and how many watches there are (movie watches, or
   // episode watches for a show; rewatches count)
@@ -337,6 +364,10 @@ export function getUserTitleInfo(userId: string, titleId: string) {
     lastWatchedAt: lasts.length > 0 ? toIso(Math.max(...lasts)) : null,
     watchCount: (movieSpan?.count ?? 0) + (episodeSpan?.count ?? 0),
     episodeWatches: watchedEpisodeIds,
+    episodeLog: [...episodeLogMap.values()].map((entry) => ({
+      ...entry,
+      lastWatchedAt: entry.lastWatchedAt.toISOString(),
+    })),
   };
 }
 

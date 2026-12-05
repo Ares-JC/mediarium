@@ -41,5 +41,6 @@ export function useTitleUserInfo() {
     lastWatchedAt: data?.lastWatchedAt ?? null,
     watchCount: data?.watchCount ?? 0,
     episodeWatches: data?.episodeWatches ?? [],
+    episodeLog: data?.episodeLog ?? [],
   };
 }

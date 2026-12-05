@@ -802,6 +802,16 @@ export const UserInfoOutput = z
       .describe("Last time the user watched the movie or an episode (ISO 8601)"),
     watchCount: z.number().describe("Movie watches, or episode watches for a show"),
     episodeWatches: z.array(z.string()).describe("IDs of episodes the user has watched"),
+    episodeLog: z
+      .array(
+        z.object({
+          episodeId: z.string(),
+          count: z.number().int().describe("How many times it was watched"),
+          lastWatchId: z.string().describe("ID of the latest watch (to move or remove it)"),
+          lastWatchedAt: z.string().describe("When it was last watched (ISO 8601)"),
+        }),
+      )
+      .describe("Per watched episode: how many times, and the latest watch"),
   })
   .meta({
     description: "The current user's tracking info for a title",

@@ -12,9 +12,11 @@ import {
   IconRotate,
   IconSearch,
 } from "@tabler/icons-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAtom, useSetAtom } from "jotai";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { toast } from "sonner";
 
 import {
   AlertDialog,
@@ -37,17 +39,110 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { commandPaletteOpenAtom, commandPaletteQueryAtom } from "@/lib/atoms/command-palette";
 import { revealEpisodeTitlesAtom } from "@/lib/atoms/spoilers";
 import { findAiringEpisodes, findNextEpisode } from "@/lib/next-episode";
+import { orpc } from "@/lib/orpc/client";
+import { invalidateTrackingQueries } from "@/lib/orpc/invalidate";
 import type { Season } from "@mediarium/api/schemas";
 import { formatShortDate } from "@mediarium/i18n/format";
 
-import { LogWatchDialog } from "./log-watch-dialog";
 import { SeasonOrderDialog, useCanChangeSeasonOrder } from "./season-order-menu";
 import { useTitleContext, useTitleUserInfo } from "./title-context";
 import { useTitleActions } from "./use-title-actions";
+import { EpisodeWatchedSheet, type SheetEpisode, WatchDateSheet } from "./watch-sheets";
 
 export function SeasonsSkeleton() {
+  /** An episode and its season, by ID (for the sheets). */
+  function findEpisode(episodeId: string) {
+    for (const season of seasons) {
+      const ep = season.episodes.find((e) => e.id === episodeId);
+      if (ep) return { season, ep };
+    }
+    return null;
+  }
+
+  function sheetEpisode(episodeId: string | null): SheetEpisode | null {
+    if (!episodeId) return null;
+    const found = findEpisode(episodeId);
+    if (!found) return null;
+    const log = logByEpisode.get(episodeId);
+    const named = watchedSet.has(episodeId) || reveal || revealedIds.has(episodeId);
+    return {
+      id: episodeId,
+      label: episodeLabel(
+        found.season.seasonNumber,
+        found.ep.episodeNumber,
+        named ? found.ep.name : null,
+      ),
+      airDate: found.ep.airDate ?? null,
+      lastWatchId: log?.lastWatchId || null,
+      count: log?.count ?? 0,
+    };
+  }
+
+  /** The latest watch's ID, fresh from the server (right after marking it may not be known yet). */
+  async function latestWatchId(episodeId: string) {
+    const info = await queryClient.fetchQuery({
+      ...orpc.tracking.userInfo.queryOptions({ input: { id: titleId } }),
+      staleTime: 0,
+    });
+    return info.episodeLog.find((entry) => entry.episodeId === episodeId)?.lastWatchId ?? null;
+  }
+
+  async function watchAgain(episodeId: string) {
+    setWatchedSheetFor(null);
+    try {
+      await logWatchNow({ kind: "episode", id: episodeId, watchedAt: new Date().toISOString() });
+      toast.success(t`Watched again`, {
+        action: {
+          label: t`Change date`,
+          onClick: () => setDateSheet({ episodeId, mode: "change" }),
+        },
+        duration: 6000,
+      });
+    } catch {
+      toast.error(t`Failed to mark episode`);
+    } finally {
+      await invalidateTrackingQueries(queryClient);
+    }
+  }
+
+  async function removeLatestWatch(episodeId: string) {
+    setWatchedSheetFor(null);
+    const found = findEpisode(episodeId);
+    const log = logByEpisode.get(episodeId);
+    if (!found) return;
+    // The only watch: the episode goes back to not watched (with the usual undo-safe path)
+    if (!log || log.count <= 1 || !log.lastWatchId) {
+      void handleWatchEpisode(episodeId, found.season.seasonNumber, found.ep.episodeNumber, true);
+      return;
+    }
+    try {
+      await deleteOneWatch({ kind: "episode", watchId: log.lastWatchId });
+      toast.success(t`Watch removed`);
+    } catch {
+      toast.error(t`Failed to unmark episode`);
+    } finally {
+      await invalidateTrackingQueries(queryClient);
+    }
+  }
+
   return (
     <div className="space-y-4">
+      <EpisodeWatchedSheet
+        episode={sheetEpisode(watchedSheetFor)}
+        onOpenChange={(open) => !open && setWatchedSheetFor(null)}
+        onRewatch={() => watchedSheetFor && void watchAgain(watchedSheetFor)}
+        onChangeDate={() => {
+          if (watchedSheetFor) setDateSheet({ episodeId: watchedSheetFor, mode: "change" });
+          setWatchedSheetFor(null);
+        }}
+        onRemove={() => watchedSheetFor && void removeLatestWatch(watchedSheetFor)}
+      />
+      <WatchDateSheet
+        episode={sheetEpisode(dateSheet?.episodeId ?? null)}
+        mode={dateSheet?.mode ?? "change"}
+        resolveLastWatchId={latestWatchId}
+        onOpenChange={(open) => !open && setDateSheet(null)}
+      />
       <div className="flex items-center gap-2">
         <Skeleton className="size-6 rounded" />
         <Skeleton className="h-8 w-36" />
@@ -95,7 +190,8 @@ export function TitleSeasons({
 } = {}) {
   const picker = layout === "picker";
   const { t } = useLingui();
-  const { seasons, setSeasons, watchingEp } = useTitleContext();
+  const { titleId, seasons, setSeasons, watchingEp } = useTitleContext();
+  const queryClient = useQueryClient();
 
   /** "S1 E3 · Pilot" (or "S1 E3" when unnamed); same messages as the history list. */
   function episodeLabel(season: number, episode: number, name: string | null) {
@@ -122,7 +218,21 @@ export function TitleSeasons({
     if (name === OTHER_EPISODES) return t`Extras (outside the seasons)`;
     return name;
   }
-  const { episodeWatches, userStatus } = useTitleUserInfo();
+  const { episodeWatches, episodeLog, userStatus } = useTitleUserInfo();
+  // How many times, and when, each episode was watched (for "Watched · date" and "3x")
+  const logByEpisode = useMemo(
+    () => new Map(episodeLog.map((entry) => [entry.episodeId, entry])),
+    [episodeLog],
+  );
+  // The quick sheets: an episode already watched, and "when did you watch it?"
+  const [watchedSheetFor, setWatchedSheetFor] = useState<string | null>(null);
+  const [dateSheet, setDateSheet] = useState<{ episodeId: string; mode: "change" | "new" } | null>(
+    null,
+  );
+  const { mutateAsync: logWatchNow } = useMutation(orpc.tracking.logWatch.mutationOptions());
+  const { mutateAsync: deleteOneWatch } = useMutation(
+    orpc.tracking.deleteWatch.mutationOptions(),
+  );
 
   // When seasons are streamed via Suspense, sync them into context
   useEffect(() => {
@@ -547,6 +657,9 @@ export function TitleSeasons({
                       const isWatched = watchedSet.has(ep.id);
                       const { stillPath } = ep;
                       const epNum = ep.episodeNumber;
+                      const log = logByEpisode.get(ep.id);
+                      const watchCount = log?.count ?? (isWatched ? 1 : 0);
+                      const watchedOn = log?.lastWatchedAt ? formatShortDate(log.lastWatchedAt) : null;
                       const revealedOne = revealedIds.has(ep.id);
                       // The episode you're up to always shows its name (never its synopsis);
                       // the others not watched yet stay hidden unless revealed
@@ -554,29 +667,20 @@ export function TitleSeasons({
                       const showName = isWatched || reveal || revealedOne || isNext;
                       const showOverview = isWatched || reveal || revealedOne;
                       const canReveal = !isWatched && !reveal && (!showName || !!ep.overview);
-                      const toggleWatched = () =>
-                        handleWatchEpisode(
-                          ep.id,
-                          season.seasonNumber,
-                          ep.episodeNumber,
-                          isWatched,
-                        );
+                      const absolute = showAbsolute && ep.absoluteNumber != null ? ep.absoluteNumber : null;
+                      const code = `E${String(epNum).padStart(2, "0")}`;
                       const checkLabel = isWatched
-                        ? t`Unmark episode ${epNum}`
+                        ? t`Episode ${epNum}: watch again, change the date or remove`
                         : t`Mark episode ${epNum} watched`;
-                      const checkMark = isWatched && (
-                        <motion.div
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          transition={{
-                            type: "spring",
-                            stiffness: 500,
-                            damping: 15,
-                          }}
-                        >
-                          <IconCheck className="size-4.5" stroke={3.5} />
-                        </motion.div>
-                      );
+                      const onCheck = () => {
+                        if (isWatched) {
+                          setWatchedSheetFor(ep.id);
+                          return;
+                        }
+                        void handleWatchEpisode(ep.id, season.seasonNumber, epNum, false, {
+                          onChangeDate: () => setDateSheet({ episodeId: ep.id, mode: "change" }),
+                        });
+                      };
                       return (
                         <div
                           key={ep.id}
@@ -585,28 +689,10 @@ export function TitleSeasons({
                             highlightId === ep.id ? "bg-primary/15" : ""
                           }`}
                         >
-                          <div className="flex gap-3 px-3 py-3 sm:gap-3.5 sm:px-4 sm:py-3.5">
-                            {/* The check box; on phones it sits on the picture's corner instead,
-                                so the list keeps its width */}
-                            <button
-                              type="button"
-                              aria-label={checkLabel}
-                              onClick={toggleWatched}
-                              disabled={watchingEp === ep.id}
-                              className={`mt-0.5 size-7 shrink-0 items-center justify-center rounded-lg border-2 transition-all ${
-                                stillPath ? "hidden sm:flex" : "flex"
-                              } ${
-                                isWatched
-                                  ? "border-primary bg-primary text-primary-foreground shadow-primary/30 shadow-[0_0_12px_-3px]"
-                                  : "border-muted-foreground/40 bg-muted-foreground/5 hover:border-primary/70 hover:bg-primary/10"
-                              }`}
-                            >
-                              {checkMark}
-                            </button>
-                            {/* Thumbnail with the episode number on it (small on phones, so the
-                                list doesn't take the whole screen) */}
-                            {stillPath && (
-                              <div className="bg-muted relative h-16 w-28 shrink-0 overflow-hidden rounded-lg sm:h-[4.5rem] sm:w-32">
+                          <div className="flex items-center gap-3 px-3 py-3 sm:gap-4 sm:px-4">
+                            {/* The picture; the spoiler eye sits on its bottom-left corner */}
+                            <div className="bg-muted relative h-16 w-28 shrink-0 overflow-hidden rounded-lg sm:h-20 sm:w-36">
+                              {stillPath ? (
                                 <img
                                   src={stillPath}
                                   alt={showName ? (ep.name ?? "") : ""}
@@ -614,85 +700,16 @@ export function TitleSeasons({
                                   height={169}
                                   loading="lazy"
                                   decoding="async"
-                                  className={`h-full w-full object-cover ${isWatched ? "opacity-45" : ""}`}
+                                  className={`h-full w-full object-cover ${isWatched ? "opacity-50" : ""}`}
                                 />
-                                <EpisodeBadge
-                                  number={ep.episodeNumber}
-                                  watched={isWatched}
-                                  className="absolute end-1.5 bottom-1.5 px-2 text-[0.6875rem] sm:start-1.5 sm:end-auto"
-                                />
+                              ) : (
+                                <span className="text-muted-foreground absolute inset-0 flex items-center justify-center font-mono text-xs font-semibold">
+                                  {code}
+                                </span>
+                              )}
+                              {(canReveal || revealedOne) && !isWatched && (
                                 <button
                                   type="button"
-                                  aria-label={checkLabel}
-                                  onClick={toggleWatched}
-                                  disabled={watchingEp === ep.id}
-                                  className={`absolute start-1.5 top-1.5 flex size-7 items-center justify-center rounded-lg border-2 backdrop-blur-sm transition-all sm:hidden ${
-                                    isWatched
-                                      ? "border-primary bg-primary text-primary-foreground"
-                                      : "border-white/70 bg-black/40"
-                                  }`}
-                                >
-                                  {checkMark}
-                                </button>
-                              </div>
-                            )}
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-start gap-1.5">
-                                <p className={`min-w-0 ${isWatched ? "text-muted-foreground" : ""}`}>
-                                  {/* No still to put it on: show the number before the name */}
-                                  {!stillPath && (
-                                    <EpisodeBadge
-                                      number={ep.episodeNumber}
-                                      watched={isWatched}
-                                      className="me-2 align-middle text-xs"
-                                    />
-                                  )}
-                                  <span
-                                    className={`font-medium ${!showName ? "text-muted-foreground" : ""}`}
-                                  >
-                                    {showName
-                                      ? (ep.name ?? <Trans>Untitled</Trans>)
-                                      : t`Episode ${epNum}`}
-                                  </span>
-                                </p>
-                              </div>
-                              <p className="text-muted-foreground mt-0.5 text-sm">
-                                {/* Long shows (anime…): the running number, e.g. #1180 */}
-                                {showAbsolute && ep.absoluteNumber != null && (
-                                  <>
-                                    <span className="text-primary/75 font-mono font-medium tabular-nums">
-                                      #{ep.absoluteNumber}
-                                    </span>
-                                    {ep.airDate || ep.runtimeMinutes ? " · " : ""}
-                                  </>
-                                )}
-                                {ep.airDate ? formatShortDate(ep.airDate) : ""}
-                                {ep.airDate && ep.runtimeMinutes ? " · " : ""}
-                                {ep.runtimeMinutes ? `${ep.runtimeMinutes}m` : ""}
-                              </p>
-                              {ep.overview && showOverview && (
-                                <p className="text-muted-foreground/70 mt-1 line-clamp-2 text-sm leading-relaxed">
-                                  {ep.overview}
-                                </p>
-                              )}
-                            </div>
-                            {/* Log a watch on a date, and this episode's own spoiler eye: the
-                                same size, stacked on phones and side by side on computers */}
-                            <div className="-me-1.5 flex shrink-0 flex-col items-center gap-0.5 sm:flex-row sm:gap-1">
-                              <LogWatchDialog
-                                kind="episode"
-                                id={ep.id}
-                                episodeLabel={episodeLabel(
-                                  season.seasonNumber,
-                                  ep.episodeNumber,
-                                  ep.name,
-                                )}
-                              />
-                              {canReveal || revealedOne ? (
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="icon"
                                   onClick={() => toggleRevealed(ep.id)}
                                   aria-pressed={revealedOne}
                                   aria-label={
@@ -705,23 +722,83 @@ export function TitleSeasons({
                                       ? t`Hide this episode's title and synopsis`
                                       : t`Show this episode's title and synopsis`
                                   }
-                                  className={`shrink-0 transition-colors ${
+                                  className={`absolute start-1.5 bottom-1.5 flex size-7 items-center justify-center rounded-full ring-1 backdrop-blur-md transition-colors ${
                                     revealedOne
-                                      ? "bg-primary/15 text-primary hover:bg-primary/20 hover:text-primary"
-                                      : "text-muted-foreground hover:bg-primary/10 hover:text-primary"
+                                      ? "bg-primary text-primary-foreground ring-primary"
+                                      : "bg-black/55 text-white ring-white/15 hover:bg-primary hover:text-primary-foreground"
                                   }`}
                                 >
                                   {revealedOne ? (
-                                    <IconEyeOff aria-hidden={true} className="size-4" />
+                                    <IconEyeOff aria-hidden={true} className="size-3.5" />
                                   ) : (
-                                    <IconEye aria-hidden={true} className="size-4" />
+                                    <IconEye aria-hidden={true} className="size-3.5" />
                                   )}
-                                </Button>
-                              ) : (
-                                // Keeps the calendars of every row lined up
-                                <span aria-hidden={true} className="hidden size-9 sm:block" />
+                                </button>
                               )}
                             </div>
+
+                            <div className="min-w-0 flex-1">
+                              <p
+                                className={`line-clamp-2 text-sm leading-snug font-medium sm:text-[0.9375rem] ${
+                                  isWatched ? "text-muted-foreground" : !showName ? "text-muted-foreground" : ""
+                                }`}
+                              >
+                                {absolute != null ? (
+                                  <span className="text-primary me-1.5 font-mono font-semibold tabular-nums">
+                                    #{absolute}
+                                  </span>
+                                ) : (
+                                  <span className="me-1 tabular-nums">{epNum}.</span>
+                                )}
+                                {showName ? (ep.name ?? t`Untitled`) : t`Episode ${epNum}`}
+                              </p>
+                              <p className="text-muted-foreground mt-0.5 text-xs">
+                                {absolute != null && <span className="font-mono">{code}</span>}
+                                {absolute != null && (ep.airDate || ep.runtimeMinutes) ? " · " : ""}
+                                {ep.airDate ? formatShortDate(ep.airDate) : ""}
+                                {ep.airDate && ep.runtimeMinutes ? " · " : ""}
+                                {ep.runtimeMinutes ? `${ep.runtimeMinutes} min` : ""}
+                              </p>
+                              {isWatched && watchedOn && (
+                                <p className="text-status-completed mt-0.5 text-xs font-medium">
+                                  {t`Watched · ${watchedOn}`}
+                                </p>
+                              )}
+                              {/* Computers only: on phones the list keeps to the titles */}
+                              {ep.overview && showOverview && (
+                                <p className="text-muted-foreground/70 mt-1 line-clamp-2 hidden text-sm leading-relaxed sm:block">
+                                  {ep.overview}
+                                </p>
+                              )}
+                            </div>
+
+                            {/* One big round button: tap to mark watched (then "Change date" in the
+                                notice); tapped again: watch again, change the date or remove */}
+                            <button
+                              type="button"
+                              onClick={onCheck}
+                              disabled={watchingEp === ep.id}
+                              aria-label={checkLabel}
+                              title={checkLabel}
+                              className={`flex size-11 shrink-0 items-center justify-center rounded-full border-2 font-mono text-sm font-bold transition-all active:scale-90 disabled:opacity-60 ${
+                                isWatched
+                                  ? "border-status-completed bg-status-completed text-white shadow-status-completed/40 shadow-[0_0_14px_-3px]"
+                                  : "border-muted-foreground/40 hover:border-status-completed hover:bg-status-completed/10"
+                              }`}
+                            >
+                              {isWatched &&
+                                (watchCount > 1 ? (
+                                  `${watchCount}x`
+                                ) : (
+                                  <motion.span
+                                    initial={{ scale: 0 }}
+                                    animate={{ scale: 1 }}
+                                    transition={{ type: "spring", stiffness: 500, damping: 15 }}
+                                  >
+                                    <IconCheck className="size-5" stroke={3} />
+                                  </motion.span>
+                                ))}
+                            </button>
                           </div>
                         </div>
                       );

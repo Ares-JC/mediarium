@@ -777,4 +777,19 @@ describe("getUserTitleInfo", () => {
     expect(info.lastWatchedAt).toBe("2026-03-04T20:00:00.000Z");
     expect(info.watchCount).toBe(2);
   });
+
+  test("per episode: how many times and the latest watch", () => {
+    insertUser();
+    const { titleId, episodeIds } = insertTvShow("tv-1", 99999, 1, 3);
+    insertEpisodeWatch("user-1", episodeIds[0], new Date("2026-01-02T20:00:00Z"));
+    insertEpisodeWatch("user-1", episodeIds[0], new Date("2026-05-06T20:00:00Z"));
+    insertEpisodeWatch("user-1", episodeIds[1], new Date("2026-03-04T20:00:00Z"));
+
+    const info = getUserTitleInfo("user-1", titleId);
+    const first = info.episodeLog.find((e) => e.episodeId === episodeIds[0]);
+    expect(first?.count).toBe(2);
+    expect(first?.lastWatchedAt).toBe("2026-05-06T20:00:00.000Z");
+    expect(first?.lastWatchId).toBeTruthy();
+    expect(info.episodeLog.find((e) => e.episodeId === episodeIds[1])?.count).toBe(1);
+  });
 });

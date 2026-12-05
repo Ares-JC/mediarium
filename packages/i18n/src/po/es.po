@@ -5785,3 +5785,59 @@ msgstr "+{hiddenBrands} más"
 #: apps/web/src/components/titles/title-seasons.tsx
 msgid "S{seasonNo}"
 msgstr "T{seasonNo}"
+
+#: apps/web/src/components/titles
+msgid "Episode {epNum}: watch again, change the date or remove"
+msgstr "Episodio {epNum}: ver de nuevo, cambiar la fecha o eliminar"
+
+#: apps/web/src/components/titles
+msgid "Watched · {watchedOn}"
+msgstr "Visto · {watchedOn}"
+
+#: apps/web/src/components/titles
+msgid "Watched again"
+msgstr "Visto de nuevo"
+
+#: apps/web/src/components/titles
+msgid "Watch removed"
+msgstr "Visualización eliminada"
+
+#: apps/web/src/components/titles
+msgid "Marked as watched · now"
+msgstr "Marcado como visto · ahora"
+
+#: apps/web/src/components/titles
+msgid "Change date"
+msgstr "Cambiar fecha"
+
+#: apps/web/src/components/titles
+msgid "Watch date updated"
+msgstr "Fecha actualizada"
+
+#: apps/web/src/components/titles
+msgid "Change watch date"
+msgstr "Cambiar fecha de visualización"
+
+#: apps/web/src/components/titles
+msgid "Now"
+msgstr "Ahora"
+
+#: apps/web/src/components/titles
+msgid "Last week"
+msgstr "La semana pasada"
+
+#: apps/web/src/components/titles
+msgid "Last month"
+msgstr "El mes pasado"
+
+#: apps/web/src/components/titles
+msgid "Choose a date"
+msgstr "Elegir una fecha"
+
+#: apps/web/src/components/titles
+msgid "Watch again"
+msgstr "Ver de nuevo"
+
+#: apps/web/src/components/titles
+msgid "Remove this watch"
+msgstr "Eliminar esta visualización"
