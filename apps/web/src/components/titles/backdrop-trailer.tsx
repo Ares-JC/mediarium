@@ -260,9 +260,9 @@ export function TrailerControls({
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
+      {/* oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- only keeps clicks on these buttons from reaching the picture behind */}
       <div
         className="pointer-events-auto absolute end-4 top-4 flex gap-2.5 md:end-6 md:top-5"
-        role="toolbar"
         onClick={stop}
         onKeyDown={stop}
       >
@@ -302,11 +302,11 @@ export function TrailerControls({
         </DropdownMenu>
       </div>
 
+      {/* oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- only keeps clicks on these buttons from reaching the picture behind */}
       <div
         className={`pointer-events-auto absolute end-4 flex gap-2.5 transition-[bottom] duration-700 md:end-6 ${
           cinema ? "bottom-6" : "bottom-40 md:bottom-52"
         }`}
-        role="toolbar"
         onClick={stop}
         onKeyDown={stop}
       >

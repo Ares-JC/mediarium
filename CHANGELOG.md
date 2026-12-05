@@ -11,7 +11,7 @@ Limpieza del código: la revisión automática de GitHub vuelve a pasar.
 - **Nada que se vea distinto.** Es una versión de orden interno: se corrigieron los 63 avisos que hacían fallar la revisión automática ("Test") en GitHub cada vez que se subía una versión, y que te llegaban como notificación con una ❌.
 - De paso, pequeñas mejoras que sí se notan poco:
   - la **lista de "Explorar"** ya no se vuelve a calcular en cada redibujado (un poco más ligera);
-  - los lectores de pantalla anuncian mejor algunos botones (el de tipo de contenido y los botones sobre el tráiler).
+  - los lectores de pantalla anuncian mejor el botón de tipo de contenido.
 
 ### Detalles técnicos
 
@@ -19,7 +19,7 @@ Limpieza del código: la revisión automática de GitHub vuelve a pasar.
 - React Compiler (`purity`): `new Date()` / `Date.now()` salen del render a `lib/clock.ts` (`currentDate`, `nowMs`, `todayIso`, `currentYear`).
 - React Compiler (`set-state-in-effect`): los ajustes de estado al cambiar datos pasan al patrón "valor anterior" durante el render (paleta de comandos, integraciones, Sonarr, modo cine del héroe, tráiler de fondo, apertura automática de la temporada).
 - `explore-list-page`: `pages` memorizado con `useMemo` sobre `query.data`.
-- Accesibilidad: `role="toolbar"` en los grupos de botones del tráiler, `aria-label` en el botón de tipo de contenido, y comentarios `oxlint-disable` justificados donde el rol es intencional (radios con estilo, logo SVG, clic del héroe).
+- Accesibilidad: `aria-label` en el botón de tipo de contenido, y comentarios `oxlint-disable` justificados donde el rol es intencional (radios con estilo, logo SVG, clic del héroe, botones sobre el tráiler).
 - Código sin usar eliminado: `ExploreHome` (en `routes/_app/explore.tsx`) y `EpisodeBadge`.
 
 ## 1.7.34 — 2026-12-05
