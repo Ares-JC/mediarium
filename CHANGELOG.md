@@ -2,6 +2,18 @@
 
 Todas las versiones de Mediarium, de la más nueva a la más antigua. Cada versión explica qué cambió para quien lo usa y, al final, los detalles técnicos.
 
+## 1.7.32 — 2026-12-05
+
+La fila de temporadas se mueve sola hasta tu temporada.
+
+### Qué cambia
+
+- **Ventana de Episodios:** al abrirse, la fila de temporadas se desplaza sola hasta **tu temporada** (por ejemplo **T23** en One Piece) y la deja **centrada**, igual que la lista baja hasta tu episodio. Antes podía quedarse al principio (T1) porque se movía mientras la ventana todavía estaba apareciendo con su animación; ahora lo vuelve a confirmar cuando termina de abrirse.
+
+### Detalles técnicos
+
+- `title-seasons.tsx`: el chip elegido se centra con `scrollTo` sobre la fila (`chipRowRef`, con `relative` para que `offsetLeft` sea relativo a ella), al montar y otra vez a los 120 y 450 ms.
+
 ## 1.7.31 — 2026-12-05
 
 Episodios más rápidos de marcar, al estilo de las apps de seguimiento: un botón, un aviso con "Cambiar fecha" y hojas que suben desde abajo.

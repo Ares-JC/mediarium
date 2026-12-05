@@ -372,11 +372,24 @@ export function TitleSeasons({
   // Seasons in story order for the picker row (specials and extras first, as in the list)
   const pickerSeasons = newestFirst ? [...orderedSeasons].reverse() : orderedSeasons;
   const chipRefs = useRef(new Map<string, HTMLButtonElement>());
+  const chipRowRef = useRef<HTMLDivElement>(null);
+  // Bring the chosen season's chip to the middle of the row (T23 on a long show). Done again
+  // once the window has finished opening, since its zoom-in animation changes the sizes.
   useEffect(() => {
     if (!picker || !pickedSeasonId) return;
-    chipRefs.current
-      .get(pickedSeasonId)
-      ?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    const center = (smooth: boolean) => {
+      const row = chipRowRef.current;
+      const chip = chipRefs.current.get(pickedSeasonId);
+      if (!row || !chip) return;
+      const left = chip.offsetLeft - row.clientWidth / 2 + chip.offsetWidth / 2;
+      row.scrollTo({ left: Math.max(0, left), behavior: smooth ? "smooth" : "auto" });
+    };
+    center(false);
+    const timers = [
+      window.setTimeout(() => center(false), 120),
+      window.setTimeout(() => center(true), 450),
+    ];
+    return () => timers.forEach((id) => window.clearTimeout(id));
   }, [picker, pickedSeasonId]);
 
   const confirmName = confirm
@@ -399,9 +412,10 @@ export function TitleSeasons({
         ) : picker ? (
           // A row of seasons to pick from (scrolls sideways when there are many)
           <div
+            ref={chipRowRef}
             role="tablist"
             aria-label={t`Seasons`}
-            className="-my-1 flex min-w-0 flex-1 gap-1.5 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="relative -my-1 flex min-w-0 flex-1 gap-1.5 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {pickerSeasons.map((season) => {
               const selected = season.id === pickedSeasonId;
